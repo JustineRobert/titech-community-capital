@@ -48,6 +48,7 @@
 'use strict';
 
 import TITECH_BRAND from '../branding/brand.js';
+import { TITECH_OFFICIAL_CONTACTS, TITECH_OFFICIAL_POSTAL_ADDRESS } from '../branding/officialContacts.js';
 
 /* ============================================================================
  * BRAND CONFIGURATION
@@ -96,27 +97,37 @@ export const LEGAL_DATES = Object.freeze({
 
 export const LEGAL_CONTACTS = Object.freeze({
   legal: Object.freeze({
-    email: 'titechcapital@gmail.com',
-    phoneDisplay: '+256 782 397907',
-    phoneHref: '+256782397907',
+    email: TITECH_OFFICIAL_CONTACTS.email,
+    phoneDisplay: TITECH_OFFICIAL_CONTACTS.telephoneDisplay,
+    phoneHref: TITECH_OFFICIAL_CONTACTS.telephoneHref,
+    whatsappDisplay: TITECH_OFFICIAL_CONTACTS.whatsappDisplay,
+    whatsappHref: TITECH_OFFICIAL_CONTACTS.whatsappHref,
   }),
 
   privacy: Object.freeze({
-    email: 'privacy@titechcommunity.app',
-    phoneDisplay: '+256 (394) 324760',
-    phoneHref: '+256394324760',
+    // No separate privacy/DPO mailbox is verified in the official profile.
+    // Privacy and data-protection requests therefore use the official company inbox.
+    email: TITECH_OFFICIAL_CONTACTS.email,
+    phoneDisplay: TITECH_OFFICIAL_CONTACTS.telephoneDisplay,
+    phoneHref: TITECH_OFFICIAL_CONTACTS.telephoneHref,
+    whatsappDisplay: TITECH_OFFICIAL_CONTACTS.whatsappDisplay,
+    whatsappHref: TITECH_OFFICIAL_CONTACTS.whatsappHref,
   }),
 
   dataProtection: Object.freeze({
-    email: 'dpo@titechcommunity.app',
-    phoneDisplay: '+256 (394) 324760',
-    phoneHref: '+256394324760',
+    email: TITECH_OFFICIAL_CONTACTS.email,
+    phoneDisplay: TITECH_OFFICIAL_CONTACTS.telephoneDisplay,
+    phoneHref: TITECH_OFFICIAL_CONTACTS.telephoneHref,
+    whatsappDisplay: TITECH_OFFICIAL_CONTACTS.whatsappDisplay,
+    whatsappHref: TITECH_OFFICIAL_CONTACTS.whatsappHref,
   }),
 
   general: Object.freeze({
-    email: 'titechcapital@gmail.com',
-    phoneDisplay: '+256 782 397907',
-    phoneHref: '+256782397907',
+    email: TITECH_OFFICIAL_CONTACTS.email,
+    phoneDisplay: TITECH_OFFICIAL_CONTACTS.telephoneDisplay,
+    phoneHref: TITECH_OFFICIAL_CONTACTS.telephoneHref,
+    whatsappDisplay: TITECH_OFFICIAL_CONTACTS.whatsappDisplay,
+    whatsappHref: TITECH_OFFICIAL_CONTACTS.whatsappHref,
   }),
 });
 
@@ -124,21 +135,21 @@ export const LEGAL_CONTACTS = Object.freeze({
  * Canonical organization address.
  */
 export const LEGAL_ADDRESS = Object.freeze({
-  organization: 'TITECH CAPITAL - SMC LTD',
+  organization: TITECH_OFFICIAL_POSTAL_ADDRESS.organization,
   entityRegistrationNumber: '80049233029029',
   entityRegistrationNumberType: 'ERN',
   entityRegistrationNumberVerification: 'CERTIFICATE_PROVIDED_NOT_INDEPENDENTLY_VERIFIED',
   // Postal correspondence address from the owner-supplied registration email dated 13 November 2026.
-  postalAddress: 'P.O. Box 601200',
-  postalLocation: 'Clock Tower',
-  postalCountry: 'Uganda',
-  postalFull: 'TITECH CAPITAL - SMC LTD, P.O. Box 601200, Clock Tower, Uganda',
+  postalAddress: TITECH_OFFICIAL_POSTAL_ADDRESS.postalAddress,
+  postalLocation: TITECH_OFFICIAL_POSTAL_ADDRESS.postalLocation,
+  postalCountry: TITECH_OFFICIAL_POSTAL_ADDRESS.country,
+  postalFull: TITECH_OFFICIAL_POSTAL_ADDRESS.full,
   // Existing separately configured address retained for compatibility. Its
   // legal/registered-office status is not established by the postal record.
   street: 'Plot 69-71 Jinja Road',
   city: 'Kampala',
   country: 'Uganda',
-  full: 'TITECH CAPITAL - SMC LTD, P.O. Box 601200, Clock Tower, Uganda',
+  full: TITECH_OFFICIAL_POSTAL_ADDRESS.full,
   additionalAddressOnFile: 'Plot 69-71 Jinja Road, Kampala, Uganda',
 });
 
@@ -388,6 +399,8 @@ export const LEGAL_DOCUMENTS = Object.freeze([
     contact: Object.freeze({
       email: LEGAL_CONTACTS.legal.email,
       phone: LEGAL_CONTACTS.legal.phoneDisplay,
+      whatsapp: LEGAL_CONTACTS.legal.whatsappDisplay,
+      whatsappHref: LEGAL_CONTACTS.legal.whatsappHref,
     }),
 
     seo: Object.freeze({
@@ -430,6 +443,8 @@ export const LEGAL_DOCUMENTS = Object.freeze([
       email: LEGAL_CONTACTS.privacy.email,
       dataProtectionEmail: LEGAL_CONTACTS.dataProtection.email,
       phone: LEGAL_CONTACTS.privacy.phoneDisplay,
+      whatsapp: LEGAL_CONTACTS.privacy.whatsappDisplay,
+      whatsappHref: LEGAL_CONTACTS.privacy.whatsappHref,
     }),
 
     seo: Object.freeze({

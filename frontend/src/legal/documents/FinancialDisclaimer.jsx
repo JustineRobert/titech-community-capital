@@ -50,6 +50,7 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
+import { TITECH_OFFICIAL_CONTACTS, TITECH_OFFICIAL_POSTAL_ADDRESS } from '../../branding/officialContacts.js';
 
 /* ============================================================================
 
@@ -71,20 +72,18 @@ const LAST_UPDATED =
 const VERSION =
 '2.0';
 
-const LEGAL_EMAIL =
-'[titechcapital@gmail.com](mailto:titechcapital@gmail.com)';
+const LEGAL_EMAIL = TITECH_OFFICIAL_CONTACTS.email;
 
-const SUPPORT_EMAIL =
-'[titechcapital@gmail.com](mailto:titechcapital@gmail.com)';
+const SUPPORT_EMAIL = TITECH_OFFICIAL_CONTACTS.email;
 
-const PHONE =
-'+256 (782) 397907';
+const PHONE = TITECH_OFFICIAL_CONTACTS.telephoneDisplay;
 
-const PHONE_HREF =
-'+256782397907';
+const PHONE_HREF = TITECH_OFFICIAL_CONTACTS.telephoneHref;
 
-const ADDRESS =
-'P.O. Box 601200, Clock Tower, Uganda';
+const ADDRESS = TITECH_OFFICIAL_POSTAL_ADDRESS.postalAddress + ', ' + TITECH_OFFICIAL_POSTAL_ADDRESS.postalLocation + ', ' + TITECH_OFFICIAL_POSTAL_ADDRESS.country;
+
+const WHATSAPP = TITECH_OFFICIAL_CONTACTS.whatsappDisplay;
+const WHATSAPP_HREF = TITECH_OFFICIAL_CONTACTS.whatsappHref;
 
 /* ============================================================================
 
@@ -1300,6 +1299,8 @@ DOCUMENT HEADER
           {PHONE}
         </a>
       </p>
+
+      <p>WhatsApp: <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${ORGANIZATION_NAME}`}>{WHATSAPP}</a></p>
     </address>
   </section>
 

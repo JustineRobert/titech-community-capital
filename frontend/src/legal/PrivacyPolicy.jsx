@@ -66,6 +66,7 @@ useState,
 } from 'react';
 
 import PropTypes from 'prop-types';
+import { TITECH_OFFICIAL_CONTACTS, TITECH_OFFICIAL_POSTAL_ADDRESS } from '../branding/officialContacts.js';
 
 import {
 LEGAL_ACCESSIBILITY,
@@ -135,23 +136,17 @@ LEGAL_ROUTES.PRIVACY,
 * ========================================================================== */
 
 const CONTACT = Object.freeze({
-privacyEmail:
-'[privacy@titechcommunity.app](mailto:privacy@titechcommunity.app)',
+privacyEmail: TITECH_OFFICIAL_CONTACTS.email,
 
-dataProtectionEmail:
-'[dpo@titechcommunity.app](mailto:dpo@titechcommunity.app)',
+phone: TITECH_OFFICIAL_CONTACTS.telephoneDisplay,
 
-legalEmail:
-'[titechcapital@gmail.com](mailto:titechcapital@gmail.com)',
+phoneHref: TITECH_OFFICIAL_CONTACTS.telephoneHref,
 
-phone:
-'+256 (394) 324760',
+whatsapp: TITECH_OFFICIAL_CONTACTS.whatsappDisplay,
 
-phoneHref:
-'+256394324760',
+whatsappHref: TITECH_OFFICIAL_CONTACTS.whatsappHref,
 
-address:
-'TITECH CAPITAL - SMC LTD, P.O. Box 601200, Clock Tower, Uganda',
+address: TITECH_OFFICIAL_POSTAL_ADDRESS.full,
 });
 
 /* ============================================================================
@@ -2245,29 +2240,9 @@ DOCUMENT HEADER
           </p>
 
           <p>
-            Privacy:{' '}
-            <a
-              href={`mailto:${CONTACT.privacyEmail}`}
-            >
+            Privacy and data-protection enquiries:{' '}
+            <a href={`mailto:${CONTACT.privacyEmail}`}>
               {CONTACT.privacyEmail}
-            </a>
-          </p>
-
-          <p>
-            Data Protection:{' '}
-            <a
-              href={`mailto:${CONTACT.dataProtectionEmail}`}
-            >
-              {CONTACT.dataProtectionEmail}
-            </a>
-          </p>
-
-          <p>
-            Legal:{' '}
-            <a
-              href={`mailto:${CONTACT.legalEmail}`}
-            >
-              {CONTACT.legalEmail}
             </a>
           </p>
 
@@ -2279,6 +2254,9 @@ DOCUMENT HEADER
               {CONTACT.phone}
             </a>
           </p>
+
+            <p>WhatsApp: <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer">{CONTACT.whatsapp}</a></p>
+
         </address>
       </section>
 

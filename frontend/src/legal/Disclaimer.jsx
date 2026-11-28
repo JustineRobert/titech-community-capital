@@ -47,6 +47,7 @@ useState,
 } from 'react';
 
 import PropTypes from 'prop-types';
+import { TITECH_OFFICIAL_CONTACTS, TITECH_OFFICIAL_POSTAL_ADDRESS } from '../branding/officialContacts.js';
 
 import {
 LEGAL_ACCESSIBILITY,
@@ -110,23 +111,21 @@ LEGAL_ROUTES.DISCLAIMER,
 * ========================================================================== */
 
 const CONTACT = Object.freeze({
-legalEmail:
-'[titechcapital@gmail.com](mailto:titechcapital@gmail.com)',
+legalEmail: TITECH_OFFICIAL_CONTACTS.email,
 
-supportEmail:
-'[titechcapital@gmail.com](mailto:titechcapital@gmail.com)',
+supportEmail: TITECH_OFFICIAL_CONTACTS.email,
 
-privacyEmail:
-'[privacy@titechcommunity.app](mailto:privacy@titechcommunity.app)',
+privacyEmail: TITECH_OFFICIAL_CONTACTS.email,
 
-phone:
-'+256 (782) 397907',
+phone: TITECH_OFFICIAL_CONTACTS.telephoneDisplay,
 
-phoneHref:
-'+256782397907',
+phoneHref: TITECH_OFFICIAL_CONTACTS.telephoneHref,
 
-address:
-'TITECH CAPITAL - SMC LTD, P.O. Box 601200, Clock Tower, Uganda',
+whatsapp: TITECH_OFFICIAL_CONTACTS.whatsappDisplay,
+
+whatsappHref: TITECH_OFFICIAL_CONTACTS.whatsappHref,
+
+address: TITECH_OFFICIAL_POSTAL_ADDRESS.full,
 });
 
 /* ============================================================================
@@ -1851,6 +1850,9 @@ DOCUMENT HEADER
               {CONTACT.phone}
             </a>
           </p>
+
+            <p>WhatsApp: <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer">{CONTACT.whatsapp}</a></p>
+
         </address>
       </section>
 

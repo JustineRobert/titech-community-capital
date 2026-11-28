@@ -30,7 +30,7 @@ const legalConfig = read('frontend/src/legal/legalConfig.js');
 const footer = read('frontend/src/components/Footer.jsx');
 check('frontend brand profile wired', brand.includes('TITECH_ORGANIZATION') && brand.includes(ORGANIZATION) && brand.includes(ERN));
 check('backend brand profile wired', backendBrand.includes(ORGANIZATION) && backendBrand.includes(ERN) && backendBrand.includes(POSTAL));
-check('legal address and ERN wired', legalConfig.includes(`legalName: '${ORGANIZATION}'`) && legalConfig.includes(`entityRegistrationNumber: '${ERN}'`) && legalConfig.includes(`postalAddress: '${POSTAL}'`) && legalConfig.includes("postalLocation: 'Clock Tower'"));
+check('legal address and ERN wired', legalConfig.includes(`legalName: '${ORGANIZATION}'`) && legalConfig.includes(`entityRegistrationNumber: '${ERN}'`) && (legalConfig.includes(`postalAddress: '${POSTAL}'`) || legalConfig.includes('postalAddress: TITECH_OFFICIAL_POSTAL_ADDRESS.postalAddress')) && (legalConfig.includes("postalLocation: 'Clock Tower'") || legalConfig.includes('postalLocation: TITECH_OFFICIAL_POSTAL_ADDRESS.postalLocation')));
 check('footer displays ERN with verification caveat and postal metadata', footer.includes('COMPANY_ENTITY_REGISTRATION_NUMBER') && footer.includes('titech-footer-entity-registration-number') && footer.includes('COMPANY_POSTAL_ADDRESS') && footer.includes('titech-footer-postal-address'));
 check('backend runtime and deployment metadata use official organization', read('backend/runtime/context.js').includes(`'${ORGANIZATION}'`) && read('.github/workflows/deploy.yml').includes(`COMPANY_NAME: ${ORGANIZATION}`));
 const expected = theme.palette;

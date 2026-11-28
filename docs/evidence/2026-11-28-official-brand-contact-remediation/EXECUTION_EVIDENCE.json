@@ -1,0 +1,55 @@
+{
+  "executionDate": "2026-11-28",
+  "sourceArchiveSha256": "496c72ad83c0f620049f5d8cb4fc052aa4cd00b3fa636124cad9c1f86b65a42b",
+  "product": "TITech Community Capital",
+  "organization": "TITECH CAPITAL - SMC LTD",
+  "tagline": "Community Finance. Stronger Together.",
+  "officialContacts": {
+    "email": "titechcapital@gmail.com",
+    "telephone": "+256782397907",
+    "whatsapp": "+256772123546",
+    "postalAddress": "P.O. Box 601200, Clock Tower, Uganda"
+  },
+  "implementationScope": "Canonical profile-driven legal/contact reconciliation plus regression gate; existing themes preserved and audited.",
+  "testCiPreJest": {
+    "batches": 29,
+    "tests": 355,
+    "passed": 355,
+    "failed": 0,
+    "pipelineExit": 1,
+    "blockedAt": "backend Jest executable missing"
+  },
+  "focusedContactOrganizationTests": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "status": {
+    "masterGateStatus": "PILOT_HARDENED_WITH_EXTERNAL_GATES_OPEN",
+    "productionApproved": false,
+    "openReadinessRows": 23
+  },
+  "runtime": {
+    "observedNode": "22.16.0",
+    "requiredNode": ">=24.15.0",
+    "observedNpm": "10.9.2",
+    "requiredNpm": ">=11.0.0",
+    "mongodb": "not listening",
+    "redis": "not listening"
+  },
+  "sourceControl": {
+    "gitMetadataPresent": false,
+    "githubPushPerformed": false,
+    "deploymentPerformed": false
+  },
+  "warnings": {
+    "unresolvedBackendImportEdges": 208,
+    "repositoryZeroByteFiles": 232,
+    "emptyTestFiles": 26,
+    "plannedNonExecutableTestSpecs": 33,
+    "billingZeroByteWriteFiles": 22,
+    "nonOfficialColorLiterals": 1575
+  },
+  "implementedPrivacyPage": "frontend/src/pages/PrivacyPolicy.jsx",
+  "privacyContactDesignation": "Company inbox presented as privacy/data-protection enquiry channel; no DPO appointment inferred."
+}

@@ -78,10 +78,10 @@ const DEEP_LINK_DELAY = 50;
 const FOCUS_DELAY = 250;
 
 const PRIVACY_EMAIL = LEGAL_CONTACTS.privacy.email;
-const DPO_EMAIL = LEGAL_CONTACTS.dataProtection.email;
-
 const PRIVACY_PHONE_DISPLAY = LEGAL_CONTACTS.privacy.phoneDisplay;
 const PRIVACY_PHONE_HREF = LEGAL_CONTACTS.privacy.phoneHref;
+const PRIVACY_WHATSAPP_DISPLAY = LEGAL_CONTACTS.privacy.whatsappDisplay;
+const PRIVACY_WHATSAPP_HREF = LEGAL_CONTACTS.privacy.whatsappHref;
 
 const MAILING_ADDRESS = LEGAL_ADDRESS.full;
 
@@ -1540,23 +1540,10 @@ const PrivacyPolicy = () => {
                       size={16}
                       aria-hidden="true"
                     />{' '}
-                    Email:
+                    Privacy and data-protection enquiries:
                   </strong>{' '}
                   <a href={`mailto:${PRIVACY_EMAIL}`}>
                     {PRIVACY_EMAIL}
-                  </a>
-                </p>
-
-                <p>
-                  <strong>
-                    <Shield
-                      size={16}
-                      aria-hidden="true"
-                    />{' '}
-                    Data Protection Contact:
-                  </strong>{' '}
-                  <a href={`mailto:${DPO_EMAIL}`}>
-                    {DPO_EMAIL}
                   </a>
                 </p>
 
@@ -1573,6 +1560,13 @@ const PrivacyPolicy = () => {
                     aria-label={`Call TITech Community Capital at ${PRIVACY_PHONE_DISPLAY}`}
                   >
                     {PRIVACY_PHONE_DISPLAY}
+                  </a>
+                </p>
+
+                <p>
+                  <strong>WhatsApp:</strong>{' '}
+                  <a href={PRIVACY_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+                    {PRIVACY_WHATSAPP_DISPLAY}
                   </a>
                 </p>
 

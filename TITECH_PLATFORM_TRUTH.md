@@ -1,6 +1,6 @@
 # TITech Community Capital — Current Platform Truth Index
 
-**As of:** 27 November 2026
+**As of:** 28 November 2026
 **Organization:** TITECH CAPITAL - SMC LTD
 **Entity Registration Number (ERN):** 80049233029029 (stated on user-uploaded Certificate of Incorporation; authenticity/current registry status not independently verified)
 **Postal correspondence:** P.O. Box 601200, Clock Tower, Uganda (owner-supplied)  
@@ -11,6 +11,24 @@
 **PRODUCTION_APPROVED: NO**  
 **`productionApproved`: `false`**
 
+
+## 28 November 2026 — platform E2E reassessment and billing route-contract correction
+
+The current uploaded source archive `titech-community-capital-main.zip` has SHA-256 `750ff2977c71fc8e4d980cdf427f8ddc64dd4c8c2ae73c2d410e24a64507d955` and contains 4,175 regular files. It has no `.git` directory, so branch/HEAD/index/working-tree state cannot be proven from this artifact. The execution runner remains Node `22.16.0` / npm `10.9.2`, below the declared Node `>=24.15.0` / npm `>=11.0.0` engines. Project dependencies, MongoDB, Redis, Docker and browser automation are unavailable.
+
+The official profile remains configured as product **TITech Community Capital**, organization **TITECH CAPITAL - SMC LTD**, ERN **80049233029029**, email **titechcapital@gmail.com**, telephone **+256782397907**, WhatsApp **+256772123546**, and postal correspondence **P.O. Box 601200**. The active tagline is **Community Finance. Stronger Together.** and financial principle **FINANCIAL CORRECTNESS BEFORE CONVENIENCE.** The supplied incorporation record and postal address are not independently authenticated as registry standing, licence, registered office or permission to conduct regulated activity. The nine-colour palette, circular mark and central light/dark system pass the theme audit across 83 non-brand frontend CSS files. No active `BUILD LESS. PROVE MORE.` tagline was found in `frontend/src`, `backend` or `mobile`; historical dated documents retain prior wording only as history.
+
+A dependency-free CI preflight defect was corrected in `scripts/tests/navigation-routes-contract.test.mjs`: it omitted the already registered billing navigation destinations `/platform/billing`, `/settings/billing` and `/finance/billing-operations`, and had no explicit static assertion for their role guards. The test now includes all three routes and verifies the platform/finance and institution-admin guard groupings. Focused navigation tests pass **5/5**. The subsequent root `npm run test:ci` preflight executed **353 Node-native tests with 353 passed, 0 failed, 0 skipped**, then stopped when the backend Jest executable was not installed. This is not a full CI pass.
+
+The billing feature remains **read-only**: three role-specific dashboards and nine GET routes exist, with tenant scope bound to the authenticated JWT. The billing read tests pass **10/10**. Twenty-two canonical commercial billing model/repository/service files remain zero bytes; invoice issuance, subscription mutation, entitlements, payment initiation, allocations, refunds, settlement, journal posting and write-side reconciliation remain incomplete or unverified. No SaaS billing payment is allowed to contaminate SACCO/member financial records.
+
+Referral has model/service/controller/repository/router and reward artifacts, but its route is not mounted in the canonical ESM API registry or protected frontend route tree; the current service/repository/controller/router have CommonJS module conventions while the `Referral` model and backend package are ESM. Referral attribution-to-qualification/reward E2E is not proven. TITechChat UI/model/socket/service artifacts exist, but `npm run chat:production-gate` remains BLOCKED on all eight canonical API/workspace/socket authorization/Redis/tenant persistence/module compatibility/browser E2E requirements. Do not mount legacy routes or create a second Socket.IO server as a shortcut.
+
+Current focused source tests pass, including organization 4/4, dashboard-brand 4/4, admin-dashboard 9/9, critical-gate 4/4, commercial-core 37/37, financial product rules 5/5, billing-read 10/10 and Chat gate behavior 2/2. The repository syntax gate parses 2,628 JavaScript/TypeScript-family files. The enterprise master gate reports `PILOT_HARDENED_WITH_EXTERNAL_GATES_OPEN` and 23 unresolved blocking rows; the critical gate contract retains eight open P0/P1 gates. The production approval gate is blocked because protected approval evidence is absent. Vite/Vitest/Jest, database/Redis integrations, multi-user/browser/visual E2E, provider settlement, ledger replay, restore/rollback, legal/regulatory, independent security and partner/pilot evidence remain unavailable or outstanding. **Release remains NOT READY; `productionApproved=false`.**
+
+Full run evidence: [`docs/evidence/2026-11-28-platform-e2e-execution/`](docs/evidence/2026-11-28-platform-e2e-execution/).
+
+---
 
 ## 27 November 2026 — comprehensive archive reassessment and release evidence refresh
 

@@ -70,6 +70,7 @@ import React, {
 } from 'react';
 
 import { Link } from 'react-router-dom';
+import { TITECH_OFFICIAL_CONTACTS, TITECH_OFFICIAL_POSTAL_ADDRESS } from '../branding/officialContacts.js';
 
 import {
   ChevronUp,
@@ -110,10 +111,12 @@ const PAGE_CONFIG = Object.freeze({
   fallbackLastUpdated: 'January 15, 2026',
   fallbackVersion: '1.0',
 
-  legalEmail: 'titechcapital@gmail.com',
-  phoneDisplay: '+256 (782) 397907',
-  phoneUri: '+256782397907',
-  address: 'Kampala, Uganda',
+  legalEmail: TITECH_OFFICIAL_CONTACTS.email,
+  phoneDisplay: TITECH_OFFICIAL_CONTACTS.telephoneDisplay,
+  phoneUri: TITECH_OFFICIAL_CONTACTS.telephoneHref,
+  whatsappDisplay: TITECH_OFFICIAL_CONTACTS.whatsappDisplay,
+  whatsappHref: TITECH_OFFICIAL_CONTACTS.whatsappHref,
+  address: TITECH_OFFICIAL_POSTAL_ADDRESS.postalAddress + ', ' + TITECH_OFFICIAL_POSTAL_ADDRESS.postalLocation + ', ' + TITECH_OFFICIAL_POSTAL_ADDRESS.country,
   responseTime: '5 business days',
 });
 
@@ -2492,6 +2495,8 @@ const Legal = () => {
                       {PAGE_CONFIG.phoneDisplay}
                     </a>
                   </p>
+
+                  <p><strong>WhatsApp:</strong>{' '}<a href={PAGE_CONFIG.whatsappHref} target="_blank" rel="noopener noreferrer">{PAGE_CONFIG.whatsappDisplay}</a></p>
 
                   <p>
                     <strong>

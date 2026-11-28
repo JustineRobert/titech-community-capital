@@ -45,6 +45,7 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
+import { TITECH_OFFICIAL_CONTACTS, TITECH_OFFICIAL_POSTAL_ADDRESS } from '../../branding/officialContacts.js';
 
 /* ============================================================================
 
@@ -70,26 +71,17 @@ version:
 lastUpdated:
 'January 15, 2026',
 
-legalEmail:
-'[titechcapital@gmail.com](mailto:titechcapital@gmail.com)',
+legalEmail: TITECH_OFFICIAL_CONTACTS.email,
 
-privacyEmail:
-'[privacy@titechcommunity.app](mailto:privacy@titechcommunity.app)',
+privacyEmail: TITECH_OFFICIAL_CONTACTS.email,
 
-dpoEmail:
-'[dpo@titechcommunity.app](mailto:dpo@titechcommunity.app)',
+supportEmail: TITECH_OFFICIAL_CONTACTS.email,
 
-supportEmail:
-'[titechcapital@gmail.com](mailto:titechcapital@gmail.com)',
+phone: TITECH_OFFICIAL_CONTACTS.telephoneDisplay,
 
-phone:
-'+256 (782) 397907',
+phoneHref: TITECH_OFFICIAL_CONTACTS.telephoneHref,
 
-phoneHref:
-'+256782397907',
-
-address:
-'P.O. Box 601200, Clock Tower, Uganda',
+address: TITECH_OFFICIAL_POSTAL_ADDRESS.postalAddress + ', ' + TITECH_OFFICIAL_POSTAL_ADDRESS.postalLocation + ', ' + TITECH_OFFICIAL_POSTAL_ADDRESS.country,
 });
 
 /* ============================================================================
@@ -142,10 +134,11 @@ version,
 lastUpdated,
 legalEmail,
 privacyEmail,
-dpoEmail,
 supportEmail,
 phone,
 phoneHref,
+whatsapp,
+whatsappHref,
 address,
 } = documentMetadata;
 
@@ -1768,42 +1761,12 @@ HEADER
       </p>
 
       <p>
-        Privacy:{' '}
+        Privacy and data-protection enquiries:{' '}
         <a
           href={`mailto:${privacyEmail}`}
-          aria-label={`Email ${organization} privacy team`}
+          aria-label={`Email ${organization}`}
         >
           {privacyEmail}
-        </a>
-      </p>
-
-      <p>
-        Data Protection:{' '}
-        <a
-          href={`mailto:${dpoEmail}`}
-          aria-label={`Email ${organization} data protection team`}
-        >
-          {dpoEmail}
-        </a>
-      </p>
-
-      <p>
-        Legal:{' '}
-        <a
-          href={`mailto:${legalEmail}`}
-          aria-label={`Email ${organization} legal team`}
-        >
-          {legalEmail}
-        </a>
-      </p>
-
-      <p>
-        Support:{' '}
-        <a
-          href={`mailto:${supportEmail}`}
-          aria-label={`Email ${organization} support`}
-        >
-          {supportEmail}
         </a>
       </p>
 
@@ -1816,6 +1779,8 @@ HEADER
           {phone}
         </a>
       </p>
+
+      <p>WhatsApp: <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${organization}`}>{whatsapp}</a></p>
     </address>
   </section>
 
@@ -1876,22 +1841,19 @@ PropTypes.string,
   lastUpdated:
     PropTypes.string,
 
-  legalEmail:
-    PropTypes.string,
-
   privacyEmail:
-    PropTypes.string,
-
-  dpoEmail:
-    PropTypes.string,
-
-  supportEmail:
     PropTypes.string,
 
   phone:
     PropTypes.string,
 
   phoneHref:
+    PropTypes.string,
+
+  whatsapp:
+    PropTypes.string,
+
+  whatsappHref:
     PropTypes.string,
 
   address:

@@ -16,6 +16,9 @@ test('the actual mounted router registers every navigation destination', () => {
     ['/edufinance', 'EDUFINANCE'], ['/agriculture', 'AGRICULTURE'],
     ['/ubuntu-float', 'UBUNTU_FLOAT'], ['/partner-support', 'PARTNER_SUPPORT'],
     ['/bankconnect', 'BANKCONNECT'],
+    ['/platform/billing', 'PLATFORM_BILLING'],
+    ['/settings/billing', 'MY_BILLING'],
+    ['/finance/billing-operations', 'FINANCE_BILLING'],
     ['/donations', 'DONATIONS'],
     ['/faith-community-giving/manage', 'FAITH_GIVING_MANAGE'],
   ]);
@@ -25,6 +28,17 @@ test('the actual mounted router registers every navigation destination', () => {
     assert.match(routeSource, new RegExp(`path={ROUTES\.${constant}}`), `route not registered: ${item.to}`);
   }
   assert.match(routeSource, /path=\{ROUTES\.LEGACY_CREATE_GROUP\}[\s\S]*Navigate to=\{ROUTES\.CREATE_GROUP\}/);
+});
+
+test('billing routes remain protected by role-specific route guards', () => {
+  assert.match(
+    routeSource,
+    /<Route element={<BillingRoleRoute allowedRoles=\{\[TITECH_ROLES\.PLATFORM_ADMIN, TITECH_ROLES\.FINANCE_OFFICER, TITECH_ROLES\.FINANCE_AUDITOR\]\} \/>}>[\s\S]*<Route path=\{ROUTES\.PLATFORM_BILLING\}[\s\S]*<Route path=\{ROUTES\.FINANCE_BILLING\}/,
+  );
+  assert.match(
+    routeSource,
+    /<Route element={<BillingRoleRoute allowedRoles=\{\[TITECH_ROLES\.TENANT_ADMIN\]\} \/>}>[\s\S]*<Route path=\{ROUTES\.MY_BILLING\}/,
+  );
 });
 
 test('public landing and product information pages are public and wrapped in the public site layout', () => {
