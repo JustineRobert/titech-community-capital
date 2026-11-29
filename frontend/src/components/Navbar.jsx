@@ -72,6 +72,7 @@ import {
   LifeBuoy,
   UserPlus,
   HeartHandshake,
+  HeartPulse,
   Landmark,
 } from "lucide-react";
 
@@ -96,6 +97,7 @@ const NAVIGATION_ICONS = Object.freeze({
   Users,
   UserPlus,
   HeartHandshake,
+  HeartPulse,
   Landmark,
   CalendarDays,
   ShieldCheck,

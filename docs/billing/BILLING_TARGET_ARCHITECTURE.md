@@ -1,44 +1,44 @@
-# Billing target architecture and current implemented slice
+# Billing target architecture and 29 November implementation delta
 
-## Target boundaries
+## Domain separation
 
-**Domain A — TITech SaaS business billing:** amounts an institution owes TITech under an approved platform subscription, licence, usage, service or contract.
+**Domain A — TITech SaaS business billing:** contractual amounts institutions owe TITech for platform subscriptions, approved licensing, usage and services.
 
-**Domain B — institution/community financial operations:** member savings, contributions, loans, group money, member wallets and community financial transactions.
+**Domain B — institution/community financial operations:** member savings, contributions, loans, group funds, institutional wallets and community transactions.
 
-No SaaS billing operation may mutate Domain B. Any future billing journal must use a platform-owned billing account/classification through the canonical financial core; it must not create a parallel ledger.
+SaaS billing must never mutate Domain B. Any eventual journal must use platform-owned account mappings through TITech's canonical financial core; no competing ledger is introduced.
 
-## Current release slice
+## Current implementation boundaries
 
-The implementation added in this increment is a read-only CQRS-style projection over existing commercial collections. It reuses current Express, JWT, tenant/RBAC, Mongoose and frontend routing infrastructure. No separate authentication, database, payment engine, ledger, microservice or subscription app was introduced.
+The source now contains plan, subscription, entitlement and invoice Mongoose schemas, repositories and services. These use injected canonical Mongoose models/connection and require session-bound transactions for multi-document mutations. Plan/subscription/invoice records preserve pricing/entitlement snapshots and append audit/state history. Invoice drafts require server-resolved financial source data; issuance requires an approved tax snapshot. Runtime feature controls default off.
 
-## Intended complete flow (not yet operational)
+These are **unregistered domain foundations**. The Express route registry has not been wired to them. Existing `/api/v1/billing` remains read-only. Existing dashboard routes remain read-only and are preserved.
+
+## Intended eventual lifecycle (not yet operational)
 
 ```text
-Approved contract + institutional billing account
-  -> versioned plan / pricing approval
-  -> subscription and entitlement snapshot
-  -> source-backed usage event aggregation
-  -> immutable invoice generation
-  -> payment attempt via canonical provider adapter
+Approved billing account + contract
+  -> published versioned plan and pricing
+  -> tenant-scoped subscription + immutable entitlement snapshot
+  -> trusted source-backed usage aggregation
+  -> server-resolved invoice draft + approved tax policy
+  -> invoice validation and controlled issuance
+  -> payment request via canonical payment orchestration
   -> authenticated provider inquiry/callback
-  -> verified outcome + settlement evidence
-  -> bounded payment allocation
-  -> canonical platform-owned financial posting
-  -> reconciliation and immutable audit
-  -> tenant/platform/finance dashboards
+  -> verified payment outcome + settlement evidence
+  -> bounded payment-to-invoice allocation
+  -> canonical platform-owned financial posting (separately approved)
+  -> reconciliation / exceptions / immutable audit
+  -> dashboards, statements, receipts and reporting
 ```
 
-Every transition above requires its own implementation and evidence. Only the final read-only dashboard/projection segment is added now.
+Each arrow requires wiring and independent evidence. The current implementation provides foundations for plan/subscription/invoice draft/issuance rules and leaves payment allocation, provider settlement, collections, refunds and accounting posting incomplete.
 
-## Dashboard ownership
+## Compatibility constraints
 
-- `/platform/billing`: platform administrator and finance reader roles. Platform-wide read-only billing summary, subscription/invoice lists and currency-safe invoice position.
-- `/settings/billing`: tenant administrator, current JWT tenant only. Own subscription, invoices and payment records.
-- `/finance/billing-operations`: platform finance reader roles. Overdue invoice ageing and payment exception queues.
-
-The API is the security boundary. Frontend route restrictions are only menu/page presentation controls.
-
-## Explicit capability gates
-
-Plan changes, subscription mutations, usage aggregation jobs, invoice issuance, payment initiation, provider callbacks, settlement, receipt generation, credit notes, refunds, collections actions, reconciliation mutations, exports, tax treatment and automatic renewals are not enabled by this increment.
+- Keep one Express application, one auth/tenant authority, one database connection and the existing JWT + HttpOnly refresh-cookie mechanism.
+- Derive tenant/account scope from trusted authenticated server context.
+- Keep use of MongoDB sessions explicit; no partial-write fallback when transaction support is absent.
+- Use integer minor units for authoritative money arithmetic; legacy decimal display projections are not authority.
+- Do not create V2 app/auth/ledger/payment engines or a parallel general ledger.
+- Preserve nine official colours, circular logo and current light/dark semantic theme tokens.

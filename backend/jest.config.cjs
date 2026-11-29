@@ -139,6 +139,22 @@ module.exports = {
     '<rootDir>/coverage/',
     '<rootDir>/generated/',
     '<rootDir>/tests/unit/platform/',
+    // These historical commercial test paths are zero-byte placeholders.
+    // Their accepted, executable coverage lives in the adjacent Node-native
+    // .mjs suites; planned contracts remain documented as NOT IMPLEMENTED.
+    '<rootDir>/tests/commercial/compatibility/billingRuntime.test.js',
+    '<rootDir>/tests/commercial/models/commercial.models.test.js',
+    '<rootDir>/tests/commercial/services.test.js',
+    '<rootDir>/tests/commercial/stage01d/stage01d.reconciliation.test.cjs',
+    '<rootDir>/tests/commercial/stage01d/stage01d.shadowRead.test.cjs',
+    '<rootDir>/tests/integration/commercial/transactionRevenue.integration.test.js',
+    '<rootDir>/tests/unit/commercial/transactionRevenue/feeAssessment.service.test.js',
+    '<rootDir>/tests/unit/commercial/transactionRevenue/feeCalculation.service.test.js',
+    '<rootDir>/tests/unit/commercial/transactionRevenue/feeRule.service.test.js',
+    '<rootDir>/tests/unit/commercial/transactionRevenue/revenueEntry.service.test.js',
+    '<rootDir>/tests/unit/commercial/transactionRevenue/revenueReversal.service.test.js',
+    '<rootDir>/tests/unit/commercial/transactionRevenue/settlement.service.test.js',
+    '<rootDir>/tests/unit/commercial/transactionRevenue/transactionRevenue.service.test.js',
   ],
 
   modulePathIgnorePatterns: [

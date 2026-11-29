@@ -2,6 +2,8 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api, { generateIdempotencyKey } from '../../services/api';
 import { PUBLIC_PRODUCT_DISCOVERY } from '../../navigation/navigationRegistry.js';
+import TITECH_BRAND from '../../branding/brand.js';
+import BrandLogo from '../../components/BrandLogo.jsx';
 import './InstitutionalPublicPages.css';
 
 const LEAD_ENDPOINT = '/api/v1/public/institutional-leads';
@@ -253,50 +255,95 @@ function PublicLeadForm({ type }) {
 }
 
 export function HomePage() {
+  const workflowSteps = [
+    ['01', 'Connect authorized records', 'Bring together institution-owned records and permitted external evidence.'],
+    ['02', 'Validate and preserve evidence', 'Retain source provenance, references, currency and the history of each import.'],
+    ['03', 'Reconcile with clear rules', 'Compare records using explainable matching rules and surface unresolved exceptions.'],
+    ['04', 'Review and control', 'Keep approvals, financial posting and sensitive actions within authorized roles.'],
+    ['05', 'Report with confidence', 'Use traceable records and clearly distinguish verified outcomes from pending evidence.'],
+  ];
+
+  const institutionalSegments = [
+    ['SACCOs, VSLAs and savings groups', 'Support governed group and member workflows while keeping institution and group financial ownership explicit.'],
+    ['Cooperatives and MFIs', 'Connect established systems to controlled financial evidence, reporting and reconciliation workflows.'],
+    ['Schools and education partners', 'Coordinate school-fee information and partner-led education-finance processes without implying credit approval.'],
+    ['Agricultural organizations', 'Organize seasonal, cooperative and buyer-payment evidence with financial outcomes verified separately.'],
+    ['NGOs and community programmes', 'Support inclusive participant onboarding and programme accountability through legitimate institutional partners.'],
+    ['Licensed insurers and approved intermediaries', 'Coordinate licence evidence, participant consent and insurer-facing references; underwriting and policy decisions stay with the authorized insurer.'],
+  ];
+
+  const operatingPrinciples = [
+    ['Financial correctness first', 'Canonical transaction, ledger and reconciliation controls remain authoritative.'],
+    ['Provider-neutral by design', 'Integrate with existing systems where access, consent and technical agreements permit.'],
+    ['Privacy and purpose limitation', 'Use tenant-scoped permissions and share data only for an authorized purpose.'],
+    ['Evidence before claims', 'A screen, adapter or sandbox is not proof of a live provider connection or production service.'],
+  ];
+
   return (
-    <div className="titech-public-page titech-public-home">
+    <div className="titech-public-page titech-public-home" data-testid="titech-public-home">
       <section className="titech-public-hero" aria-labelledby="titech-home-title">
         <div className="titech-public-hero__copy">
-          <p className="titech-public-page__eyebrow">Community Finance. Stronger Together.</p>
-          <p className="titech-public-home__identity">TITech Community Capital · TITECH CAPITAL - SMC LTD</p>
-          <h1 id="titech-home-title">Reconcile community finance with confidence.</h1>
-          <p className="titech-public-page__lead">Bring authorized institutional records, payment events, settlement evidence, and reconciliation exceptions into a traceable workflow—without requiring you to replace your existing core system.</p>
+          <div className="titech-public-home__brand" aria-label={`${TITECH_BRAND.fullName} brand identity`}>
+            <BrandLogo variant="transparent" size={88} width={88} height={88} loading="eager" fetchPriority="high" />
+            <div className="titech-public-home__brand-copy">
+              <strong>{TITECH_BRAND.fullName}</strong>
+              <span>{TITECH_BRAND.tagline}</span>
+              <small>{TITECH_BRAND.organizationName} · ERN {TITECH_BRAND.organization.entityRegistrationNumber}</small>
+            </div>
+          </div>
+          <p className="titech-public-page__eyebrow">Community finance infrastructure · Uganda first</p>
+          <h1 id="titech-home-title">Connecting community finance to trusted financial infrastructure.</h1>
+          <p className="titech-public-page__lead">TITech helps SACCOs, savings groups, cooperatives, MFIs, schools and community programmes bring institutional records, payment evidence and reconciliation controls into traceable workflows—alongside the systems they already use.</p>
           <div className="titech-public-hero__actions">
-            <Link className="titech-public-button titech-public-button--primary" to="/book-a-demo">Book a Demo</Link>
-            <Link className="titech-public-button titech-public-button--secondary" to="/contact-us">Contact Us</Link>
-            <Link className="titech-public-button titech-public-button--text" to="/chat-with-titech">Chat with TITech</Link>
+            <a className="titech-public-button titech-public-button--primary" href="#titech-products">Explore the platform</a>
+            <Link className="titech-public-button titech-public-button--secondary" to="/book-a-demo">Request a Demo</Link>
+            <Link className="titech-public-button titech-public-button--text" to="/contact-us">Partnership enquiry</Link>
             <Link className="titech-public-button titech-public-button--secondary" to="/login">Sign In</Link>
             <Link className="titech-public-button titech-public-button--text" to="/register">Register / Request Access</Link>
           </div>
-          <p className="titech-public-home__disclaimer">TITech is an independent software/control-plane proposition. Product availability, provider integrations, regulatory authority, and production approval depend on separately verified evidence and authorization.</p>
+          <p className="titech-public-home__disclaimer">TITech is an infrastructure and software proposition. Product availability, regulated services, partner relationships, provider integrations and production approval depend on separately verified evidence and authorization.</p>
         </div>
-        <div className="titech-public-hero__panel" aria-label="Reconciliation workflow overview">
-          <p className="titech-public-hero__panel-label">Evidence-led workflow</p>
-          {['Authorized source records', 'Deterministic matching', 'Explained exceptions', 'Reviewer decisions', 'Traceable report and export'].map((item, index) => (
-            <div className="titech-public-hero__step" key={item}>
-              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <strong>{item}</strong>
+        <div className="titech-public-hero__panel" aria-label="Evidence and financial-control workflow">
+          <p className="titech-public-hero__panel-label">Connect · Verify · Reconcile · Control</p>
+          {workflowSteps.map(([number, title, description]) => (
+            <div className="titech-public-hero__step" key={number}>
+              <span aria-hidden="true">{number}</span>
+              <div><strong>{title}</strong><p>{description}</p></div>
             </div>
           ))}
-          <p className="titech-public-hero__panel-footnote">A workflow outline, not a claim of completed integration or measured customer results.</p>
+          <p className="titech-public-hero__panel-footnote">A product operating model. Each live capability remains subject to its own technical, financial, partner and regulatory evidence.</p>
+        </div>
+      </section>
+
+      <section className="titech-public-section titech-public-home__approach" aria-labelledby="titech-approach-title">
+        <p className="titech-public-page__eyebrow">The TITech approach</p>
+        <h2 id="titech-approach-title">Work with existing financial systems—not needlessly around them.</h2>
+        <p>TITech is designed as a provider-neutral financial evidence and control layer. Institutions retain their authorized core systems while TITech helps structure evidence, trace exceptions and prepare trusted reconciliation outputs.</p>
+        <div className="titech-public-principle-grid">
+          {operatingPrinciples.map(([title, description], index) => (
+            <article className="titech-public-principle" key={title}>
+              <span aria-hidden="true">0{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
         </div>
       </section>
 
       <section className="titech-public-section" aria-labelledby="titech-who-title">
         <p className="titech-public-page__eyebrow">Designed for institutional operators</p>
-        <h2 id="titech-who-title">Make reconciliation the first measurable win.</h2>
-        <div className="titech-public-card-grid">
-          <article className="titech-public-card"><h3>SACCOs and cooperatives</h3><p>Compare internal records and authorized statements, track mismatches, and prepare reviewable evidence.</p></article>
-          <article className="titech-public-card"><h3>MFIs and financial software providers</h3><p>Connect established systems through defined interfaces and keep source provenance visible.</p></article>
-          <article className="titech-public-card"><h3>NGOs and refugee / host-community programmes</h3><p>Support inclusive participant onboarding, privacy-aware consent and accountable programme evidence through legitimate institutional partners.</p></article>
-          <article className="titech-public-card"><h3>Licensed insurers and approved intermediaries</h3><p>Coordinate insurer onboarding, licence evidence, participant consent, enrolment and premium or claims references. Underwriting, policy decisions and claims outcomes remain with the authorized insurer.</p></article>
+        <h2 id="titech-who-title">One infrastructure layer for diverse community needs.</h2>
+        <div className="titech-public-card-grid titech-public-card-grid--segments">
+          {institutionalSegments.map(([title, description]) => (
+            <article className="titech-public-card" key={title}><h3>{title}</h3><p>{description}</p></article>
+          ))}
         </div>
       </section>
 
-      <section className="titech-public-section" aria-labelledby="titech-products-title">
+      <section className="titech-public-section titech-public-section--products" id="titech-products" aria-labelledby="titech-products-title">
         <p className="titech-public-page__eyebrow">The TITech ecosystem</p>
         <h2 id="titech-products-title">Explore products and services</h2>
-        <p>Discover the workflows and institutional entry points in TITech Community Capital. A public catalogue entry is not a grant of access or a claim that a regulated or partner-dependent capability is operational.</p>
+        <p>Discover the current product entry points. These descriptions communicate purpose and access boundaries; they do not grant permissions or imply that regulated, partner-dependent or unverified capabilities are operational.</p>
         <div className="titech-public-product-grid">
           {PUBLIC_PRODUCT_DISCOVERY.map((product) => (
             <article className="titech-public-product-card" key={product.id}>
@@ -322,13 +369,31 @@ export function HomePage() {
 
       <section className="titech-public-section titech-public-section--tinted" aria-labelledby="titech-inclusion-title">
         <p className="titech-public-page__eyebrow">Inclusive institutional access</p>
-        <h2 id="titech-inclusion-title">One platform boundary. Different community needs.</h2>
-        <p>TITech is intended to support refugee and host-community participants through legitimate institutional partners and assisted workflows. Insurance access, retirement-support coordination, education fundraising, and other regulated or sensitive services remain dependent on authorized partners, consent, privacy controls, and applicable approvals.</p>
+        <h2 id="titech-inclusion-title">Designed for communities, delivered through accountable partners.</h2>
+        <p>TITech is intended to support refugee and host-community participants through legitimate institutional partners and assisted workflows. Insurance access, retirement-support coordination, education fundraising, healthcare and other regulated or sensitive services remain dependent on authorized providers, consent, privacy controls and applicable approvals.</p>
+        <div className="titech-public-home__boundary-note">
+          <strong>Clear boundaries matter.</strong>
+          <span>TITech does not treat its software implementation as a banking, lending, insurance, healthcare or payment-provider licence. Partners retain responsibility for regulated decisions within their authorized scope.</span>
+        </div>
+      </section>
+
+      <section className="titech-public-section" aria-labelledby="titech-trust-title">
+        <p className="titech-public-page__eyebrow">Trust is demonstrated, not assumed</p>
+        <h2 id="titech-trust-title">Financial controls and honest service status.</h2>
+        <div className="titech-public-principle-grid titech-public-principle-grid--trust">
+          <article className="titech-public-principle"><h3>Canonical financial authority</h3><p>Payment outcomes, settlement evidence, ledger posting and reconciliation must follow the established financial control path.</p></article>
+          <article className="titech-public-principle"><h3>Institution-scoped access</h3><p>Authentication, role permissions and tenant boundaries govern protected institutional information.</p></article>
+          <article className="titech-public-principle"><h3>Clinical and community safety</h3><p>MindCare is discovery information only today. Clinical, telehealth, crisis-response and minor-user services are not enabled.</p><Link to="/mindcare">Read MindCare service boundaries</Link></article>
+          <article className="titech-public-principle"><h3>External integrations</h3><p>Adapter code, uploaded statements or sandbox activity do not establish a live bank, mobile-money, insurer or institutional integration.</p></article>
+        </div>
       </section>
 
       <section className="titech-public-bottom-cta" aria-labelledby="titech-next-step-title">
-        <div><h2 id="titech-next-step-title">Start with one institutional workflow.</h2><p>Bring a reconciliation problem, not member secrets or production payment credentials.</p></div>
-        <Link className="titech-public-button titech-public-button--inverse" to="/book-a-demo">Request a demo</Link>
+        <div><h2 id="titech-next-step-title">Start with one institutional workflow.</h2><p>Bring a reconciliation problem or an integration question—not member secrets, patient information or production payment credentials.</p></div>
+        <div className="titech-public-bottom-cta__actions">
+          <Link className="titech-public-button titech-public-button--inverse" to="/book-a-demo">Request a demo</Link>
+          <Link className="titech-public-button titech-public-button--inverse" to="/contact-us">Contact TITech</Link>
+        </div>
       </section>
     </div>
   );

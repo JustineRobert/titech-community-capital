@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Activity, AlertCircle, ArrowDownToLine, CheckCircle2, FileSpreadsheet, Landmark, RefreshCw, ShieldCheck, UploadCloud, WalletCards } from 'lucide-react';
+import { Activity, AlertCircle, ArrowDownToLine, CheckCircle2, ChevronLeft, ChevronRight, FileSpreadsheet, Landmark, RefreshCw, ShieldCheck, UploadCloud, WalletCards, X } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import './BankConnectPage.css';
@@ -34,8 +34,21 @@ function dateLabel(value) {
 
 function moneyLabel(minor, currency) {
   if (minor === null || minor === undefined || !currency) return 'Not available';
-  const digits = new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits;
-  return new Intl.NumberFormat('en-UG', { style: 'currency', currency, maximumFractionDigits: digits }).format(Number(minor) / (10 ** digits));
+  try {
+    const digits = new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits;
+    const raw = String(minor);
+    if (!/^-?\d+$/.test(raw)) return 'Not available';
+    const minorUnits = BigInt(raw);
+    const negative = minorUnits < 0n;
+    const absolute = negative ? -minorUnits : minorUnits;
+    const factor = 10n ** BigInt(digits);
+    const major = absolute / factor;
+    const fraction = digits ? `.${String(absolute % factor).padStart(digits, '0')}` : '';
+    const formattedMajor = new Intl.NumberFormat('en-UG', { maximumFractionDigits: 0 }).format(major);
+    return `${negative ? '-' : ''}${currency.toUpperCase()} ${formattedMajor}${fraction}`;
+  } catch {
+    return 'Not available';
+  }
 }
 
 function StatusPill({ children, tone = 'neutral' }) {
@@ -44,6 +57,33 @@ function StatusPill({ children, tone = 'neutral' }) {
 
 function Metric({ label, value, description }) {
   return <article className="bankconnect-metric"><span className="bankconnect-metric__label">{label}</span><strong>{value}</strong>{description ? <small>{description}</small> : null}</article>;
+}
+
+function exceptionTone(status) {
+  if (status === 'EXCEPTION') return 'danger';
+  if (status === 'POTENTIAL_DUPLICATE') return 'warning';
+  return 'neutral';
+}
+
+function exceptionPriority(status) {
+  if (status === 'EXCEPTION') return 'Investigate';
+  if (status === 'POTENTIAL_DUPLICATE') return 'Duplicate review';
+  return 'Unmatched';
+}
+
+function exceptionAmount(item) {
+  if (Number(item?.debitMinor) > 0) return { minor: item.debitMinor, direction: 'Debit' };
+  if (Number(item?.creditMinor) > 0) return { minor: item.creditMinor, direction: 'Credit' };
+  return { minor: null, direction: 'Not recorded' };
+}
+
+function summaryAmountLabel(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) return 'No amount data';
+  return rows.map((row) => {
+    const debit = row.debitMinor ?? '0';
+    const credit = row.creditMinor ?? '0';
+    return `${row.currency}: ${formatNumber(row.count)} records · debit ${moneyLabel(debit, row.currency)} · credit ${moneyLabel(credit, row.currency)}`;
+  }).join(' | ');
 }
 
 export default function BankConnectPage() {
@@ -55,6 +95,14 @@ export default function BankConnectPage() {
   const [statements, setStatements] = useState([]);
   const [transactions, setTransactions] = useState([]);
   const [exceptions, setExceptions] = useState([]);
+  const [exceptionSummary, setExceptionSummary] = useState({ total: 0, statusCounts: {}, amountsByCurrency: [] });
+  const [exceptionMeta, setExceptionMeta] = useState({ page: 1, limit: 25, pages: 0, total: 0 });
+  const [exceptionPage, setExceptionPage] = useState(1);
+  const [loadingExceptions, setLoadingExceptions] = useState(false);
+  const [exceptionLoadError, setExceptionLoadError] = useState('');
+  const [selectedException, setSelectedException] = useState(null);
+  const [exceptionFilters, setExceptionFilters] = useState({ search: '', status: '', accountId: '', from: '', to: '' });
+  const [appliedExceptionFilters, setAppliedExceptionFilters] = useState({ search: '', status: '', accountId: '', from: '', to: '' });
   const [integrationHealth, setIntegrationHealth] = useState(null);
   const [consents, setConsents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -82,7 +130,6 @@ export default function BankConnectPage() {
       api.get('/api/v1/bankconnect/accounts'),
       api.get('/api/v1/bankconnect/statements'),
       api.get('/api/v1/bankconnect/transactions'),
-      api.get('/api/v1/bankconnect/reconciliation'),
       api.get('/api/v1/bankconnect/integration-health'),
       api.get('/api/v1/bankconnect/consents'),
     ]);
@@ -93,7 +140,7 @@ export default function BankConnectPage() {
       setLoading(false);
       return;
     }
-    const [overviewResult, institutionsResult, accountsResult, statementsResult, transactionsResult, exceptionsResult, healthResult, consentsResult] = requests;
+    const [overviewResult, institutionsResult, accountsResult, statementsResult, transactionsResult, healthResult, consentsResult] = requests;
     const apply = (result, setter, key = 'items') => {
       if (result.status === 'fulfilled') {
         const data = payload(result.value);
@@ -105,14 +152,40 @@ export default function BankConnectPage() {
     apply(accountsResult, setAccounts);
     apply(statementsResult, setStatements);
     apply(transactionsResult, setTransactions);
-    apply(exceptionsResult, setExceptions);
     apply(healthResult, setIntegrationHealth, 'root');
     apply(consentsResult, setConsents);
     if (firstFailure) setLoadError(messageFrom(firstFailure.reason));
     setLoading(false);
   }, []);
 
+  const loadExceptions = useCallback(async () => {
+    setLoadingExceptions(true);
+    setExceptionLoadError('');
+    const params = { page: exceptionPage, limit: 25 };
+    Object.entries(appliedExceptionFilters).forEach(([key, value]) => {
+      if (String(value || '').trim()) params[key] = value;
+    });
+    try {
+      const data = payload(await api.get('/api/v1/bankconnect/reconciliation', { params }));
+      setExceptions(Array.isArray(data.items) ? data.items : []);
+      setExceptionMeta({
+        page: Number(data.page) || exceptionPage,
+        limit: Number(data.limit) || 25,
+        pages: Number(data.pages) || 0,
+        total: Number(data.total) || 0,
+      });
+      setExceptionSummary(data.summary || { total: Number(data.total) || 0, statusCounts: {}, amountsByCurrency: [] });
+    } catch (error) {
+      setExceptionLoadError(messageFrom(error));
+      setExceptions([]);
+      setExceptionSummary({ total: 0, statusCounts: {}, amountsByCurrency: [] });
+    } finally {
+      setLoadingExceptions(false);
+    }
+  }, [appliedExceptionFilters, exceptionPage]);
+
   useEffect(() => { reload(); }, [reload]);
+  useEffect(() => { loadExceptions(); }, [loadExceptions]);
 
   const submitAccount = async (event) => {
     event.preventDefault();
@@ -172,6 +245,25 @@ export default function BankConnectPage() {
     finally { setUploading(false); }
   };
 
+  const applyExceptionFilters = (event) => {
+    event.preventDefault();
+    setExceptionPage(1);
+    setAppliedExceptionFilters({
+      search: exceptionFilters.search.trim(),
+      status: exceptionFilters.status,
+      accountId: exceptionFilters.accountId,
+      from: exceptionFilters.from,
+      to: exceptionFilters.to,
+    });
+  };
+
+  const clearExceptionFilters = () => {
+    const cleared = { search: '', status: '', accountId: '', from: '', to: '' };
+    setExceptionFilters(cleared);
+    setAppliedExceptionFilters(cleared);
+    setExceptionPage(1);
+  };
+
   const selectedSection = NAV_ITEMS.find((item) => item.id === activeSection)?.label || 'Overview';
   const authorizedAccounts = accounts.filter((item) => item.status === 'ACTIVE' && item.authorizationStatus === 'EVIDENCE_REVIEWED' && item.consentStatus === 'APPROVED');
 
@@ -181,7 +273,7 @@ export default function BankConnectPage() {
     <main className="bankconnect-page" data-testid="bankconnect-page">
       <header className="bankconnect-header">
         <div className="bankconnect-header__brand"><span className="bankconnect-header__icon"><Landmark size={23} /></span><div><p className="bankconnect-eyebrow">TITech Community Capital · BankConnect</p><h1>Bank connectivity & reconciliation</h1><p>Institution-owned bank evidence, secure statement imports and governed reconciliation.</p></div></div>
-        <button type="button" className="bankconnect-refresh" onClick={reload} disabled={loading}><RefreshCw size={16} className={loading ? 'is-spinning' : ''} /> Refresh</button>
+        <button type="button" className="bankconnect-refresh" onClick={() => { reload(); loadExceptions(); }} disabled={loading || loadingExceptions}><RefreshCw size={16} className={loading ? 'is-spinning' : ''} /> Refresh</button>
       </header>
 
       <div className="bankconnect-assurance"><ShieldCheck size={18} /><span><strong>FINANCIAL CORRECTNESS BEFORE CONVENIENCE.</strong> TITech is financial information and reconciliation infrastructure, not a bank. Bank API access and payment execution are not approved or enabled.</span></div>
@@ -237,7 +329,77 @@ export default function BankConnectPage() {
 
           {activeSection === 'transactions' ? <><div className="bankconnect-section-heading"><div><h2>Bank transactions</h2><p>Source evidence is not the same as a posted TITech financial transaction.</p></div></div><div className="bankconnect-table-wrap"><table><thead><tr><th>Booking date</th><th>Bank narrative</th><th>Reference</th><th>Debit</th><th>Credit</th><th>Reconciliation</th></tr></thead><tbody>{transactions.map((item) => <tr key={item.id}><td>{dateLabel(item.bookingDate)}</td><td>{item.description}</td><td>{item.transactionReference || item.externalTransactionId || '—'}</td><td>{item.debitMinor ? moneyLabel(item.debitMinor, item.currency) : '—'}</td><td>{item.creditMinor ? moneyLabel(item.creditMinor, item.currency) : '—'}</td><td><StatusPill tone={item.potentialDuplicate ? 'warning' : 'neutral'}>{item.reconciliationStatus}</StatusPill></td></tr>)}</tbody></table>{!transactions.length ? <p className="bankconnect-empty">No bank transactions imported.</p> : null}</div></> : null}
 
-          {activeSection === 'reconciliation' ? <><div className="bankconnect-section-heading"><div><h2>Exceptions & reconciliation</h2><p>Potential duplicates and unmatched items require human review. No automatic ledger posting is performed.</p></div></div><div className="bankconnect-callout"><AlertCircle size={19} /><div><strong>Evidence queue only</strong><p>Matching approval and canonical ledger posting are not yet wired to the existing reconciliation engine. Keep transactions in the review queue; do not adjust member balances from this evidence.</p></div></div><div className="bankconnect-table-wrap"><table><thead><tr><th>Booking date</th><th>Description</th><th>Reference</th><th>Amount</th><th>Exception state</th></tr></thead><tbody>{exceptions.map((item) => <tr key={item.id}><td>{dateLabel(item.bookingDate)}</td><td>{item.description}</td><td>{item.transactionReference || '—'}</td><td>{moneyLabel(item.creditMinor || item.debitMinor, item.currency)}</td><td><StatusPill tone="warning">{item.reconciliationStatus}</StatusPill></td></tr>)}</tbody></table>{!exceptions.length ? <p className="bankconnect-empty">No unmatched or potential-duplicate bank transactions.</p> : null}</div></> : null}
+          {activeSection === 'reconciliation' ? <>
+            <div className="bankconnect-section-heading">
+              <div><h2>Reconciliation exception queue</h2><p>Investigate imported bank evidence within this institution. Queue totals reflect the current filters and authorised tenant scope.</p></div>
+              <StatusPill tone="warning">Evidence review only</StatusPill>
+            </div>
+            <div className="bankconnect-callout">
+              <AlertCircle size={19} />
+              <div><strong>Matching and ledger posting remain disabled</strong><p>BankConnect currently identifies unresolved evidence states only. It does not generate confidence scores or ledger suggestions, approve matches, confirm settlement or change member balances. Review opens the source record details without mutating financial data.</p></div>
+            </div>
+            <div className="bankconnect-exception-metrics">
+              <Metric label="Open exceptions" value={formatNumber(exceptionSummary.total)} description="Records matching the current filters" />
+              <Metric label="Unmatched" value={formatNumber(exceptionSummary.statusCounts?.UNMATCHED)} description="No confirmed reconciliation" />
+              <Metric label="Potential duplicates" value={formatNumber(exceptionSummary.statusCounts?.POTENTIAL_DUPLICATE)} description="Requires duplicate investigation" />
+              <Metric label="Explicit exceptions" value={formatNumber(exceptionSummary.statusCounts?.EXCEPTION)} description="Marked for exception handling" />
+              <Metric label="Automatic matches" value="Not enabled" description="No automated match is claimed" />
+            </div>
+            <div className="bankconnect-exception-amounts"><strong>Imported amount under review by currency</strong><span>{summaryAmountLabel(exceptionSummary.amountsByCurrency)}</span><small>Debit and credit totals remain separate. Different currencies are never added into one headline amount.</small></div>
+            <form className="bankconnect-exception-filters" onSubmit={applyExceptionFilters}>
+              <label className="bankconnect-exception-search">Search evidence<input type="search" maxLength="120" value={exceptionFilters.search} onChange={(event) => setExceptionFilters((current) => ({ ...current, search: event.target.value }))} placeholder="Description, bank reference or end-to-end reference" /></label>
+              <label>Status<select value={exceptionFilters.status} onChange={(event) => setExceptionFilters((current) => ({ ...current, status: event.target.value }))}><option value="">All open states</option><option value="UNMATCHED">Unmatched</option><option value="POTENTIAL_DUPLICATE">Potential duplicate</option><option value="EXCEPTION">Exception</option></select></label>
+              <label>Bank account<select value={exceptionFilters.accountId} onChange={(event) => setExceptionFilters((current) => ({ ...current, accountId: event.target.value }))}><option value="">All accounts</option>{accounts.map((account) => <option key={account.id} value={account.id}>{account.institutionName} · {account.maskedAccountNumber}</option>)}</select></label>
+              <label>From<input type="date" value={exceptionFilters.from} onChange={(event) => setExceptionFilters((current) => ({ ...current, from: event.target.value }))} /></label>
+              <label>To<input type="date" min={exceptionFilters.from || undefined} value={exceptionFilters.to} onChange={(event) => setExceptionFilters((current) => ({ ...current, to: event.target.value }))} /></label>
+              <div className="bankconnect-exception-filter-actions"><button type="submit">Apply filters</button><button type="button" className="bankconnect-button--subtle" onClick={clearExceptionFilters}>Clear</button></div>
+            </form>
+            {exceptionLoadError ? <div className="bankconnect-alert bankconnect-alert--warning" role="alert"><AlertCircle size={18} /><span>{exceptionLoadError}</span></div> : null}
+            <div className="bankconnect-table-wrap bankconnect-exception-table-wrap">
+              <table>
+                <thead><tr><th>Priority</th><th>Booking date</th><th>Bank description</th><th>Amount</th><th>Account</th><th>Reference</th><th>Exception state</th><th>Action</th></tr></thead>
+                <tbody>
+                  {exceptions.map((item) => {
+                    const amount = exceptionAmount(item);
+                    const account = accounts.find((candidate) => candidate.id === item.accountId);
+                    return <tr key={item.id}>
+                      <td><StatusPill tone={exceptionTone(item.reconciliationStatus)}>{exceptionPriority(item.reconciliationStatus)}</StatusPill></td>
+                      <td>{dateLabel(item.bookingDate)}</td>
+                      <td className="bankconnect-exception-description">{item.description || 'Description not supplied'}</td>
+                      <td><strong>{amount.minor === null ? 'Not recorded' : moneyLabel(amount.minor, item.currency)}</strong><small>{amount.direction}</small></td>
+                      <td>{account ? <>{account.accountName}<small>{account.institutionName} · {account.maskedAccountNumber}</small></> : <span>Account reference unavailable</span>}</td>
+                      <td>{item.transactionReference || item.externalTransactionId || item.endToEndReference || 'Not supplied'}</td>
+                      <td><StatusPill tone={exceptionTone(item.reconciliationStatus)}>{item.reconciliationStatus}</StatusPill></td>
+                      <td><button type="button" className="bankconnect-review-button" onClick={() => setSelectedException(item)}>Review details</button></td>
+                    </tr>;
+                  })}
+                </tbody>
+              </table>
+              {loadingExceptions ? <p className="bankconnect-empty" role="status">Loading reconciliation evidence…</p> : null}
+              {!loadingExceptions && !exceptions.length ? <p className="bankconnect-empty">No unresolved bank evidence matches the current filters.</p> : null}
+            </div>
+            <div className="bankconnect-exception-pagination"><span>Showing {exceptions.length ? ((exceptionMeta.page - 1) * exceptionMeta.limit) + 1 : 0}–{Math.min(exceptionMeta.page * exceptionMeta.limit, exceptionMeta.total)} of {formatNumber(exceptionMeta.total)} exceptions</span><div><button type="button" aria-label="Previous exception page" disabled={exceptionPage <= 1 || loadingExceptions} onClick={() => setExceptionPage((page) => Math.max(1, page - 1))}><ChevronLeft size={17} /></button><span>Page {exceptionMeta.pages ? exceptionMeta.page : 0} of {formatNumber(exceptionMeta.pages)}</span><button type="button" aria-label="Next exception page" disabled={!exceptionMeta.pages || exceptionPage >= exceptionMeta.pages || loadingExceptions} onClick={() => setExceptionPage((page) => page + 1)}><ChevronRight size={17} /></button></div></div>
+            {selectedException ? <div className="bankconnect-review-overlay"><section className="bankconnect-review-dialog" role="dialog" aria-modal="true" aria-labelledby="bankconnect-review-title">
+              <header><div><p className="bankconnect-eyebrow">BankConnect · Evidence record</p><h3 id="bankconnect-review-title">Review bank transaction</h3></div><button type="button" aria-label="Close review details" onClick={() => setSelectedException(null)}><X size={19} /></button></header>
+              <p className="bankconnect-review-boundary">Read-only review. This action does not approve a match, post a ledger entry or confirm settlement.</p>
+              <dl>
+                <div><dt>Bank description</dt><dd>{selectedException.description || 'Not supplied'}</dd></div>
+                <div><dt>Booking date</dt><dd>{dateLabel(selectedException.bookingDate)}</dd></div>
+                <div><dt>Value date</dt><dd>{dateLabel(selectedException.valueDate)}</dd></div>
+                <div><dt>Bank reference</dt><dd>{selectedException.transactionReference || 'Not supplied'}</dd></div>
+                <div><dt>External transaction ID</dt><dd>{selectedException.externalTransactionId || 'Not supplied'}</dd></div>
+                <div><dt>End-to-end reference</dt><dd>{selectedException.endToEndReference || 'Not supplied'}</dd></div>
+                <div><dt>Debit</dt><dd>{Number(selectedException.debitMinor) > 0 ? moneyLabel(selectedException.debitMinor, selectedException.currency) : '—'}</dd></div>
+                <div><dt>Credit</dt><dd>{Number(selectedException.creditMinor) > 0 ? moneyLabel(selectedException.creditMinor, selectedException.currency) : '—'}</dd></div>
+                <div><dt>Reconciliation state</dt><dd><StatusPill tone={exceptionTone(selectedException.reconciliationStatus)}>{selectedException.reconciliationStatus}</StatusPill></dd></div>
+                <div><dt>Statement import reference</dt><dd>{selectedException.statementImportId || 'Not supplied'}</dd></div>
+                <div><dt>Ledger reference</dt><dd>{selectedException.ledgerReference || 'Not linked'}</dd></div>
+                <div><dt>Potential duplicate flag</dt><dd>{selectedException.potentialDuplicate ? 'Flagged for investigation' : 'Not flagged'}</dd></div>
+              </dl>
+              <div className="bankconnect-review-callout"><strong>Next control boundary</strong><p>No ledger match is available from this BankConnect queue. Any future match approval must use the canonical reconciliation engine, maker-checker controls and an auditable ledger-posting workflow.</p></div>
+              <button type="button" className="bankconnect-review-close" onClick={() => setSelectedException(null)}>Close review</button>
+            </section></div> : null}
+          </> : null}
 
           {activeSection === 'health' ? <><div className="bankconnect-section-heading"><div><h2>Integration health</h2><p>Provider capability and approval state are explicit and evidence-based.</p></div><StatusPill tone="warning">Not production connected</StatusPill></div><div className="bankconnect-health-cards"><article><strong>Manual statement import</strong><StatusPill tone={integrationHealth?.evidenceEncryptionConfigured ? 'success' : 'warning'}>{integrationHealth?.evidenceEncryptionConfigured ? 'Encryption key configured' : 'Evidence encryption not configured'}</StatusPill><p>Local CSV/XLSX/MT940/CAMT import requires an encryption key, a configured malware scanner and an approved account consent.</p><small>Malware scanner: {integrationHealth?.malwareScannerConfigured ? 'configured' : 'not configured'}</small></article><article><strong>Bank API connectivity</strong><StatusPill>Not connected</StatusPill><p>No API endpoint, bank credential, sandbox or live connection has been represented as available.</p></article><article><strong>Payment execution</strong><StatusPill tone="danger">Disabled</StatusPill><p>Payment submission and transfer execution remain blocked pending bank authorisation, legal/regulatory assessment and formal approval.</p></article><article><strong>Canonical ledger posting</strong><StatusPill>Not integrated</StatusPill><p>Bank transaction evidence remains separate from ledger events until a verified reconciliation workflow is approved and integrated.</p></article></div><p className="bankconnect-health-summary">{integrationHealth?.status || 'Checking status…'} · Production approved: {String(Boolean(integrationHealth?.productionApproved))}</p></> : null}
         </section>

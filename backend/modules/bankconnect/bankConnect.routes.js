@@ -8,6 +8,7 @@ import { BANK_INSTITUTIONS, getBankInstitution, getBankConnectCapabilitySummary,
 import { parseBankStatement } from './statementParser.mjs';
 import { encryptBankEvidence, isBankEvidenceEncryptionConfigured } from './evidenceCrypto.mjs';
 import { isDocumentMalwareScannerConfigured, scanDocumentBuffer } from '../../modules/secure-documents/documentMalwareScan.js';
+import { buildReconciliationQueueFilter } from './reconciliationQueue.mjs';
 
 const router = express.Router({ caseSensitive: false, strict: false });
 const requirePermission = authModule.requirePermission;
@@ -480,12 +481,69 @@ router.get('/reconciliation', requirePermission(VIEW), asyncHandler(async (req, 
   const context = requireTrustedContext(req, res);
   if (!context) return;
   const { page, limit, skip } = pagination(req);
-  const filter = { tenantId: context.tenantId, reconciliationStatus: { $in: ['UNMATCHED', 'POTENTIAL_DUPLICATE', 'EXCEPTION'] } };
-  const [items, total] = await Promise.all([
-    BankTransaction.find(filter).sort({ bookingDate: 1, _id: 1 }).skip(skip).limit(limit).lean(),
+  if (req.query.accountId && !mongoose.isValidObjectId(req.query.accountId)) {
+    return fail(res, 400, 'BANKCONNECT_INVALID_ACCOUNT_FILTER', 'The account filter is invalid.', req);
+  }
+
+  let filter;
+  try {
+    filter = buildReconciliationQueueFilter({
+      tenantId: context.tenantId,
+      accountId: req.query.accountId || undefined,
+      status: req.query.status || undefined,
+      search: req.query.search || undefined,
+      from: req.query.from || undefined,
+      to: req.query.to || undefined,
+    });
+  } catch (error) {
+    return fail(res, error.statusCode || 400, error.code || 'BANKCONNECT_INVALID_QUEUE_FILTER', error.message, req);
+  }
+
+  const [items, total, statusRows, currencyRows] = await Promise.all([
+    BankTransaction.find(filter).sort({ bookingDate: -1, _id: -1 }).skip(skip).limit(limit).lean(),
     BankTransaction.countDocuments(filter),
+    BankTransaction.aggregate([
+      { $match: filter },
+      { $group: { _id: '$reconciliationStatus', count: { $sum: 1 } } },
+    ]),
+    BankTransaction.aggregate([
+      { $match: filter },
+      { $group: {
+        _id: '$currency',
+        count: { $sum: 1 },
+        debitMinor: { $sum: { $toDecimal: '$debitMinor' } },
+        creditMinor: { $sum: { $toDecimal: '$creditMinor' } },
+      } },
+      { $sort: { _id: 1 } },
+    ]),
   ]);
-  return res.json({ success: true, data: { items: items.map(transactionDto), total, page, limit, pages: Math.ceil(total / limit), postingEnabled: false } });
+
+  const statusCounts = Object.fromEntries(
+    ['UNMATCHED', 'POTENTIAL_DUPLICATE', 'EXCEPTION'].map((status) => [
+      status,
+      statusRows.find((row) => row._id === status)?.count || 0,
+    ]),
+  );
+  const amountsByCurrency = currencyRows.map((row) => ({
+    currency: row._id,
+    count: row.count,
+    debitMinor: row.debitMinor?.toString?.() || '0',
+    creditMinor: row.creditMinor?.toString?.() || '0',
+  }));
+
+  return res.json({
+    success: true,
+    data: {
+      items: items.map(transactionDto),
+      total,
+      page,
+      limit,
+      pages: Math.ceil(total / limit),
+      summary: { total, statusCounts, amountsByCurrency },
+      matchingEnabled: false,
+      postingEnabled: false,
+    },
+  });
 }));
 
 router.get('/connections', requirePermission(VIEW), (_req, res) => res.json({ success: true, data: BANK_INSTITUTIONS.map((bank) => ({ institutionId: bank.id, institutionName: bank.name, connectorStatus: bank.connectorStatus, connectionStatus: bank.connectionStatus, integrationMethods: bank.integrationMethods, apiConnectivity: 'NOT_CONNECTED', productionApproved: false })) }));

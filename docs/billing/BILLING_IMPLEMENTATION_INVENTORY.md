@@ -1,82 +1,77 @@
-# Billing implementation inventory — 27 November 2026
+# SaaS billing implementation inventory — 29 November 2026
 
 **Product:** TITech Community Capital  
-**Organization:** TITECH CAPITAL - SMC LTD  
+**Organization:** TITECH CAPITAL - SMC LTD.  
 **Tagline:** Community Finance. Stronger Together.  
-**Control principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
 **Release status:** NOT READY · `productionApproved=false`
 
-## Evidence basis
+## Evidence boundary
 
-This inventory is based on the uploaded repository archive, its source and migration files, the existing commercial-core documentation, the November 22 billing E2E evidence, and the November 27 archive-local validation. The archive has no `.git` metadata. The current public GitHub branch could not be queried because DNS/network access was unavailable; no remote state is inferred.
-
-Evidence status labels follow the engineering brief. “PRESENT” means a specific source artifact exists; it does not imply operational integration, production data or completed E2E proof.
+This is an archive-local implementation increment against the supplied ZIP. The ZIP has no `.git` metadata. It therefore cannot prove a branch, source commit, GitHub synchronization, remote push, CI run or deployment. Source-level contracts and dependency-free Node tests are distinguished from database-backed integration and browser E2E evidence.
 
 ## Capability inventory
 
-| Capability | Actual source / evidence | Status | Current finding / action |
+| Capability | Current implementation | Evidence status | Remaining proof / gap |
 |---|---|---|---|
-| Official identity and tagline | `frontend/src/branding/brand.js`; `branding/TITECH_ORGANIZATION_PROFILE.json`; `branding/TITECH_OFFICIAL_THEME.json` | PRESENT_AND_VERIFIED (configuration) | Correct active product, configured organization, ERN, contact, PO Box and tagline. Legal identity is still not independently authenticated. |
-| Nine-colour palette and light/dark themes | `frontend/src/branding/brand.css`; `frontend/src/branding/official-theme.css`; theme manifest | PRESENT_AND_VERIFIED | Use the existing tokens; no replacement palette or logo introduced. |
-| Authentication | `backend/middleware/auth.js`; `frontend/src/context/AuthContext` | PRESENT_AND_VERIFIED (source) | Existing JWT/refresh mechanism is reused. Runtime authentication was not exercised in this environment. |
-| Canonical RBAC | `backend/security/rbacPolicy.js`; `frontend/src/security/rbacPolicy.js` | PRESENT_AND_VERIFIED (static) | Added read-only billing permission vocabulary and finance reader roles; platform and tenant scopes remain distinct. |
-| Tenant resolution | `backend/middleware/auth.js` (`requireAuthenticatedTenant`) | PRESENT_AND_VERIFIED (source) | Institution APIs use JWT-derived tenant identity. Cross-tenant runtime tests remain outstanding. |
-| Commercial pricing / usage assessment | `backend/commercial/models/FeeRule.js`, `FeeAssessment.js`, `usageRecord.model.js`; `backend/commercial/services/transactionRevenue/*` | PRESENT_BUT_INCOMPLETE | Foundation exists for approved fee rules, source-backed usage and fee assessments. This is not a SaaS invoice or subscription lifecycle. |
-| Payment orchestration | `backend/commercial/models/billingPayment.model.js`; `backend/commercial/services/billing/billingPayment.service.js` | PRESENT_BUT_INCOMPLETE | Substantial canonical billing payment service exists, but it expects invoice/repository/financial-core dependencies that are absent or empty. It is not wired to the new dashboard API. |
-| Canonical financial core adapter | `backend/commercial/financial/billingFinancialCore.port.js`; `titechFinancialCore.adapter.js` | PRESENT_BUT_INCOMPLETE | Adapter boundary exists; actual production dependency injection and full journal/reversal evidence are not established. |
-| SaaS plans | `backend/commercial/models/billingPlan.model.js`; `backend/commercial/services/saas/billingPlan.service.js` | PRESENT_BUT_INCOMPLETE | Both files are zero bytes in this archive. Pricing must not be invented or enabled. |
-| Billing accounts | `backend/commercial/repositories/billingRepository.js` and `canonicalBillingRepository.bridge.js` | MISSING / PRESENT_BUT_INCOMPLETE | Repository/bridge files are zero bytes; no verified billing-account service. |
-| Subscriptions | `backend/commercial/models/subscription.model.js`; `subscription.service.js` | PRESENT_BUT_INCOMPLETE | Both files are zero bytes. Migration collections exist, but operational lifecycle is not implemented. |
-| Entitlements | `backend/commercial/models/entitlement.model.js` | PRESENT_BUT_INCOMPLETE | File is zero bytes; authoritative entitlement updates are not enabled. |
-| Invoicing | `backend/commercial/models/invoice.model.js`, `invoiceItem.model.js`; `billingInvoice.service.js` | PRESENT_BUT_INCOMPLETE | Files are zero bytes. Existing invoice collection is read for visibility only; no issuance or PDF generation. |
-| Payment allocations | Existing payment model/service; no verified billing allocation service in this snapshot | MISSING | No full allocation lifecycle is mounted. |
-| Collections and finance visibility | New `backend/commercial/services/billing/billingReadModel.service.js`; `backend/commercial/api/billingRead.routes.js` | PRESENT_AND_VERIFIED (unit/static scope only) | New read-only views for invoice ageing and payment exceptions; no collections mutation or reminder scheduling. |
-| Platform billing dashboard | `frontend/src/pages/billing/BillingDashboardPage.jsx`; `/platform/billing` | PRESENT_BUT_INCOMPLETE | Added connected read-only dashboard. It does not manage plans, subscriptions or invoices. |
-| Institution My Billing | Same page; `/settings/billing` | PRESENT_BUT_INCOMPLETE | Added authenticated tenant-scoped read-only view. It does not initiate payments or manage billing profile. |
-| Finance & Collections dashboard | Same page; `/finance/billing-operations` | PRESENT_BUT_INCOMPLETE | Added read-only ageing and exception queues. No case workflow, matching, reconciliation mutation or export. |
-| Revenue analytics | Read projection from canonical invoice/payment collections | PRESENT_BUT_INCOMPLETE | Currency-specific invoice totals and status counts only. MRR, ARR, recognized revenue and settled cash return NOT_AVAILABLE. |
-| Provider callbacks / settlement | `billingPayment.service.js`; provider/financial adapter contracts | PRESENT_BUT_INCOMPLETE | No evidence of active provider credentials, signed webhook route integration or settlement verification. |
-| Reconciliation | Existing platform reconciliation/BankConnect modules | NOT_VERIFIABLE_IN_CURRENT_ENVIRONMENT for SaaS billing | No verified SaaS payment-to-bank reconciliation workflow is mounted. |
-| Billing audit trail | Existing global audit infrastructure | PRESENT_BUT_INCOMPLETE | New read routes do not mutate data; sensitive billing write actions and their audit flows are not implemented. |
-| Browser E2E | Existing E2E harness and historical evidence | NOT_VERIFIABLE_IN_CURRENT_ENVIRONMENT | No browser session/runtime was available for live journeys. |
-| Production release | `branding/TITECH_ORGANIZATION_PROFILE.json` and release gates | NOT VERIFIED | `productionApproved=false`; external approvals and runtime gates remain unsatisfied. |
+| Existing billing dashboards | Three role-oriented route experiences: `/platform/billing`, `/settings/billing`, `/finance/billing-operations`; shared route-aware dashboard and read API retained | PRESENT / READ-ONLY; source and contract tested | Still no write workflow, real-browser E2E or live API session |
+| Read-only billing API | `/api/v1/billing` GET projection with JWT-derived tenant context, RBAC, pagination and allowlisted fields | UNIT/STATIC TESTED | Runtime server + MongoDB cross-tenant integration proof unavailable |
+| Official branding and themes | Official circular logo, nine-colour palette, semantic light/dark tokens, existing themes | STATIC AUDIT PASS | No screenshot-based cross-dashboard visual regression run in this environment |
+| Plan model and service | Versioned draft plan records, integer minor-unit price, effective range, maker/checker activation | FOUNDATION IMPLEMENTED | No admin API, persisted DB integration or approved commercial price catalogue |
+| Subscription model and service | Tenant-scoped create, entitlement snapshot, idempotency, transition allowlist, state history and audit hook | FOUNDATION IMPLEMENTED | Not registered in application, no subscription write REST API, no renewal job, no entitlement enforcement wiring |
+| Invoice model and service | Server-resolved line/pricing source, exact minor-unit totals, tax approval gate, generation/idempotency keys, write-once issue transition and snapshot hash | FOUNDATION IMPLEMENTED | No configured source resolver, approved tax policy, invoice number DB verification, issuance API, PDF, delivery, credit-note or browser workflow |
+| Billing repository | Injected registered Mongoose models and existing connection; transaction-scoped create/transition operations | FOUNDATION IMPLEMENTED | No canonical application model-registry injection or replica-set verification |
+| Billing runtime controls | Capability flags fail closed by default; production approval is hard-coded false in this implementation; live collection/settlement/refunds/automated collection/ledger posting require independent approval | SOURCE + UNIT TESTED | Production configuration and control plane still need independent review |
+| Commercial usage-fee assessment | Existing fee-rule/usage assessment and commercial revenue-entry/settlement modules completed or retained as separate commercial fee domain | UNIT TESTED WHERE LISTED | Do not treat this as subscription invoicing, customer cash receipt or a ledger settlement |
+| Payment initiation/provider adapter | No new SaaS payment workflow was activated; existing provider/payment architecture remains separate | NOT IMPLEMENTED AS SaaS BILLING WRITE FLOW | Canonical payment service wiring, signed callbacks, provider inquiry, sandbox test and settlement proof remain outstanding |
+| Payment allocation | No SaaS payment-to-invoice allocation service or route implemented | MISSING | Atomic partial/full allocation, overpayment and concurrency tests required |
+| Reconciliation | Existing platform reconciliation remains distinct | NOT VERIFIED FOR SAAS BILLING | Settlement evidence, statement matching and exception workflow must be built/integrated |
+| Refunds / credit notes | No SaaS refund or credit-note write lifecycle added | MISSING | Maker-checker, original-payment limits, provider result verification and accounting treatment required |
+| Collections / dunning | Existing finance dashboard remains read-only | MISSING WRITE WORKFLOW | Reminders, disputes, grace policy, suppression, retry schedule and suspension rules required |
+| MRR / ARR / revenue analytics | Existing dashboard does not claim unavailable values | NOT IMPLEMENTED AS AUTHORITATIVE | Approved definitions, currency separation and accounting recognition required |
+| Live ledger posting | No direct ledger writes added; canonical financial core remains an injected adapter boundary | OFF / NOT VERIFIED | Finance chart-of-accounts and independent canonical posting/reversal tests required |
+| Landing page and product discovery | Existing `InstitutionalPublicPages.jsx` implementation retained unchanged | PRESERVED | Browser visual verification not available in this runtime |
+| Refugee / host-community / insurer pathway | Existing partner-governed capability discovery and fail-closed scope retained | PRESERVED; NOT LIVE AUTHORIZATION | No partner contract, insurer authorization, legal approval or live premium adapter established here |
 
-## Zero-byte commercial files at baseline
+## Zero-byte source remediation
 
-The following 22 files were empty in the uploaded archive and remain unimplemented by this read-only increment:
+All 22 originally reported empty files under `backend/commercial/` were populated and now have non-zero content. Their before/after byte sizes, hashes, final dispositions and verification evidence are recorded in:
 
-- `backend/commercial/bridges/canonicalBillingRepository.bridge.js`
-- `backend/commercial/config/billingCutover.config.js`
-- `backend/commercial/config/billingRuntime.js`
-- `backend/commercial/models/RevenueEntry.js`
-- `backend/commercial/models/RevenueSettlement.js`
-- `backend/commercial/models/billingPlan.model.js`
-- `backend/commercial/models/entitlement.model.js`
-- `backend/commercial/models/invoice.model.js`
-- `backend/commercial/models/invoiceItem.model.js`
-- `backend/commercial/models/subscription.model.js`
-- `backend/commercial/models/subscriptionItem.model.js`
-- `backend/commercial/repositories/billingRepository.js`
-- `backend/commercial/repositories/revenueEntry.repository.js`
-- `backend/commercial/repositories/revenueSettlement.repository.js`
-- `backend/commercial/services/billing/billingInvoice.service.js`
-- `backend/commercial/services/billing/saasBilling.service.js`
-- `backend/commercial/services/saas/billingPlan.service.js`
-- `backend/commercial/services/saas/index.js`
-- `backend/commercial/services/saas/subscription.service.js`
-- `backend/commercial/services/transactionRevenue/revenueEntry.service.js`
-- `backend/commercial/services/transactionRevenue/revenueReversal.service.js`
-- `backend/commercial/services/transactionRevenue/settlement.service.js`
+- `../evidence/2026-11-29-saas-billing-remediation/ZERO_BYTE_INVENTORY.csv`
+- `../evidence/2026-11-29-saas-billing-remediation/CHANGED_FILES_SHA256.csv`
+- `../evidence/2026-11-29-saas-billing-remediation/CHANGED_FILES_DISCOVERY.md`
+- `../evidence/2026-11-29-saas-billing-remediation/VERIFICATION_RESULTS.md`
 
-All 22 paths above were zero-byte in the uploaded archive at baseline. Adjacent non-empty fee-calculation and transaction-revenue modules are retained; do not infer the empty modules' implementation from migration files or file names.
+The 22 paths span model definitions, repositories, plan/subscription/invoice service boundaries, runtime/cutover configuration, canonical repository bridge and commercial transaction-revenue support. Transaction-revenue support is not synonymous with SaaS subscription cash settlement.
 
-## Newly added read-only capability
+A previously empty migration verification CLI was also implemented. It is read-only and refuses to claim migration success without stored migration state, expected collections/indexes, balanced stored reconciliation and zero migration record errors. Its live database check was not run because no supported runtime, Mongoose install or database URI/service was available.
 
-- A MongoDB-native read projection over the established `titech_subscriptions`, `titech_billing_invoices`, and `titech_billing_payments` collections; plan count reads `titech_billing_plans` for platform overview.
-- API routes under `/api/v1/billing` use the canonical JWT authentication, permission middleware and `requireAuthenticatedTenant` guard.
-- Read projections exclude `metadata`, provider payload and raw response fields.
-- Financial aggregate measures remain separated by currency.
-- The front end has loading, error, empty, permission-denied and page navigation states.
-- No mutation endpoint or financial posting was introduced.
+## Empty test placeholders retained intentionally
 
-See `BILLING_GAP_ANALYSIS.md`, `BILLING_API_REFERENCE.md` and the dated execution evidence under `../evidence/2026-11-27-billing-read-model/`.
+The following additional empty test files are outside the original 22 production-source files. They have `.planned.md` companion contracts, remain explicitly NOT IMPLEMENTED and are excluded from Jest discovery so they cannot be misreported as passing tests:
+
+- `backend/tests/commercial/compatibility/billingRuntime.test.js`
+- `backend/tests/commercial/models/commercial.models.test.js`
+- `backend/tests/commercial/services.test.js`
+- `backend/tests/commercial/stage01d/stage01d.reconciliation.test.cjs`
+- `backend/tests/commercial/stage01d/stage01d.shadowRead.test.cjs`
+- `backend/tests/integration/commercial/transactionRevenue.integration.test.js`
+- `backend/tests/unit/commercial/transactionRevenue/feeAssessment.service.test.js`
+- `backend/tests/unit/commercial/transactionRevenue/feeCalculation.service.test.js`
+- `backend/tests/unit/commercial/transactionRevenue/feeRule.service.test.js`
+- `backend/tests/unit/commercial/transactionRevenue/revenueEntry.service.test.js`
+- `backend/tests/unit/commercial/transactionRevenue/revenueReversal.service.test.js`
+- `backend/tests/unit/commercial/transactionRevenue/settlement.service.test.js`
+- `backend/tests/unit/commercial/transactionRevenue/transactionRevenue.service.test.js`
+
+`backend/services/commercial/stage01dShadowReadService.js` is another empty legacy service path with no source import found during discovery. It is outside the canonical `backend/commercial/` SaaS billing path and is retained rather than removed without broader Stage 01D review.
+
+## Interpretation
+
+This increment eliminates the reported zero-byte commercial source files and introduces tested domain foundations. It does **not** deliver an operational enterprise SaaS billing product. No new write API is mounted, and all three existing dashboards remain read-only. Do not issue real invoices, collect money, process refunds, run collections or post to the production ledger based on this source-only increment.
+
+## Additional zero-byte and dormant integration findings
+
+The complete adjacent review covers 82 additional baseline zero-byte paths beyond the 22 target commercial source files. Four were filled (migration verifier, two cutover/consolidation documents and the payment-callback package README); 78 remain empty and are explicitly retained/classified in `ADDITIONAL_ZERO_BYTE_REVIEW.md`. There are 62 remaining empty modules in the separate `backend/modules/payment/callbacks/` package with no direct external imports found, 13 empty commercial test placeholders, and three other adjacent legacy/placeholder modules. The whole repository had 232 zero-byte files at input and has 206 now.
+
+The pre-existing `backend/commercial/services/billing/billingPayment.service.js` and `backend/commercial/models/billingPayment.model.js` are not verified payment integration: they use CommonJS syntax in `.js` files under `backend/package.json` `type: module`, and direct ESM import of the service fails. They have no direct source imports. See `SAAS_BILLING_RELEASE_READINESS.md` for the mandatory remediation before payment reuse.

@@ -559,116 +559,168 @@
   line-height: 1.8;
 }
 
+
+.titech-public-home__brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--titech-color-border);
+}
+
+.titech-public-home__brand .titech-brand-logo {
+  flex: 0 0 auto;
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+}
+
+.titech-public-home__brand-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.titech-public-home__brand-copy strong {
+  color: var(--titech-color-text);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.25;
+}
+
+.titech-public-home__brand-copy span {
+  color: var(--titech-official-electric-blue);
+  font-weight: 800;
+}
+
+.titech-public-home__brand-copy small {
+  color: var(--titech-color-text-muted);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.titech-public-hero__step > div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.titech-public-hero__step p {
+  margin: 0;
+  color: var(--titech-color-text-muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.titech-public-principle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.titech-public-principle {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 1.25rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: var(--titech-ui-radius-card, 1rem);
+  background: var(--titech-color-surface);
+}
+
+.titech-public-principle > span {
+  display: inline-grid;
+  min-width: 2.2rem;
+  min-height: 2.2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--titech-color-surface-muted);
+  color: var(--titech-official-electric-blue);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.titech-public-principle h3 {
+  margin: 0;
+  color: var(--titech-color-text);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.titech-public-principle p {
+  margin: 0;
+  color: var(--titech-color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.titech-public-principle a {
+  margin-top: auto;
+  color: var(--titech-official-electric-blue);
+  font-weight: 800;
+}
+
+.titech-public-home__boundary-note {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-inline-start: 4px solid var(--titech-official-gold);
+  border-radius: var(--titech-ui-radius-control, 0.75rem);
+  background: var(--titech-color-surface);
+  color: var(--titech-color-text-muted);
+  line-height: 1.65;
+}
+
+.titech-public-home__boundary-note strong {
+  color: var(--titech-color-text);
+}
+
+.titech-public-bottom-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+:root[data-theme='dark'] .titech-public-hero__copy h1,
+:root[data-theme='dark'] .titech-public-section h2,
+:root[data-theme='dark'] .titech-public-card h3 {
+  color: var(--titech-color-text);
+}
+
 @media (max-width: 56rem) {
   .titech-public-hero,
   .titech-guided-chat {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .titech-public-home__identity {
-  margin: 0 0 0.8rem;
-  color: var(--titech-color-text-muted);
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.titech-public-product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.titech-public-product-card {
-  display: flex;
-  min-width: 0;
-  min-height: 17rem;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.35rem;
-  border: 1px solid var(--titech-color-border);
-  border-radius: var(--titech-ui-radius-card, 1rem);
-  background: var(--titech-color-surface);
-  box-shadow: var(--titech-ui-shadow-card, 0 8px 24px rgb(8 43 103 / 0.06));
-}
-
-.titech-public-product-card__category {
-  margin: 0;
-  color: var(--titech-official-electric-blue);
-  font-size: 0.74rem;
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.titech-public-product-card h3 {
-  margin: 0;
-  color: var(--titech-color-text);
-  font-size: 1.15rem;
-  line-height: 1.3;
-}
-
-.titech-public-product-card__description {
-  flex: 1 1 auto;
-  margin: 0;
-  color: var(--titech-color-text-muted);
-  font-size: 0.92rem;
-  line-height: 1.7;
-}
-
-.titech-public-product-card__footer {
-  display: grid;
-  gap: 0.8rem;
-  justify-items: start;
-  margin-top: auto;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--titech-color-border);
-}
-
-.titech-public-product-card__access {
-  display: inline-flex;
-  max-width: 100%;
-  border: 1px solid var(--titech-color-border);
-  border-radius: 999px;
-  padding: 0.3rem 0.6rem;
-  background: var(--titech-color-surface-muted);
-  color: var(--titech-color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.titech-public-product-card__link {
-  color: var(--titech-official-electric-blue);
-  font-weight: 800;
-  text-decoration-thickness: 0.1em;
-  text-underline-offset: 0.2em;
-}
-
-.titech-public-product-card__link:hover {
-  color: var(--titech-official-deep-blue);
-}
-
-.titech-public-product-card__link:focus-visible {
-  outline: 3px solid var(--titech-focus-color);
-  outline-offset: 3px;
-  border-radius: 0.2rem;
-}
-
-.titech-public-hero__panel {
+  .titech-public-hero__panel {
     max-width: 42rem;
   }
 
   .titech-public-card-grid,
-  .titech-public-product-grid {
+  .titech-public-product-grid,
+  .titech-public-principle-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
 @media (max-width: 40rem) {
   .titech-public-form__grid,
-  .titech-public-product-grid {
+  .titech-public-product-grid,
+  .titech-public-card-grid,
+  .titech-public-principle-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .titech-public-home__brand {
+    align-items: flex-start;
+  }
+
+  .titech-public-home__brand .titech-brand-logo {
+    width: 4.25rem;
+    height: 4.25rem;
   }
 
   .titech-public-form__field:has(textarea) {
@@ -682,6 +734,11 @@
 
   .titech-public-bottom-cta {
     align-items: stretch;
+  }
+
+  .titech-public-bottom-cta__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

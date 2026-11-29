@@ -1,41 +1,49 @@
-# Billing gap analysis — 27 November 2026
+# SaaS billing gap analysis — 29 November 2026
 
 ## Executive finding
 
-The archive contains a meaningful commercial pricing/usage-assessment foundation and a substantial billing-payment service, but it does not contain an operational end-to-end SaaS billing lifecycle. The key gap is not a lack of dashboard styling: several canonical persistence and service files required by the payment service are empty, and the invoice/subscription lifecycle is not mounted.
+The reported 22 empty files in `backend/commercial/` have now been populated with domain-level foundations and a dedicated regression suite. This closes the zero-byte source-file finding but does **not** close the complete SaaS billing lifecycle. The new services are not registered in the Express application and no write routes connect them to the existing three dashboards. Production release remains NOT READY.
 
-## Critical gaps (P0)
+## Closed in this increment
 
-1. **Plans/pricing:** No functional SaaS plan model/service; only fee-rule/fee-assessment foundations. No approved TITech subscription price list was supplied. Do not activate price selection or contract charging.
-2. **Billing account/subscription:** The billing repository/bridge and subscription model/service are empty. The migration's collection shapes do not substitute for validated Mongoose models and service rules.
-3. **Invoice issuance:** Invoice model/item and billing invoice service are empty. New UI can read existing invoices but cannot issue, amend or render trusted invoice PDFs.
-4. **Payment service integration:** `billingPayment.service.js` expects repository methods, `findInvoiceById`, and a canonical financial-core posting path. Do not wire it to new ad-hoc repositories or report payments as settled.
-5. **Ledger segregation:** The canonical financial-core adapter boundary exists, but there is no verified end-to-end platform billing account/journal mapping, transaction commit/reversal proof or segregation regression suite.
-6. **Tenant security:** New read API uses authenticated tenant derivation and read-only RBAC. Live cross-tenant attack tests against MongoDB/API are still required.
-7. **Production environment:** Node/npm versions are below project requirement; MongoDB, Redis and the browser-based E2E environment were not available in this execution.
+1. Canonical commercial models now exist for versioned plans, subscriptions, entitlements, invoices and invoice items, alongside the commercial revenue-entry/settlement support models.
+2. A repository boundary accepts the existing Mongoose model registry/connection rather than opening another connection.
+3. Plan pricing is recorded in currency minor units and plan activation requires a distinct maker/checker.
+4. Subscription create/transition operations use authenticated tenant context, idempotency keys, immutable price/entitlement snapshots and explicit permitted state transitions.
+5. Invoice draft creation requires server-resolved pricing and period data; request-body financial totals/line items are not used as authority. Issue is gated by an approved tax policy and stores an immutable snapshot hash.
+6. The runtime capability defaults keep lifecycle and issuance capabilities disabled; live provider collection, settlement processing, refunds, automated collections and billing-ledger posting remain blocked by `productionApproved=false`.
+7. A read-only migration evidence verifier was implemented; unit contracts distinguish an empty source migration from evidence of migrated customer billing data.
+8. Historical empty test placeholder paths are excluded from Jest discovery and remain visibly NOT IMPLEMENTED rather than being counted as tests.
+9. The three existing dashboards, current GET-only billing API, official brand/theme contract and public landing page have been preserved.
 
-## Newly closed gaps in this increment
+## Additional blocker discovered in legacy payment code
 
-- The three named billing dashboard paths now render a shared branded dashboard component under role-aware authenticated routes.
-- The billing API is mounted under the canonical `/api/v1` router prefix.
-- Platform, finance and tenant reads have explicit permission checks.
-- Institution scope is forced from `req.user.tenantId` after `requireAuthenticatedTenant`, never from a query/body tenant ID.
-- Invoice/subscription/payment list endpoints are paginated and use allowlisted projections.
-- Dashboard aggregates keep monetary values grouped by currency.
-- MRR, ARR, recognized revenue and settled cash are explicitly unavailable; no demo numbers are substituted.
-- A six-case service unit test file covers the primary read-model controls.
+The repository also contains `backend/commercial/services/billing/billingPayment.service.js` and `backend/commercial/models/billingPayment.model.js`, but both use CommonJS `require`/`module.exports` syntax while `backend/package.json` declares `"type": "module"`. A direct native-ESM import test of the service fails with `ReferenceError: require is not defined in ES module scope`. The repository scan found no direct source imports of either file. These modules are therefore dormant/incompatible rather than a verified canonical SaaS payment integration. Do not claim the payment layer is operational or wire it into the new services until its module format, dependencies, data contracts and financial-core integration have been remediated and tested.
 
-## Still open before P0 acceptance
+## Remaining P0 gaps
 
-- Implement approved, versioned SaaS billing plans and institutional billing accounts.
-- Implement immutable subscriptions and entitlement snapshots against the migration conventions.
-- Implement invoice issuance and immutable invoice snapshots; add invoice numbering concurrency tests.
-- Add billing payment-attempt/invoice/allocation repository and service only after tracing exact payment service dependencies.
-- Inject actual canonical financial-core and accounting mapping functions, session-bound writes and reversals.
-- Implement verified provider inquiry/callback/settlement and reconciliation flows.
-- Add cross-tenant API tests, concurrency tests, database replica-set tests and real browser E2E for full customer journeys.
-- Obtain finance, legal, tax, provider and operational review; keep production release disabled until evidence is complete.
+- Register and inject the billing models/services from the canonical application composition root.
+- Provide an approved billing-account authority and trusted account-to-tenant resolution.
+- Add route/controller/validation/RBAC contracts for plans, subscriptions and invoice drafts/issuance.
+- Supply and review an approved commercial plan catalogue; no prices are invented in this pass.
+- Implement an approved period/usage source resolver and a tax policy resolver; current invoice creation fails closed without them.
+- Run real MongoDB replica-set/transaction/index/migration checks and cross-tenant attack tests.
+- Complete payment-attempt/provider verification, settlement evidence, payment allocation, reversal and reconciliation against canonical payment/financial-core services.
+- Prove SaaS billing isolation from member savings, group contributions, institutional wallet, loans and community ledgers with database-backed regression tests.
+
+## Remaining P1/P2 gaps
+
+- Actual write-enabled UX in the three existing dashboards, preserving their route-specific purpose and shared source.
+- Invoice PDF/document generation, receipt issuance, approved notification delivery and credit/debit notes.
+- Refund workflow with distinct requester/approver, provider execution verification and original collected-amount cap.
+- Collections cases, reminder suppression, dispute handling, grace periods, approved retries and non-destructive suspension/reactivation.
+- Revenue/receivable analytics with approved MRR/ARR and accounting-recognition definitions, currency-specific aggregation and no unsupported cross-currency totals.
+- Usage meters sourced from trusted platform events, recurring renewal jobs, bounded retry and outbox monitoring.
+- Real browser E2E across the three workspaces and complete institutional billing journeys.
+- External legal, tax, accounting, payment-provider and operations approvals.
 
 ## Release recommendation
 
-Use the present increment as a **read-only billing visibility preview** behind established authentication and role controls. Do not use it to collect money, make contractual pricing commitments, issue invoices/receipts, suspend institutions, grant entitlements or close books. `productionApproved=false` remains mandatory.
+Keep the existing dashboards and API in read-only mode. Treat the new services as unregistered implementation foundations until model registry, Express wiring, server-side resolvers, DB integration and real E2E are proven. Do not turn on live collection, settlement, refunds, automated dunning or ledger posting. `productionApproved=false` remains mandatory.
+
+Additional zero-byte billing/payment-adjacent review: `ADDITIONAL_ZERO_BYTE_REVIEW.md` and `../evidence/2026-11-29-saas-billing-remediation/ADDITIONAL_ZERO_BYTE_INVENTORY.csv`. The input archive had 232 zero-byte files overall; the latest working tree has 206. This increment populated 26 empty paths (22 target commercial sources plus four adjacent docs/verification entries); 78 additional billing/payment-name matches remain empty and separately classified.

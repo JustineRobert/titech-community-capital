@@ -115,6 +115,7 @@ const ROUTES = Object.freeze({
   PAYROLL: '/payroll',
   BOOK_A_DEMO: '/book-a-demo',
   CONTACT_US: '/contact-us',
+  MINDCARE: '/mindcare',
   CHAT_WITH_TITECH: '/chat-with-titech',
   EDUCATION_SUPPORT: '/education-support',
   EDUFINANCE: '/edufinance',
@@ -321,6 +322,7 @@ const FaithGivingManagerPage = lazyWithRecovery(() => import('../pages/faith-com
 const InstitutionalHomePage = lazyWithRecovery(() => import('../pages/public/InstitutionalPublicPages').then((module) => ({ default: module.HomePage })), 'InstitutionalHomePage');
 const BookDemoPage = lazyWithRecovery(() => import('../pages/public/InstitutionalPublicPages').then((module) => ({ default: module.BookDemoPage })), 'BookDemoPage');
 const ContactUsPage = lazyWithRecovery(() => import('../pages/public/InstitutionalPublicPages').then((module) => ({ default: module.ContactUsPage })), 'ContactUsPage');
+const MindCarePage = lazyWithRecovery(() => import('../pages/mindcare/MindCarePage'), 'MindCarePage');
 const GuidedChatPage = lazyWithRecovery(() => import('../pages/public/InstitutionalPublicPages').then((module) => ({ default: module.GuidedChatPage })), 'GuidedChatPage');
 
 const NotFound = lazyWithRecovery(
@@ -669,6 +671,7 @@ function ApplicationRouteTree() {
         <Route path={ROUTES.ROOT} element={<InstitutionalHomePage />} />
         <Route path={ROUTES.BOOK_A_DEMO} element={<BookDemoPage />} />
         <Route path={ROUTES.CONTACT_US} element={<ContactUsPage />} />
+        <Route path={ROUTES.MINDCARE} element={<MindCarePage />} />
         <Route path={ROUTES.CHAT_WITH_TITECH} element={<GuidedChatPage />} />
         <Route path={ROUTES.EDUCATION_SUPPORT} element={<EducationSupportPage />} />
         <Route path={ROUTES.EDUFINANCE} element={<EduFinancePage />} />

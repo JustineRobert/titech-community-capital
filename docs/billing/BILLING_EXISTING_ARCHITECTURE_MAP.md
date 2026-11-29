@@ -1,3 +1,48 @@
+# Existing billing architecture map — reconciled 29 November 2026
+
+## Existing read-only experience
+
+- Platform Billing Control Centre: `/platform/billing`
+- Institution My Billing: `/settings/billing`
+- Finance & Collections Operations: `/finance/billing-operations`
+- Shared page implementation: `frontend/src/pages/billing/BillingDashboardPage.jsx`
+- Existing read-only API: canonical Express `/api/v1/billing` route group
+- Existing authentication/tenant/RBAC middleware remains the security boundary.
+
+These three user experiences are role-oriented views over a shared read projection. They remain read-only. No new write endpoint is registered in this increment.
+
+## Existing reusable infrastructure
+
+- Express ESM application and central API route registration.
+- JWT-authenticated user and tenant context.
+- Existing RBAC policy vocabulary and protected route components.
+- Established Mongoose connection and model registry patterns.
+- Existing provider/payment orchestration and financial-core adapter boundaries.
+- Existing audit/outbox/reconciliation infrastructure.
+- Existing Redis namespace and job infrastructure.
+- Official circular logo, nine-colour palette, shared semantic tokens and light/dark theme entrypoints.
+
+## Newly populated domain foundation (not yet registered)
+
+- `backend/commercial/models/{billingPlan.model.js,subscription.model.js,entitlement.model.js,invoice.model.js,invoiceItem.model.js}`
+- `backend/commercial/repositories/billingRepository.js`
+- `backend/commercial/services/saas/{billingPlan.service.js,subscription.service.js,index.js}`
+- `backend/commercial/services/billing/{billingDomain.utils.js,billingInvoice.service.js,saasBilling.service.js}`
+- `backend/commercial/config/{billingRuntime.js,billingCutover.config.js}`
+- canonical repository bridge and separate transaction-revenue support.
+
+These use injected Mongoose models/connection and active transaction sessions; no second database, ledger, payment engine, authentication system or microservice has been added.
+
+## Remaining wiring and external boundaries
+
+The new services are not in the Express composition root; no SaaS billing write route/controllers, billing-account authority, server-side usage/period resolver, approved tax policy resolver, payment allocation, refund, credit-note, collections or SaaS reconciliation write workflow is registered. The existing three dashboards remain read-only. Live payment/provider and billing-ledger operations remain gated and are not claimed.
+
+## Evidence
+
+See `BILLING_IMPLEMENTATION_INVENTORY.md`, `BILLING_GAP_ANALYSIS.md`, `SAAS_BILLING_ARCHITECTURE.md` and `../evidence/2026-11-29-saas-billing-remediation/`.
+
+## Historical pre-read-model map
+
 # Existing billing architecture map
 
 ## Established application path

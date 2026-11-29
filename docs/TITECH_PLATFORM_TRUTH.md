@@ -1,6 +1,6 @@
 # TITech Community Capital Platform Truth
 
-**Date:** 2026-09-21  
+**Date:** 2026-11-29 (latest billing remediation addendum)  
 **Repository:** `https://github.com/JustineRobert/titech-community-capital`  
 **Artifact:** enterprise RC-1 remediation archive
 
@@ -199,3 +199,46 @@ This section records the control-plane implementation applied from the 2026-09-2
 - Repository-wide missing local imports remain outside the canonical financial surface and must be consolidated before strict release certification.
 - Full dependency-backed tests/builds still require Node 24.15.x/npm 11.x with package registry access.
 - Live provider, MongoDB, Redis, Kubernetes, DR and external compliance evidence remains external to a source-only archive.
+
+## 2026-11-29 archive-local MindCare, billing and public-homepage update
+
+**Evidence package:** `docs/evidence/2026-11-29-mindcare-billing-homepage-update/`  
+**Execution type:** Uploaded ZIP / local source snapshot only. The ZIP has no `.git` directory; branch, commit, upstream status, push and deployment cannot be verified.
+
+### Verified changes
+
+- The public home page uses `TITECH_BRAND` and the existing `BrandLogo`, exposes the existing public product discovery catalogue, describes TITech's community-finance/evidence/reconciliation proposition and institutional segments, and retains working-route references for demo, contact, sign-in, registration and product discovery.
+- Public copy distinguishes the service discovery proposition from operational proof. It does not claim live bank/provider connections, authorized insurer relationships, signed partnerships, available clinical care or emergency-response coverage without supporting evidence.
+- The public stylesheet uses existing TITech semantic theme tokens, supports light/dark styling and responsive layouts, and its duplicated/malformed responsive block was corrected.
+- Public-brand and navigation contract tests now assert shared brand-profile usage, circular logo rendering, official identity and route/catalogue contracts.
+
+### Current product truth (not promoted by this update)
+
+| Product area | Current evidence-backed state | Still not established |
+|---|---|---|
+| Official branding and theme | Official organization/profile/contact gates pass; official nine-colour palette and light/dark contract pass across 84 non-brand frontend CSS files | This is static/source evidence, not a browser visual-regression run |
+| MindCare | Public information/discovery route and fail-closed feature policy; 10 policy/discovery tests pass | No patient intake, screening, clinical records, practitioner/facility portal, appointment engine, referral execution, telehealth, emergency responder, crisis directory or minor-user service; all higher-risk capabilities remain disabled |
+| SaaS Billing | Three role-oriented read dashboards and GET-only billing API preserved; all 22 reported `backend/commercial/` zero-byte source files now populated; 17 new foundation tests + 55 commercial unit tests + 10 billing-read/dashboard contracts + 4 organization/contact regressions pass | Domain services are not Express-wired; no SaaS write routes, real MongoDB integration, payment allocation/provider settlement/refunds/collections, browser E2E or production ledger posting; release NOT READY |
+| BankConnect / reconciliation | Existing statement-evidence import and exception-queue foundations remain in the source package | No live bank API connection is claimed; full source-to-matcher-to-ledger-to-period-close operational proof is outstanding |
+| Community finance / financial core | Existing canonical transaction, ledger, RBAC and static financial controls preserved; financial static gate passes | Runtime MongoDB/Redis, replay, provider-failure, cross-tenant, settlement and browser E2E gates remain open |
+| Institutional partnerships / refugee-host / insurance pathways | Existing source-level contracts and feature-gating evidence retained | No new partner agreement, insurer authorization, licence, live premium adapter or production service activation is established by this increment |
+
+### Verification delta
+
+- Repository syntax gate: 2,638 executable JS/TS-family files parsed.
+- Root native CI preflight: 375/375 tests across 30 native suite groups before the backend Jest stage.
+- MindCare policy/discovery: 10/10 pass.
+- Billing read-only: 10/10 pass.
+- Navigation/group contracts: 35/35 pass.
+- Public brand/discovery: 3/3 pass.
+- Official theme, organization profile, company contacts, RBAC and canonical financial static gates: PASS.
+- Full backend Jest, frontend Vite build, supported Node/npm runtime, live database integration, browser E2E, production operations and external authorization: BLOCKED / NOT VERIFIED, as detailed in the dated evidence package.
+
+**Release decision:** `productionApproved=false`. This local increment does not change TITech's platform-wide approval state or any healthcare/financial-provider feature activation state.
+
+
+## 29 November 2026 — SaaS Billing remediation addendum
+
+All 22 commercial production-source files identified as zero-byte in the uploaded snapshot are now non-empty and accounted for in `docs/evidence/2026-11-29-saas-billing-remediation/ZERO_BYTE_INVENTORY.csv`. This closes the file-content remediation finding, not the operational billing lifecycle. New plan/subscription/invoice foundations are currently not registered into the canonical Express composition root. Existing dashboards and API remain read-only. Payment allocation, signed provider callbacks, independently verified customer payment settlement, refund/credit-note, collections/dunning, tax authority configuration, invoice PDFs and DB/browser E2E remain unimplemented or unverified. Live collection and production billing-ledger posting remain disabled; `productionApproved=false`.
+
+The source archive contains no `.git` directory. No branch, commit, push, pull request, remote CI or deployment assertion is made. The environment remains below the required Node/npm versions and lacks dependency-backed build/test and database/browser infrastructure. See `docs/billing/SAAS_BILLING_RELEASE_READINESS.md` and `docs/evidence/2026-11-29-saas-billing-remediation/VERIFICATION_RESULTS.md`.
