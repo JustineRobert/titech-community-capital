@@ -1,3 +1,9 @@
+# 30 November 2026 — Platform Home and Agriculture KPI execution increment
+
+The new report is `docs/evidence/2026-11-30-admin-platform-agriculture-remediation/EXECUTION_SUMMARY.md`. This is an archive-local source update; the ZIP has no `.git` metadata. `/platform` now exists in the active authenticated router and `/platform/billing` retains its separate billing-role guard. Platform Home uses the existing filtered navigation registry and official TITech branding. Agriculture resource totals now use tenant-scoped full counts rather than bounded list lengths, and availability reflects API requests instead of browser network state. Focused tests: 22/22; Admin dashboard contracts: 9/9; native `test:ci` preflight: 397/397 across 32 groups before missing backend Jest stopped the chain. Theme/organization/contact/RBAC/financial/syntax gates pass. Runtime check fails on Node 22.16.0/npm 10.9.2; frontend build cannot find Vite; production transport check is blocked because API origin is unset. The enterprise master gate shows 23 unresolved blockers and `productionApproved=false`. No full Admin CRUD/approval plane, Agriculture settlement-to-ledger/browser E2E, GitHub push, deployment or production authorization is claimed.
+
+---
+
 # TITech Community Capital — archive-local engineering execution report
 
 ## Current execution update — 23 November 2026: ESM tooling, install safety and API transport

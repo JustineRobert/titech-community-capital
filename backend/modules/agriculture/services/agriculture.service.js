@@ -20,6 +20,28 @@ import { AgricultureDomainError, addMoney, addQuantity, calculateAllocations, as
 
 const { outboxRepository } = financialRepositoryRegistry;
 
+const AGRICULTURE_RESOURCE_MODELS = Object.freeze({
+  producers: Producer,
+  farms: Farm,
+  commodities: Commodity,
+  buyers: Buyer,
+  productionCycles: ProductionCycle,
+  contracts: OfftakeContract,
+  deliveries: Delivery,
+  settlements: AgricultureSettlement,
+});
+
+function getAgricultureResourceModel(resource) {
+  const Model = AGRICULTURE_RESOURCE_MODELS[resource];
+  if (!Model) {
+    throw new AgricultureDomainError(
+      'Unsupported agriculture resource.',
+      'AGRICULTURE_RESOURCE_INVALID',
+    );
+  }
+  return Model;
+}
+
 function tenantObjectId(tenantId) {
   requireObjectId(String(tenantId), 'tenantId');
   return new mongoose.Types.ObjectId(tenantId);
@@ -484,8 +506,17 @@ export async function getProducerFinancialHistory({ tenantId, producerId }) {
 }
 
 export async function list({ tenantId, resource, filter = {}, limit = 50 }) {
-  const Models = { producers: Producer, farms: Farm, commodities: Commodity, buyers: Buyer, productionCycles: ProductionCycle, contracts: OfftakeContract, deliveries: Delivery, settlements: AgricultureSettlement };
-  const Model = Models[resource]; if (!Model) throw new AgricultureDomainError('Unsupported agriculture resource.', 'AGRICULTURE_RESOURCE_INVALID');
+  const Model = getAgricultureResourceModel(resource);
   const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 200);
   return Model.find({ ...filter, tenantId: tenantObjectId(tenantId) }).sort({ createdAt: -1 }).limit(safeLimit).lean();
+}
+
+/**
+ * Count the complete tenant-scoped resource population independently from
+ * the bounded list projection. Dashboard KPIs must never mistake a page of
+ * results for a collection total.
+ */
+export async function countResource({ tenantId, resource, filter = {} }) {
+  const Model = getAgricultureResourceModel(resource);
+  return Model.countDocuments({ ...filter, tenantId: tenantObjectId(tenantId) }).exec();
 }

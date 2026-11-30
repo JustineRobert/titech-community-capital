@@ -28,5 +28,14 @@ export async function verifyDelivery(req, res) { return send(req, res, 200, awai
 export async function createSettlement(req, res) { const result = await service.createSettlement({ ...context(req), idempotencyKey: idempotencyKey(req), data: req.body }); res.setHeader('X-Idempotent-Replay', String(result.replay)); return send(req, res, result.replay ? 200 : 201, result); }
 export async function confirmSettlement(req, res) { return send(req, res, 200, await service.confirmSettlement({ ...context(req), settlementId: req.params.settlementId, idempotency: req.idempotency, data: req.body })); }
 export async function producerFinancialHistory(req, res) { return send(req, res, 200, await service.getProducerFinancialHistory({ tenantId: resolveCanonicalTenantObjectId(req, { code: 'AGRICULTURE_TENANT_CONTEXT_INVALID' }), producerId: req.params.producerId })); }
-export async function listResource(req, res) { return send(req, res, 200, { data: await service.list({ tenantId: resolveCanonicalTenantObjectId(req, { code: 'AGRICULTURE_TENANT_CONTEXT_INVALID' }), resource: req.params.resource, limit: req.query.limit }) }); }
+export async function listResource(req, res) {
+  const tenantId = resolveCanonicalTenantObjectId(req, { code: 'AGRICULTURE_TENANT_CONTEXT_INVALID' });
+  const resource = req.params.resource;
+  const limit = req.query.limit;
+  const [data, total] = await Promise.all([
+    service.list({ tenantId, resource, limit }),
+    service.countResource({ tenantId, resource }),
+  ]);
+  return send(req, res, 200, { data, total, limit: Math.min(Math.max(Number(limit) || 50, 1), 200) });
+}
 export function health(req, res) { return send(req, res, 200, { module: 'agriculture', status: 'UP', tenantScoped: true, financialMutations: 'canonical-financial-service' }); }

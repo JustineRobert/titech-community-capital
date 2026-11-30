@@ -29,9 +29,9 @@ Agriculture is implemented as a first-class capability inside the existing Commu
 - Offline operation metadata on operational entities
 - Official TITech theme tokens for agriculture UX
 
-## Settlement safety
+## Settlement safety — current source truth (30 November 2026)
 
-A delivery must be verified before settlement creation. Settlement confirmation requires provider evidence and an explicit source account plus balanced allocation list. Confirmation enters the existing `TRANSACTION_CREATE` financial operation boundary, persists the settlement and delivery state changes in the same Mongo transaction, writes the existing transaction outbox, and records an audit event.
+A delivery must be verified before settlement creation. The current service creates a pending settlement record with an exact allocation snapshot, source-account reference, `PENDING_PAYMENT` status and `UNMATCHED` reconciliation status. **Settlement confirmation is deliberately unavailable:** `confirmSettlement()` throws `AGRICULTURE_PROVIDER_OUTCOME_UNVERIFIED` (HTTP 503) until an approved provider adapter verifies the original provider outcome and settlement evidence. The service imports canonical financial operation/transaction/outbox boundaries, but the current confirmation method does not execute them; therefore no settlement-to-ledger posting or producer payout E2E is claimed.
 
 ## Offline boundary
 

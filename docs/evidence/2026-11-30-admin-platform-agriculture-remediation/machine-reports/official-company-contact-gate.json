@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-11-30T06:37:34.660Z",
+  "gate": "official-company-contacts",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "official-product-and-organization-identity",
+      "status": "PASS",
+      "detail": "Product remains TITech Community Capital; legal organization remains TITECH CAPITAL - SMC LTD; approved tagline is unchanged."
+    },
+    {
+      "name": "official-profile-contact-values",
+      "status": "PASS",
+      "detail": "Organization profile contains the exact owner-supplied email, telephone and WhatsApp numbers."
+    },
+    {
+      "name": "runtime-contact-source-of-truth",
+      "status": "PASS",
+      "detail": "Legal presentation imports verified contact values from the same frontend brand profile used by the footer."
+    },
+    {
+      "name": "postal-address-is-not-misrepresented",
+      "status": "PASS",
+      "detail": "The supplied postal correspondence address remains distinct from any unverified physical or registered-office address."
+    },
+    {
+      "name": "legal-surfaces-use-shared-contact-source",
+      "status": "PASS",
+      "detail": "10 legal configuration and presentation surfaces use officialContacts.js."
+    },
+    {
+      "name": "no-unverified-legacy-contact-channels",
+      "status": "PASS",
+      "detail": "No obsolete privacy/DPO aliases or unrelated telephone numbers remain in 375 frontend source/config files."
+    },
+    {
+      "name": "no-unverified-data-protection-officer-designation",
+      "status": "PASS",
+      "detail": "Privacy requests use the official company inbox and WhatsApp without implying a separately appointed DPO."
+    },
+    {
+      "name": "active-tagline-is-not-obsolete",
+      "status": "PASS",
+      "detail": "The active frontend product source contains no obsolete BUILD LESS. PROVE MORE tagline."
+    }
+  ],
+  "provenance": {
+    "organizationProfile": "branding/TITECH_ORGANIZATION_PROFILE.json",
+    "sharedRuntimeContact": "frontend/src/branding/officialContacts.js",
+    "scannedFrontendFiles": 375
+  }
+}

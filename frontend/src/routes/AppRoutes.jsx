@@ -91,6 +91,7 @@ const ROUTES = Object.freeze({
   RESET_PASSWORD: '/reset-password',
   VERIFY_EMAIL: '/verify-email',
   ACCESS_GOVERNANCE: '/admin/access',
+  PLATFORM_HOME: '/platform',
   PLATFORM_BILLING: '/platform/billing',
   MY_BILLING: '/settings/billing',
   FINANCE_BILLING: '/finance/billing-operations',
@@ -179,6 +180,11 @@ function lazyWithRecovery(importer, name) {
 const Dashboard = lazyWithRecovery(
   () => import('../pages/Dashboard'),
   'Dashboard'
+);
+
+const PlatformHomePage = lazyWithRecovery(
+  () => import('../pages/platform/PlatformHomePage'),
+  'PlatformHomePage'
 );
 
 const BillingDashboardPage = lazyWithRecovery(
@@ -693,6 +699,11 @@ function ApplicationRouteTree() {
             <ProtectedLayout />
           }
         >
+          <Route
+            path={ROUTES.PLATFORM_HOME}
+            element={<PlatformHomePage />}
+          />
+
           <Route
             path={ROUTES.DASHBOARD}
             element={

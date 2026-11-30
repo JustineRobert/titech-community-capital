@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { NAVIGATION_REGISTRY, getNavigationItems } from '../../frontend/src/navigation/navigationRegistry.js';
+import { TITECH_ROLES } from '../../frontend/src/security/rbacPolicy.js';
+
+const routeSource = await readFile(new URL('../../frontend/src/routes/AppRoutes.jsx', import.meta.url), 'utf8');
+const pageSource = await readFile(new URL('../../frontend/src/pages/platform/PlatformHomePage.jsx', import.meta.url), 'utf8');
+const routePagePath = fileURLToPath(new URL('../../frontend/src/pages/platform/PlatformHomePage.jsx', import.meta.url));
+
+ test('the canonical authenticated router registers /platform and keeps /platform/billing separate', () => {
+  assert.match(routeSource, /PLATFORM_HOME:\s*'\/platform'/);
+  assert.match(routeSource, /PLATFORM_BILLING:\s*'\/platform\/billing'/);
+  assert.match(routeSource, /<Route\s+path=\{ROUTES\.PLATFORM_HOME\}\s+element=\{<PlatformHomePage\s*\/>\}\s*\/>/);
+  const billingGuardStart = routeSource.indexOf('<Route element={<BillingRoleRoute');
+  const billingGuardEnd = routeSource.indexOf('</Route>', billingGuardStart);
+  const billingGuardBlock = routeSource.slice(billingGuardStart, billingGuardEnd);
+  assert.ok(billingGuardStart >= 0, 'billing role guard must remain registered');
+  assert.match(billingGuardBlock, /TITECH_ROLES\.PLATFORM_ADMIN/);
+  assert.match(billingGuardBlock, /TITECH_ROLES\.FINANCE_OFFICER/);
+  assert.match(billingGuardBlock, /TITECH_ROLES\.FINANCE_AUDITOR/);
+  assert.match(billingGuardBlock, /path=\{ROUTES\.PLATFORM_BILLING\}/);
+  assert.ok(existsSync(routePagePath), 'Platform Home lazy import target must exist');
+});
+
+test('Platform Home uses the canonical role-filtered navigation registry', () => {
+  assert.match(pageSource, /getNavigationItems\(Boolean\(user\), roles\)/);
+  assert.match(pageSource, /item\.platformDiscovery \|\| item\.discovery/);
+  assert.match(pageSource, /Route registered/);
+  assert.match(pageSource, /backend, database, payment-provider and partner readiness are not inferred/);
+});
+
+test('billing and administration discovery remain role-filtered', () => {
+  const platformAdminItems = getNavigationItems(true, [TITECH_ROLES.PLATFORM_ADMIN]);
+  const memberItems = getNavigationItems(true, [TITECH_ROLES.MEMBER]);
+  assert.ok(platformAdminItems.some((item) => item.to === '/platform/billing'));
+  assert.ok(platformAdminItems.some((item) => item.to === '/admin'));
+  assert.ok(!memberItems.some((item) => item.to === '/platform/billing'));
+  assert.ok(!memberItems.some((item) => item.to === '/admin'));
+  assert.ok(NAVIGATION_REGISTRY.some((item) => item.to === '/platform/billing'));
+});
+
+test('Platform Home uses the official TITech identity and tagline', () => {
+  assert.match(pageSource, /TITECH_BRAND\.organizationName/);
+  assert.match(pageSource, /TITECH_BRAND\.fullName/);
+  assert.match(pageSource, /TITECH_BRAND\.tagline/);
+  assert.match(pageSource, /TITECH_BRAND\.assets\.icon192/);
+});

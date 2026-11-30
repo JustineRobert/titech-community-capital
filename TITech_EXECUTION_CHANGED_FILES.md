@@ -1,3 +1,9 @@
+# 30 November 2026 — current change overlay
+
+The latest archive-to-worktree delta is documented in `docs/administration/ADMINISTRATION_CHANGED_FILES.md`, `docs/agriculture/AGRICULTURE_CHANGED_FILES.md` and `docs/evidence/2026-11-30-admin-platform-agriculture-remediation/CHANGED_FILES.md`. No original source file was deleted or renamed. The current increment adds the Platform Home page/stylesheet and two test files; modifies AppRoutes, navigation registry, Agriculture service/controller/dashboard/CSS, root package scripts and navigation contract; adds factual documentation/evidence; and retains official circular logo, nine-colour palette, light/dark theme, JWT/refresh-cookie, RBAC, tenant, audit and canonical financial architecture.
+
+---
+
 # TITech Community Capital — changed-file discovery
 
 > **Additional 23 November 2026 re-execution:** This document's earlier BankConnect/dashboard change discovery is preserved as a historical snapshot. A subsequent run added/changed migration/index ESM tools, syntax/transport verification, safe installation, tests and evidence. The exact latest archive-to-worktree delta is separately recorded in [`docs/evidence/2026-11-23-enterprise-e2e-remediation/reexecution-2026-11-23-1624-UGT/CHANGED_FILES.md`](docs/evidence/2026-11-23-enterprise-e2e-remediation/reexecution-2026-11-23-1624-UGT/CHANGED_FILES.md). The latest focused suite passed 29/29; runtime/install/audit/live database/E2E/deployment/approval remain blocked as detailed there.

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import api from '../../services/api';
 import TITECH_BRAND from '../../branding/brand';
 import './AgricultureDashboard.css';
@@ -11,6 +11,8 @@ const RESOURCES = Object.freeze([
   ['settlements', 'Settlements', 'community'],
 ]);
 
+const RESOURCE_LIMIT = 50;
+
 function Metric({ count, label, tone }) {
   return (
     <article className={`agri-metric agri-metric--${tone}`} data-brand-surface="card">
@@ -21,43 +23,93 @@ function Metric({ count, label, tone }) {
   );
 }
 
+function formatSyncTime(value) {
+  if (!value) return 'No successful data refresh yet';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'Last refresh time unavailable';
+  return `Last successful refresh: ${new Intl.DateTimeFormat('en-UG', { dateStyle: 'medium', timeStyle: 'short' }).format(date)}`;
+}
+
 export default function AgricultureDashboard() {
   const [data, setData] = useState({});
   const [loading, setLoading] = useState(true);
+  const [requestState, setRequestState] = useState('loading');
   const [error, setError] = useState(null);
-  const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
-
-  useEffect(() => {
-    const onOnline = () => setOnline(true);
-    const onOffline = () => setOnline(false);
-    window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
-    return () => { window.removeEventListener('online', onOnline); window.removeEventListener('offline', onOffline); };
-  }, []);
+  const [lastSyncedAt, setLastSyncedAt] = useState(null);
+  const requestControllerRef = useRef(null);
 
   const load = useCallback(async () => {
-    setLoading(true); setError(null);
-    try {
-      const responses = await Promise.allSettled(
-        RESOURCES.map(([resource]) => api.get(`/api/v1/agriculture/${resource}`, { params: { limit: 50 } }))
-      );
-      const next = {};
-      responses.forEach((result, index) => {
-        const resource = RESOURCES[index][0];
-        if (result.status === 'fulfilled') next[resource] = Array.isArray(result.value?.data?.data) ? result.value.data.data : [];
-        else next[resource] = null;
-      });
-      const failed = responses.some((result) => result.status === 'rejected');
-      setData(next);
-      if (failed) setError('Some agriculture data could not be loaded. The backend remains authoritative and unavailable data is not replaced with fabricated values.');
-    } catch (err) {
-      setError(err?.response?.data?.error?.message || err?.message || 'Agriculture data could not be loaded.');
-    } finally { setLoading(false); }
+    requestControllerRef.current?.abort();
+    const controller = new AbortController();
+    requestControllerRef.current = controller;
+
+    setLoading(true);
+    setRequestState('loading');
+    setError(null);
+
+    const responses = await Promise.allSettled(
+      RESOURCES.map(([resource]) => api.get(
+        `/api/v1/agriculture/${resource}`,
+        { params: { limit: RESOURCE_LIMIT }, signal: controller.signal },
+      )),
+    );
+
+    if (controller.signal.aborted) return;
+
+    const next = {};
+    let successfulResources = 0;
+    responses.forEach((result, index) => {
+      const resource = RESOURCES[index][0];
+      const total = result.status === 'fulfilled' ? result.value?.data?.total : null;
+      if (result.status === 'fulfilled' && Number.isSafeInteger(total) && total >= 0) {
+        next[resource] = total;
+        successfulResources += 1;
+      } else {
+        // Missing totals are unavailable, not zero. The list payload is capped.
+        next[resource] = null;
+      }
+    });
+
+    setData(next);
+    setRequestState(
+      successfulResources === RESOURCES.length
+        ? 'available'
+        : successfulResources > 0
+          ? 'partial'
+          : 'unavailable',
+    );
+
+    if (successfulResources > 0) setLastSyncedAt(new Date().toISOString());
+    if (successfulResources !== RESOURCES.length) {
+      const firstError = responses.find((result) => result.status === 'rejected');
+      const message = firstError?.reason?.response?.data?.error?.message
+        || firstError?.reason?.message
+        || 'One or more resource totals were unavailable. A missing or failed total is not reported as zero.';
+      setError(message);
+    }
+
+    setLoading(false);
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+    return () => requestControllerRef.current?.abort();
+  }, [load]);
 
-  const metrics = useMemo(() => RESOURCES.map(([resource, label, tone]) => ({ count: data[resource] === null ? 'Unavailable' : (data[resource]?.length ?? (loading ? '—' : '0')), label, tone })), [data, loading]);
+  const metrics = useMemo(() => RESOURCES.map(([resource, label, tone]) => ({
+    count: data[resource] === null || data[resource] === undefined
+      ? (loading ? '—' : 'Unavailable')
+      : new Intl.NumberFormat('en-UG', { maximumFractionDigits: 0 }).format(data[resource]),
+    label,
+    tone,
+  })), [data, loading]);
+
+  const serviceStatus = {
+    loading: { label: 'Checking agriculture API', className: 'checking' },
+    available: { label: 'Agriculture API responding', className: 'available' },
+    partial: { label: 'Partial data availability', className: 'partial' },
+    unavailable: { label: 'Agriculture data unavailable', className: 'unavailable' },
+  }[requestState];
 
   return (
     <main className="agriculture-page" data-brand-surface="surface">
@@ -67,9 +119,9 @@ export default function AgricultureDashboard() {
           <h1>Agricultural economic infrastructure</h1>
           <p>Connect producers, groups, production, buyers, delivery and settlement history through the same tenant-aware financial core.</p>
         </div>
-        <div className="agriculture-status" role="status" aria-live="polite">
-          <span className={online ? 'agri-dot agri-dot--online' : 'agri-dot'} />
-          {online ? 'Online' : 'Offline — local actions must sync before financial finality'}
+        <div className={`agriculture-status agriculture-status--${serviceStatus.className}`} role="status" aria-live="polite">
+          <span className="agri-dot" aria-hidden="true" />
+          {serviceStatus.label}
         </div>
       </header>
 
@@ -79,11 +131,17 @@ export default function AgricultureDashboard() {
         {metrics.map((item) => <Metric key={item.label} {...item} />)}
       </section>
 
+      <div className="agriculture-refresh-row">
+        <span>{formatSyncTime(lastSyncedAt)} · Totals are tenant-scoped; list responses remain bounded.</span>
+        <button type="button" className="agri-refresh" onClick={() => void load()} disabled={loading}>
+          {loading ? 'Refreshing…' : 'Refresh data'}
+        </button>
+      </div>
+
       <section className="agriculture-grid">
         <article className="agriculture-card" data-brand-surface="card">
           <div className="agriculture-card__heading">
-            <div><span className="agri-kicker">Verified architecture</span><h2>End-to-end economic chain</h2></div>
-            <button type="button" className="agri-refresh" onClick={() => void load()} disabled={loading}>{loading ? 'Loading…' : 'Refresh'}</button>
+            <div><span className="agri-kicker">Operational workflow map</span><h2>End-to-end economic chain</h2></div>
           </div>
           <div className="agri-flow">
             {['Producer', 'Group', 'Production', 'Buyer', 'Delivery', 'Payment', 'Ledger', 'Allocation', 'Cash-flow'].map((step, index) => (
@@ -93,6 +151,7 @@ export default function AgricultureDashboard() {
               </React.Fragment>
             ))}
           </div>
+          <p className="agriculture-workflow-note">This is a workflow map, not a certification of end-to-end readiness. Each step depends on its own API, permission, partner configuration and financial verification gates.</p>
         </article>
 
         <article className="agriculture-card agriculture-card--accent" data-brand-surface="card">

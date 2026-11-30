@@ -1,0 +1,3 @@
+# Agriculture Database and Migration Report — 30 November 2026
+
+No database migration or index creation was executed. This increment adds no schema fields, collection, index or destructive migration. `countResource()` uses the existing Agriculture Mongoose models and existing tenant index/query architecture. Runtime database connectivity, count correctness under actual tenant fixtures, MongoDB replica-set transactions, unique-index enforcement, rollback and concurrent contract fulfillment were not verified. A deployment must first run the existing migration/index tooling under supported Node/npm against a reviewed backup and test replica set, then capture actual `getIndexes()` and migration-ledger output.

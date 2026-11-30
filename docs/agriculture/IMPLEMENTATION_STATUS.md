@@ -1,3 +1,9 @@
+# 30 November 2026 — KPI accuracy and evidence-status update
+
+The dashboard now uses a new tenant-scoped full resource count from the canonical Agriculture service rather than treating a maximum 50-row page as the population total. Its service indicator is derived from Agriculture API resource requests, no longer from `navigator.onLine`; failed/missing totals remain unavailable. The dashboard also cancels superseded requests and displays last successful refresh time. The exact-money/quantity domain tests plus new dashboard contracts pass 13/13. These are source/unit checks only: no DB-backed API, browser E2E, payment provider, ledger posting, reconciliation, Redis, backup/restore or production workflow was run. `confirmSettlement()` remains fail-closed with `AGRICULTURE_PROVIDER_OUTCOME_UNVERIFIED`. Overall result: PARTIALLY IMPLEMENTED — NOT E2E VERIFIED; `productionApproved=false`. See the dated reports in this directory.
+
+---
+
 # Agriculture Implementation Status — 2026-10-04
 
 | Capability | Status | Evidence boundary |
