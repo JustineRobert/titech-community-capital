@@ -15,10 +15,12 @@ test('all three billing workspaces call their canonical read-only API routes', (
 });
 
 test('three role-protected billing pages are registered and discoverable', () => {
-  for (const route of ['/platform/billing', '/settings/billing', '/finance/billing-operations']) {
+  for (const route of ['/platform/billing', '/settings/billing']) {
     assert.ok(routes.includes(route), `missing protected route ${route}`);
     assert.ok(nav.includes(route), `missing navigation path ${route}`);
   }
+  assert.match(routes, /path=\{ROUTES\.FINANCE\}[\s\S]*path="billing-operations"/);
+  assert.ok(nav.includes("to: '/finance'"), 'missing Finance parent navigation path');
 });
 
 test('dashboard clearly avoids presenting incomplete revenue as a verified metric', () => {

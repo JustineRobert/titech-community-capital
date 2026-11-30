@@ -94,7 +94,7 @@ const ROUTES = Object.freeze({
   PLATFORM_HOME: '/platform',
   PLATFORM_BILLING: '/platform/billing',
   MY_BILLING: '/settings/billing',
-  FINANCE_BILLING: '/finance/billing-operations',
+  FINANCE: '/finance',
 
   LEGAL: '/legal',
   TERMS: '/terms',
@@ -124,6 +124,7 @@ const ROUTES = Object.freeze({
   GROUP_DETAILS: '/groups/:groupId',
   CREATE_GROUP: '/create-group',
   LEGACY_CREATE_GROUP: '/groups/create',
+  TENANT: '/tenant',
   TENANT_JOIN: '/tenant/join',
   MEETINGS: '/meetings',
   INCLUSIVE_ONBOARDING: '/inclusive-onboarding',
@@ -190,6 +191,16 @@ const PlatformHomePage = lazyWithRecovery(
 const BillingDashboardPage = lazyWithRecovery(
   () => import('../pages/billing/BillingDashboardPage'),
   'BillingDashboardPage'
+);
+
+const FinanceOverviewPage = lazyWithRecovery(
+  () => import('../pages/finance/FinanceOverviewPage'),
+  'FinanceOverviewPage'
+);
+
+const TenantGatewayPage = lazyWithRecovery(
+  () => import('../pages/TenantGatewayPage'),
+  'TenantGatewayPage'
 );
 
 const EnterpriseAdminDashboard = lazyWithRecovery(
@@ -713,7 +724,10 @@ function ApplicationRouteTree() {
 
           <Route element={<BillingRoleRoute allowedRoles={[TITECH_ROLES.PLATFORM_ADMIN, TITECH_ROLES.FINANCE_OFFICER, TITECH_ROLES.FINANCE_AUDITOR]} />}>
             <Route path={ROUTES.PLATFORM_BILLING} element={<BillingDashboardPage />} />
-            <Route path={ROUTES.FINANCE_BILLING} element={<BillingDashboardPage />} />
+            <Route path={ROUTES.FINANCE} element={<Outlet />}>
+              <Route index element={<FinanceOverviewPage />} />
+              <Route path="billing-operations" element={<BillingDashboardPage />} />
+            </Route>
           </Route>
           <Route element={<BillingRoleRoute allowedRoles={[TITECH_ROLES.TENANT_ADMIN]} />}>
             <Route path={ROUTES.MY_BILLING} element={<BillingDashboardPage />} />
@@ -782,6 +796,7 @@ function ApplicationRouteTree() {
           <Route path={ROUTES.GROUP_DETAILS} element={<GroupDetails />} />
           <Route path={ROUTES.CREATE_GROUP} element={<CreateGroup />} />
           <Route path={ROUTES.LEGACY_CREATE_GROUP} element={<Navigate to={ROUTES.CREATE_GROUP} replace />} />
+          <Route path={ROUTES.TENANT} element={<TenantGatewayPage />} />
           <Route path={ROUTES.TENANT_JOIN} element={<TenantJoinPage />} />
           <Route path={ROUTES.MEETINGS} element={<Meetings />} />
           <Route path={ROUTES.INCLUSIVE_ONBOARDING} element={<InclusiveOnboardingPage />} />

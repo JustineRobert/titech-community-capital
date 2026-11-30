@@ -6,28 +6,29 @@
    ========================================================================== */
 
 :root {
-  --sidebar-width: 280px;
+  --sidebar-width: 264px;
   --sidebar-collapsed-width: 88px;
-  --header-height: 72px;
+  --header-height: 68px;
 
   --primary-color: var(--titech-brand-electric-blue);
   --primary-hover: var(--titech-brand-deep-blue);
 
-  --sidebar-bg: var(--titech-brand-navy);
-  --sidebar-text: var(--titech-color-border-strong);
-  --sidebar-text-active: var(--titech-brand-white);
+  /* Shared application shell follows the official nine-colour theme tokens. */
+  --sidebar-bg: var(--titech-color-surface);
+  --sidebar-text: var(--titech-color-text-muted);
+  --sidebar-text-active: var(--titech-brand-electric-blue);
 
   --background: var(--titech-color-background);
-  --surface: var(--titech-brand-white);
+  --surface: var(--titech-color-surface);
   --border: var(--titech-color-border);
 
-  --text-primary: var(--titech-brand-navy);
-  --text-secondary: var(--titech-color-text-subtle);
+  --text-primary: var(--titech-color-text);
+  --text-secondary: var(--titech-color-text-muted);
 
-  --danger: #dc2626;
+  --danger: var(--titech-state-danger);
   --shadow:
-    0 1px 3px rgba(0, 0, 0, 0.08),
-    0 8px 24px rgba(0, 0, 0, 0.06);
+    0 1px 3px rgba(8, 43, 103, 0.06),
+    0 8px 24px rgba(8, 43, 103, 0.045);
 
   --transition:
     all 0.25s ease;
@@ -40,6 +41,7 @@
 .admin-layout {
   display: flex;
   min-height: 100vh;
+  min-width: 0;
   background: var(--background);
 }
 
@@ -57,7 +59,8 @@
   transition: var(--transition);
   z-index: 1000;
   overflow: hidden;
-  box-shadow: var(--shadow);
+  border-right: 1px solid var(--border);
+  box-shadow: 2px 0 18px rgba(8, 43, 103, 0.035);
 }
 
 .admin-sidebar.open {
@@ -75,7 +78,7 @@
 .sidebar-header {
   height: var(--header-height);
   padding: 1rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid var(--border);
 
   display: flex;
   align-items: center;
@@ -90,7 +93,7 @@
 
 .sidebar-brand h2 {
   margin: 0;
-  color: white;
+  color: var(--text-primary);
   font-size: 1rem;
 }
 
@@ -104,7 +107,7 @@
   display: none;
   background: transparent;
   border: none;
-  color: white;
+  color: var(--text-primary);
   cursor: pointer;
 }
 
@@ -135,13 +138,14 @@
 }
 
 .sidebar-link:hover {
-  background: rgba(255,255,255,0.08);
-  color: white;
+  background: var(--titech-color-surface-muted);
+  color: var(--titech-brand-deep-blue);
 }
 
 .sidebar-link.active {
-  background: var(--primary-color);
+  background: color-mix(in srgb, var(--titech-brand-cyan) 13%, var(--sidebar-bg));
   color: var(--sidebar-text-active);
+  box-shadow: inset 3px 0 0 var(--titech-brand-electric-blue);
 }
 
 .sidebar-link svg {
@@ -154,14 +158,14 @@
 
 .sidebar-footer {
   padding: 1rem;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid var(--border);
 }
 
 .sidebar-footer button {
   width: 100%;
   border: none;
-  background: rgba(220, 38, 38, 0.15);
-  color: #fecaca;
+  background: color-mix(in srgb, var(--titech-state-danger) 9%, var(--surface));
+  color: var(--titech-state-danger);
 
   display: flex;
   align-items: center;
@@ -176,7 +180,7 @@
 }
 
 .sidebar-footer button:hover {
-  background: rgba(220, 38, 38, 0.25);
+  background: color-mix(in srgb, var(--titech-state-danger) 16%, var(--surface));
 }
 
 /* ==========================================================================
@@ -187,6 +191,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -204,6 +209,7 @@
 
   padding: 0 1.5rem;
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(8, 43, 103, 0.025);
 
   position: sticky;
   top: 0;
@@ -283,8 +289,8 @@
   height: 42px;
   border-radius: 50%;
 
-  background: var(--primary-color);
-  color: white;
+  background: var(--titech-official-gradient-primary);
+  color: var(--titech-brand-white);
 
   display: flex;
   align-items: center;
@@ -411,12 +417,29 @@
    ========================================================================== */
 
 [data-theme="dark"] {
-  --background: #020617;
-  --surface: var(--titech-brand-navy);
-  --border: var(--titech-brand-navy);
+  --background: var(--titech-color-background);
+  --surface: var(--titech-color-surface);
+  --border: var(--titech-color-border);
+  --sidebar-bg: var(--titech-color-surface);
+  --sidebar-text: var(--titech-color-text-muted);
+  --sidebar-text-active: var(--titech-official-cyan);
+  --text-primary: var(--titech-color-text);
+  --text-secondary: var(--titech-color-text-muted);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
 
-  --text-primary: var(--titech-color-background);
-  --text-secondary: var(--titech-color-text-subtle);
+:root[data-titech-brand="official"][data-theme="dark"] .sidebar-link:hover {
+  background: var(--titech-color-surface-muted);
+  color: var(--titech-color-text);
+}
+
+:root[data-titech-brand="official"][data-theme="dark"] .sidebar-link.active {
+  background: color-mix(in srgb, var(--titech-official-cyan) 15%, var(--titech-color-surface));
+  color: var(--titech-official-cyan);
+}
+
+:root[data-titech-brand="official"][data-theme="dark"] .sidebar-brand h2 {
+  color: var(--titech-color-text);
 }
 
 .sidebar-brand .titech-brand-logo {

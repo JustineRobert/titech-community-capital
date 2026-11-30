@@ -624,6 +624,9 @@ describe("POST /api/auth/login", () => {
 
     expect(profile.body.email).toBe(email.toLowerCase());
     expect(profile.body.name).toBe(name);
+    // Tenant context is sourced from the authenticated user record so the
+    // frontend can restore it after a hard refresh without trusting browser state.
+    expect(profile.body.tenantId).toBe(String(registration.body.user.tenantId));
   });
 
   test("rejects an unverified account with EMAIL_VERIFICATION_REQUIRED", async () => {

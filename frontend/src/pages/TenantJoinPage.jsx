@@ -21,6 +21,18 @@ function responseMessage(error) {
   if (body?.code === 'TENANT_JOIN_TRANSACTION_UNAVAILABLE') {
     return 'Secure membership activation is temporarily unavailable because the database transaction service is not ready. No membership was activated.';
   }
+  if (body?.code === 'TENANT_JOIN_STORE_UNAVAILABLE') {
+    return 'The institution invitation service is temporarily unavailable. No membership was activated. Please retry when service is restored.';
+  }
+  if (body?.code === 'TENANT_JOIN_TARGET_INACTIVE') {
+    return 'The institution linked to this invitation is not currently accepting new members. Contact its administrator.';
+  }
+  if (body?.code === 'TENANT_JOIN_INVITATION_INPUT_INVALID') {
+    return 'The invitation code format is not valid. Check the code and try again.';
+  }
+  if (body?.code === 'TENANT_JOIN_UNAVAILABLE') {
+    return 'The invitation could not be processed safely. No membership activation was confirmed. Retry later or contact the institution administrator.';
+  }
   return body?.message || error?.message || 'Tenant membership could not be activated.';
 }
 
@@ -56,7 +68,7 @@ export default function TenantJoinPage() {
       // Refresh the cookie-backed session, then reload the protected application
       // so AuthContext hydrates the persisted tenant identity from /me.
       await refreshToken({ reason: 'tenant-invitation-redemption' });
-      window.location.replace('/create-group');
+      window.location.replace('/tenant');
     } catch (caught) {
       const message = responseMessage(caught);
       setError(message);
@@ -67,8 +79,8 @@ export default function TenantJoinPage() {
   }
 
   return (
-    <main className="tenant-join-page" aria-labelledby="tenant-join-title">
-      <section className="tenant-join-card">
+    <section className="tenant-join-page" aria-labelledby="tenant-join-title">
+      <div className="tenant-join-card">
         <div className="tenant-join-brand">
           <span className="tenant-join-icon" aria-hidden="true"><KeyRound size={22} /></span>
           <div>
@@ -84,7 +96,7 @@ export default function TenantJoinPage() {
 
         <div className="tenant-join-security" role="note">
           <ShieldCheck size={19} aria-hidden="true" />
-          <span>The code is validated by TITech's server. The tenant is resolved from the invitation record; you cannot choose or submit a tenant ID.</span>
+          <span>The code is validated and redeemed by TITech's server in one protected operation. The institution is resolved from the invitation record; you cannot choose or submit a tenant ID.</span>
         </div>
 
         <form onSubmit={submit} noValidate>
@@ -117,7 +129,7 @@ export default function TenantJoinPage() {
         <p className="tenant-join-account">
           Signed in as <strong>{user?.email || 'your TITech account'}</strong>. <Link to="/dashboard">Return to dashboard</Link>
         </p>
-      </section>
-    </main>
+      </div>
+    </section>
   );
 }

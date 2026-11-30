@@ -21,14 +21,19 @@ test('the actual mounted router registers every navigation destination', () => {
     ['/bankconnect', 'BANKCONNECT'],
     ['/platform/billing', 'PLATFORM_BILLING'],
     ['/settings/billing', 'MY_BILLING'],
-    ['/finance/billing-operations', 'FINANCE_BILLING'],
+    ['/finance', 'FINANCE'],
+    ['/tenant', 'TENANT'],
     ['/donations', 'DONATIONS'],
     ['/faith-community-giving/manage', 'FAITH_GIVING_MANAGE'],
   ]);
   for (const item of NAVIGATION_REGISTRY) {
     const constant = expected.get(item.to);
     assert.ok(constant, `unexpected navigation destination ${item.to}`);
-    assert.match(routeSource, new RegExp(`path={ROUTES\.${constant}}`), `route not registered: ${item.to}`);
+    if (item.to === '/finance') {
+      assert.match(routeSource, /path=\{ROUTES\.FINANCE\} element=\{<Outlet \/>\}>[\s\S]*<Route index element=\{<FinanceOverviewPage \/>\}\s*\/>[\s\S]*<Route path="billing-operations"/);
+    } else {
+      assert.match(routeSource, new RegExp(`path={ROUTES\.${constant}}`), `route not registered: ${item.to}`);
+    }
   }
   assert.match(routeSource, /path=\{ROUTES\.LEGACY_CREATE_GROUP\}[\s\S]*Navigate to=\{ROUTES\.CREATE_GROUP\}/);
 });
@@ -36,7 +41,7 @@ test('the actual mounted router registers every navigation destination', () => {
 test('billing routes remain protected by role-specific route guards', () => {
   assert.match(
     routeSource,
-    /<Route element={<BillingRoleRoute allowedRoles=\{\[TITECH_ROLES\.PLATFORM_ADMIN, TITECH_ROLES\.FINANCE_OFFICER, TITECH_ROLES\.FINANCE_AUDITOR\]\} \/>}>[\s\S]*<Route path=\{ROUTES\.PLATFORM_BILLING\}[\s\S]*<Route path=\{ROUTES\.FINANCE_BILLING\}/,
+    /<Route element={<BillingRoleRoute allowedRoles=\{\[TITECH_ROLES\.PLATFORM_ADMIN, TITECH_ROLES\.FINANCE_OFFICER, TITECH_ROLES\.FINANCE_AUDITOR\]\} \/>}>[\s\S]*<Route path=\{ROUTES\.PLATFORM_BILLING\}[\s\S]*<Route path=\{ROUTES\.FINANCE\} element=\{<Outlet \/>\}>[\s\S]*<Route path="billing-operations"/,
   );
   assert.match(
     routeSource,

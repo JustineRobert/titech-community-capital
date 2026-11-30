@@ -1490,6 +1490,9 @@ async function me(req, res) {
       name: user.name,
       phone: user.phone || null,
       role: user.role,
+      // The frontend hydrates tenant context only from this authenticated,
+      // server-loaded profile. Never accept a browser-selected tenant here.
+      tenantId: user.tenantId ? String(user.tenantId) : null,
       preferredLocale: normalizeDisplayLocale(user.preferredLocale),
     });
   } catch (err) {
@@ -1560,6 +1563,7 @@ async function updateMe(req, res) {
         name: user.name,
         phone: user.phone || null,
         role: user.role,
+        tenantId: user.tenantId ? String(user.tenantId) : null,
         preferredLocale: normalizeDisplayLocale(user.preferredLocale),
       });
     } catch (error) {

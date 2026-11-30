@@ -36,6 +36,7 @@ import {
 
 import {
   LayoutDashboard,
+  Building2,
   Users,
   PiggyBank,
   CreditCard,
@@ -248,6 +249,7 @@ export default function AdminLayout() {
   const navigation = useMemo(() => {
     const iconMap = {
       LayoutDashboard,
+      Building2,
       Users,
       UserPlus,
       CalendarDays,
@@ -530,6 +532,7 @@ export default function AdminLayout() {
       {/* ================================================================== */}
 
       <aside
+        id="admin-sidebar"
         className={`admin-sidebar ${
           sidebarOpen ? "open" : "closed"
         }`}

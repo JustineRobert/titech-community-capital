@@ -37,7 +37,7 @@ requireText('backendRbac', /finance_auditor:/, 'Finance auditor role mapping is 
 requireText('frontendRbac', /FINANCE_OFFICER/, 'Frontend finance role mirror is missing.');
 requireText('routeUi', /\/platform\/billing/, 'Platform billing route is missing.');
 requireText('routeUi', /\/settings\/billing/, 'Institution billing route is missing.');
-requireText('routeUi', /\/finance\/billing-operations/, 'Finance and collections route is missing.');
+requireText('routeUi', /path=\{ROUTES\.FINANCE\}[\s\S]*path="billing-operations"/, 'Finance overview and nested Billing Operations route are missing.');
 requireText('dashboard', /TITECH_BRAND\.tagline/, 'Dashboard does not render the official tagline from the brand contract.');
 requireText('styles', /var\(--titech-brand-cyan\)/, 'Dashboard does not use the official cyan theme token.');
 requireText('styles', /var\(--titech-brand-lime\)/, 'Dashboard does not use the official lime theme token.');

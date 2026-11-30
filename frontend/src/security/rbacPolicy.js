@@ -48,7 +48,7 @@ export function roleDashboard(role) {
     case TITECH_ROLES.PLATFORM_ADMIN: return '/platform';
     case TITECH_ROLES.TENANT_ADMIN: return '/admin';
     case TITECH_ROLES.FINANCE_OFFICER:
-    case TITECH_ROLES.FINANCE_AUDITOR: return '/finance/billing-operations';
+    case TITECH_ROLES.FINANCE_AUDITOR: return '/finance';
     case TITECH_ROLES.GROUP_ADMIN: return '/groups';
     case TITECH_ROLES.MEMBER: return '/dashboard';
     default: return '/';

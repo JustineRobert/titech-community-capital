@@ -100,6 +100,22 @@ export const SettingsPage = lazy(
   () => import('../pages/Settings')
 );
 
+export const FinanceOverviewPage = lazy(
+  () => import('../pages/finance/FinanceOverviewPage')
+);
+
+export const BillingOperationsPage = lazy(
+  () => import('../pages/billing/BillingDashboardPage')
+);
+
+export const TenantGatewayPage = lazy(
+  () => import('../pages/TenantGatewayPage')
+);
+
+export const TenantJoinPage = lazy(
+  () => import('../pages/TenantJoinPage')
+);
+
 // ============================================================================
 // Route status
 // ============================================================================
@@ -245,6 +261,7 @@ export const PERMISSIONS =
 
     FRAUD_MANAGE:
       'fraud.manage',
+
   });
 
 // ============================================================================
@@ -414,6 +431,106 @@ export const routeConfig = Object.freeze([
       'Dashboard',
 
     navigationOrder: 10,
+  }),
+
+  // ==========================================================================
+  // Finance overview and existing billing operations
+  // ==========================================================================
+
+  Object.freeze({
+    id: 'finance',
+    path: '/finance',
+    name: 'Finance',
+    title: 'Finance Overview',
+    icon: BarChart3,
+    component: FinanceOverviewPage,
+    status: ROUTE_STATUS.ACTIVE,
+    visibility: ROUTE_VISIBILITY.PROTECTED,
+    protected: true,
+    showInSidebar: false,
+    showInMenu: false,
+    permissions: Object.freeze([]),
+    roles: Object.freeze([]),
+    feature: null,
+    tenant: false,
+    plan: Object.freeze([]),
+    analytics: true,
+    breadcrumb: true,
+    breadcrumbLabel: 'Finance',
+    navigationOrder: 65,
+  }),
+
+  Object.freeze({
+    id: 'finance-billing-operations',
+    path: '/finance/billing-operations',
+    name: 'Billing Operations',
+    title: 'Billing Operations & Collections',
+    icon: Receipt,
+    component: BillingOperationsPage,
+    status: ROUTE_STATUS.ACTIVE,
+    visibility: ROUTE_VISIBILITY.PROTECTED,
+    protected: true,
+    showInSidebar: false,
+    showInMenu: false,
+    permissions: Object.freeze([]),
+    roles: Object.freeze([]),
+    feature: FEATURES.BILLING,
+    tenant: false,
+    plan: Object.freeze([]),
+    analytics: true,
+    breadcrumb: true,
+    breadcrumbLabel: 'Billing Operations',
+    navigationOrder: 66,
+  }),
+
+  // ==========================================================================
+  // Authenticated institution gateway and invitation redemption
+  // ==========================================================================
+
+  Object.freeze({
+    id: 'tenant-gateway',
+    path: '/tenant',
+    name: 'Institution',
+    title: 'Institution Gateway',
+    icon: Building2,
+    component: TenantGatewayPage,
+    status: ROUTE_STATUS.ACTIVE,
+    visibility: ROUTE_VISIBILITY.PROTECTED,
+    protected: true,
+    showInSidebar: false,
+    showInMenu: false,
+    permissions: Object.freeze([]),
+    roles: Object.freeze([]),
+    feature: null,
+    tenant: false,
+    plan: Object.freeze([]),
+    analytics: true,
+    breadcrumb: true,
+    breadcrumbLabel: 'Institution',
+    navigationOrder: 15,
+  }),
+
+  Object.freeze({
+    id: 'tenant-join',
+    path: '/tenant/join',
+    name: 'Join Institution',
+    title: 'Join your institution',
+    icon: Building2,
+    component: TenantJoinPage,
+    status: ROUTE_STATUS.ACTIVE,
+    visibility: ROUTE_VISIBILITY.PROTECTED,
+    protected: true,
+    showInSidebar: false,
+    showInMenu: false,
+    permissions: Object.freeze([]),
+    roles: Object.freeze([]),
+    feature: null,
+    tenant: false,
+    plan: Object.freeze([]),
+    analytics: true,
+    breadcrumb: true,
+    breadcrumbLabel: 'Join Institution',
+    navigationOrder: 16,
   }),
 
   // ==========================================================================
@@ -1034,6 +1151,19 @@ function isValidPlan(
   ).includes(plan);
 }
 
+/**
+ * React.lazy() returns a lazy component object rather than a plain function.
+ * The previous route validator rejected those valid references, including
+ * routes already declared in this registry. Accept function components and
+ * React's documented lazy/memo wrapper markers without importing internals.
+ */
+function isComponentReference(component) {
+  if (typeof component === 'function') return true;
+  if (!component || typeof component !== 'object') return false;
+  const wrapperType = component.$$typeof;
+  return wrapperType === Symbol.for('react.lazy') || wrapperType === Symbol.for('react.memo');
+}
+
 // ============================================================================
 // Route validator
 // ============================================================================
@@ -1231,8 +1361,7 @@ export function validateRouteConfig(
       if (
         route.status ===
           ROUTE_STATUS.ACTIVE &&
-        typeof route.component !==
-          'function'
+        !isComponentReference(route.component)
       ) {
         errors.push(
           `Active route "${route.id}" must have a component.`
@@ -1532,8 +1661,7 @@ export function isRouteNavigable(
   return (
     route.status ===
       ROUTE_STATUS.ACTIVE &&
-    typeof route.component ===
-      'function'
+    isComponentReference(route.component)
   );
 }
 

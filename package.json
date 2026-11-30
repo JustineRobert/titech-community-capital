@@ -1,7 +1,7 @@
 {
   "name": "titech-community-capital",
   "version": "1.0.0",
-  "description": "TITech Community Capital — Community Financial Infrastructure Layer for Africa: trusted community financial records, provider-neutral payment orchestration, ledger and reconciliation controls, consented data, risk intelligence and permissioned capital connectivity.",
+  "description": "TITech Community Capital \u2014 Community Financial Infrastructure Layer for Africa: trusted community financial records, provider-neutral payment orchestration, ledger and reconciliation controls, consented data, risk intelligence and permissioned capital connectivity.",
   "private": true,
   "keywords": [
     "TITech",
@@ -209,7 +209,8 @@
     "test:mindcare": "node --test backend/tests/unit/mindcare/*.test.mjs scripts/tests/mindcare-discovery-contract.test.mjs",
     "test:platform-home": "node --test scripts/tests/platform-home-route-contract.test.mjs scripts/tests/navigation-routes-contract.test.mjs",
     "test:agriculture-dashboard-contract": "node --test scripts/tests/agriculture-dashboard-contract.test.mjs backend/tests/unit/agriculture/agriculture.domain.test.js",
-    "test:saas-billing-foundation": "node --test backend/tests/unit/commercial/saas/*.test.mjs"
+    "test:saas-billing-foundation": "node --test backend/tests/unit/commercial/saas/*.test.mjs",
+    "test:tenant-finance-contract": "node --test scripts/tenant-finance-route-contract.test.mjs"
   },
   "devDependencies": {
     "ts-node": "^10.9.2",
