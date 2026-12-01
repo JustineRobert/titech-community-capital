@@ -49,25 +49,23 @@ function sendError(res, statusCode, code, message, details = undefined) {
   });
 }
 
-function validateMemberEntries(members) {
+function validateMemberEntries(members, { allowDuplicateEmails = false } = {}) {
   if (!Array.isArray(members) || members.length > 1000) return false;
   const seen = new Set();
   return members.every((entry) => {
     const rawEmail = typeof entry === "string" ? entry : entry?.email;
     const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
     const role = typeof entry === "string" ? "member" : entry?.role || "member";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !INVITABLE_MEMBER_ROLES.has(role) || seen.has(email)) return false;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !INVITABLE_MEMBER_ROLES.has(role) || (!allowDuplicateEmails && seen.has(email))) return false;
     seen.add(email);
     return true;
   });
 }
 
-function activeTenantUserQuery(tenantId, emails) {
+function tenantUserQuery(tenantId, emails) {
   return User.find({
     email: { $in: emails },
     tenantId,
-    status: "active",
-    isActive: { $ne: false },
     deletedAt: null,
   }).select("_id email status isActive");
 }
@@ -420,14 +418,14 @@ export async function sendBatchInvitations(req, res) {
   const group = req.authorizedGroup || await getAuthorizedGroup({ actor: actor(req), groupId: req.params.groupId, allowMemberView: false });
   if (group.status !== "active") return sendError(res, 409, "GROUP_NOT_ACCEPTING_INVITATIONS", "Invitations cannot be added to a suspended or archived group.");
   const { members } = req.body || {};
-  if (!Array.isArray(members) || members.length === 0 || members.length > 1000 || !validateMemberEntries(members)) return sendError(res, 400, "GROUP_INVITATION_INPUT_INVALID", "Provide between 1 and 1000 valid invitees.");
+  if (!Array.isArray(members) || members.length === 0 || members.length > 1000 || !validateMemberEntries(members, { allowDuplicateEmails: true })) return sendError(res, 400, "GROUP_INVITATION_INPUT_INVALID", "Provide between 1 and 1000 valid invitees.");
   const normalized = members.map((entry, index) => ({
     index,
     email: (typeof entry === "string" ? entry : entry.email).trim().toLowerCase(),
     role: typeof entry === "string" ? "member" : entry.role || "member",
   }));
   const uniqueEmails = [...new Set(normalized.map(({ email }) => email))];
-  const users = await activeTenantUserQuery(identity.tenantId, uniqueEmails);
+  const users = await tenantUserQuery(identity.tenantId, uniqueEmails);
   const byEmail = new Map(users.map((user) => [String(user.email).trim().toLowerCase(), user]));
   const seen = new Set();
   const results = [];

@@ -22,7 +22,7 @@ function atLeast(version, minimum) {
   return current[0] > minimum[0] || (current[0] === minimum[0] && current[1] >= minimum[1]);
 }
 
-function portInUse(port, host = '127.0.0.1') {
+function probePort(port, host) {
   return new Promise((resolve) => {
     const server = net.createServer();
     server.once('error', (error) => resolve(error?.code === 'EADDRINUSE'));
@@ -31,10 +31,27 @@ function portInUse(port, host = '127.0.0.1') {
   });
 }
 
+async function portInUse(port) {
+  const results = await Promise.all([
+    probePort(port, '127.0.0.1'),
+    probePort(port, '::1'),
+  ]);
+  return results.some(Boolean);
+}
+
 async function main() {
   const nodeReady = atLeast(process.version, minNode);
   let npmVersion = 'unavailable';
-try { npmVersion = execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['--version'], { encoding: 'utf8' }).trim(); } catch {}
+  try {
+    const npmCommand = process.platform === 'win32' ? 'npm.cmd --version' : 'npm --version';
+    const command = process.platform === 'win32'
+      ? process.env.ComSpec || 'cmd.exe'
+      : 'npm';
+    const args = process.platform === 'win32'
+      ? ['/d', '/s', '/c', npmCommand]
+      : ['--version'];
+    npmVersion = execFileSync(command, args, { encoding: 'utf8' }).trim();
+  } catch {}
   const frontendEnv = path.join(root, 'frontend', '.env.development');
   const backendEnv = path.join(root, 'backend', '.env');
   const frontendInUse = await portInUse(frontendPort);

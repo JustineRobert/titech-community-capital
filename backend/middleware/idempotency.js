@@ -71,6 +71,7 @@ import {
     failOperation,
     IdempotencyError
 } from "../services/idempotency/idempotency.service.js";
+import mongoose from "mongoose";
 
 // =============================================================================
 // Constants
@@ -447,8 +448,13 @@ function idempotency(
             // Persistent idempotency operation
             // =================================================================
 
-            const result =
-                await beginOperation({
+            const session =
+                await mongoose.startSession();
+
+            let result;
+
+            try {
+                result = await beginOperation({
 
                     tenantId,
 
@@ -473,9 +479,14 @@ function idempotency(
                     transactionId,
 
                     body:
-                        req.body || {}
+                        req.body || {},
+
+                    session
 
                 });
+            } finally {
+                await session.endSession();
+            }
 
             // =================================================================
             // NEW OPERATION
@@ -524,7 +535,8 @@ function idempotency(
                             statusCode = 200,
                             body = {},
                             resultType = "SUCCESS",
-                            errorCode = null
+                            errorCode = null,
+                            session = null
                         } = {}) => {
 
                             return completeOperation({
@@ -539,7 +551,8 @@ function idempotency(
 
                                 resultType,
 
-                                errorCode
+                                errorCode,
+                                session
 
                             });
                         },
@@ -549,7 +562,8 @@ function idempotency(
                             statusCode = 500,
                             body = {},
                             errorCode =
-                                "FINANCIAL_OPERATION_FAILED"
+                                "FINANCIAL_OPERATION_FAILED",
+                            session = null
                         } = {}) => {
 
                             return failOperation({
@@ -562,7 +576,8 @@ function idempotency(
                                 responseBody:
                                     body,
 
-                                errorCode
+                                errorCode,
+                                session
 
                             });
                         }

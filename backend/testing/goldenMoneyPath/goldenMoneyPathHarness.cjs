@@ -473,6 +473,115 @@ async function runGoldenMoneyPathReferenceProof() {
   const offlineReplay = restarted.replayOffline({ amount: '1000', currency: 'UGX', idempotencyKey: 'gmp-offline-1' });
   assert.equal(offlineReplay.replay, true, 'offline replay must resolve to the original logical operation');
 
+  const loan = {
+    loanId: 'loan-simulator-001',
+    tenantId: 'tenant-001',
+    memberId: 'member-001',
+    requestedAmount: '50000',
+    currency: 'UGX',
+    status: 'PENDING',
+    outstanding: '0',
+    statusHistory: ['PENDING'],
+  };
+  assert.equal(loan.status, 'PENDING', 'a loan request must begin pending review');
+  function transitionLoan(expectedStatus, nextStatus) {
+    assert.equal(loan.status, expectedStatus, `loan transition requires ${expectedStatus}`);
+    loan.status = nextStatus;
+    loan.statusHistory.push(nextStatus);
+  }
+  transitionLoan('PENDING', 'APPROVED');
+
+  function settleSimulatedLoanPayment({ accountId, amount, idempotencyKey }) {
+    const initiated = restarted.initiate({
+      tenantId: loan.tenantId,
+      memberId: loan.memberId,
+      groupId: 'group-001',
+      accountId,
+      amount,
+      currency: loan.currency,
+      idempotencyKey,
+    });
+    restarted.validate(initiated.paymentId, { tenantId: loan.tenantId });
+    const submitted = restarted.submit(initiated.paymentId);
+    assert.equal(submitted.outcome, 'SUCCESS', 'the provider simulator must complete the payment');
+
+    const payment = restarted.payments.get(initiated.paymentId);
+    const loanCallback = simulator.emitCallback({
+      providerReference: payment.providerReference,
+      amount,
+      currency: loan.currency,
+      status: 'SUCCESS',
+    });
+    assert.deepEqual(
+      restarted.applyCallback(loanCallback, { tenantId: loan.tenantId }),
+      { accepted: true, paymentId: initiated.paymentId },
+    );
+    assert.deepEqual(restarted.confirmSuccess(initiated.paymentId), { success: true });
+
+    const posting = restarted.postLedger(initiated.paymentId);
+    assert.equal(posting.debit, posting.credit, 'simulated loan payments must post balanced entries');
+    restarted.settle(initiated.paymentId);
+    assert.deepEqual(
+      restarted.reconcile(initiated.paymentId, {
+        providerAmount: amount,
+        providerCurrency: loan.currency,
+      }),
+      { status: 'MATCHED' },
+    );
+
+    return initiated;
+  }
+
+  const disbursement = settleSimulatedLoanPayment({
+    accountId: 'loan-member-account',
+    amount: loan.requestedAmount,
+    idempotencyKey: 'loan-simulator-001-disbursement',
+  });
+  transitionLoan('APPROVED', 'DISBURSED');
+  loan.outstanding = loan.requestedAmount;
+
+  const repaymentPayments = [];
+  for (const [index, amount] of ['20000', '30000'].entries()) {
+    const expectedStatus = index === 0 ? 'DISBURSED' : 'ACTIVE';
+    assert.ok(
+      BigInt(amount) <= BigInt(loan.outstanding),
+      'a repayment cannot exceed the simulated outstanding principal',
+    );
+
+    const repayment = settleSimulatedLoanPayment({
+      accountId: 'loan-repayment-clearing-account',
+      amount,
+      idempotencyKey: `loan-simulator-001-repayment-${index + 1}`,
+    });
+    repaymentPayments.push(repayment);
+    loan.outstanding = (BigInt(loan.outstanding) - BigInt(amount)).toString();
+    transitionLoan(expectedStatus, loan.outstanding === '0' ? 'PAID' : 'ACTIVE');
+  }
+
+  assert.equal(loan.status, 'PAID', 'fully settled repayments must close the simulated loan');
+  assert.equal(loan.outstanding, '0');
+  assert.deepEqual(
+    loan.statusHistory,
+    ['PENDING', 'APPROVED', 'DISBURSED', 'ACTIVE', 'PAID'],
+    'the simulated loan must follow its expected lifecycle',
+  );
+  const repaymentRequestCount = simulator.createPaymentRequests.filter(
+    (request) => repaymentPayments.some((payment) => payment.paymentId === request.paymentId),
+  ).length;
+  assert.equal(repaymentRequestCount, 2, 'each installment must have one simulator payment request');
+
+  const repaymentReplay = restarted.initiate({
+    tenantId: loan.tenantId,
+    memberId: loan.memberId,
+    groupId: 'group-001',
+    accountId: 'loan-repayment-clearing-account',
+    amount: '30000',
+    currency: loan.currency,
+    idempotencyKey: 'loan-simulator-001-repayment-2',
+  });
+  assert.equal(repaymentReplay.replay, true, 'replaying a settled installment must reuse its payment');
+  assert.equal(loan.outstanding, '0', 'replay must not reduce the loan balance twice');
+
   const eventsByType = new Set(restarted.audit.map((event) => event.event));
   for (const required of [
     'PAYMENT_INITIATED',
@@ -510,12 +619,28 @@ async function runGoldenMoneyPathReferenceProof() {
     offlineReplayIdempotent: true,
     reconciliationMismatchHeld: true,
     auditComplete: true,
+    loanRequestApprovedAndDisbursedInSimulator: loan.status === 'PAID',
+    multipleLoanRepaymentsSettled: repaymentPayments.length === 2,
+    loanRepaymentReplayDoesNotDoubleApply: repaymentReplay.replay && loan.outstanding === '0',
   };
 
   return {
     status: Object.values(guarantees).every(Boolean) ? 'PASS' : 'FAIL',
-    scenario: 'UGX 50,000 provider-timeout → restart → blocked re-initiation → status-confirmation → duplicate-callback → ledger → settlement → reconciliation → receipt → reversal',
+    scenario: 'provider-timeout recovery and reversal, plus simulator-only loan request → approval → disbursement → two settled repayments',
     guarantees,
+    loanPaymentJourney: {
+      scope: 'simulator-only-reference-flow',
+      loanId: loan.loanId,
+      applicationStatus: 'APPROVED',
+      finalStatus: loan.status,
+      statusHistory: loan.statusHistory,
+      requestedAmount: loan.requestedAmount,
+      outstanding: loan.outstanding,
+      disbursementPaymentId: disbursement.paymentId,
+      repaymentPaymentIds: repaymentPayments.map((payment) => payment.paymentId),
+      realProviderCalls: 0,
+      realFundsMoved: false,
+    },
     metrics: {
       totalLedgerPostingsAcrossHarnessScenarios: restarted.ledger.length,
       originalLedgerPostingsForPrimaryScenario: startOriginalLedgerPostings.length,
@@ -523,6 +648,7 @@ async function runGoldenMoneyPathReferenceProof() {
       traceEvents: restarted.trace.length,
       providerPaymentsAcrossHarnessScenarios: simulator.payments.size,
       providerCreateRequestsForPrimaryScenario: startProviderCreateRequests.length,
+      simulatedLoanPayments: 1 + repaymentPayments.length,
     },
   };
 }

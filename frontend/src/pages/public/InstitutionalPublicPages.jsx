@@ -57,6 +57,20 @@ function PageShell({ eyebrow, title, description, children }) {
         <h1 id="public-page-title">{title}</h1>
         <p className="titech-public-page__lead">{description}</p>
       </section>
+      <section className="titech-public-section" aria-label="Official TITech identity and contact details">
+        <p>{TITECH_BRAND.fullName}</p>
+        <p>{TITECH_BRAND.legalName}</p>
+        <p>{TITECH_BRAND.tagline}</p>
+        <p>ERN {TITECH_BRAND.organization.entityRegistrationNumber}</p>
+        <p>{TITECH_BRAND.organization.postalAddress}</p>
+        <p>
+          <a href={`tel:${TITECH_BRAND.organization.officialContacts.telephone.replace(/[^\d+]/g, '')}`}>{TITECH_BRAND.organization.officialContacts.telephone}</a>
+          {' · '}
+          <a href={`https://wa.me/${TITECH_BRAND.organization.officialContacts.whatsapp.replace(/^\+/, '')}`}>WhatsApp {TITECH_BRAND.organization.officialContacts.whatsapp}</a>
+          {' · '}
+          <a href={`mailto:${TITECH_BRAND.organization.officialContacts.email}`}>{TITECH_BRAND.organization.officialContacts.email}</a>
+        </p>
+      </section>
       {children}
     </div>
   );
@@ -394,6 +408,15 @@ export function HomePage() {
           <Link className="titech-public-button titech-public-button--inverse" to="/book-a-demo">Request a demo</Link>
           <Link className="titech-public-button titech-public-button--inverse" to="/contact-us">Contact TITech</Link>
         </div>
+      </section>
+      <section className="titech-public-section" aria-label="Official TITech contact details">
+        <p>{TITECH_BRAND.organization.postalAddress}</p>
+        <p><a href={`mailto:${TITECH_BRAND.organization.officialContacts.email}`}>{TITECH_BRAND.organization.officialContacts.email}</a></p>
+        <p>
+          <a href={`tel:${TITECH_BRAND.organization.officialContacts.telephone.replace(/[^\d+]/g, '')}`}>{TITECH_BRAND.organization.officialContacts.telephone}</a>
+          {' · '}
+          <a href={`https://wa.me/${TITECH_BRAND.organization.officialContacts.whatsapp.replace(/^\+/, '')}`}>WhatsApp {TITECH_BRAND.organization.officialContacts.whatsapp}</a>
+        </p>
       </section>
     </div>
   );

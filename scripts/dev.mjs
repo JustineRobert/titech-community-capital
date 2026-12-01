@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 import { spawn, execFileSync } from 'node:child_process';
 
-const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-
 // Fail before spawning two child processes when the repository runtime
 // contract is unsupported. This prevents a healthy-looking frontend from
 // hiding a backend that exits immediately during bootstrap.
@@ -12,9 +10,21 @@ try {
   process.exit(error?.status || 1);
 }
 
+function spawnNpm(args) {
+  if (process.platform !== 'win32') {
+    return spawn('npm', args, { stdio: 'inherit' });
+  }
+
+  return spawn(
+    process.env.ComSpec || 'cmd.exe',
+    ['/d', '/s', '/c', `npm.cmd ${args.join(' ')}`],
+    { stdio: 'inherit', windowsHide: true },
+  );
+}
+
 const children = [
-  spawn(npm, ['--prefix', 'backend', 'run', 'dev'], { stdio: 'inherit' }),
-  spawn(npm, ['--prefix', 'frontend', 'run', 'dev'], { stdio: 'inherit' }),
+  spawnNpm(['--prefix', 'backend', 'run', 'dev']),
+  spawnNpm(['--prefix', 'frontend', 'run', 'dev']),
 ];
 
 let shuttingDown = false;

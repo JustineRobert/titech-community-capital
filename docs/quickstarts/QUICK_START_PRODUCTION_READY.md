@@ -208,15 +208,16 @@ curl -X POST http://localhost:5000/api/email/reset-password \
 ### ✅ Loan Management
 
 ```bash
-# POST /api/loans/apply
-curl -X POST http://localhost:5000/api/loans/apply \
+# POST /api/v1/loans/apply
+curl -X POST http://localhost:5000/api/v1/loans/apply \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -H "Content-Type: application/json" \
+  -H "Idempotency-Key: UNIQUE_REQUEST_KEY" \
   -d '{
     "groupId": "group_id_here",
     "amount": 10000,
-    "term": 12,
-    "purpose": "business",
+    "repaymentPeriodMonths": 12,
+    "purpose": "BUSINESS",
     "description": "Loan for business expansion"
   }'
 

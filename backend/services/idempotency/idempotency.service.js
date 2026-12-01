@@ -602,7 +602,10 @@ async function beginOperation({
         null,
 
     body =
-        {}
+        {},
+
+    session =
+        null
 
 }) {
 
@@ -711,7 +714,9 @@ async function beginOperation({
             transactionId:
                 normalizedTransactionId,
 
-            requestFingerprint
+            requestFingerprint,
+
+            session
 
         });
 

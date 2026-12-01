@@ -539,9 +539,13 @@ export default function GroupDetails() {
         });
       } catch (balanceError) {
         if (signal?.aborted || balanceError?.code === 'ERR_CANCELED') return;
+        const errorData = balanceError?.response?.data;
         const responseStatus = balanceError?.response?.status;
-        const responseCode = balanceError?.response?.data?.code
-          || balanceError?.response?.data?.error?.code;
+        const responseCode = errorData?.code
+          || errorData?.error?.code
+          || errorData?.type
+          || errorData?.meta?.details?.code
+          || errorData?.meta?.code;
         const financialStatus = responseStatus === 403
           ? 'restricted'
           : responseCode === 'GROUP_FINANCIAL_ACCOUNT_NOT_CONFIGURED'
@@ -558,7 +562,7 @@ export default function GroupDetails() {
         logger?.warn?.('TITech group ledger balance unavailable', {
           groupId,
           status: balanceError?.response?.status,
-          code: balanceError?.response?.data?.code || balanceError?.code,
+          code: responseCode || balanceError?.code,
         });
       }
     },

@@ -8,6 +8,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:net';
 import { mkdtemp, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +17,7 @@ import { PUBLIC_PAGE_CASES, validatePublicPageHtml } from './lib/publicHomepageE
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FRONTEND = path.join(ROOT, 'frontend');
 const IS_WINDOWS = process.platform === 'win32';
-const npmCommand = IS_WINDOWS ? 'npm.cmd' : 'npm';
+const VITE_CLI = path.join(FRONTEND, 'node_modules', 'vite', 'bin', 'vite.js');
 const browserCandidates = IS_WINDOWS
   ? ['chrome.exe', 'chromium.exe', 'msedge.exe']
   : ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
@@ -27,6 +28,20 @@ function locateBrowser() {
     const result = spawnSync(configured, ['--version'], { encoding: 'utf8', timeout: 5000 });
     if (result.status === 0) return configured;
     throw new Error(`Configured browser CHROME_BIN/CHROMIUM_BIN is not executable: ${configured}`);
+  }
+
+  if (IS_WINDOWS) {
+    const windowsCandidates = [
+      path.join(process.env['ProgramFiles'] || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+      path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+      path.join(process.env.LOCALAPPDATA || '', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+      path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+    ].filter((item) => item && !item.startsWith(path.sep));
+    for (const executable of windowsCandidates) {
+      if (!existsSync(executable)) continue;
+      const version = spawnSync(executable, ['--version'], { encoding: 'utf8', timeout: 5000, windowsHide: true });
+      if (version.status === 0) return executable;
+    }
   }
 
   for (const candidate of browserCandidates) {
@@ -82,19 +97,20 @@ function runBrowserPage(browser, baseUrl, pageCase, profileDirectory) {
     '--headless=new',
     '--no-sandbox',
     '--disable-gpu',
+    '--disable-software-rasterizer',
     '--disable-dev-shm-usage',
     '--disable-extensions',
     '--disable-background-networking',
     '--no-first-run',
     '--no-default-browser-check',
     `--window-size=${pageCase.viewport}`,
-    '--virtual-time-budget=6000',
+    '--virtual-time-budget=15000',
     `--user-data-dir=${profileDirectory}`,
     '--dump-dom',
     url,
   ], {
     encoding: 'utf8',
-    timeout: 40_000,
+    timeout: 120_000,
     maxBuffer: 12 * 1024 * 1024,
     windowsHide: true,
   });
@@ -134,13 +150,12 @@ async function main() {
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('TITECH_E2E_PORT must be a valid TCP port.');
 
   let serverOutput = '';
-  const server = spawn(npmCommand, ['run', 'dev', '--', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
+  const server = spawn(process.execPath, [VITE_CLI, '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
     cwd: FRONTEND,
     env: { ...process.env, NODE_ENV: 'test', CI: 'true', BROWSER: 'none' },
     stdio: ['ignore', 'pipe', 'pipe'],
     detached: !IS_WINDOWS,
     windowsHide: true,
-    shell: IS_WINDOWS,
   });
   const retainOutput = (chunk) => { serverOutput = `${serverOutput}${chunk}`.slice(-16_000); };
   server.stdout.on('data', retainOutput);

@@ -164,6 +164,14 @@ function canonicalize(value) {
     return value.toString('base64');
   }
 
+  if (value instanceof mongoose.Document) {
+    return canonicalize(value.toObject({
+      depopulate: true,
+      getters: false,
+      virtuals: false,
+    }));
+  }
+
   if (Array.isArray(value)) {
     return value.map(
       (item) => canonicalize(item)
@@ -675,6 +683,7 @@ AuditLogSchema.pre(
     /*
      * Metadata string values are bounded recursively at write time.
      */
+    const metadataAncestors = new WeakSet();
     const validateMetadataStrings =
       (value) => {
         if (
@@ -701,27 +710,44 @@ AuditLogSchema.pre(
           return;
         }
 
+        const normalizedValue = value instanceof mongoose.Document
+          ? value.toObject({
+            depopulate: true,
+            getters: false,
+            virtuals: false,
+          })
+          : value;
+
         if (
-          Array.isArray(value)
+          typeof normalizedValue !== 'object' ||
+          normalizedValue === null
         ) {
+          return;
+        }
+
+        if (metadataAncestors.has(normalizedValue)) {
+          throw new TypeError('Audit metadata cannot contain circular references');
+        }
+        metadataAncestors.add(normalizedValue);
+
+        if (Array.isArray(normalizedValue)) {
           for (
-            const item of value
+            const item of normalizedValue
           ) {
             validateMetadataStrings(
               item
             );
           }
 
+          metadataAncestors.delete(normalizedValue);
           return;
         }
 
-        if (
-          typeof value ===
-          'object'
-        ) {
+        const prototype = Object.getPrototypeOf(normalizedValue);
+        if (prototype === Object.prototype || prototype === null) {
           for (
             const child of Object.values(
-              value
+              normalizedValue
             )
           ) {
             validateMetadataStrings(
@@ -729,11 +755,17 @@ AuditLogSchema.pre(
             );
           }
         }
+
+        metadataAncestors.delete(normalizedValue);
       };
 
     validateMetadataStrings(
       this.metadata
     );
+
+    if (this.isNew) {
+      this.currentHash = calculateHash(this);
+    }
   }
 );
 

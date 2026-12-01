@@ -44,9 +44,9 @@ export const PUBLIC_PAGE_CASES = Object.freeze([
     viewport: '1440,1000',
     expectedText: Object.freeze([
       ...COMMON_TEXT,
-      'Reconcile community finance with confidence.',
+      'Connecting community finance to trusted financial infrastructure.',
       'Designed for institutional operators',
-      'refugee / host-community programmes',
+      'refugee and host-community',
       'Licensed insurers and approved intermediaries',
     ]),
     expectedMarkup: Object.freeze([

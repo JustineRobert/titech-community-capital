@@ -471,6 +471,102 @@ function normalizeCurrency(currency) {
 // =============================================================================
 
 class LoansController {
+    static async applyForLoan(
+        req,
+        res,
+        next
+    ) {
+        const startedAt = Date.now();
+        let responseBody;
+        let failureStatusCode;
+        let failureResponseBody;
+
+        try {
+            const user = requireUser(req);
+            const tenantId = resolveTenantId(req, user);
+            const idempotencyKey = requireIdempotencyKey(req);
+            const idempotency = req?.idempotency;
+
+            if (
+                !idempotency ||
+                idempotency.state !== 'NEW' ||
+                typeof idempotency.complete !== 'function' ||
+                typeof idempotency.fail !== 'function'
+            ) {
+                throw createLoanError(
+                    'Loan application idempotency context is required.',
+                    'LOAN_APPLICATION_IDEMPOTENCY_REQUIRED',
+                    503
+                );
+            }
+
+            const { createLoanApplication } = await import(
+                '../modules/loan/services/loanApplicationService.js'
+            );
+            const requestId = getBoundedHeader(
+                req,
+                'x-request-id',
+                MAX_REQUEST_ID_LENGTH
+            );
+            const correlationId = getCorrelationId(req);
+            await createLoanApplication({
+                tenantId,
+                user,
+                body: getBody(req),
+                idempotencyKey,
+                correlationId,
+                requestId,
+                completeIdempotency: async (loanApplication, session) => {
+                    responseBody = {
+                        success: true,
+                        message: 'Loan application submitted for review.',
+                        data: loanApplication,
+                        meta: {
+                            tenantId,
+                            requestId,
+                            correlationId,
+                            idempotencyKey,
+                            executionTimeMs: Date.now() - startedAt,
+                        },
+                    };
+                    await idempotency.complete({
+                        statusCode: 201,
+                        body: responseBody,
+                        session,
+                    });
+                },
+                failIdempotency: async ({
+                    statusCode,
+                    body,
+                    errorCode,
+                    session,
+                }) => {
+                    await idempotency.fail({
+                        statusCode,
+                        body,
+                        errorCode,
+                        session,
+                    });
+                    failureStatusCode = statusCode;
+                    failureResponseBody = body;
+                },
+            });
+
+            res.setHeader(
+                'X-Idempotency-Record-Id',
+                String(idempotency.recordId)
+            );
+
+            return res.status(201).json(responseBody);
+        } catch (error) {
+            if (failureResponseBody) {
+                return res.status(failureStatusCode).json(failureResponseBody);
+            }
+
+            return handleError(error, req, res, next);
+        }
+    }
+
     static async createLoan(
         req,
         res,

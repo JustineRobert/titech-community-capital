@@ -112,6 +112,20 @@ function toPublicBatch(batch) {
   };
 }
 
+function toPublicWebhookSubscription(subscription) {
+  return {
+    subscriptionId: subscription.subscriptionId,
+    employerId: subscription.employerId,
+    callbackUrl: subscription.callbackUrl,
+    events: subscription.events,
+    active: subscription.active,
+    lastDeliveryAt: subscription.lastDeliveryAt || null,
+    failureCount: subscription.failureCount || 0,
+    createdAt: subscription.createdAt || null,
+    updatedAt: subscription.updatedAt || null,
+  };
+}
+
 async function getAuditService() {
   auditServicePromise ||= import('../../modules/audit/audit.service.js');
   return auditServicePromise;
@@ -662,6 +676,79 @@ class PayrollService {
         action: item.action,
       })),
     };
+  }
+
+  async report({ tenantId, batchId, status, page = 1, pageSize = 20 }) {
+    const safePage = Math.max(1, Number(page) || 1);
+    const safePageSize = Math.min(MAX_PAGE_SIZE, Math.max(1, Number(pageSize) || 20));
+    const batchFilter = { tenantId };
+    if (batchId) batchFilter.batchId = String(batchId);
+    if (status) batchFilter.status = String(status);
+
+    const [batches, total, transactions] = await Promise.all([
+      PayrollBatch.find(batchFilter)
+        .sort({ createdAt: -1, _id: -1 })
+        .skip((safePage - 1) * safePageSize)
+        .limit(safePageSize)
+        .lean(),
+      PayrollBatch.countDocuments(batchFilter),
+      PayrollTransaction.find(batchId ? { tenantId, batchId: String(batchId) } : { tenantId })
+        .sort({ createdAt: -1, _id: -1 })
+        .limit(MAX_PAGE_SIZE)
+        .lean(),
+    ]);
+
+    return {
+      page: safePage,
+      pageSize: safePageSize,
+      total,
+      batches: batches.map(toPublicBatch),
+      transactions: transactions.map(toPublicTransaction),
+    };
+  }
+
+  async createSubscription({ req, tenantId, actorId, callbackUrl, events }) {
+    await callbackUrlIsPublic(callbackUrl);
+    const selectedEvents = [...new Set(Array.isArray(events) ? events.map(String) : [])]
+      .filter((event) => Object.values(WEBHOOK_EVENTS).includes(event));
+    if (!selectedEvents.length) throw new PayrollError('PAYROLL_EVENT_REQUIRED', 'At least one supported webhook event is required.', 400);
+
+    const existing = await WebhookSubscription.findOne({ tenantId, callbackUrl: String(callbackUrl).trim(), active: true }).lean();
+    if (existing) throw new PayrollError('PAYROLL_SUBSCRIPTION_EXISTS', 'An active webhook subscription already exists for this callback URL.', 409);
+
+    const secret = generateWebhookSecret();
+    const subscriptionId = makeId('payroll_webhook');
+    const subscription = await WebhookSubscription.create({
+      subscriptionId,
+      tenantId,
+      employerId: tenantId,
+      callbackUrl: String(callbackUrl).trim(),
+      events: selectedEvents,
+      encryptedSecret: encryptSecret(secret),
+      active: true,
+      createdBy: actorId,
+    });
+    await writeAudit({ tenantId, actorId, requestId: req.requestId, correlationId: req.correlationId, action: AUDIT_ACTIONS.PAYROLL_SUBSCRIPTION_CREATED, data: { subscriptionId, callbackUrl: String(callbackUrl).trim(), events: selectedEvents } });
+    return {
+      subscription: toPublicWebhookSubscription(subscription),
+      secret,
+    };
+  }
+
+  async listSubscriptions({ tenantId }) {
+    const subscriptions = await WebhookSubscription.find({ tenantId, active: true })
+      .sort({ createdAt: -1, _id: -1 })
+      .lean();
+    return subscriptions.map(toPublicWebhookSubscription);
+  }
+
+  async deleteSubscription({ req, tenantId, actorId, subscriptionId }) {
+    const subscription = await WebhookSubscription.findOne({ tenantId, subscriptionId, active: true });
+    if (!subscription) throw new PayrollError('PAYROLL_SUBSCRIPTION_NOT_FOUND', 'Active webhook subscription was not found.', 404);
+    subscription.active = false;
+    await subscription.save();
+    await writeAudit({ tenantId, actorId, requestId: req.requestId, correlationId: req.correlationId, action: AUDIT_ACTIONS.PAYROLL_SUBSCRIPTION_DELETED, data: { subscriptionId } });
+    return { subscriptionId };
   }
 
   async listTransactions({ tenantId, batchId, status }) {

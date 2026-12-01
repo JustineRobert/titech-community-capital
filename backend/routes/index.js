@@ -652,6 +652,13 @@ const createLoan =
         'createLoan',
     );
 
+const applyForLoan =
+    requireControllerMethod(
+        loansController,
+        'loans controller',
+        'applyForLoan',
+    );
+
 const createRepayment =
     requireControllerMethod(
         repaymentsController,
@@ -1107,6 +1114,30 @@ router.post(
  * LOANS
  * =============================================================================
  */
+
+router.post(
+    `${API_PREFIX}/loans/apply`,
+
+    ...financialWriteChain,
+
+    createFinancialIdempotency(
+        'LOAN_APPLICATION_CREATE',
+        'loans',
+    ),
+
+    asyncHandler(
+        (
+            req,
+            res,
+            next,
+        ) =>
+            applyForLoan(
+                req,
+                res,
+                next,
+            ),
+    ),
+);
 
 router.post(
     `${API_PREFIX}/loans`,
@@ -1846,6 +1877,7 @@ function registerRoutes(
     app.use('/api/v1/members', authenticate, tenantAuthorization, memberReadRoutes);
     app.use('/api/v1/loans', authenticate, tenantAuthorization, loanReadRoutes);
     app.use('/api/v1/savings', authenticate, tenantAuthorization, savingsReadRoutes);
+    app.use('/api/transactions', authenticate, tenantAuthorization, savingsReadRoutes);
 
     // BankConnect is an evidence and reconciliation boundary inside the existing
     // application. Its routes inherit canonical authentication and tenant scope.

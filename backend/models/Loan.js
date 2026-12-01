@@ -1526,6 +1526,9 @@ LoanSchema.pre(
         );
       }
 
+      const amount =
+        Number(this.amount);
+
       const amountDue =
         Number(this.amountDue || 0);
 

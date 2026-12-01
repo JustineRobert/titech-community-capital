@@ -437,6 +437,24 @@ async function acquireProcessingRecord({
             effectiveRetention
         );
 
+    const existing =
+        await IdempotencyRecord
+            .findOne({
+                tenantId,
+                principalId,
+                idempotencyKey
+            })
+            .session(session)
+            .lean();
+
+    if (existing) {
+        return {
+            acquired: false,
+            created: false,
+            record: existing
+        };
+    }
+
     try {
 
         const [record] =
@@ -474,6 +492,12 @@ async function acquireProcessingRecord({
 
                         lastProcessingHeartbeatAt:
                             now,
+
+                        processingLeaseExpiresAt:
+                            new Date(
+                                now.getTime() +
+                                PROCESSING_LEASE_MS
+                            ),
 
                         expiresAt:
                             effectiveExpiresAt,

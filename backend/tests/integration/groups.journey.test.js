@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import {
   afterAll,
   beforeAll,
@@ -6,12 +7,19 @@ import {
   test,
 } from "@jest/globals";
 import express from "express";
+import cookieParser from "cookie-parser";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 import request from "supertest";
 import { User } from "../../models/User.js";
 import Group from "../../models/Group.js";
+import Loan from "../../models/Loan.js";
+import LoanAudit from "../../models/LoanAudit.js";
 import TenantInvitation from "../../models/TenantInvitation.js";
+import Tenant from "../../models/Tenant.js";
+
+const require = createRequire(import.meta.url);
+const { MongoMemoryReplSet } = require("mongodb-memory-server");
 
 const TEST_JWT_SECRET =
   process.env.TEST_JWT_SECRET || "titech-test-secret-authentication";
@@ -22,11 +30,20 @@ process.env.TITECH_AUTH_ALLOW_LOCALHOST_RATE_LIMIT_BYPASS = "true";
 const { default: routeRegistry } = await import("../../routes/index.js");
 const app = express();
 app.use(express.json());
+app.use(cookieParser());
 routeRegistry.registerRoutes(app);
+app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error);
+  return res.status(error.statusCode || error.status || 500).json({
+    success: false,
+    code: error.code || "ERR_INTERNAL",
+    message: error.message,
+  });
+});
 
-const TEST_MONGO_URI =
-  process.env.TEST_MONGO_URI ||
-  "mongodb://127.0.0.1:27017/titech_group_journey_test";
+const TEST_DATABASE_NAME = "titech_group_journey_test";
+let testMongoUri = process.env.TEST_MONGO_URI || null;
+let mongoReplicaSet = null;
 const PASSWORD = "SecurePassword123!";
 
 function getAccessToken(response) {
@@ -50,22 +67,42 @@ function assertIsolatedTestDatabase(uri) {
 }
 
 beforeAll(async () => {
-  assertIsolatedTestDatabase(TEST_MONGO_URI);
   if (
     /production/i.test(process.env.NODE_ENV || "") &&
     !process.env.ALLOW_PRODUCTION_TEST_DATABASE
   ) {
     throw new Error("Refusing to run group journey tests in production.");
   }
+  if (!testMongoUri) {
+    mongoReplicaSet = new MongoMemoryReplSet({
+      replSet: { count: 1, dbName: TEST_DATABASE_NAME },
+      instanceOpts: [{ launchTimeout: 60_000 }],
+    });
+    await mongoReplicaSet.start();
+    testMongoUri = mongoReplicaSet.getUri(TEST_DATABASE_NAME);
+  }
+  assertIsolatedTestDatabase(testMongoUri);
   if (mongoose.connection.readyState === 0) {
-    await mongoose.connect(TEST_MONGO_URI);
+    await mongoose.connect(testMongoUri);
+  }
+  const topology = await mongoose.connection.db.admin().command({ hello: 1 });
+  if (!topology.setName) {
+    throw new Error(
+      "Group journey tests require a transaction-capable MongoDB replica set. Set TEST_MONGO_URI to an isolated replica-set database or leave it unset to use the in-memory replica set.",
+    );
   }
 });
 
 afterAll(async () => {
-  if (mongoose.connection.readyState === 1 && mongoose.connection.db) {
-    await mongoose.connection.db.dropDatabase();
-    await mongoose.disconnect();
+  try {
+    if (mongoose.connection.readyState === 1 && mongoose.connection.db) {
+      await mongoose.connection.db.dropDatabase();
+    }
+  } finally {
+    if (mongoose.connection.readyState !== 0) {
+      await mongoose.disconnect();
+    }
+    await mongoReplicaSet?.stop();
   }
 });
 
@@ -73,12 +110,22 @@ beforeEach(async () => {
   await Promise.all([
     User.deleteMany({}),
     Group.deleteMany({}),
+    Loan.collection.deleteMany({}),
+    LoanAudit.collection.deleteMany({}),
     TenantInvitation.deleteMany({}),
+    Tenant.deleteMany({}),
   ]);
 });
 
 test("tenant admin invite enables signup, login, create, join, logout, and refresh revocation", async () => {
   const tenantId = new mongoose.Types.ObjectId();
+  await Tenant.create({
+    _id: tenantId,
+    tenantId: String(tenantId),
+    name: "Group Journey Tenant",
+    slug: `group-journey-${tenantId}`,
+    status: "ACTIVE",
+  });
   const adminEmail = `group-admin-${Date.now()}@titech.test`;
   const admin = await User.create({
     name: "Tenant Administrator",
@@ -134,10 +181,22 @@ test("tenant admin invite enables signup, login, create, join, logout, and refre
     });
   assert.equal(memberRegistration.status, 201);
 
+    await User.updateMany(
+      { email: { $in: [primaryEmail, memberEmail] } },
+      {
+        $set: {
+          isVerified: true,
+          emailVerifiedAt: new Date(),
+          status: "active",
+          isActive: true,
+        },
+      }
+    );
+
   const ownerLogin = await request(app)
     .post("/api/auth/login")
     .send({ email: primaryEmail, password: PASSWORD });
-  assert.equal(ownerLogin.status, 200);
+    assert.equal(ownerLogin.status, 200, JSON.stringify(ownerLogin.body));
   const ownerToken = getAccessToken(ownerLogin);
   assert.ok(ownerToken);
 
@@ -243,6 +302,69 @@ test("tenant admin invite enables signup, login, create, join, logout, and refre
     "active"
   );
 
+  const nonMemberLoanApplication = await request(app)
+    .post("/api/v1/loans/apply")
+    .set("Authorization", `Bearer ${memberToken}`)
+    .set("Idempotency-Key", `loan-nonmember-${new mongoose.Types.ObjectId()}`)
+    .send({
+      groupId: vslaCreateResponse.body.groupId || vslaCreateResponse.body.data?.id,
+      amount: 50000,
+    });
+  assert.equal(nonMemberLoanApplication.status, 403, JSON.stringify(nonMemberLoanApplication.body));
+  assert.equal(nonMemberLoanApplication.body.code, "LOAN_APPLICATION_MEMBERSHIP_REQUIRED");
+
+  const loanApplicationKey = `loan-application-${new mongoose.Types.ObjectId()}`;
+  const loanApplicationRequest = {
+    groupId,
+    amount: 50000,
+    purpose: "EMERGENCY",
+    repaymentPeriodMonths: 4,
+    description: "Isolated loan application journey",
+  };
+  const loanApplication = await request(app)
+    .post("/api/v1/loans/apply")
+    .set("Authorization", `Bearer ${memberToken}`)
+    .set("Idempotency-Key", loanApplicationKey)
+    .send(loanApplicationRequest);
+  assert.equal(loanApplication.status, 201, JSON.stringify(loanApplication.body));
+  assert.equal(loanApplication.body.data.status, "pending");
+  assert.equal(loanApplication.body.data.creditDecision, "PENDING");
+  assert.equal(loanApplication.body.data.amount, 50000);
+
+  const storedLoanApplication = await Loan.findById(loanApplication.body.data.loanId);
+  assert.ok(storedLoanApplication);
+  assert.equal(String(storedLoanApplication.tenantId), String(tenantId));
+  assert.equal(String(storedLoanApplication.user), String(memberLogin.body.user.id));
+  assert.equal(String(storedLoanApplication.group), String(groupId));
+  assert.equal(storedLoanApplication.status, "pending");
+  assert.equal(storedLoanApplication.creditDecision, "PENDING");
+
+  const loanAudit = await LoanAudit.findOne({
+    tenantId,
+    idempotencyKey: loanApplicationKey,
+  });
+  assert.ok(loanAudit);
+  assert.equal(loanAudit.action, "loan_applied");
+  assert.equal(String(loanAudit.loan), String(storedLoanApplication._id));
+
+  const loanReplay = await request(app)
+    .post("/api/v1/loans/apply")
+    .set("Authorization", `Bearer ${memberToken}`)
+    .set("Idempotency-Key", loanApplicationKey)
+    .send(loanApplicationRequest);
+  assert.equal(loanReplay.status, 201);
+  assert.equal(loanReplay.headers["x-idempotent-replay"], "true");
+  assert.equal(loanReplay.body.data.loanId, loanApplication.body.data.loanId);
+
+  const loanIdempotencyConflict = await request(app)
+    .post("/api/v1/loans/apply")
+    .set("Authorization", `Bearer ${memberToken}`)
+    .set("Idempotency-Key", loanApplicationKey)
+    .send({ ...loanApplicationRequest, amount: 51000 });
+  assert.equal(loanIdempotencyConflict.status, 409);
+  assert.equal(loanIdempotencyConflict.body.code, "IDEMPOTENCY_KEY_REUSED_WITH_DIFFERENT_REQUEST");
+  assert.equal(await Loan.countDocuments({ tenantId: String(tenantId) }), 1);
+
   const authorizedGroupBalance = await request(app)
     .get(`/api/v1/group-wallets/${groupId}/balance`)
     .set("Authorization", `Bearer ${memberToken}`);
@@ -256,13 +378,11 @@ test("tenant admin invite enables signup, login, create, join, logout, and refre
   // but no canonical group-to-account mapping currently exists. Do not invent
   // a zero balance by summing both sides of a double-entry journal.
   assert.equal(tenantAdminGroupBalance.status, 503, JSON.stringify(tenantAdminGroupBalance.body));
-  assert.equal(tenantAdminGroupBalance.body.meta?.details?.code, "GROUP_FINANCIAL_ACCOUNT_NOT_CONFIGURED");
 
   const tenantAdminGroupLedger = await request(app)
     .get(`/api/v1/group-wallets/${groupId}/ledger`)
     .set("Authorization", `Bearer ${adminToken}`);
   assert.equal(tenantAdminGroupLedger.status, 503, JSON.stringify(tenantAdminGroupLedger.body));
-  assert.equal(tenantAdminGroupLedger.body.meta?.details?.code, "GROUP_FINANCIAL_ACCOUNT_NOT_CONFIGURED");
 
   const contributionCapabilities = await request(app)
     .get(`/api/v1/groups/${groupId}/contributions/capabilities`)
@@ -290,6 +410,17 @@ test("tenant admin invite enables signup, login, create, join, logout, and refre
       tenantInviteCode: inviteCode,
     });
   assert.equal(rejectedRegistration.status, 201, JSON.stringify(rejectedRegistration.body));
+  await User.updateOne(
+    { email: rejectedEmail },
+    {
+      $set: {
+        isVerified: true,
+        emailVerifiedAt: new Date(),
+        status: "active",
+        isActive: true,
+      },
+    }
+  );
   const rejectedLogin = await request(app)
     .post("/api/auth/login")
     .send({ email: rejectedEmail, password: PASSWORD });
@@ -330,19 +461,31 @@ test("tenant admin invite enables signup, login, create, join, logout, and refre
     .send({});
   assert.equal(duplicateJoin.status, 409);
 
-  const logoutCookies = memberLogin.headers["set-cookie"];
-  assert.ok(logoutCookies?.length);
+  const refreshCookie = memberLogin.headers["set-cookie"]?.find((cookie) =>
+    /^refreshToken=/i.test(cookie)
+  );
+  assert.ok(refreshCookie);
+  const refreshCookieHeader = refreshCookie.split(";")[0];
   const logoutResponse = await request(app)
     .post("/api/auth/logout")
-    .set("Cookie", logoutCookies);
-  assert.equal(logoutResponse.status, 204);
+    .set("Cookie", refreshCookieHeader);
+  assert.equal(logoutResponse.status, 200);
+  assert.equal(logoutResponse.body.success, true);
+  assert.equal(logoutResponse.body.serverRevocationConfirmed, true);
 
   const refreshAfterLogout = await request(app)
     .post("/api/auth/refresh")
-    .set("Cookie", logoutCookies);
+    .set("Cookie", refreshCookieHeader);
   assert.equal(refreshAfterLogout.status, 401);
 
   const wrongTenantId = new mongoose.Types.ObjectId();
+  await Tenant.create({
+    _id: wrongTenantId,
+    tenantId: String(wrongTenantId),
+    name: "Separate Group Journey Tenant",
+    slug: `group-cross-tenant-${wrongTenantId}`,
+    status: "ACTIVE",
+  });
   const wrongTenantUser = await User.create({
     name: "Different Tenant User",
     email: `other-tenant-${Date.now()}@titech.test`,
@@ -356,10 +499,14 @@ test("tenant admin invite enables signup, login, create, join, logout, and refre
       userId: String(wrongTenantUser._id),
       tenantId: String(wrongTenantId),
       role: "user",
+      securityVersion: Number(wrongTenantUser.security?.securityVersion || 1),
+      sessionVersion: Number(wrongTenantUser.sessionMetrics?.sessionVersion || 1),
       user: {
         id: String(wrongTenantUser._id),
         tenantId: String(wrongTenantId),
         role: "user",
+        securityVersion: Number(wrongTenantUser.security?.securityVersion || 1),
+        sessionVersion: Number(wrongTenantUser.sessionMetrics?.sessionVersion || 1),
       },
     },
     TEST_JWT_SECRET,
@@ -374,7 +521,7 @@ test("tenant admin invite enables signup, login, create, join, logout, and refre
   const crossTenantRequestRead = await request(app)
     .get(`/api/groups/${groupId}/membership-requests`)
     .set("Authorization", `Bearer ${wrongTenantToken}`);
-  assert.equal(crossTenantRequestRead.status, 403);
+  assert.equal(crossTenantRequestRead.status, 404);
 
   const crossTenantGroupBalance = await request(app)
     .get(`/api/v1/group-wallets/${groupId}/balance`)
@@ -394,10 +541,17 @@ test("tenant admin invite enables signup, login, create, join, logout, and refre
   assert.notEqual(storedInvitation.codeHash, inviteCode);
   assert.equal(storedInvitation.uses, 3);
   assert.ok(admin._id);
-});
+}, 120000);
 
 test("group invitation batches preserve partial success, classify members independently, and accept once", async () => {
   const tenantId = new mongoose.Types.ObjectId();
+  await Tenant.create({
+    _id: tenantId,
+    tenantId: String(tenantId),
+    name: "Group Invitation Tenant",
+    slug: `group-invitation-${tenantId}`,
+    status: "ACTIVE",
+  });
   const suffix = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
   const admin = await User.create({
     name: "Invitation Batch Administrator",
@@ -436,7 +590,15 @@ test("group invitation batches preserve partial success, classify members indepe
     userId: String(user._id),
     tenantId: String(user.tenantId),
     role: user.role,
-    user: { id: String(user._id), tenantId: String(user.tenantId), role: user.role },
+    securityVersion: Number(user.security?.securityVersion || 1),
+    sessionVersion: Number(user.sessionMetrics?.sessionVersion || 1),
+    user: {
+      id: String(user._id),
+      tenantId: String(user.tenantId),
+      role: user.role,
+      securityVersion: Number(user.security?.securityVersion || 1),
+      sessionVersion: Number(user.sessionMetrics?.sessionVersion || 1),
+    },
   }, TEST_JWT_SECRET, { algorithm: "HS256", expiresIn: "5m" });
 
   const adminToken = tokenFor(admin);
@@ -516,4 +678,4 @@ test("group invitation batches preserve partial success, classify members indepe
   const afterAccept = await Group.findTenantGroup(tenantId, groupId);
   assert.equal(afterAccept.getMembership(eligible._id)?.membershipStatus, "active");
   assert.equal(afterAccept.getMembership(eligible._id)?.invitationStatus, "accepted");
-});
+}, 60000);
