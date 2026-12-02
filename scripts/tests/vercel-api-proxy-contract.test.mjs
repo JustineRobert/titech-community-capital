@@ -6,14 +6,12 @@ const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('Vercel routes JSON group API requests to backend while preserving browser deep links', async () => {
   const config = JSON.parse(await read('../../frontend/vercel.json'));
-  const rewrites = config.rewrites;
-  assert.equal(rewrites.at(-1).source, '/(.*)');
-  assert.equal(rewrites.at(-1).destination, '/index.html');
-  assert.ok(rewrites.some((rule) => rule.source === '/api/:path*' && rule.destination === '/api/:path*'));
-  const exact = rewrites.find((rule) => rule.source === '/groups');
-  const nested = rewrites.find((rule) => rule.source === '/groups/:path*');
-  assert.ok(exact);
-  assert.ok(nested);
+  const api = config.routes.find((rule) => rule.src === '/api(?:/(.*))?$');
+  const groups = config.routes.find((rule) => rule.src === '/groups(?:/(.*))?$');
+  assert.deepEqual(api, { src: '/api(?:/(.*))?$', dest: '/api/[...path]?path=$1' });
+  assert.deepEqual(groups, { src: '/groups(?:/(.*))?$', headers: { accept: 'application/json.*' }, dest: '/api/[...path]?path=groups/$1' });
+  assert.deepEqual(config.routes.at(-2), { handle: 'filesystem' });
+  assert.deepEqual(config.routes.at(-1), { src: '/(.*)', dest: '/index.html' });
 });
 
 test('same-origin API bridge is server-configured and fails closed without public upstream configuration', async () => {

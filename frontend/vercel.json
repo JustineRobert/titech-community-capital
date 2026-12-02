@@ -1,39 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    {
-      "source": "/api",
-      "destination": "/api"
-    },
-    {
-      "source": "/api/:path*",
-      "destination": "/api/:path*"
-    },
-    {
-      "source": "/groups",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": { "re": "application/json" }
-        }
-      ],
-      "destination": "/api/groups"
-    },
-    {
-      "source": "/groups/:path*",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": { "re": "application/json" }
-        }
-      ],
-      "destination": "/api/groups/:path*"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "routes": [
+    { "src": "/api(?:/(.*))?$", "dest": "/api/[...path]?path=$1" },
+    { "src": "/groups(?:/(.*))?$", "headers": { "accept": "application/json.*" }, "dest": "/api/[...path]?path=groups/$1" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
