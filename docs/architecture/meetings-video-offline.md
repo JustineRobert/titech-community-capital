@@ -7,6 +7,8 @@
 
 The frontend meeting workspace (`frontend/src/pages/meetings/Meetings.jsx`) uses the existing API client and protected application route. Requests enter the canonical Express API router, then the existing authentication and tenant authorization boundary, then `backend/modules/meetings/meetings.routes.js` and the meeting controller/service. The `Meeting` Mongoose model is tenant-scoped and carries its own lifecycle state, participant/agenda/attendance/minutes/decision/action-item data, revision and bounded audit history. Existing user/member/group identity stores are reused rather than duplicating the member directory.
 
+For remote and hybrid meetings, the Meetings workspace requests a server-issued short-lived join grant and embeds the provider room in the authenticated meeting page. It also provides a leave control and a separate-window fallback. Camera, microphone and display capture remain browser permissions controlled by the user and provider consent surface.
+
 Mutations check actor permissions and resource access in server code. Edits use revision compare-and-set semantics. The public client cannot set tenant ownership, status history, applied offline operation IDs or provider room state through the allowlisted general update. Attendance is recorded as provisional evidence; provider join evidence is not proof of physical presence or legal identity.
 
 ## Video provider

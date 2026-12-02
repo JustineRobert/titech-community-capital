@@ -6,6 +6,7 @@
 2. Leave `DAILY_API_KEY` and `DAILY_DOMAIN` unset until the organization has an authorized Daily account and secrets approval. Never set them in frontend build variables, source control, logs or browser config.
 3. To enable controlled sandbox testing, set the server environment keys in the approved secret manager, restart the backend and query authenticated `GET /api/v1/meetings/provider/status`. `CONFIGURED_NOT_LIVE_VERIFIED` is a configuration signal, not a health check or end-to-end proof. `UNAVAILABLE` means the integration must not provision a room.
 4. Do not enable recordings/transcription from the Daily dashboard as part of this feature; no consent, webhook or retention implementation has been verified.
+5. The Meetings workspace embeds the provider after issuing a short-lived join grant. Users approve camera/microphone access in the browser and may leave the embedded conference or open the secure room in a separate window. Never copy provider API keys or join tokens into source code or browser-visible configuration.
 
 ## Diagnostics
 

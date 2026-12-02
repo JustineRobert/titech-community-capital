@@ -50,6 +50,7 @@ export default function Meetings() {
   const [actionAssignee, setActionAssignee] = useState('');
   const [cancelReason, setCancelReason] = useState('');
   const [joinGrant, setJoinGrant] = useState(null);
+  const [conferenceOpen, setConferenceOpen] = useState(false);
 
   const selected = useMemo(() => meetings.find((meeting) => meeting.id === selectedId) || null, [meetings, selectedId]);
   const currentUserId = String(user?.id || user?._id || user?.userId || '');
@@ -98,6 +99,7 @@ export default function Meetings() {
     }
     setMinutes(selected.minutes?.content || '');
     setJoinGrant(null);
+    setConferenceOpen(false);
   }, [selectedId]);
 
   const patchForm = (name, value) => setForm((old) => ({ ...old, [name]: value }));
@@ -241,9 +243,7 @@ export default function Meetings() {
       const response = await api.post(`${API}/${selected.id}/video-join`, {});
       const grant = unwrap(response);
       setJoinGrant(grant);
-      // Keep the short-lived grant only in component memory. The rendered link
-      // is opened by a separate user click, avoiding popup-blocker race issues.
-      // The provider's prebuilt token-URL behavior still needs sandbox verification.
+      setConferenceOpen(true);
     } catch (operationError) { setError(errorMessage(operationError, 'A video join grant could not be issued.')); }
     finally { setSaving(false); }
   }
@@ -253,6 +253,10 @@ export default function Meetings() {
     if (!joinGrant?.roomUrl || !joinGrant?.token) return '';
     try { const url = new URL(joinGrant.roomUrl); url.searchParams.set('t', joinGrant.token); return url.toString(); } catch { return ''; }
   }, [joinGrant]);
+
+  function closeConference() {
+    setConferenceOpen(false);
+  }
 
   return (
     <main className="titech-meetings page-container" dir={direction} aria-labelledby="meetings-title">
@@ -314,7 +318,38 @@ export default function Meetings() {
 
             <section className="meeting-detail-section"><h3>{t('meetings.actionItems')}</h3>{(selected.actionItems || []).length === 0 ? <p className="meetings-muted">{t('meetings.noActionItems')}</p> : <ul className="meeting-detail-list">{selected.actionItems.map((item, index) => <li key={item.id || `${index}-${item.title}`}><span>{item.title}</span><small>{item.status}{item.assignedToRef ? ` · ${item.assignedToRef}` : ''}</small></li>)}</ul>}<form className="meeting-inline-form meeting-inline-form--wrap" onSubmit={addActionItem}><input required maxLength={240} aria-label={t('meetings.actionTitle')} placeholder={t('meetings.actionTitle')} value={actionTitle} onChange={(event) => setActionTitle(event.target.value)} /><input maxLength={128} aria-label={t('meetings.assignedTo')} placeholder={t('meetings.assignedTo')} value={actionAssignee} onChange={(event) => setActionAssignee(event.target.value)} /><button className="meetings-button meetings-button--secondary" disabled={saving} type="submit">{t('meetings.addAction')}</button></form></section>
 
-            {['REMOTE', 'HYBRID'].includes(selected.format) && <section className="meeting-detail-section"><h3><Video size={17} /> {t('meetings.video')}</h3><p className="meetings-help">{t('meetings.videoState')}: {providerStatus.configured ? providerStatus.status : t('meetings.videoUnavailable')}</p>{selected.videoRoom?.status === 'PROVISIONED' ? <button className="meetings-button" type="button" disabled={saving} onClick={requestVideoJoin}><Video size={16} /> {t('meetings.joinVideo')}</button> : <button className="meetings-button" type="button" disabled={saving || !providerStatus.configured || !['SCHEDULED', 'IN_PROGRESS'].includes(selected.status)} onClick={provisionVideo}><Video size={16} /> {t('meetings.provisionVideo')}</button>}{joinGrant && <p className="meetings-help" role="status"><Link2 size={14} /> {t('meetings.tokenIssued')} {joinGrant.expiresAt}. {joinUrl && <a href={joinUrl} target="_blank" rel="noopener noreferrer">{t('meetings.openVideo')}</a>}</p>}</section>}
+            {['REMOTE', 'HYBRID'].includes(selected.format) && <section className="meeting-detail-section meeting-video-section"><h3><Video size={17} /> {t('meetings.video')}</h3>
+              <div className="meeting-video-status" role="status">
+                <span className={`meeting-video-status__dot ${providerStatus.configured ? 'is-live' : ''}`} aria-hidden="true" />
+                <span><strong>{t('meetings.videoState')}</strong>: {providerStatus.configured ? t('meetings.videoConfigured') : t('meetings.videoUnavailable')}</span>
+              </div>
+              {selected.videoRoom?.status === 'PROVISIONED' ? (
+                <div className="meeting-video-actions">
+                  <button className="meetings-button" type="button" disabled={saving} onClick={requestVideoJoin}><Video size={16} /> {conferenceOpen ? t('meetings.rejoinVideo') : t('meetings.joinVideo')}</button>
+                  {joinUrl && <a className="meetings-button meetings-button--secondary" href={joinUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"><Link2 size={16} /> {t('meetings.openVideoWindow')}</a>}
+                  {conferenceOpen && <button className="meetings-button meetings-button--danger" type="button" onClick={closeConference}>{t('meetings.leaveVideo')}</button>}
+                </div>
+              ) : (
+                <button className="meetings-button" type="button" disabled={saving || !providerStatus.configured || !['SCHEDULED', 'IN_PROGRESS'].includes(selected.status)} onClick={provisionVideo}><Video size={16} /> {t('meetings.provisionVideo')}</button>
+              )}
+              {conferenceOpen && joinUrl && (
+                <div className="meeting-conference" aria-label={t('meetings.liveConference')}>
+                  <div className="meeting-conference__header">
+                    <div><strong>{t('meetings.liveConference')}</strong><span>{t('meetings.conferenceNotice')}</span></div>
+                    {joinGrant?.expiresAt && <small>{t('meetings.tokenIssued')} {joinGrant.expiresAt}</small>}
+                  </div>
+                  <iframe
+                    className="meeting-conference__frame"
+                    src={joinUrl}
+                    title={`${selected.title} — ${t('meetings.liveConference')}`}
+                    allow="autoplay; camera; microphone; fullscreen; display-capture"
+                    referrerPolicy="no-referrer"
+                    allowFullScreen
+                  />
+                </div>
+              )}
+              {joinGrant && !conferenceOpen && <p className="meetings-help" role="status"><Link2 size={14} /> {t('meetings.tokenIssued')} {joinGrant.expiresAt}</p>}
+            </section>}
           </>}
         </section>
       </div>
