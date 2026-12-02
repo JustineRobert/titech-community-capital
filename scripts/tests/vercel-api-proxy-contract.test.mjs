@@ -9,6 +9,8 @@ test('Vercel routes JSON group API requests to backend while preserving browser 
   const rewrites = config.rewrites;
   assert.equal(rewrites.at(-1).source, '/(.*)');
   assert.equal(rewrites.at(-1).destination, '/index.html');
+  assert.ok(rewrites.some((rule) => rule.source === '/api' && rule.destination === '/api'));
+  assert.ok(rewrites.some((rule) => rule.source === '/api/:path*' && rule.destination === '/api/:path*'));
   const exact = rewrites.find((rule) => rule.source === '/groups');
   const nested = rewrites.find((rule) => rule.source === '/groups/:path*');
   for (const rule of [exact, nested]) {
