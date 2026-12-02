@@ -1,0 +1,16 @@
+{
+  "projectId": "prj_DjgMQZVFQfPeAVh7aQb3G4SYeC7U",
+  "orgId": "team_xVuj1lSzUzNHdrJnCtJJzFDg",
+  "projectName": "titech-community-capital",
+  "settings": {
+    "createdAt": 1791120543199,
+    "framework": "vite",
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": "frontend",
+    "directoryListing": true,
+    "nodeVersion": "24.x"
+  }
+}
