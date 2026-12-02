@@ -70,6 +70,11 @@ function tenantUserQuery(tenantId, emails) {
   }).select("_id email status isActive");
 }
 
+async function activeTenantUserQuery(tenantId, emails) {
+  const users = await tenantUserQuery(tenantId, emails);
+  return users.filter((user) => user.status === "active" && user.isActive !== false);
+}
+
 function normalizeCreationRequestId(req) {
   const supplied = req.get?.("Idempotency-Key") || req.get?.("X-Request-ID") ||
     req.headers?.["idempotency-key"] || req.headers?.["x-request-id"];

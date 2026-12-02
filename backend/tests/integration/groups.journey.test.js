@@ -237,6 +237,56 @@ test("tenant admin invite enables signup, login, create, join, logout, and refre
   assert.equal(persistedVsla?.type, "vsla");
   assert.equal(persistedVsla?.capabilities?.lending, false);
 
+  const invitationGroupKey = `group-create-e2e-${new mongoose.Types.ObjectId()}`;
+  const invitationGroupPayload = {
+    name: "Group Creation with Pending Invitations",
+    type: "savings",
+    description: "Atomic group creation and in-app invitations E2E.",
+    members: [
+      { email: primaryEmail, role: "member" },
+      { email: memberEmail, role: "treasurer" },
+    ],
+  };
+  const invitationGroupResponse = await request(app)
+    .post("/api/v1/groups")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .set("Idempotency-Key", invitationGroupKey)
+    .set("X-Request-ID", invitationGroupKey)
+    .send(invitationGroupPayload);
+  assert.equal(invitationGroupResponse.status, 201, JSON.stringify(invitationGroupResponse.body));
+  assert.equal(invitationGroupResponse.body.invitedCount, 2);
+  assert.equal(invitationGroupResponse.body.invitationSummary.pending, 2);
+  assert.equal(invitationGroupResponse.body.invitationSummary.accepted, 0);
+  assert.equal(invitationGroupResponse.body.invitationSummary.externalNotificationsSent, 0);
+
+  const persistedInvitationGroup = await Group.findTenantGroup(
+    tenantId,
+    invitationGroupResponse.body.groupId,
+  );
+  assert.ok(persistedInvitationGroup);
+  assert.equal(
+    persistedInvitationGroup.getMembership(primaryRegistration.body.user.id)?.membershipStatus,
+    "pending",
+  );
+  assert.equal(
+    persistedInvitationGroup.getMembership(memberRegistration.body.user.id)?.membershipStatus,
+    "pending",
+  );
+  assert.equal(
+    persistedInvitationGroup.getMembership(memberRegistration.body.user.id)?.role,
+    "treasurer",
+  );
+
+  const invitationGroupReplay = await request(app)
+    .post("/api/v1/groups")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .set("Idempotency-Key", invitationGroupKey)
+    .set("X-Request-ID", invitationGroupKey)
+    .send(invitationGroupPayload);
+  assert.equal(invitationGroupReplay.status, 200, JSON.stringify(invitationGroupReplay.body));
+  assert.equal(invitationGroupReplay.body.idempotentReplay, true);
+  assert.equal(invitationGroupReplay.body.groupId, invitationGroupResponse.body.groupId);
+
   const memberLogin = await request(app)
     .post("/api/auth/login")
     .send({ email: memberEmail, password: PASSWORD });
