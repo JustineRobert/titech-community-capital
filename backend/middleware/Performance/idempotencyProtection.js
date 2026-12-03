@@ -422,15 +422,11 @@ function resolveKey(
 
     return (
 
-        req.headers
-
-        [DEFAULT_POLICY.header]
+        req.headers[DEFAULT_POLICY.header]
 
         ||
 
-        req.headers
-
-        [DEFAULT_POLICY.webhookHeader]
+        req.headers[DEFAULT_POLICY.webhookHeader]
 
         ||
 

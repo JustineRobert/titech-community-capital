@@ -1424,22 +1424,6 @@ AnnouncementReadSchema.statics.markReadForUser =
         userId,
       },
       {
-        $setOnInsert: {
-          announcementId,
-          tenantId,
-          userId,
-          isRead: false,
-          isDismissed: false,
-          isAcknowledged: false,
-          readAt: null,
-          dismissedAt: null,
-          acknowledgedAt:
-            null,
-          firstViewedAt: null,
-          lastViewedAt: null,
-          viewCount: 0,
-        },
-
         $set: {
           isRead: true,
           lastAction: 'read',

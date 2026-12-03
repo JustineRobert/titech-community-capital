@@ -5781,7 +5781,7 @@ class SubscriptionService extends EventEmitter {
             ),
         },
         async () => {
-          while (true) {
+          for (;;) {
             const index =
               cursor++;
 

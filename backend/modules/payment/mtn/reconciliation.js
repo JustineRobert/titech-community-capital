@@ -2398,7 +2398,7 @@ class MTNReconciliation {
     const seenProviderIds =
       new Set();
 
-    while (true) {
+    for (;;) {
       page += 1;
 
       this.statistics.providerRequests +=

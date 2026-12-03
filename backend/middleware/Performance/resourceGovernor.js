@@ -583,9 +583,7 @@ function resolvePriority(req) {
 
         ||
 
-        req.headers
-
-        ['x-workload-priority']
+        req.headers['x-workload-priority']
 
         ||
 

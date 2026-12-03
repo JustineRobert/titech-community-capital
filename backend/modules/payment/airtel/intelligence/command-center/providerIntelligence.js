@@ -2260,7 +2260,7 @@ export class AirtelProviderIntelligence {
           length: workerCount,
         },
         async () => {
-          while (true) {
+          for (;;) {
             const current =
               entries[cursor++];
 

@@ -3877,14 +3877,19 @@ class EnvironmentValidator {
 
                 case VALUE_TYPES.ENUM:
 
+                    // falls through
                 case VALUE_TYPES.STRING:
 
+                    // falls through
                 case VALUE_TYPES.URL:
 
+                    // falls through
                 case VALUE_TYPES.EMAIL:
 
+                    // falls through
                 case VALUE_TYPES.REGEX:
 
+                    // falls through
                 default:
 
                     value =

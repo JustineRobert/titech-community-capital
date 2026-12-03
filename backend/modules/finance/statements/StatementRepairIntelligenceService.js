@@ -866,8 +866,10 @@ class StatementRepairIntelligenceService {
 
             case REPAIR_TYPE.FAILED_SETTLEMENT_POSTING:
 
+                // falls through
             case REPAIR_TYPE.MISSING_LEDGER_ENTRY:
 
+                // falls through
             case REPAIR_TYPE.INVALID_ACCOUNT_MAPPING:
 
                 return REPAIR_SEVERITY.HIGH;
@@ -890,6 +892,7 @@ class StatementRepairIntelligenceService {
 
             case REPAIR_TYPE.REFERENCE_VARIANCE:
 
+                // falls through
             case REPAIR_TYPE.DATE_VARIANCE:
 
                 return REPAIR_SEVERITY.MEDIUM;
@@ -900,6 +903,7 @@ class StatementRepairIntelligenceService {
 
             case REPAIR_TYPE.UNKNOWN:
 
+                // falls through
             default:
 
                 return REPAIR_SEVERITY.LOW;

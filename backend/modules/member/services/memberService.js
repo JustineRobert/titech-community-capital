@@ -440,8 +440,6 @@ class MemberService {
 
             return await MemberRepository.findAll({
 
-                tenantId,
-
                 ...filters,
 
                 // Tenant cannot be overridden by caller.

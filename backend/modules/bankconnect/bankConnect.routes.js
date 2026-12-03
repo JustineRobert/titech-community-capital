@@ -350,7 +350,7 @@ router.post('/statements/import/:accountId', requirePermission(STATEMENT_IMPORT)
   if (!authorized) return fail(res, 403, 'BANK_ACCOUNT_CONSENT_REQUIRED', 'The account must have reviewed ownership evidence and a current approved statement-data consent before importing.', req);
   const filenameHeader = String(req.get('x-statement-filename') || '').trim();
   const filename = filenameHeader.split(/[\\/]/).pop();
-  if (!filename || filename.length > 255 || /[\u0000-\u001f]/.test(filename) || !Buffer.isBuffer(req.body)) return fail(res, 400, 'BANK_STATEMENT_FILE_REQUIRED', 'Send the file as a raw request body with the X-Statement-Filename header.', req);
+  if (!filename || filename.length > 255 || /[\u0000-\u001f]/.test(filename) || !Buffer.isBuffer(req.body)) return fail(res, 400, 'BANK_STATEMENT_FILE_REQUIRED', 'Send the file as a raw request body with the X-Statement-Filename header.', req); // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
   if (req.body.length > STATEMENT_UPLOAD_MAX_BYTES) return fail(res, 413, 'BANK_STATEMENT_TOO_LARGE', 'Statement file exceeds the 5 MiB limit.', req);
   const mimeType = String(req.get('content-type') || 'application/octet-stream').split(';')[0].trim().toLowerCase();
   const extension = filename.toLowerCase().split('.').pop();

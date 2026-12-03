@@ -736,9 +736,7 @@ class DistributedTransactionManager {
             OperationState.RUNNING
         );
 
-        while (
-            true
-        ) {
+        for (;;) {
 
             attempts++;
 

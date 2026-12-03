@@ -1351,6 +1351,7 @@ function normalizeValue(
 
         case VALUE_TYPES.AUTO:
 
+            // falls through
         default:
 
             return normalizeString(

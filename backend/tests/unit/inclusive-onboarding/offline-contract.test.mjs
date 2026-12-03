@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import theme from '../../../../branding/TITECH_OFFICIAL_THEME.json' with { type: 'json' };
+import { createRequire } from 'node:module';
 import { OfflineSyncService } from '../../../modules/offline/services/offlineSyncService.js';
 import { createOfflineEvent } from '../../../../frontend/src/offline/browserOutbox.js';
+
+const require = createRequire(import.meta.url);
+const theme = require('../../../../branding/TITECH_OFFICIAL_THEME.json');
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 

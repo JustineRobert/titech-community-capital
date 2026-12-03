@@ -409,9 +409,7 @@ function generateFingerprint(
 
     const clientRequestId =
 
-        req.headers
-
-        [
+        req.headers[
 
             DEFAULT_POLICY.clientRequestIdHeader
 
@@ -421,9 +419,7 @@ function generateFingerprint(
 
     const syncId =
 
-        req.headers
-
-        [
+        req.headers[
 
             DEFAULT_POLICY.mobileSyncHeader
 
@@ -769,9 +765,7 @@ function requestDeduplication(
 
         const fingerprint =
 
-            req.headers
-
-            [policy.fingerprintHeader]
+            req.headers[policy.fingerprintHeader]
 
             ||
 

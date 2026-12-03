@@ -2373,7 +2373,7 @@ export class AirtelSlaManager {
             workerCount,
         },
         async () => {
-          while (true) {
+          for (;;) {
             const entry =
               entries[cursor++];
 

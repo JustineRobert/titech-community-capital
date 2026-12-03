@@ -820,7 +820,7 @@ function requireIdempotencyKey(
     }
 
     if (
-        new RegExp("[\\u0000-\\u001F\\u007F]").test(
+        new RegExp("[\\u0000-\\u001F\\u007F]").test( // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
             key
         )
     ) {
@@ -949,7 +949,7 @@ function validateReference(
     }
 
     if (
-        new RegExp("[\\u0000-\\u001F\\u007F]").test(
+        new RegExp("[\\u0000-\\u001F\\u007F]").test( // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
             reference
         )
     ) {

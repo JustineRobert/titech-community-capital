@@ -586,9 +586,7 @@ function resolveProvider(req) {
 
     const provider =
 
-        req.headers
-
-        ['x-payment-provider'];
+        req.headers['x-payment-provider'];
 
 
 
@@ -677,9 +675,7 @@ function shouldThrottle(req) {
 
         DEFAULT_POLICY
 
-        .tenantLimits
-
-        [
+        .tenantLimits[
 
             tenant.plan ||
 

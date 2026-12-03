@@ -3606,9 +3606,6 @@ class RepairForecast {
 
         return sha256({
 
-            model:
-                MODEL_NAME,
-
             schemaVersion:
                 this.schemaVersion,
 
@@ -3754,9 +3751,6 @@ class RepairForecast {
             options.includeFingerprint !== false;
 
         const result = {
-
-            model:
-                this.model,
 
             schemaVersion:
                 this.schemaVersion,

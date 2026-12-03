@@ -1876,7 +1876,7 @@ class ResilienceManager {
 
     let attempt = 0;
 
-    while (true) {
+    for (;;) {
       attempt += 1;
 
       try {

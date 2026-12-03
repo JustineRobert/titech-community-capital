@@ -320,7 +320,7 @@ async function requestProviderVerification({
 
     let attempt = 0;
 
-    while (true) {
+    for (;;) {
 
         try {
 

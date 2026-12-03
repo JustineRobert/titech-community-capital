@@ -2344,7 +2344,7 @@ export class DecisionAuditLedger {
         ? undefined
         : Number(toSequence);
 
-    while (true) {
+    for (;;) {
       const page =
         await this.store.listByTenant(
           normalizedTenantId,

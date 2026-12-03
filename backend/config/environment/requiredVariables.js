@@ -1362,6 +1362,7 @@ class RequiredVariables {
                 case REQUIREMENT_STATUSES
                     .PRESENT:
 
+                    // falls through
                 case REQUIREMENT_STATUSES
                     .SATISFIED:
 
@@ -1374,6 +1375,7 @@ class RequiredVariables {
                 case REQUIREMENT_STATUSES
                     .MISSING:
 
+                    // falls through
                 case REQUIREMENT_STATUSES
                     .UNSATISFIED:
 
@@ -1406,6 +1408,7 @@ class RequiredVariables {
                 case REQUIREMENT_STATUSES
                     .IGNORED:
 
+                    // falls through
                 default:
 
                     ignored.push(

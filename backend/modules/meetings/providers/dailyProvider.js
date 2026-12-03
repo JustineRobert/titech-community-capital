@@ -37,7 +37,7 @@ export function createDailyProvider({ env = process.env, fetchImpl = globalThis.
         method,
         headers: { Authorization: `Bearer ${config.apiKey}`, 'Content-Type': 'application/json' },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-        signal: AbortSignal.timeout(8000),
+        signal: globalThis.AbortSignal.timeout(8000),
       });
     } catch {
       throw providerError('The video provider could not be reached.', 'VIDEO_PROVIDER_UNREACHABLE', 503);
@@ -99,7 +99,7 @@ export function createDailyProvider({ env = process.env, fetchImpl = globalThis.
         properties: {
           room_name: roomName,
           user_id: String(actorId).slice(0, 128),
-          user_name: String(displayName || 'TITech participant').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 80),
+          user_name: String(displayName || 'TITech participant').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 80), // eslint-disable-line no-control-regex -- Control characters are intentionally stripped.
           is_owner: Boolean(isOwner),
           nbf: nowSeconds - 15,
           exp: tokenExpiresAt,

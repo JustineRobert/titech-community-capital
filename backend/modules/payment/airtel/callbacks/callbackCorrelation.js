@@ -999,7 +999,6 @@ export class AirtelCallbackCorrelationEngine {
 
       const result = {
         schemaVersion: SCHEMA_VERSION,
-        provider: PROVIDER,
         correlationId: validatedContext.correlationId,
         tenantId: validatedContext.tenantId,
         signals: [...new Set(signals)],

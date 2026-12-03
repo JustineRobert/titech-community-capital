@@ -5571,8 +5571,7 @@ class StaticFallbackStrategy extends FallbackStrategy {
 
             const override =
                 this[kStaticConfiguration]
-                    .tenantOverrides
-                    [
+                    .tenantOverrides[
                         context.tenant.tenantId
                     ];
 
@@ -8017,8 +8016,7 @@ class ReadOnlyFallbackStrategy extends FallbackStrategy {
 
         const policy =
             this[kReadOnlyConfiguration]
-                .tenantPolicies
-                [
+                .tenantPolicies[
                     tenantId
                 ];
 

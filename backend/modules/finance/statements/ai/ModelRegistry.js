@@ -2121,9 +2121,6 @@ class ModelRegistry {
                         )
                 },
 
-            status:
-                VERSION_STATUS.REGISTERED,
-
             createdAt:
                 timestamp,
 

@@ -819,13 +819,6 @@ MessageReadSchema.statics.markDelivered =
         metadata: sanitizeMetadata(metadata),
       },
 
-      $setOnInsert: {
-        tenantId: normalizedTenantId,
-        messageId: normalizedMessageId,
-        conversationId: normalizedConversationId,
-        userId: normalizedUserId,
-        deliveredAt: now,
-      },
     };
 
     /**
@@ -850,7 +843,6 @@ MessageReadSchema.statics.markDelivered =
         new: true,
         setDefaultsOnInsert: true,
         runValidators: true,
-        setDefaultsOnInsert: true,
         returnDocument: 'after',
         ...(session ? { session } : {}),
         allowMessageReadMutation: true,

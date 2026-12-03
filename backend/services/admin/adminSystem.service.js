@@ -574,9 +574,6 @@ class AdminSystemService {
       applicationVersion:
         this.config.version,
 
-      environment:
-        this.config.environment,
-
       node: {
         version:
           process.version,

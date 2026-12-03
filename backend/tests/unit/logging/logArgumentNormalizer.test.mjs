@@ -57,7 +57,7 @@ test('nested secrets, connection URI credentials, bearer tokens and serialized c
   const serialized = JSON.stringify(redactSensitiveLogValue(value));
   assert.doesNotMatch(serialized, /TOP-SECRET-DO-NOT-LEAK|db-password|abc\.def\.ghi/);
   assert.match(serialized, /\[REDACTED\]/);
-  assert.match(serialized, /\"databaseUri\":\"\[REDACTED\]\"/);
+  assert.match(serialized, /"databaseUri":"\[REDACTED\]"/);
   assert.match(serialized, /"safe":"ok"/);
 
   const envDump = redactSensitiveLogValue(

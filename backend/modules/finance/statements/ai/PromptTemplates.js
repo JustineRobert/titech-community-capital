@@ -2386,11 +2386,11 @@ class PromptTemplates {
             let result =
                 value
                     .replace(
-                        new RegExp("\\u0000", "g"),
+                        new RegExp("\\u0000", "g"), // eslint-disable-line no-control-regex -- Null bytes are intentionally stripped.
                         ''
                     )
                     .replace(
-                        new RegExp("[\\u0001-\\u0008\\u000B\\u000C\\u000E-\\u001F]", "g"),
+                        new RegExp("[\\u0001-\\u0008\\u000B\\u000C\\u000E-\\u001F]", "g"), // eslint-disable-line no-control-regex -- Control characters are intentionally stripped.
                         ''
                     );
 

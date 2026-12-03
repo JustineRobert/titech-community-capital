@@ -2014,6 +2014,7 @@ class ReconciliationService {
 
             case RECONCILIATION_MODE.AUTOMATIC:
 
+                // falls through
             default:
 
                 return 'SETTLEMENT';
@@ -2214,6 +2215,7 @@ class ReconciliationService {
 
             case RECONCILIATION_RESULT_STATUS.FAILED:
 
+                // falls through
             default:
 
                 /*

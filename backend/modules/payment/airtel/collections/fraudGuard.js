@@ -3004,8 +3004,7 @@ export class CollectionFraudGuard {
       splitTotal &&
       compareMinorAmounts(
         splitTotal,
-        this.config.amountThresholdsMinor
-          [context.currency]?.high ||
+        this.config.amountThresholdsMinor[context.currency]?.high ||
           this.config.amountThresholdsMinor.UGX.high,
       ) >= 0 &&
       toCount(

@@ -1307,6 +1307,7 @@ function normalizeItem(
 
         case ITEM_TYPES.STRING:
 
+            // falls through
         default:
 
             if (

@@ -3308,20 +3308,6 @@ AccountSchema.statics.atomicCredit =
             false,
         },
         {
-          $inc: {
-            balance:
-              credit,
-
-            availableBalance:
-              credit,
-
-            totalCredits:
-              credit,
-
-            transactionCount:
-              1,
-          },
-
           $set: {
             lastTransactionAt:
               now,

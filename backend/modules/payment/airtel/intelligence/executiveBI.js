@@ -2725,7 +2725,6 @@ class ExecutiveBI {
       reportId: `report:${snapshot.snapshotId}`,
       generatedAt: snapshot.generatedAt,
       tenantId: snapshot.tenantId,
-      provider: snapshot.provider,
       period: snapshot.period,
       status: snapshot.status,
       title:
@@ -2791,7 +2790,6 @@ class ExecutiveBI {
       reportId: `report:${snapshot.snapshotId}`,
       generatedAt: snapshot.generatedAt,
       tenantId: snapshot.tenantId,
-      provider: snapshot.provider,
       period: snapshot.period,
       status: snapshot.status,
       kpis: snapshot.kpis.filter(

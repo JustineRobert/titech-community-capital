@@ -2494,7 +2494,7 @@ this.callbackRegistry.register(
 
     const worker =
       async () => {
-        while (true) {
+        for (;;) {
           const index =
             cursor++;
 
@@ -3076,12 +3076,14 @@ this.callbackRegistry.register(
       transaction: suppliedTransaction = null,
     }
   ) {
-    const transaction =
+    let transaction =
       suppliedTransaction ||
       await this.findTransaction(
         reference
       );
 
+    const correlationId =
+      this.resolveCorrelationId(payload);
 
     /**
      * Provider reference may have arrived before our local reference.

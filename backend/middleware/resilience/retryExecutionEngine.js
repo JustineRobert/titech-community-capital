@@ -279,7 +279,7 @@ class RetryExecutionEngine {
 
 
 
-        while (true) {
+        for (;;) {
 
 
             try {

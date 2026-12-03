@@ -4468,9 +4468,7 @@ class FinancialAnalyticsRepository
         let total =
             0;
 
-        while (
-            true
-        ) {
+        for (;;) {
             const ids =
                 await this.knex(
                     table

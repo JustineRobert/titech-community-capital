@@ -1354,7 +1354,7 @@ async function runWithConcurrency(
     0;
 
   async function consume() {
-    while (true) {
+    for (;;) {
       const index =
         nextIndex++;
 

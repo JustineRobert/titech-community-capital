@@ -45,7 +45,7 @@ function policyError(message, code, statusCode = 400) {
 function requiredReference(value, field, maximum = 128) {
   const normalized = String(value ?? '').trim();
   if (!normalized) throw policyError(`${field} is required.`, `EDUFINANCE_${field.toUpperCase()}_REQUIRED`);
-  if (normalized.length > maximum || /[\r\n\u0000-\u001f]/.test(normalized)) {
+  if (normalized.length > maximum || /[\r\n\u0000-\u001f]/.test(normalized)) { // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
     throw policyError(`${field} is invalid or exceeds the permitted length.`, `EDUFINANCE_${field.toUpperCase()}_INVALID`);
   }
   return normalized;

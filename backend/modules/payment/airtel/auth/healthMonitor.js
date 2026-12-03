@@ -1875,6 +1875,7 @@ class HealthMonitor {
 
             case PROBE_TYPES.FULL:
 
+                // falls through
             default:
 
                 return [

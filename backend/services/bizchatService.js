@@ -5,9 +5,9 @@ const auditService = require('./auditService');
 function parseCommand(text) {
   const out = { intent: null, amount: null, target: null, raw: text };
   const normalized = (text || '').toLowerCase();
-  if (/send\s+\d+[\,\d]*\s*(ugx|usd|ghs|kes)?/.test(normalized)) {
+  if (/send\s+\d+[\d,]*\s*(ugx|usd|ghs|kes)?/.test(normalized)) {
     out.intent = 'send_money';
-    const m = normalized.match(/send\s+(\d+[\,\d]*)/);
+    const m = normalized.match(/send\s+(\d+[\d,]*)/);
     if (m) out.amount = parseInt(m[1].replace(/,/g, ''), 10);
     const t = normalized.match(/to\s+([a-z0-9\s]+)/);
     if (t) out.target = t[1].trim();

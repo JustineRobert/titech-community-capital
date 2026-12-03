@@ -372,36 +372,28 @@ class RepairAnalytics {
                     openRepairs,
 
                     approvedRepairs:
-                        statusCounts
-                            [REPAIR_STATUS.APPROVED],
+                        statusCounts[REPAIR_STATUS.APPROVED],
 
                     rejectedRepairs:
-                        statusCounts
-                            [REPAIR_STATUS.REJECTED],
+                        statusCounts[REPAIR_STATUS.REJECTED],
 
                     executedRepairs:
-                        statusCounts
-                            [REPAIR_STATUS.EXECUTED],
+                        statusCounts[REPAIR_STATUS.EXECUTED],
 
                     failedRepairs:
-                        statusCounts
-                            [REPAIR_STATUS.FAILED],
+                        statusCounts[REPAIR_STATUS.FAILED],
 
                     reversedRepairs:
-                        statusCounts
-                            [REPAIR_STATUS.REVERSED],
+                        statusCounts[REPAIR_STATUS.REVERSED],
 
                     executingRepairs:
-                        statusCounts
-                            [REPAIR_STATUS.EXECUTING],
+                        statusCounts[REPAIR_STATUS.EXECUTING],
 
                     validatedRepairs:
-                        statusCounts
-                            [REPAIR_STATUS.VALIDATED],
+                        statusCounts[REPAIR_STATUS.VALIDATED],
 
                     createdRepairs:
-                        statusCounts
-                            [REPAIR_STATUS.CREATED]
+                        statusCounts[REPAIR_STATUS.CREATED]
                 }),
 
             workflow,

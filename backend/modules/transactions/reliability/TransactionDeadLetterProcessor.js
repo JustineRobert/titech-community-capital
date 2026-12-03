@@ -528,7 +528,7 @@ class TransactionDeadLetterProcessor {
         let cursor = 0;
 
         const worker = async () => {
-            while (true) {
+            for (;;) {
                 const index = cursor++;
 
                 if (index >= messages.length) {

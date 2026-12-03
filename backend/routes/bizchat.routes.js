@@ -456,7 +456,7 @@ function validateExecuteRequest(
    * Normal newlines/tabs remain permitted.
    */
   if (
-    new RegExp("[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]").test(
+    new RegExp("[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]").test( // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
       message,
     )
   ) {

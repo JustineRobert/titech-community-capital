@@ -74,6 +74,9 @@
 const express =
     require('express');
 
+const asyncHandler =
+    require('../utils/asyncHandler');
+
 const crypto =
     require('node:crypto');
 
@@ -617,7 +620,7 @@ function validateRouteId(
         }
 
         if (
-            new RegExp("[\\u0000-\\u001F\\u007F]").test(
+            new RegExp("[\\u0000-\\u001F\\u007F]").test( // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
                 value
             )
         ) {
@@ -701,7 +704,7 @@ const searchValidators =
             .custom(
                 value => {
                     if (
-                        new RegExp("[\\u0000-\\u001F\\u007F]").test(
+                        new RegExp("[\\u0000-\\u001F\\u007F]").test( // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
                             value
                         )
                     ) {

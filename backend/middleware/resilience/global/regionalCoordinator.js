@@ -5171,6 +5171,7 @@ calculateEnterpriseResilienceScore(enterpriseId) {
 
             case REGION_STATE.OFFLINE:
 
+                // falls through
             case REGION_STATE.FAILED:
 
                 offline++;
@@ -11090,7 +11091,7 @@ sovereignFabricSnapshot() {
 
 }
 
-};
+}
 
 module.exports = {
   RegionalCoordinator,

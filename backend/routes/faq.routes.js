@@ -64,6 +64,9 @@
 const express =
   require('express');
 
+const asyncHandler =
+  require('../utils/asyncHandler');
+
 const crypto =
   require('node:crypto');
 
@@ -496,7 +499,7 @@ const faqIdValidator =
         value,
       ) => {
         if (
-          new RegExp("[\\u0000-\\u001F\\u007F]").test(
+          new RegExp("[\\u0000-\\u001F\\u007F]").test( // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
             value,
           )
         ) {
@@ -550,7 +553,7 @@ const searchValidators =
           value,
         ) => {
           if (
-            new RegExp("[\\u0000-\\u001F\\u007F]").test(
+            new RegExp("[\\u0000-\\u001F\\u007F]").test( // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
               value,
             )
           ) {

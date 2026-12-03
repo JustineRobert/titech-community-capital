@@ -2528,7 +2528,7 @@ export class AgentOrchestrator {
 
     const worker =
       async () => {
-        while (true) {
+        for (;;) {
           const index =
             cursor;
 

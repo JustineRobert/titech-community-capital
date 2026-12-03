@@ -648,8 +648,6 @@ class SLAMonitor {
                 urgency >=
                     URGENCY.HIGH_MAX,
 
-            terminal,
-
             evaluationTime:
                 new Date(
                     effectiveEvaluationTime

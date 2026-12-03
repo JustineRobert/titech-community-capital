@@ -1088,7 +1088,7 @@ function withTimeout(
       if (
         parentSignal?.aborted
       ) {
-        queueMicrotask(
+        globalThis.queueMicrotask(
           abortParent,
         );
       } else if (

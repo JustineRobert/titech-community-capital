@@ -706,7 +706,7 @@ class OAuthClient {
                     3
                 );
 
-            while (true) {
+            for (;;) {
 
                 attempt++;
 

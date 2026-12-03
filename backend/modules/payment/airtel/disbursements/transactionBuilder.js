@@ -1999,10 +1999,6 @@ export class AirtelDisbursementTransactionBuilder {
       // Compatibility projection: existing provider adapters may consume the
       // canonical fields directly. The nested providerRequest remains the
       // authoritative structured envelope.
-      amountMinor:
-        context.amountMinor,
-      currency:
-        context.currency,
       beneficiary:
         beneficiary,
       country:

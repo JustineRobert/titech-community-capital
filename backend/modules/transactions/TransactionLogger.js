@@ -2449,6 +2449,7 @@ class TransactionLogger {
 
                 case LogLevel.CRITICAL:
 
+                    // falls through
                 case LogLevel.ERROR:
 
                     this.logger?.error?.(

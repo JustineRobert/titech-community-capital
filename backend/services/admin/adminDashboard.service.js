@@ -1604,9 +1604,7 @@ class AdminDashboardService {
                         )
                 },
                 async () => {
-                    while (
-                        true
-                    ) {
+                    for (;;) {
                         const index =
                             cursor++;
 

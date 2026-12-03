@@ -3185,9 +3185,11 @@ export class AirtelLedgerPoster {
       case PROVIDER_OUTCOME
         .FAILURE:
 
+        // falls through
       case PROVIDER_OUTCOME
         .REJECTED:
 
+        // falls through
       default:
         throw createError(
           'AIRTEL_LEDGER_PROVIDER_NOT_SUCCESS',

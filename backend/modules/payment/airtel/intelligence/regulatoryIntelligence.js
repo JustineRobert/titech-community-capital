@@ -658,13 +658,13 @@ function compareValues(actual, expected, operator) {
       return Boolean(actual?.__exists);
 
     case 'notExists':
-      return !Boolean(actual?.__exists);
+      return !actual?.__exists;
 
     case 'truthy':
       return Boolean(actual);
 
     case 'falsy':
-      return !Boolean(actual);
+      return !actual;
 
     case 'gt':
     case 'gte':

@@ -147,7 +147,7 @@ function normalizeRows(rawRows, format, defaultCurrency = null) {
       else credit = Math.abs(amount);
     }
     if ((debit > 0) === (credit > 0)) throw fail(`Row ${rowIndex + 1} must contain exactly one positive debit or credit amount.`);
-    const description = String(row.description || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, 2000);
+    const description = String(row.description || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, 2000); // eslint-disable-line no-control-regex -- Control characters are intentionally stripped.
     if (!description) throw fail(`Transaction description is required on row ${rowIndex + 1}.`);
     transactions.push({
       externalTransactionId: row.externalTransactionId || null,

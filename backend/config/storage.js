@@ -1413,7 +1413,7 @@ function sanitizeFilename(
 
     return basename
         .replace(
-            new RegExp("[\\u0000-\\u001F\\u007F]", "g"),
+            new RegExp("[\\u0000-\\u001F\\u007F]", "g"), // eslint-disable-line no-control-regex -- Control characters are intentionally stripped.
             '',
         )
         .replace(

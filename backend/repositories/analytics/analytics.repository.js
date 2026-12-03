@@ -2720,9 +2720,7 @@ class AnalyticsRepository extends EventEmitter {
         let deleted =
             0;
 
-        while (
-            true
-        ) {
+        for (;;) {
             const ids =
                 await this.knex(
                     table

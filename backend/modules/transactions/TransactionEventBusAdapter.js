@@ -900,7 +900,7 @@ class TransactionEventBusAdapter {
 
             const worker = async () => {
 
-                while (true) {
+                for (;;) {
 
                     const index =
                         cursor++;

@@ -476,7 +476,7 @@ async function redeemTenantInvitation(req, res) {
     : {};
   const keys = Object.keys(body);
   const code = typeof body.code === 'string' ? body.code.trim() : '';
-  if (keys.length !== 1 || keys[0] !== 'code' || code.length < 16 || code.length > 256 || /[\s\u0000-\u001f]/.test(code)) {
+  if (keys.length !== 1 || keys[0] !== 'code' || code.length < 16 || code.length > 256 || /[\s\u0000-\u001f]/.test(code)) { // eslint-disable-line no-control-regex -- Control characters are intentionally rejected.
     return res.status(400).json({
       success: false,
       code: 'TENANT_JOIN_INVITATION_INPUT_INVALID',

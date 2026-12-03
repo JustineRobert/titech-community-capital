@@ -643,9 +643,7 @@ class TransactionLockManager {
             }
 
 
-            while (
-                true
-            ) {
+            for (;;) {
 
                 const result =
                     this.redis

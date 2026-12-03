@@ -1103,7 +1103,7 @@ async function runWithConcurrency(
   let nextIndex = 0;
 
   async function consume() {
-    while (true) {
+    for (;;) {
       const index = nextIndex;
       nextIndex += 1;
 

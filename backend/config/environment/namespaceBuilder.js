@@ -1279,6 +1279,7 @@ function parseValue(
 
         case VALUE_TYPES.ARRAY:
 
+            // falls through
         case VALUE_TYPES.CSV:
 
             return parseCsv(
@@ -1309,6 +1310,7 @@ function parseValue(
 
         case VALUE_TYPES.STRING:
 
+            // falls through
         default: {
 
             const normalized =

@@ -358,9 +358,7 @@ function resolveClientIp(
                 "x-forwarded-for"
             ]
 
-            .split(",")
-
-            [0]
+            .split(",")[0]
 
             .trim()
 

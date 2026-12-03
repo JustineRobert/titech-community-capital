@@ -61,6 +61,9 @@
 const express =
     require('express');
 
+const asyncHandler =
+    require('../utils/asyncHandler');
+
 const crypto =
     require('node:crypto');
 
