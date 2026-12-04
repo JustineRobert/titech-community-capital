@@ -1,3 +1,15 @@
+# 4 December 2026 — Integrated enterprise remediation execution update
+
+A current archive-local increment strengthened refugee-serving organisation profile submission and reviewer decisions: tenant-scoped private evidence validation, profile persistence and append-only audit events now execute inside one MongoDB transaction. Two new Node-native source-contract tests verify transaction/session propagation and evidence isolation. The official theme (87 non-brand CSS files), organization profile (14 checks), official company contacts/tagline (377 frontend files), RBAC and canonical financial static (12 files) gates passed. The new partner transaction tests pass 2/2. Inclusive onboarding had passed 27/27 before the new test was added; the fresh combined run is recorded in `docs/evidence/2026-12-04-integrated-enterprise-remediation/TEST_RESULTS.md`.
+
+The integrated scope also includes a Zamara Uganda/PensionConnect discovery requirement. No PensionConnect or Zamara code module was found in the supplied repository; public Uganda material does not expose a technical API contract. A partner-contract-first specification was added without claiming connection. Refugee/host-community and insurer foundations are source-integrated but externally unapproved and feature-flagged off. Full SACCO/VSLA/Chama/ROSCA onboarding/pilot, SaaS Billing write-side lifecycle, all-dashboard visual E2E and the enterprise release are not complete.
+
+The archive has no `.git` metadata. Runtime is Node 22.16.0/npm 10.9.2, below Node >=24.15.0/npm >=11. Full install/build/bootstrap, MongoDB replica-set, Redis, browser E2E, provider, insurer, pension partner, security/restore and production approval are not verified. **Release remains NOT READY; `productionApproved=false`.** See `docs/evidence/2026-12-04-integrated-enterprise-remediation/` for exact scope, commands, changed-file discovery and remaining gates.
+
+---
+
+---
+
 # 30 November 2026 — Platform Home and Agriculture KPI execution increment
 
 The new report is `docs/evidence/2026-11-30-admin-platform-agriculture-remediation/EXECUTION_SUMMARY.md`. This is an archive-local source update; the ZIP has no `.git` metadata. `/platform` now exists in the active authenticated router and `/platform/billing` retains its separate billing-role guard. Platform Home uses the existing filtered navigation registry and official TITech branding. Agriculture resource totals now use tenant-scoped full counts rather than bounded list lengths, and availability reflects API requests instead of browser network state. Focused tests: 22/22; Admin dashboard contracts: 9/9; native `test:ci` preflight: 397/397 across 32 groups before missing backend Jest stopped the chain. Theme/organization/contact/RBAC/financial/syntax gates pass. Runtime check fails on Node 22.16.0/npm 10.9.2; frontend build cannot find Vite; production transport check is blocked because API origin is unset. The enterprise master gate shows 23 unresolved blockers and `productionApproved=false`. No full Admin CRUD/approval plane, Agriculture settlement-to-ledger/browser E2E, GitHub push, deployment or production authorization is claimed.

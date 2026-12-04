@@ -1,3 +1,11 @@
+# 4 December 2026 — current archive-local change overlay
+
+The exact source delta for this execution is recorded in `docs/evidence/2026-12-04-integrated-enterprise-remediation/FILE_CHANGE_MANIFEST.csv` and the step-by-step discovery map. The only application-service change is `backend/modules/refugee-partners/refugeePartner.service.js`, which now binds partner profile mutation and audit append into a single MongoDB transaction. A new test file verifies the transaction contract. The new `docs/integrations/pensionconnect/ZAMARA_INTEGRATION_SPEC.md` records public partner discovery and explicitly unconfirmed API/authorization requirements. Dated execution, scope, test and release evidence was added under `docs/evidence/2026-12-04-integrated-enterprise-remediation/`. No application file was intentionally deleted; no auth/ledger/tenant/payment authority, brand asset or feature flag was replaced or enabled.
+
+---
+
+---
+
 # 30 November 2026 — current change overlay
 
 The latest archive-to-worktree delta is documented in `docs/administration/ADMINISTRATION_CHANGED_FILES.md`, `docs/agriculture/AGRICULTURE_CHANGED_FILES.md` and `docs/evidence/2026-11-30-admin-platform-agriculture-remediation/CHANGED_FILES.md`. No original source file was deleted or renamed. The current increment adds the Platform Home page/stylesheet and two test files; modifies AppRoutes, navigation registry, Agriculture service/controller/dashboard/CSS, root package scripts and navigation contract; adds factual documentation/evidence; and retains official circular logo, nine-colour palette, light/dark theme, JWT/refresh-cookie, RBAC, tenant, audit and canonical financial architecture.

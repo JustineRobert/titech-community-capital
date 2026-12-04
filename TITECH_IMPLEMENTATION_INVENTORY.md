@@ -1,3 +1,13 @@
+# 4 December 2026 — current capability inventory overlay
+
+The current uploaded source includes an integrated, route-mounted inclusive participant identity/consent foundation, refugee-serving partner verification, insurer institution/licence review and insurer workflow references. Partner registration/review has received transactional audit-integrity hardening in this increment. These modules remain feature-flagged and do not establish verified real-world partner, insurer, regulatory or production authority.
+
+PensionConnect/Zamara is **not implemented** in the backend/frontend source found in this archive. A partner contract/discovery specification was added, but no live or sandbox connector exists. The group and community onboarding foundations are present, while full institution due diligence/tenant provisioning, persisted pilot lifecycle, distinct group-specific financial cycles and canonical group financial-account mapping remain open. Commercial Billing is not E2E complete from read-side presence alone. Full enterprise runtime, browser E2E, DB/Redis, provider settlement, recovery, security and external partner approvals remain open. Release remains **NOT READY** and `productionApproved=false`. See `docs/evidence/2026-12-04-integrated-enterprise-remediation/SCOPE_COMPLETENESS_MATRIX.md`.
+
+---
+
+---
+
 # 30 November 2026 — current archive overlay
 
 The 7 November historical inventory below is retained. Current delta: added authenticated `/platform` Platform Home through the active router; retained role-guarded `/platform/billing`; extended internal role-filtered service discovery; corrected Agriculture dashboard KPI counts using tenant-scoped database counts and removed browser-network ONLINE/unsupported architecture verification claims. Detailed current capability status is in `docs/administration/ADMINISTRATION_CAPABILITY_MATRIX.md` and `docs/agriculture/AGRICULTURE_GAP_REGISTER.md`. Focused tests pass 22/22; admin dashboard tests pass 9/9; full native preflight passes 397/397 across 32 groups but stops at unavailable backend Jest. Runtime is below declared engine, Vite is absent, and live DB/Redis/browser/provider workflows are not proven. Administration and Agriculture remain partial; `productionApproved=false`.
