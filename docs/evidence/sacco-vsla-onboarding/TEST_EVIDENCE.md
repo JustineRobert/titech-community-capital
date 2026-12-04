@@ -76,3 +76,11 @@ The exact npm scripts in the manifests should be checked before running any pote
 ## Evidence conclusion
 
 Six new source-contract tests, two existing source-level gates and five JavaScript syntax checks passed. The integration test additions and all runtime/E2E/financial/security claims remain unverified. The runtime gate is **BLOCKED**, and the frontend build attempt is **FAILED before compilation** because Vite is missing. The status is **source checks PASS; application runtime NOT VERIFIED**.
+
+---
+
+## 4 December 2026 targeted regression addendum
+
+A fresh targeted native Node run executed 13 test files / 65 assertions and completed with **65 passed, 0 failed, 0 skipped**. Coverage included USSD contracts (10), offline contracts, group wallet and membership/invitation policies, group contribution capability, SACCO/VSLA source contract, new offline outbox ownership tests (5), group security and UI styling contracts, and official company identity/contact gates.
+
+The enterprise syntax gate passed with 2,651 executable JavaScript/TypeScript-family files parsed. The official theme audit passed with 87 frontend CSS files scanned. This is source-contract and native test evidence only. MongoDB/Redis, browser/IndexedDB, live API, provider sandbox and full integration/E2E tests were not run because the available runtime was Node 22.16/npm 10.9, dependencies were absent, and the required services were unavailable. Raw TAP evidence is stored in `docs/evidence/2026-12-03-offline-ussd-e2e/TEST_RESULTS.tap`.

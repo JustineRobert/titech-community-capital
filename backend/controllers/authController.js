@@ -17,6 +17,7 @@ import { User } from '../models/User.js';
 import RefreshToken from '../models/RefreshToken.js';
 import TenantInvitation from '../models/TenantInvitation.js';
 import Tenant from '../models/Tenant.js';
+import { provisionPendingMemberForUser } from '../services/memberRegistryProvisioning.js';
 import { normalizeRole as normalizeCanonicalRole } from '../security/rbacPolicy.js';
 import { createAuditLog } from '../models/audit/audit.service.js';
 import { normalizeDisplayLocale, SUPPORTED_DISPLAY_LOCALES } from '../utils/localePreferences.js';
@@ -340,6 +341,7 @@ async function register(req, res) {
     let user;
     let tenantInvitation = null;
     let tenantId = null;
+    let memberProvisioning = null;
     let session;
 
     try {
@@ -383,6 +385,7 @@ async function register(req, res) {
           tenantId,
         }], { session });
         user = created[0];
+        memberProvisioning = await provisionPendingMemberForUser(user, { session });
       });
     } catch (error) {
       if (
@@ -443,6 +446,9 @@ async function register(req, res) {
       success: true,
       message: 'User registered successfully. Verify your email before signing in.',
       verificationRequired: true,
+      memberProfileProvisioning: memberProvisioning?.member
+        ? { status: memberProvisioning.member.memberStatus }
+        : { status: 'NEEDS_PROFILE', code: memberProvisioning?.skipReason || 'MEMBER_PROFILE_NOT_CREATED' },
       user: {
         id: user._id,
         email: user.email,
@@ -927,14 +933,24 @@ async function refresh(req, res) {
       }
       if (dbToken.revokedAt) {
         if (dbToken.revokedReason === 'rotated' && dbToken.familyId) {
+          if (dbToken.reuseDetectedAt) {
+            clearRefreshCookie(res);
+            return res.status(401).json({ success: false, message: 'Refresh token is no longer active.', code: 'REFRESH_TOKEN_REVOKED' });
+          }
+
+          const now = new Date();
           for (const candidate of FALLBACK_REFRESH_TOKENS.values()) {
             if (candidate.familyId === dbToken.familyId && !candidate.revokedAt) {
-              candidate.revokedAt = new Date();
+              candidate.revokedAt = now;
               candidate.revokedReason = 'refresh_token_reuse';
             }
           }
+          dbToken.reuseDetectedAt = now;
+          dbToken.reuseDetectedReason = 'refresh_token_reuse';
+          clearRefreshCookie(res);
           return res.status(401).json({ success: false, message: 'Refresh token reuse detected. The affected session family has been revoked.', code: 'TOKEN_REUSE_DETECTED' });
         }
+        clearRefreshCookie(res);
         return res.status(401).json({ success: false, message: 'Refresh token is no longer active.', code: 'REFRESH_TOKEN_REVOKED' });
       }
       if (dbToken.expiresAt <= new Date()) {
@@ -989,7 +1005,7 @@ async function refresh(req, res) {
       // Only a token previously consumed by rotation is evidence of reuse.
       // A deliberately logged-out or administratively revoked cookie is not
       // automatically classified as theft.
-      if (dbToken.revokedReason === 'rotated') {
+      if (dbToken.revokedReason === 'rotated' && !dbToken.reuseDetectedAt) {
         const now = new Date();
         await RefreshToken.updateMany(
           {
@@ -1007,6 +1023,33 @@ async function refresh(req, res) {
           { session },
         );
 
+        const reuseMarked = await RefreshToken.updateOne(
+          {
+            id: dbToken.id,
+            revokedAt: { $ne: null },
+            reuseDetectedAt: null,
+          },
+          {
+            $set: {
+              reuseDetectedAt: now,
+              reuseDetectedReason: 'refresh_token_reuse',
+            },
+          },
+          { session },
+        );
+
+        if (reuseMarked.matchedCount !== 1) {
+          if (typeof session.inTransaction === 'function' && session.inTransaction()) {
+            await session.abortTransaction();
+          }
+          clearRefreshCookie(res);
+          return res.status(401).json({
+            success: false,
+            message: 'Refresh token is no longer active.',
+            code: 'REFRESH_TOKEN_REVOKED',
+          });
+        }
+
         if (typeof session.inTransaction === 'function' && session.inTransaction()) {
           await session.commitTransaction();
         }
@@ -1016,6 +1059,7 @@ async function refresh(req, res) {
           familyId: dbToken.familyId || null,
         });
 
+        clearRefreshCookie(res);
         return res.status(401).json({
           success: false,
           message: 'Refresh token reuse detected. The affected session family has been revoked.',
@@ -1024,6 +1068,7 @@ async function refresh(req, res) {
       }
 
       if (session.inTransaction()) await session.abortTransaction();
+      clearRefreshCookie(res);
       return res.status(401).json({
         success: false,
         message: 'Refresh token is no longer active.',

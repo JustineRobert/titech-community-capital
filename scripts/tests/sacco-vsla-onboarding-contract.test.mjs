@@ -56,14 +56,15 @@ test('group model, controller and active creation UI share the canonical group t
     assert.match(createPage, new RegExp(`value: '${type}'`));
   }
   assert.match(createPage, /does not establish licensing or regulated financial authority/i);
-  assert.match(createPage, /members: \[\]/);
+  assert.match(model, /members:\s*\{[\s\S]*?default:\s*\[\]/);
+  assert.match(createPage, /members:\s*validMembers\.map\(\(\{ email, role \}\) => \(/);
 });
 
 test('group details do not call the unmounted group-scoped contribution endpoint', async () => {
   const details = await read('frontend/src/pages/GroupDetails.jsx');
   assert.doesNotMatch(details, /\/api\/groups\/\$\{encodeURIComponent\([\s\S]{0,100}?\)\}\/contribute/);
-  assert.match(details, /Contribution flow is awaiting authorized integration/);
-  assert.match(details, /No payment has been initiated and no contribution has been recorded from this screen/);
+  assert.match(details, /Contribution initiation is currently unavailable for this group/);
+  assert.match(details, /No payment instruction has been created and no contribution has been recorded from this screen/);
   assert.match(details, /GROUP_FINANCIAL_ACCOUNT_NOT_CONFIGURED|authoritative ledger position could not be retrieved/i);
 });
 

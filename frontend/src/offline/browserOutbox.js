@@ -1,9 +1,43 @@
 'use strict';
 
 const DATABASE_NAME = 'titech-offline-outbox';
-const DATABASE_VERSION = 1;
+const DATABASE_VERSION = 2;
 const STORE_NAME = 'operations';
+const OWNER_INDEX = 'owner';
 const MAX_OPERATION_BYTES = 1024 * 1024;
+
+const OWNER_FIELDS = Object.freeze(['tenantId', 'userId', 'deviceId']);
+
+export function normalizeOfflineOwner(owner) {
+  if (!owner || typeof owner !== 'object' || Array.isArray(owner)) {
+    const error = new Error('A current tenant, authenticated user, and device owner are required for offline data.');
+    error.code = 'OFFLINE_OWNER_REQUIRED';
+    throw error;
+  }
+
+  const normalized = {};
+  for (const field of OWNER_FIELDS) {
+    const value = typeof owner[field] === 'string' ? owner[field].trim() : '';
+    if (!value || value.length > 256) {
+      const error = new Error(`A valid ${field} is required for offline data ownership.`);
+      error.code = 'OFFLINE_OWNER_INVALID';
+      throw error;
+    }
+    normalized[field] = value;
+  }
+
+  return Object.freeze(normalized);
+}
+
+export function matchesOfflineEventOwner(event, owner) {
+  const normalized = normalizeOfflineOwner(owner);
+  return OWNER_FIELDS.every((field) => String(event?.[field] || '') === normalized[field]);
+}
+
+function ownerKey(owner) {
+  const normalized = normalizeOfflineOwner(owner);
+  return OWNER_FIELDS.map((field) => normalized[field]);
+}
 
 function assertIndexedDb() {
   if (typeof indexedDB === 'undefined') {
@@ -12,6 +46,12 @@ function assertIndexedDb() {
     );
     error.code = 'OFFLINE_STORAGE_UNAVAILABLE';
     throw error;
+  }
+}
+
+function ensureIndex(store, name, keyPath, options = {}) {
+  if (!store.indexNames.contains(name)) {
+    store.createIndex(name, keyPath, options);
   }
 }
 
@@ -26,25 +66,39 @@ function openDatabase() {
 
     request.onupgradeneeded = () => {
       const database = request.result;
+      const transaction = request.transaction;
+      const store = database.objectStoreNames.contains(STORE_NAME)
+        ? transaction.objectStore(STORE_NAME)
+        : database.createObjectStore(STORE_NAME, { keyPath: 'eventId' });
 
-      if (!database.objectStoreNames.contains(STORE_NAME)) {
-        const store = database.createObjectStore(
-          STORE_NAME,
-          { keyPath: 'eventId' }
-        );
-        store.createIndex('status', 'status', { unique: false });
-        store.createIndex('createdAt', 'createdAt', { unique: false });
-      }
+      ensureIndex(store, 'status', 'status');
+      ensureIndex(store, 'createdAt', 'createdAt');
+      // A compound owner index keeps another signed-in user's queued PII out
+      // of the active account's synchronization and local-listing queries.
+      ensureIndex(store, OWNER_INDEX, ['tenantId', 'userId', 'deviceId']);
     };
 
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => {
+      const database = request.result;
+      database.onversionchange = () => database.close();
+      resolve(database);
+    };
     request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Offline storage upgrade is blocked by another open TITech tab.'));
   });
 }
 
 function runTransaction(mode, callback) {
   return openDatabase().then(database => new Promise((resolve, reject) => {
-    const transaction = database.transaction(STORE_NAME, mode);
+    let transaction;
+    try {
+      transaction = database.transaction(STORE_NAME, mode);
+    } catch (error) {
+      database.close();
+      reject(error);
+      return;
+    }
+
     const store = transaction.objectStore(STORE_NAME);
     let result;
 
@@ -109,16 +163,22 @@ export async function createOfflineEvent({
   payload = {},
   tenantId,
   deviceId,
-  userId = null,
+  userId,
   aggregateType = null,
   aggregateId = null,
   sequenceNumber = null,
   idempotencyKey,
 }) {
-  if (!eventType || !tenantId || !deviceId || !idempotencyKey) {
+  const owner = normalizeOfflineOwner({ tenantId, userId, deviceId });
+  if (!eventType || !idempotencyKey || typeof idempotencyKey !== 'string' || !idempotencyKey.trim()) {
     const error = new Error(
-      'eventType, tenantId, deviceId, and idempotencyKey are required.'
+      'eventType and idempotencyKey are required.'
     );
+    error.code = 'OFFLINE_EVENT_INVALID';
+    throw error;
+  }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    const error = new Error('Offline event payload must be an object.');
     error.code = 'OFFLINE_EVENT_INVALID';
     throw error;
   }
@@ -127,9 +187,7 @@ export async function createOfflineEvent({
     eventId: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`,
     eventType: String(eventType).trim(),
     eventVersion: 1,
-    tenantId: String(tenantId).trim(),
-    deviceId: String(deviceId).trim(),
-    userId: userId ? String(userId).trim() : null,
+    ...owner,
     aggregateType,
     aggregateId,
     sequenceNumber,
@@ -159,38 +217,48 @@ export async function createOfflineEvent({
 }
 
 export async function enqueueOfflineEvent(event) {
+  normalizeOfflineOwner(event);
+  if (!event?.eventId || !event?.idempotencyKey) {
+    const error = new Error('A stable event ID and idempotency key are required.');
+    error.code = 'OFFLINE_EVENT_INVALID';
+    throw error;
+  }
   return runTransaction('readwrite', store => {
     store.put(event);
     return event;
   });
 }
 
-export async function listOfflineEvents({ limit = 50 } = {}) {
-  const events = await runTransaction('readonly', store => requestResult(store.getAll()));
+export async function listOfflineEvents({ limit = 50, owner } = {}) {
+  const key = ownerKey(owner);
+  const events = await runTransaction('readonly', store => requestResult(store.index(OWNER_INDEX).getAll(key)));
   return events
     .sort((left, right) => left.createdAt - right.createdAt)
-    .slice(0, limit);
+    .slice(0, Math.max(0, Number.isFinite(limit) ? Math.floor(limit) : 50));
 }
 
-export async function getPendingOfflineEvents({ limit = 50 } = {}) {
-  const events = await listOfflineEvents({ limit: Number.MAX_SAFE_INTEGER });
+export async function getPendingOfflineEvents({ limit = 50, owner } = {}) {
+  const events = await listOfflineEvents({ limit: Number.MAX_SAFE_INTEGER, owner });
   return events
     .filter(event => event.status === 'PENDING' || event.status === 'FAILED')
-    .slice(0, limit);
+    .slice(0, Math.max(0, Number.isFinite(limit) ? Math.floor(limit) : 50));
 }
 
-export async function updateOfflineEvent(eventId, updates) {
+export async function updateOfflineEvent(eventId, updates, { owner } = {}) {
+  const normalizedOwner = normalizeOfflineOwner(owner);
   let next = null;
 
   await runTransaction('readwrite', store => {
     const request = store.get(eventId);
     request.onsuccess = () => {
-      if (request.result) {
+      if (request.result && matchesOfflineEventOwner(request.result, normalizedOwner)) {
         next = {
           ...request.result,
           ...updates,
           updatedAt: Date.now(),
         };
+        // Ownership fields are immutable local queue metadata.
+        for (const field of OWNER_FIELDS) next[field] = normalizedOwner[field];
         store.put(next);
       }
     };
@@ -199,10 +267,24 @@ export async function updateOfflineEvent(eventId, updates) {
   return next;
 }
 
-export async function removeOfflineEvent(eventId) {
-  return runTransaction('readwrite', store => store.delete(eventId));
+export async function removeOfflineEvent(eventId, { owner } = {}) {
+  const normalizedOwner = normalizeOfflineOwner(owner);
+  let removed = false;
+
+  await runTransaction('readwrite', store => {
+    const request = store.get(eventId);
+    request.onsuccess = () => {
+      if (request.result && matchesOfflineEventOwner(request.result, normalizedOwner)) {
+        store.delete(eventId);
+        removed = true;
+      }
+    };
+  });
+
+  return removed;
 }
 
-export async function countOfflineEvents() {
-  return runTransaction('readonly', store => requestResult(store.count()));
+export async function countOfflineEvents({ owner } = {}) {
+  const key = ownerKey(owner);
+  return runTransaction('readonly', store => requestResult(store.index(OWNER_INDEX).count(key)));
 }

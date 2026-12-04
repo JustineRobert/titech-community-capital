@@ -47,3 +47,11 @@
 ## Deployment instruction
 
 Do not automatically merge, push or deploy. After a supported environment and external authorization are available, run the controlled staging sequence in `EXECUTION_COMMANDS.md`, complete all blocked evidence rows, obtain independent approval and run the repository's production approval gates. This ZIP contains source files and evidence documents; it is not an executable deployment package or a production certification.
+
+---
+
+## 4 December 2026 execution addendum
+
+**Current decision remains: NOT READY. Do not activate production or a real-money community-finance pilot.** The updated archive adds local offline outbox owner scoping, tests and evidence; the targeted regression suite passed 65/65 and the syntax gate passed 2,651-file parsing. The static theme audit passed across 87 CSS files.
+
+The source-level changes do not close the previously identified institutional onboarding, persisted pilot lifecycle, distinct group financial lifecycle, canonical account mapping, live provider, database integration, browser E2E, security assessment, operational restore or external approval blockers. Node/npm in the execution container remains below the repository requirement, and dependencies/DB/Redis/browser services were not available. `productionApproved` remains `false`.

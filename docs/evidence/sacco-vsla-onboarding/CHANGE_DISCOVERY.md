@@ -137,3 +137,22 @@ A SHA-256 byte comparison was performed between the uploaded archive extraction 
 ### Deleted files (0)
 
 - None.
+
+---
+
+## Execution delta — 4 December 2026
+
+The 3 December archive was additionally updated on 4 December 2026. This delta is limited and must not be read as completion of the full institutional pilot lifecycle.
+
+| Path | Delta | Verification |
+|---|---|---|
+| `frontend/src/offline/browserOutbox.js` | Added IndexedDB v2 compound owner index and strict tenant/user/device scoping for every local queue query/mutation | 5 new outbox owner tests pass; IndexedDB browser E2E not run |
+| `frontend/src/hooks/useOfflineSync.js` | Required authenticated user identity and scoped sync queue reads/counts/failure updates/removals | Syntax gate and related source tests pass; full React/API runtime not run |
+| `frontend/src/pages/meetings/Meetings.jsx` | Scoped local meeting draft retrieval and creation to authenticated owner context | Source inspected; browser E2E not run |
+| `package.json` | Registered the new offline outbox tests in root `test:ci` | Script JSON parse verified |
+| `scripts/tests/offline-outbox-owner.test.mjs` | Added five tests | 5/5 PASS |
+| `scripts/tests/sacco-vsla-onboarding-contract.test.mjs` | Corrected two assertions that no longer matched the canonical group creation and fail-closed contribution copy | 6/6 PASS |
+
+Targeted regression execution on Node 22.16.0: **65/65 passed**. Enterprise syntax gate: **2,651 files parsed, PASS**. Official theme audit: **87 CSS files, zero hardcoded official palette values outside the brand layer, PASS**.
+
+The execution container did not meet Node/npm minimums and had no installed app dependencies, MongoDB, Redis or browser automation. No full institution-to-pilot E2E, database-backed tenant isolation test or live provider flow was executed. Previous findings in this document about the unmounted legacy SACCO registration workflow and incomplete persisted pilot lifecycle remain current unless separately verified in a supported environment.

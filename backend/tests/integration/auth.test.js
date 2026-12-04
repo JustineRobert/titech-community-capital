@@ -61,6 +61,7 @@ import request from "supertest";
 import crypto from "node:crypto";
 
 import { User } from "../../models/User.js";
+import Member from "../../models/Member.js";
 import TenantInvitation from "../../models/TenantInvitation.js";
 
 const TEST_JWT_SECRET =
@@ -338,6 +339,7 @@ describe("POST /api/auth/register", () => {
     expect([HTTP.OK, HTTP.CREATED]).toContain(response.status);
 
     expect(response.body).toBeDefined();
+    expect(response.body.memberProfileProvisioning).toEqual({ status: "PENDING" });
 
     const persistedUser = await User.findOne({
       email: email.toLowerCase(),
@@ -345,6 +347,15 @@ describe("POST /api/auth/register", () => {
 
     expect(persistedUser).not.toBeNull();
     expect(persistedUser.email).toBe(email.toLowerCase());
+
+    const memberProfile = await Member.findOne({
+      tenantId: persistedUser.tenantId,
+      userId: persistedUser._id,
+    }).lean();
+    expect(memberProfile).not.toBeNull();
+    expect(memberProfile.memberStatus).toBe("PENDING");
+    expect(memberProfile.kycStatus).toBe("PENDING");
+    expect(memberProfile.kycVerified).toBe(false);
 
     /**
      * Passwords must never be persisted as plaintext.
@@ -805,6 +816,45 @@ describe("POST /api/auth/refresh-token", () => {
         expect(refreshedToken).not.toBe(accessToken);
       }
     }
+  });
+
+  test("revokes the family and clears a repeatedly replayed refresh cookie", async () => {
+    expect(containsRefreshCookie(authCookies)).toBe(true);
+
+    const rotation = await request(app)
+      .post("/api/auth/refresh-token")
+      .set("Cookie", authCookies)
+      .expect(HTTP.OK);
+    const rotatedCookies = extractCookies(rotation);
+    expect(containsRefreshCookie(rotatedCookies)).toBe(true);
+
+    const replay = await request(app)
+      .post("/api/auth/refresh-token")
+      .set("Cookie", authCookies)
+      .expect(HTTP.UNAUTHORIZED);
+
+    expect(replay.body.code).toBe("TOKEN_REUSE_DETECTED");
+    const clearedCookie = extractCookies(replay).find((cookie) =>
+      /^refreshToken=/i.test(cookie)
+    );
+    expect(clearedCookie).toBeTruthy();
+    expect(
+      /Max-Age=0/i.test(clearedCookie) ||
+        /Expires=Thu,\s*01 Jan 1970/i.test(clearedCookie)
+    ).toBe(true);
+
+    const revokedFamilyToken = await request(app)
+      .post("/api/auth/refresh-token")
+      .set("Cookie", rotatedCookies)
+      .expect(HTTP.UNAUTHORIZED);
+    expect(revokedFamilyToken.body.code).toBe("REFRESH_TOKEN_REVOKED");
+
+    const repeatedReplay = await request(app)
+      .post("/api/auth/refresh-token")
+      .set("Cookie", authCookies)
+      .expect(HTTP.UNAUTHORIZED);
+
+    expect(repeatedReplay.body.code).toBe("REFRESH_TOKEN_REVOKED");
   });
 
   test("rejects refresh when credentials are missing", async () => {

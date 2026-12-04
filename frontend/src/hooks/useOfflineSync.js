@@ -357,6 +357,8 @@ export default function useOfflineSync(
 
     onConflict,
 
+    userId: authenticatedUserId = null,
+
     onError,
   } = options;
 
@@ -406,6 +408,14 @@ export default function useOfflineSync(
 
   const syncIdRef =
     useRef(null);
+
+  // Every local queue read/write is scoped to the active authenticated identity.
+  // The API still independently verifies the user's server-side tenant context.
+  const getQueueOwner = useCallback(() => ({
+    tenantId: String(getTenant() || ''),
+    userId: String(authenticatedUserId || ''),
+    deviceId: String(getDeviceId() || ''),
+  }), [authenticatedUserId]);
 
   /*
   |--------------------------------------------------------------------------
@@ -692,11 +702,12 @@ export default function useOfflineSync(
           const pendingEvents =
             await getPendingOfflineEvents({
               limit: batchSize,
+              owner: getQueueOwner(),
             });
 
           if (pendingEvents.length === 0) {
             const pendingCount =
-              await countOfflineEvents();
+              await countOfflineEvents({ owner: getQueueOwner() });
 
             updateState(
               (previous) => ({
@@ -817,7 +828,7 @@ export default function useOfflineSync(
             ]
               .map(eventIdOf)
               .filter(Boolean)
-              .map(removeOfflineEvent)
+              .map(eventId => removeOfflineEvent(eventId, { owner: getQueueOwner() }))
           );
 
           await Promise.all(
@@ -838,7 +849,8 @@ export default function useOfflineSync(
                             ? 'CONFLICT'
                             : 'FAILED',
                         lastError: event,
-                      }
+                      },
+                      { owner: getQueueOwner() }
                     )
                   : null;
               })
@@ -846,7 +858,7 @@ export default function useOfflineSync(
           );
 
           const pendingCount =
-            await countOfflineEvents();
+            await countOfflineEvents({ owner: getQueueOwner() });
 
           const nextCursor =
             result.nextCursor ??
@@ -1076,7 +1088,8 @@ export default function useOfflineSync(
                         {
                           status: 'CONFLICT',
                           lastError: conflict,
-                        }
+                        },
+                        { owner: getQueueOwner() }
                       )
                     : null
                 )
@@ -1084,7 +1097,7 @@ export default function useOfflineSync(
             );
 
             const pendingCount =
-              await countOfflineEvents();
+              await countOfflineEvents({ owner: getQueueOwner() });
 
             updateState(
               previous => ({
@@ -1223,6 +1236,7 @@ export default function useOfflineSync(
         onSyncComplete,
         onConflict,
         onError,
+        getQueueOwner,
       ]
     );
 
@@ -1238,18 +1252,25 @@ export default function useOfflineSync(
         eventType,
         payload = {},
         tenantId = getTenant(),
-        userId = null,
+        userId = authenticatedUserId,
         aggregateType = null,
         aggregateId = null,
         idempotencyKey = generateIdempotencyKey(),
       }) => {
+        const currentTenant = String(getTenant() || '');
+        const currentUser = String(authenticatedUserId || '');
+        if (!currentTenant || !currentUser || String(tenantId || '') !== currentTenant || String(userId || '') !== currentUser) {
+          const error = new Error('Offline work is available only for the currently authenticated tenant and user.');
+          error.code = 'OFFLINE_OWNER_MISMATCH';
+          throw error;
+        }
         const event =
           await createOfflineEvent({
             eventType,
             payload,
             tenantId,
             deviceId: getDeviceId(),
-            userId,
+            userId: currentUser,
             aggregateType,
             aggregateId,
             idempotencyKey,
@@ -1258,7 +1279,7 @@ export default function useOfflineSync(
         await enqueueOfflineEvent(event);
 
         const pendingCount =
-          await countOfflineEvents();
+          await countOfflineEvents({ owner: getQueueOwner() });
 
         updateState(
           previous => ({
@@ -1291,6 +1312,8 @@ export default function useOfflineSync(
         requestBackgroundSync,
         sync,
         updateState,
+        getQueueOwner,
+        authenticatedUserId,
       ]
     );
 

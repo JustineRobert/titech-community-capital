@@ -1,0 +1,400 @@
+TAP version 13
+# Subtest: normalizes a canonical provider callback and discards caller tenant/member fields
+ok 1 - normalizes a canonical provider callback and discards caller tenant/member fields
+  ---
+  duration_ms: 2.027392
+  type: 'test'
+  ...
+# Subtest: requires E.164 MSISDN and does not guess a network from its prefix
+ok 2 - requires E.164 MSISDN and does not guess a network from its prefix
+  ---
+  duration_ms: 1.38317
+  type: 'test'
+  ...
+# Subtest: rejects incomplete, oversized and malformed provider callback fields
+ok 3 - rejects incomplete, oversized and malformed provider callback fields
+  ---
+  duration_ms: 0.327275
+  type: 'test'
+  ...
+# Subtest: serializes continuation and termination without silently truncating responses
+ok 4 - serializes continuation and termination without silently truncating responses
+  ---
+  duration_ms: 0.290379
+  type: 'test'
+  ...
+# Subtest: renders only institution-enabled main-menu features
+ok 5 - renders only institution-enabled main-menu features
+  ---
+  duration_ms: 0.567587
+  type: 'test'
+  ...
+# Subtest: does not activate unreviewed USSD translations
+ok 6 - does not activate unreviewed USSD translations
+  ---
+  duration_ms: 0.183467
+  type: 'test'
+  ...
+# Subtest: renders savings submenu only for enabled product capabilities
+ok 7 - renders savings submenu only for enabled product capabilities
+  ---
+  duration_ms: 0.229857
+  type: 'test'
+  ...
+# Subtest: provider registry requires verification, normalization and response serialization contracts
+ok 8 - provider registry requires verification, normalization and response serialization contracts
+  ---
+  duration_ms: 0.540357
+  type: 'test'
+  ...
+# Subtest: menu navigation distinguishes back, exit, disabled actions and enabled actions
+ok 9 - menu navigation distinguishes back, exit, disabled actions and enabled actions
+  ---
+  duration_ms: 0.897766
+  type: 'test'
+  ...
+# Subtest: session lifecycle rejects terminal-state resurrection and invalid transitions
+ok 10 - session lifecycle rejects terminal-state resurrection and invalid transitions
+  ---
+  duration_ms: 1.438443
+  type: 'test'
+  ...
+# Subtest: group contribution capability remains disabled without canonical account mapping
+ok 11 - group contribution capability remains disabled without canonical account mapping
+  ---
+  duration_ms: 0.754219
+  type: 'test'
+  ...
+# Subtest: present provider environment values do not imply connectivity, certification or settlement approval
+ok 12 - present provider environment values do not imply connectivity, certification or settlement approval
+  ---
+  duration_ms: 0.916224
+  type: 'test'
+  ...
+# Subtest: invitation email normalization trims whitespace and ignores case
+ok 13 - invitation email normalization trims whitespace and ignores case
+  ---
+  duration_ms: 2.665647
+  type: 'test'
+  ...
+# Subtest: pending invitation is idempotently recognized
+ok 14 - pending invitation is idempotently recognized
+  ---
+  duration_ms: 1.310761
+  type: 'test'
+  ...
+# Subtest: active membership is not duplicated
+ok 15 - active membership is not duplicated
+  ---
+  duration_ms: 0.115053
+  type: 'test'
+  ...
+# Subtest: membership requests are not overwritten by invitation batches
+ok 16 - membership requests are not overwritten by invitation batches
+  ---
+  duration_ms: 0.091879
+  type: 'test'
+  ...
+# Subtest: suspended, rejected and removed membership states fail closed
+ok 17 - suspended, rejected and removed membership states fail closed
+  ---
+  duration_ms: 0.287654
+  type: 'test'
+  ...
+# Subtest: expired and revoked invitations can be safely reissued through the canonical membership record
+ok 18 - expired and revoked invitations can be safely reissued through the canonical membership record
+  ---
+  duration_ms: 0.368576
+  type: 'test'
+  ...
+# Subtest: wallet tenant resolver prefers authenticated ObjectId over tenant slug
+ok 19 - wallet tenant resolver prefers authenticated ObjectId over tenant slug
+  ---
+  duration_ms: 1.045549
+  type: 'test'
+  ...
+# Subtest: wallet tenant resolver uses Tenant._id when middleware replaced req.tenantId with a slug
+ok 20 - wallet tenant resolver uses Tenant._id when middleware replaced req.tenantId with a slug
+  ---
+  duration_ms: 0.186902
+  type: 'test'
+  ...
+# Subtest: wallet tenant resolver rejects a tenant slug when no canonical ObjectId exists
+ok 21 - wallet tenant resolver rejects a tenant slug when no canonical ObjectId exists
+  ---
+  duration_ms: 0.361636
+  type: 'test'
+  ...
+# Subtest: wallet tenant resolver accepts authenticated user tenant ObjectId
+ok 22 - wallet tenant resolver accepts authenticated user tenant ObjectId
+  ---
+  duration_ms: 0.178981
+  type: 'test'
+  ...
+# Subtest: tenant administrator can view financial data only in the same tenant
+ok 23 - tenant administrator can view financial data only in the same tenant
+  ---
+  duration_ms: 0.185701
+  type: 'test'
+  ...
+# Subtest: active group treasurer and group administrator can view group financials
+ok 24 - active group treasurer and group administrator can view group financials
+  ---
+  duration_ms: 0.147814
+  type: 'test'
+  ...
+# Subtest: ordinary group membership does not grant access to wallet financials
+ok 25 - ordinary group membership does not grant access to wallet financials
+  ---
+  duration_ms: 0.096205
+  type: 'test'
+  ...
+# Subtest: cross-tenant and unscoped platform support actors do not receive wallet access
+ok 26 - cross-tenant and unscoped platform support actors do not receive wallet access
+  ---
+  duration_ms: 0.159981
+  type: 'test'
+  ...
+# Subtest: group-level administrators can manage their group without institution-wide admin roles
+ok 27 - group-level administrators can manage their group without institution-wide admin roles
+  ---
+  duration_ms: 0.331581
+  type: 'test'
+  ...
+# Subtest: explicit financial-view delegation requires the correct tenant scope
+ok 28 - explicit financial-view delegation requires the correct tenant scope
+  ---
+  duration_ms: 0.563422
+  type: 'test'
+  ...
+# Subtest: offline runtime modules use ESM instead of CommonJS exports inside the ESM backend
+ok 29 - offline runtime modules use ESM instead of CommonJS exports inside the ESM backend
+  ---
+  duration_ms: 6.547171
+  type: 'test'
+  ...
+# Subtest: offline frontend and backend resolve to one canonical versioned API contract
+ok 30 - offline frontend and backend resolve to one canonical versioned API contract
+  ---
+  duration_ms: 2.862584
+  type: 'test'
+  ...
+# Subtest: offline event routes have server-side enablement, action RBAC, device trust and readiness gates
+ok 31 - offline event routes have server-side enablement, action RBAC, device trust and readiness gates
+  ---
+  duration_ms: 1.915173
+  type: 'test'
+  ...
+# Subtest: browser/server offline event hash conformance excludes only outbox delivery metadata
+ok 32 - browser/server offline event hash conformance excludes only outbox delivery metadata
+  ---
+  duration_ms: 3.56167
+  type: 'test'
+  ...
+# Subtest: an unconfigured offline service reports NOT_READY and financial events fail closed
+ok 33 - an unconfigured offline service reports NOT_READY and financial events fail closed
+  ---
+  duration_ms: 0.861972
+  type: 'test'
+  ...
+# Subtest: official theme identity and palette remain canonical for TITECH CAPITAL - SMC LTD
+ok 34 - official theme identity and palette remain canonical for TITECH CAPITAL - SMC LTD
+  ---
+  duration_ms: 0.400946
+  type: 'test'
+  ...
+# Subtest: official organization contact and identity gate passes
+ok 35 - official organization contact and identity gate passes
+  ---
+  duration_ms: 154.678477
+  type: 'test'
+  ...
+# Subtest: organization profile integration gate passes
+ok 36 - organization profile integration gate passes
+  ---
+  duration_ms: 31.189877
+  type: 'test'
+  ...
+# Subtest: group API derives tenant membership from the authenticated persisted user and checks tenant state
+ok 37 - group API derives tenant membership from the authenticated persisted user and checks tenant state
+  ---
+  duration_ms: 4.639119
+  type: 'test'
+  ...
+# Subtest: group create request validates normalized invitees and persists one tenant-scoped aggregate idempotently
+ok 38 - group create request validates normalized invitees and persists one tenant-scoped aggregate idempotently
+  ---
+  duration_ms: 3.191791
+  type: 'test'
+  ...
+# Subtest: group invitation lifecycle binds acceptance to authenticated user and enforces expiry and revocation
+ok 39 - group invitation lifecycle binds acceptance to authenticated user and enforces expiry and revocation
+  ---
+  duration_ms: 2.718046
+  type: 'test'
+  ...
+# Subtest: tenant invitation redemption resolves tenant from a hashed invitation within a Mongo transaction
+ok 40 - tenant invitation redemption resolves tenant from a hashed invitation within a Mongo transaction
+  ---
+  duration_ms: 1.557282
+  type: 'test'
+  ...
+# Subtest: Faith Giving manager guards duplicate initial effect fetches without removing the server capability gate
+ok 41 - Faith Giving manager guards duplicate initial effect fetches without removing the server capability gate
+  ---
+  duration_ms: 1.849714
+  type: 'test'
+  ...
+# Subtest: Group Details page styles every page-specific component used by its JSX
+ok 42 - Group Details page styles every page-specific component used by its JSX
+  ---
+  duration_ms: 1.64196
+  type: 'test'
+  ...
+# Subtest: Group Details styling uses official semantic tokens and remains legible in both theme modes
+ok 43 - Group Details styling uses official semantic tokens and remains legible in both theme modes
+  ---
+  duration_ms: 0.328807
+  type: 'test'
+  ...
+# Subtest: Group Details exposes the true group status and uses the shared legal organization profile in its footer
+ok 44 - Group Details exposes the true group status and uses the shared legal organization profile in its footer
+  ---
+  duration_ms: 0.17201
+  type: 'test'
+  ...
+# Subtest: Group List defines distinct, spaced action groups for header and cards
+ok 45 - Group List defines distinct, spaced action groups for header and cards
+  ---
+  duration_ms: 0.875263
+  type: 'test'
+  ...
+# Subtest: Group List controls wrap and stack at mobile widths without collapsing their hit areas
+ok 46 - Group List controls wrap and stack at mobile widths without collapsing their hit areas
+  ---
+  duration_ms: 0.255035
+  type: 'test'
+  ...
+# Subtest: Group List uses official semantic theme tokens instead of local palette literals
+ok 47 - Group List uses official semantic theme tokens instead of local palette literals
+  ---
+  duration_ms: 0.187473
+  type: 'test'
+  ...
+# Subtest: Create Group confirms four stages and persists the group with invitations in one idempotent request
+ok 48 - Create Group confirms four stages and persists the group with invitations in one idempotent request
+  ---
+  duration_ms: 5.465657
+  type: 'test'
+  ...
+# Subtest: group creation email inputs keep a stable React key while the user types
+ok 49 - group creation email inputs keep a stable React key while the user types
+  ---
+  duration_ms: 1.658495
+  type: 'test'
+  ...
+# Subtest: group creation styling follows official semantic tokens and explicit theme selection
+ok 50 - group creation styling follows official semantic tokens and explicit theme selection
+  ---
+  duration_ms: 2.089807
+  type: 'test'
+  ...
+# Subtest: Group discovery join action passes a stable group ID and reconciles from the API
+ok 51 - Group discovery join action passes a stable group ID and reconciles from the API
+  ---
+  duration_ms: 3.328258
+  type: 'test'
+  ...
+# Subtest: Group Details only queries administrator membership requests after scoped role/ownership check
+ok 52 - Group Details only queries administrator membership requests after scoped role/ownership check
+  ---
+  duration_ms: 1.012239
+  type: 'test'
+  ...
+# Subtest: frontend legacy admin alias matches the authoritative backend role contract
+ok 53 - frontend legacy admin alias matches the authoritative backend role contract
+  ---
+  duration_ms: 0.308787
+  type: 'test'
+  ...
+# Subtest: group creation explains ambiguous network outcomes without encouraging blind duplicate retries
+ok 54 - group creation explains ambiguous network outcomes without encouraging blind duplicate retries
+  ---
+  duration_ms: 8.04991
+  type: 'test'
+  ...
+# Subtest: offline queue owner requires tenant, user and device context
+ok 55 - offline queue owner requires tenant, user and device context
+  ---
+  duration_ms: 0.863815
+  type: 'test'
+  ...
+# Subtest: offline queue owner is normalized and bounded
+ok 56 - offline queue owner is normalized and bounded
+  ---
+  duration_ms: 0.554358
+  type: 'test'
+  ...
+# Subtest: offline events match only the exact tenant, user and device owner
+ok 57 - offline events match only the exact tenant, user and device owner
+  ---
+  duration_ms: 0.265271
+  type: 'test'
+  ...
+# Subtest: new offline events carry immutable ownership metadata and an integrity hash
+ok 58 - new offline events carry immutable ownership metadata and an integrity hash
+  ---
+  duration_ms: 10.084674
+  type: 'test'
+  ...
+# Subtest: offline event creation rejects missing ownership and non-object payloads
+ok 59 - offline event creation rejects missing ownership and non-object payloads
+  ---
+  duration_ms: 0.426504
+  type: 'test'
+  ...
+# Subtest: official brand identity and tagline are consistent in active brand contracts
+ok 60 - official brand identity and tagline are consistent in active brand contracts
+  ---
+  duration_ms: 5.513019
+  type: 'test'
+  ...
+# Subtest: group model, controller and active creation UI share the canonical group type set
+ok 61 - group model, controller and active creation UI share the canonical group type set
+  ---
+  duration_ms: 3.446246
+  type: 'test'
+  ...
+# Subtest: group details do not call the unmounted group-scoped contribution endpoint
+ok 62 - group details do not call the unmounted group-scoped contribution endpoint
+  ---
+  duration_ms: 1.335618
+  type: 'test'
+  ...
+# Subtest: group wallet financial reads enforce membership visibility and never synthesize a zero balance
+ok 63 - group wallet financial reads enforce membership visibility and never synthesize a zero balance
+  ---
+  duration_ms: 0.766839
+  type: 'test'
+  ...
+# Subtest: official theme and dashboard bridge use the canonical nine-color tokens
+ok 64 - official theme and dashboard bridge use the canonical nine-color tokens
+  ---
+  duration_ms: 2.831959
+  type: 'test'
+  ...
+# Subtest: production approval remains fail-closed
+ok 65 - production approval remains fail-closed
+  ---
+  duration_ms: 0.78742
+  type: 'test'
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 903.167524

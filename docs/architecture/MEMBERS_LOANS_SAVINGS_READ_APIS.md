@@ -45,6 +45,8 @@ Allowed filters: name, member number, email/phone search and supported member st
 Identifier validation: exactly 24 hexadecimal characters.  
 The general profile projection intentionally excludes raw national ID, passport number and identity-document number/file contents. A cross-tenant ID returns the same `404 MEMBER_NOT_FOUND` response as a nonexistent record to reduce enumeration.
 
+Tenant-invited account registration links eligible `member` accounts to a canonical `Member` record with `memberStatus=PENDING` and `kycStatus=PENDING`; account creation does not approve membership or KYC. Accounts without a complete multi-part name and E.164 phone remain unlinked until their profile is completed. Existing eligible active tenant-member accounts can be reconciled with `npm run backfill:tenant-member-registry` (dry run) and `npm run backfill:tenant-member-registry -- --apply`. The backfill does not create active or KYC-verified members.
+
 ### Loans — `backend/routes/loan-read.routes.js`
 
 - `GET /api/v1/loans?page=1&limit=25&search=&status=&memberId=`

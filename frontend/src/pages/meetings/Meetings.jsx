@@ -57,10 +57,17 @@ export default function Meetings() {
 
   const refreshLocalEvents = useCallback(async () => {
     try {
-      const events = await listOfflineEvents({ limit: 100 });
-      const tenant = String(getTenant() || '');
-      const actor = currentUserId;
-      setLocalEvents(events.filter((event) => event.eventType === 'MEETING_UPDATED' && event.tenantId === tenant && (!event.userId || event.userId === actor)));
+      const tenantId = String(getTenant() || '');
+      const deviceId = String(getDeviceId() || '');
+      if (!tenantId || !deviceId || !currentUserId) {
+        setLocalEvents([]);
+        return;
+      }
+      const events = await listOfflineEvents({
+        limit: 100,
+        owner: { tenantId, userId: currentUserId, deviceId },
+      });
+      setLocalEvents(events.filter((event) => event.eventType === 'MEETING_UPDATED'));
     } catch {
       setLocalEvents([]);
     }

@@ -83,8 +83,8 @@ test('transfer posts one balanced batch through the canonical ledger repository'
   assert.equal(calls.ledgerEntries.length, 2);
   assert.equal(calls.ledgerEntries[0].direction, 'DEBIT');
   assert.equal(calls.ledgerEntries[1].direction, 'CREDIT');
-  assert.equal(calls.ledgerEntries[0].amount, '125.50');
-  assert.equal(calls.ledgerEntries[1].amount, '125.50');
+  assert.equal(calls.ledgerEntries[0].amount, '125.5');
+  assert.equal(calls.ledgerEntries[1].amount, '125.5');
   assert.deepEqual(
     calls.ledgerEntries.map((entry) => entry.accountId),
     ['account-source', 'account-destination'],

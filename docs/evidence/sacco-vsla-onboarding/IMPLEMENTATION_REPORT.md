@@ -42,3 +42,13 @@ The supplied repo declares Node `>=24.15.0` and npm `>=11.0.0`, and `.nvmrc` req
 ## Release decision
 
 **NOT READY.** The working archive remains a development/remediation source artifact. `productionApproved=false` remains unchanged. No remote commit, push, merge or deployment was performed. Legal, institution, partner, privacy, provider, settlement, security and regulatory evidence remain separate gates.
+
+---
+
+## 4 December 2026 execution addendum
+
+The supplied archive was inspected and updated without replacing its canonical architecture. A local browser outbox ownership hardening change now partitions offline events by exact tenant, authenticated user and device; the synchronization hook and Meetings page use that owner scope for list/count/update/remove operations. Existing unowned events are not reassigned or deleted. The change improves local account separation but is not encryption and does not prove browser restart or server synchronization.
+
+A stale source-contract test was aligned with current code, five owner validation/hash tests were added and wired into root `test:ci`, and a targeted regression group passed 65/65 tests. The enterprise syntax gate passed with 2,651 executable JS/TS-family files. The official theme audit passed on 87 frontend CSS files. See `docs/evidence/2026-12-03-offline-ussd-e2e/` for the complete run record.
+
+The prior scope findings remain: no complete institution due-diligence → approved tenant → group → member → canonical account mapping → controlled pilot E2E was proven, no live provider transaction is evidenced, no database-backed integration or browser test ran in this execution, and production/pilot activation remains blocked by technical and external gates.
