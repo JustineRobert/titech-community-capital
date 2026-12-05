@@ -36,6 +36,7 @@ import {
 
 import {
   LayoutDashboard,
+  Compass,
   Building2,
   Users,
   PiggyBank,
@@ -249,6 +250,7 @@ export default function AdminLayout() {
   const navigation = useMemo(() => {
     const iconMap = {
       LayoutDashboard,
+      Compass,
       Building2,
       Users,
       UserPlus,

@@ -29,7 +29,11 @@ test('Platform Home uses the canonical role-filtered navigation registry', () =>
   assert.match(pageSource, /getNavigationItems\(Boolean\(user\), roles\)/);
   assert.match(pageSource, /item\.platformDiscovery \|\| item\.discovery/);
   assert.match(pageSource, /Route registered/);
-  assert.match(pageSource, /backend, database, payment-provider and partner readiness are not inferred/);
+  assert.match(pageSource, /id="platform-service-search"/);
+  assert.match(pageSource, /Filter by service category/);
+  assert.match(pageSource, /canonical navigation registry/);
+  assert.match(pageSource, /does not independently establish live provider connectivity/);
+  assert.match(pageSource, /backend remains authoritative for every protected action/);
 });
 
 test('billing and administration discovery remain role-filtered', () => {
@@ -46,5 +50,6 @@ test('Platform Home uses the official TITech identity and tagline', () => {
   assert.match(pageSource, /TITECH_BRAND\.organizationName/);
   assert.match(pageSource, /TITECH_BRAND\.fullName/);
   assert.match(pageSource, /TITECH_BRAND\.tagline/);
+  assert.match(pageSource, /whatsapp\.replace\(\/\\D\/g, ''\)/);
   assert.match(pageSource, /TITECH_BRAND\.assets\.icon192/);
 });

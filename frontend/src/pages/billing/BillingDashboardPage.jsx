@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   AlertCircle,
+  ArrowLeft,
   BadgeCheck,
   Building2,
   CalendarClock,
@@ -248,10 +249,18 @@ function BillingDashboardPage() {
             <div className="billing-brand-org">{TITECH_BRAND.organizationName}</div>
           </div>
         </div>
-        <button className="billing-refresh" type="button" onClick={() => loadData({ quiet: true })} disabled={loading || refreshing}>
-          <RefreshCw size={16} className={refreshing ? 'is-spinning' : ''} />
-          Refresh data
-        </button>
+        <div className="billing-header-actions">
+          {mode === 'platform' ? (
+            <Link className="billing-home-link" to="/platform">
+              <ArrowLeft size={16} aria-hidden="true" />
+              Platform Home
+            </Link>
+          ) : null}
+          <button className="billing-refresh" type="button" onClick={() => loadData({ quiet: true })} disabled={loading || refreshing}>
+            <RefreshCw size={16} className={refreshing ? 'is-spinning' : ''} />
+            Refresh data
+          </button>
+        </div>
       </header>
 
       <div className="billing-title-row">

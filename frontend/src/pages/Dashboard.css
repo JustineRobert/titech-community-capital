@@ -251,6 +251,98 @@
   gap: 16px;
 }
 
+.dashboard-institutional-services {
+  width: min(100%, var(--content-width));
+  margin: 0 auto 24px;
+}
+
+.dashboard-institutional-services__heading {
+  margin-bottom: 12px;
+}
+
+.dashboard-institutional-services__heading h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-pensionconnect-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-pensionconnect-card__content {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.dashboard-pensionconnect-card__icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--titech-brand-electric-blue);
+  background: var(--titech-color-surface-muted);
+}
+
+.dashboard-pensionconnect-card__eyebrow {
+  margin: 0 0 5px;
+  color: var(--titech-brand-electric-blue);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dashboard-pensionconnect-card__description {
+  max-width: 720px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.dashboard-pensionconnect-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border: 1px solid var(--titech-brand-electric-blue);
+  border-radius: var(--radius-md);
+  color: var(--titech-brand-white);
+  background: var(--titech-brand-electric-blue);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.dashboard-pensionconnect-card__link:hover {
+  border-color: var(--titech-brand-deep-blue);
+  background: var(--titech-brand-deep-blue);
+}
+
+.dashboard-pensionconnect-card__link:focus-visible {
+  outline: 3px solid var(--titech-focus-color);
+  outline-offset: 3px;
+}
+
 .stat-card {
   position: relative;
 
@@ -1003,6 +1095,15 @@ line {
 @media (max-width: 800px) {
   .dashboard-container {
     padding: 16px;
+  }
+
+  .dashboard-pensionconnect-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-pensionconnect-card__link {
+    align-self: flex-start;
   }
 
   .dashboard-header {

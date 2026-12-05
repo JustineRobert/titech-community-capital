@@ -25,7 +25,7 @@ import React, {
   useState,
 } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import {
   AlertCircle,
@@ -37,6 +37,7 @@ import {
   Menu,
   PiggyBank,
   RefreshCw,
+  ShieldCheck,
   Users,
   Wallet,
   X,
@@ -62,7 +63,6 @@ import { hasTitechRole, TITECH_ROLES } from "../security/rbacPolicy";
 import { getNavigationItems } from "../navigation/navigationRegistry.js";
 import TITECH_BRAND from "../branding/brand";
 import { getGroupMemberCount, getGroupTypeLabel, getNextContributionDate } from "./groupDashboardPresentation.mjs";
-
 import "./Dashboard.css";
 
 // ============================================================================
@@ -643,6 +643,8 @@ function GroupCard({
 export default function Dashboard() {
   const navigate =
     useNavigate();
+  const location =
+    useLocation();
 
   const {
     user,
@@ -730,6 +732,9 @@ export default function Dashboard() {
   const dashboardNavigation = useMemo(
     () => getNavigationItems(true, userRoles),
     [userRoles],
+  );
+  const pensionConnectItem = dashboardNavigation.find(
+    (item) => item.id === "retirementSupport",
   );
 
   // ==========================================================================
@@ -1574,6 +1579,45 @@ export default function Dashboard() {
           </nav>
         )}
       </header>
+
+      {pensionConnectItem && (
+        <section
+          className="dashboard-institutional-services"
+          aria-labelledby="dashboard-institutional-services-heading"
+        >
+          <div className="dashboard-institutional-services__heading">
+            <span className="section-eyebrow">Institutional services</span>
+            <h2 id="dashboard-institutional-services-heading">
+              {pensionConnectItem.label}
+            </h2>
+          </div>
+
+          <article className="dashboard-pensionconnect-card" data-testid="dashboard-pensionconnect-card">
+            <div className="dashboard-pensionconnect-card__content">
+              <span className="dashboard-pensionconnect-card__icon" aria-hidden="true">
+                <ShieldCheck size={24} />
+              </span>
+              <div>
+                <p className="dashboard-pensionconnect-card__eyebrow">
+                  Retirement and contribution evidence
+                </p>
+                <p className="dashboard-pensionconnect-card__description">
+                  Coordinate retirement-support cases and review contribution evidence. Official scheme allocations and benefit decisions remain with authorized administrators.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="dashboard-pensionconnect-card__link"
+              aria-label={`Open ${pensionConnectItem.label}`}
+              onClick={() => navigate(pensionConnectItem.to)}
+            >
+              Open workspace
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          </article>
+        </section>
+      )}
 
       {/* ================================================================== */}
       {/* Error Banner */}

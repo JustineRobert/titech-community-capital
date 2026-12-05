@@ -137,3 +137,41 @@
 .billing-distribution-fill--4 { background: var(--titech-brand-lime); }
 .billing-aging-track > div { background: var(--titech-brand-electric-blue); }
 @media (max-width: 640px) { .billing-distribution-grid { grid-template-columns: 1fr; } }
+
+/* Header actions keep the read-only billing workspace connected to Platform Home. */
+.billing-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.billing-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 10px;
+  color: var(--titech-brand-electric-blue);
+  background: var(--titech-color-surface);
+  font-size: .8rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.billing-home-link:hover {
+  border-color: var(--titech-brand-electric-blue);
+  color: var(--titech-brand-deep-blue);
+  background: var(--titech-color-surface-muted);
+}
+.billing-home-link:focus-visible,
+.billing-refresh:focus-visible {
+  outline: 2px solid var(--titech-focus-color);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .billing-header-actions { width: 100%; justify-content: flex-start; }
+  .billing-home-link, .billing-refresh { min-height: 38px; }
+}

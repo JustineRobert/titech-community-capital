@@ -36,3 +36,10 @@ test('dashboard styling consumes the official light/dark-compatible tokens', () 
     assert.ok(styles.includes(`var(${token})`), `missing theme token ${token}`);
   }
 });
+
+test('platform billing provides a safe return path without adding write actions', () => {
+  assert.ok(dashboard.includes('to=\"/platform\"') || dashboard.includes("to=\'/platform\'"));
+  assert.ok(dashboard.includes('Platform Home'));
+  assert.ok(dashboard.includes('does not initiate payments'));
+  assert.equal((dashboard.match(/<BrandLogo variant=\"icon\" size=\"md\" \/>/g) || []).length, 1);
+});

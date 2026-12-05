@@ -10,7 +10,7 @@ const routeSource = await readFile(new URL('../../frontend/src/routes/AppRoutes.
 
 test('the actual mounted router registers every navigation destination', () => {
   const expected = new Map([
-    ['/dashboard', 'DASHBOARD'], ['/groups', 'GROUPS'], ['/create-group', 'CREATE_GROUP'],
+    ['/dashboard', 'DASHBOARD'], ['/platform', 'PLATFORM_HOME'], ['/groups', 'GROUPS'], ['/create-group', 'CREATE_GROUP'],
     ['/members', 'MEMBERS'], ['/savings', 'SAVINGS'], ['/loans', 'LOANS'],
     ['/transactions', 'TRANSACTIONS'], ['/reports', 'REPORTS'], ['/admin', 'ADMIN'],
     ['/meetings', 'MEETINGS'], ['/inclusive-onboarding', 'INCLUSIVE_ONBOARDING'],
