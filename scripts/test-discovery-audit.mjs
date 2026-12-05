@@ -67,7 +67,14 @@ for (const file of tests) {
   let source = fs.readFileSync(file, 'utf8');
   source = source.replace(/\/\*.*?\*\//gs, '').replace(/(^|\n)\s*\/\/.*$/gm, '$1');
   const extension = path.extname(file).toLowerCase();
-  const hasRequire = /\brequire\s*\(/.test(source) || /\bmodule\.exports\b|\bexports\.[A-Za-z_$]/.test(source);
+  // ESM tests may deliberately use Node's createRequire(import.meta.url)
+  // to load a CommonJS-only test dependency. That is an explicit interop
+  // boundary, not a mixed-module file. Continue flagging implicit require()
+  // usage and CommonJS exports inside an ESM test module.
+  const usesExplicitCreateRequire = /\bcreateRequire\s*\(\s*import\.meta\.url\s*\)/.test(source);
+  const hasCommonJsExports = /\bmodule\.exports\b|\bexports\.[A-Za-z_$]/.test(source);
+  const hasImplicitRequire = /\brequire\s*\(/.test(source) && !usesExplicitCreateRequire;
+  const hasRequire = hasImplicitRequire || hasCommonJsExports;
   const hasEsm = /(^|\n)\s*(?:import\b|export\b)/.test(source);
   const structuralMixed = hasRequire && hasEsm;
   if (extension === '.js' && structuralMixed) mixed.push(path.relative(ROOT, file).replaceAll(path.sep, '/'));

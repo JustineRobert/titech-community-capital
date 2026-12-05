@@ -1,12 +1,16 @@
 {
-  "generatedAt": "2026-11-17T13:28:34Z",
+  "generatedAt": "2026-12-05T09:45:01.994Z",
   "repositoryUrl": "https://github.com/JustineRobert/titech-community-capital",
   "organization": "TITECH CAPITAL - SMC LTD",
+  "entityRegistrationNumber": "80049233029029",
+  "entityRegistrationNumberType": "ERN",
+  "postalAddress": "P.O. Box 601200",
+  "organizationIdentityVerification": "CERTIFICATE_PROVIDED_NOT_INDEPENDENTLY_VERIFIED",
   "product": "TITech Community Capital",
   "tagline": "Community Finance. Stronger Together.",
   "branch": "UNAVAILABLE_IN_ARCHIVE",
   "commit": "UNAVAILABLE_IN_ARCHIVE",
-  "sourceSnapshotSha256": "536f74fdf60bbf5a6c9425c59e2dd3d16add398d0750875122f117d324cdd831",
+  "sourceSnapshotSha256": "e617a727eafe5ab5819a93d3528784b37269ee9ab86cdec83f3e6f2decbb444a",
   "runtime": {
     "requiredNode": "24.15.0",
     "requiredNpm": "11.x",
@@ -15,36 +19,12 @@
     "localRuntimeMeetsTarget": false
   },
   "repository": {
-    "totalFiles": 3859,
-    "sourceFiles": 2565,
-    "zeroByteFiles": 232,
+    "totalFiles": 4404,
+    "sourceFiles": 2664,
+    "zeroByteFiles": 207,
     "zeroBytePaths": [
       "backend/application/MiddlewareRegistrar.js",
       "backend/application/index.js",
-      "backend/commercial/bridges/canonicalBillingRepository.bridge.js",
-      "backend/commercial/config/billingCutover.config.js",
-      "backend/commercial/config/billingRuntime.js",
-      "backend/commercial/models/RevenueEntry.js",
-      "backend/commercial/models/RevenueSettlement.js",
-      "backend/commercial/models/billingPlan.model.js",
-      "backend/commercial/models/entitlement.model.js",
-      "backend/commercial/models/invoice.model.js",
-      "backend/commercial/models/invoiceItem.model.js",
-      "backend/commercial/models/subscription.model.js",
-      "backend/commercial/models/subscriptionItem.model.js",
-      "backend/commercial/repositories/billingRepository.js",
-      "backend/commercial/repositories/revenueEntry.repository.js",
-      "backend/commercial/repositories/revenueSettlement.repository.js",
-      "backend/commercial/services/billing/billingInvoice.service.js",
-      "backend/commercial/services/billing/saasBilling.service.js",
-      "backend/commercial/services/saas/billingPlan.service.js",
-      "backend/commercial/services/saas/index.js",
-      "backend/commercial/services/saas/subscription.service.js",
-      "backend/commercial/services/transactionRevenue/revenueEntry.service.js",
-      "backend/commercial/services/transactionRevenue/revenueReversal.service.js",
-      "backend/commercial/services/transactionRevenue/settlement.service.js",
-      "backend/docs/commercial/BILLING_CONSOLIDATION.md",
-      "backend/docs/commercial/STAGE_01C_CUTOVER_RUNBOOK.md",
       "backend/integrations/airtel/airtel.constants.js",
       "backend/integrations/airtel/airtel.controller.js",
       "backend/integrations/airtel/airtel.events.js",
@@ -149,7 +129,6 @@
       "backend/modules/finance/services/mobileMoneySettlementService.js",
       "backend/modules/finance/services/regulatoryReportingService.js",
       "backend/modules/payment/airtel/intelligence/command-center/alertManager.js",
-      "backend/modules/payment/callbacks/README.md",
       "backend/modules/payment/callbacks/callbackAudit.js",
       "backend/modules/payment/callbacks/callbackAuditService.js",
       "backend/modules/payment/callbacks/callbackAuthenticator.js",
@@ -212,7 +191,6 @@
       "backend/modules/payment/callbacks/services/callbackEventService.js",
       "backend/modules/payment/callbacks/services/callbackLedgerService.js",
       "backend/modules/payment/callbacks/services/callbackReconciliationService.js",
-      "backend/scripts/commercial/verifySaasBillingMigration.js",
       "backend/services/commercial/stage01dShadowReadService.js",
       "backend/tests/chat/Conversation.model.test.js",
       "backend/tests/chat/Message.model.test.js",
@@ -250,9 +228,10 @@
       "frontend/src/mocks/server.js",
       "frontend/src/redux/selectors/settingsSelectors.js",
       "frontend/src/ui/uiSlice.js",
-      "postman/reports/.gitkeep"
+      "postman/reports/.gitkeep",
+      "reports/e2e-remediation-2026-12-05/logs/platform-truth.log"
     ],
-    "testFilesObserved": 313,
+    "testFilesObserved": 371,
     "emptyTestFiles": 26,
     "blockingEmptyTestFiles": [],
     "legacyEmptyTestFiles": [
@@ -286,7 +265,7 @@
     "unresolvedRelativeImportsOrRequires": 208,
     "criticalMissingImports": 0,
     "legacyMissingImportPaths": 208,
-    "zeroByteCommercialFiles": 22,
+    "zeroByteCommercialFiles": 0,
     "duplicateImplementationSignals": [
       [
         "backend/app.js",
@@ -299,16 +278,13 @@
         "backend/bootstrap/ApplicationBootstrap.js",
         "backend/bootstrap/app.js"
       ]
-    ],
-    "backendSourceFilesScannedByImportAudit": 2084,
-    "unresolvedLegacyNonCriticalImports": 208,
-    "canonicalFinancialSurfaceMissingImports": 0
+    ]
   },
   "modules": {
-    "esm": 837,
-    "cjs": 1397,
-    "mixedBoundaryFiles": 72,
-    "neutral": 234
+    "esm": 986,
+    "cjs": 1392,
+    "mixedBoundaryFiles": 75,
+    "neutral": 211
   },
   "sourceVerified": {
     "syntax": "PASS",
@@ -327,7 +303,7 @@
     "status": "UNIT_TESTED_FOUNDATION",
     "staticGate": "PASS",
     "focusedUnitTests": "PASS",
-    "zeroByteCommercialFiles": 22,
+    "zeroByteCommercialFiles": 0,
     "invoiceSubscriptionCollectionProviderLedgerSettlementReconciliationEntitlements": "INCOMPLETE_OR_UNVERIFIED",
     "canonicalFinancialCoreAdapter": "DEFINED_BUT_NOT_WIRED_TO_RUNTIME",
     "productionApproved": false
@@ -376,7 +352,7 @@
       "light",
       "dark"
     ],
-    "cssFilesScanned": 77,
+    "cssFilesScanned": 87,
     "hardcodedOfficialCssOccurrences": 0,
     "inlineScriptOfficialColorOccurrences": 0
   },
@@ -406,34 +382,5 @@
   },
   "productionApproved": false,
   "productionStatus": "NOT READY",
-  "approvalReason": "Source-level gates can verify structure and deterministic contracts, but production approval still requires target-runtime execution, real MongoDB/Redis evidence, MTN provider proof, independent security validation, backup/restore and disaster-recovery drills, regulatory review, and real institution pilot evidence.",
-  "ownerSuppliedOrganizationIdentityUpdate": {
-    "asOf": "2026-11-13",
-    "entityRegistrationNumber": "80049233029029",
-    "entityRegistrationNumberType": "ERN",
-    "postalAddress": "P.O. Box 601200",
-    "postalLocation": "Clock Tower",
-    "country": "Uganda",
-    "source": "USER_SUPPLIED_REGISTRATION_EMAIL_2026-11-13",
-    "verificationStatus": "PENDING_EXTERNAL_DOCUMENTARY_VERIFICATION",
-    "productionApproved": false
-  },
-  "sourceSnapshotType": "USER_UPLOADED_SOURCE_ARCHIVE",
-  "workingTreeState": "ARCHIVE_LOCAL_MODIFICATIONS_UNCOMMITTED",
-  "remediationEvidencePath": "docs/evidence/2026-11-17-header-startup-logging-remediation/",
-  "ownerSuppliedOfficialContacts": {
-    "email": "titechcapital@gmail.com",
-    "telephone": "+256782397907",
-    "whatsapp": "+256772123546",
-    "postalAddress": "P.O. Box 601200",
-    "source": "USER_SUPPLIED_CONTACT_RECORD",
-    "verificationStatus": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
-  },
-  "remediationExecution": {
-    "headerNavigation": "SOURCE_IMPLEMENTED_CONTRACT_TESTED_BROWSER_VISUAL_NOT_RUN",
-    "loggerArgumentAndRedaction": "IMPLEMENTED_UNIT_TESTED_5_OF_5",
-    "startupFailureHandling": "SOURCE_IMPLEMENTED_CONTRACT_TESTED_LIVE_RUNTIME_NOT_RUN",
-    "productionApproved": false,
-    "releaseStatus": "NOT READY"
-  }
+  "approvalReason": "Source-level gates can verify structure and deterministic contracts, but production approval still requires target-runtime execution, real MongoDB/Redis evidence, MTN provider proof, independent security validation, backup/restore and disaster-recovery drills, regulatory review, and real institution pilot evidence."
 }

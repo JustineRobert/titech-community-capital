@@ -1,7 +1,7 @@
 {
   "name": "titech-community-capital",
   "version": "1.0.0",
-  "description": "TITech Community Capital — Community Financial Infrastructure Layer for Africa: trusted community financial records, provider-neutral payment orchestration, ledger and reconciliation controls, consented data, risk intelligence and permissioned capital connectivity.",
+  "description": "TITech Community Capital \u2014 Community Financial Infrastructure Layer for Africa: trusted community financial records, provider-neutral payment orchestration, ledger and reconciliation controls, consented data, risk intelligence and permissioned capital connectivity.",
   "private": true,
   "keywords": [
     "TITech",
@@ -113,7 +113,7 @@
     "test:e2e": "npm run test:e2e:frontend && npm run test:e2e:groups && npm run test:e2e:golden-money-path",
     "test:e2e:frontend": "npm --prefix frontend run test:e2e",
     "test:e2e:groups": "npm --prefix backend run test -- --runInBand --runTestsByPath tests/integration/groups.journey.test.js",
-    "test:e2e:golden-money-path": "node scripts/golden-money-path-proof.mjs",
+    "test:e2e:golden-money-path": "node --test tests/goldenMoneyPath/goldenMoneyPathService.contract.test.cjs && node scripts/golden-money-path-proof.mjs",
     "test:frontend": "npm --prefix frontend test",
     "test:frontend:ci": "npm --prefix frontend run test:ci",
     "test:frontend:coverage": "npm --prefix frontend run test:coverage",

@@ -37,7 +37,7 @@ test('approval and rejection persist group audit history in the same aggregate s
   const model = await read('../../../models/Group.js');
   assert.match(model, /"membership_approved"/);
   assert.match(model, /"membership_rejected"/);
-  assert.match(service, /await group\.save\(\);[\s\S]{0,250}appendTenantAudit/);
+  assert.match(service, /await group\.save\(\{ session \}\);[\s\S]{0,350}appendTenantAudit/);
 });
 test('membership moderation validates the target ID and checks the permission for the requested action', async () => {
   const routes = await read('../../../routes/groups.js');

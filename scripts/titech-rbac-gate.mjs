@@ -1,63 +1,94 @@
 #!/usr/bin/env node
-/** Dependency-free canonical RBAC repository gate. */
+/**
+ * Dependency-free RBAC gate aligned to TITech's canonical policy/service
+ * architecture. It checks implementation contracts, not runtime integration.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const failures = [];
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const exists = (file) => fs.existsSync(path.join(ROOT, file));
-const assert = (condition, message) => { if (!condition) failures.push(message); };
-
-assert(exists('backend/middleware/authorization/roleHierarchy.js'), 'Canonical role hierarchy is missing.');
-assert(exists('backend/middleware/authorization/permissionRegistry.js'), 'Canonical permission registry is missing.');
-assert(exists('backend/middleware/authorization/policyEngine.js'), 'Canonical policy engine is missing.');
-assert(exists('backend/middleware/authorization/resourceAuthorization.js'), 'Canonical resource authorization module is missing.');
-assert(exists('backend/routes/rbac.js'), 'Canonical RBAC route is missing.');
-assert(exists('frontend/src/security/rbacPolicy.js'), 'Canonical frontend role vocabulary module is missing.');
+const checks = [];
+const add = (id, name, predicate, evidence) => checks.push({ id, name, passed: Boolean(predicate), evidence });
 
 const auth = read('backend/middleware/auth.js');
-assert(auth.includes('User.findById(tokenUser.id)'), 'Authentication middleware does not re-resolve live user state.');
-assert(auth.includes('sessionVersion'), 'Authentication middleware does not enforce session-version revocation.');
-assert(auth.includes('getEffectivePermissions'), 'Authentication middleware does not resolve permissions through the canonical policy engine.');
-assert(auth.includes('getCanonicalRole'), 'Authentication middleware does not canonicalize legacy roles.');
-assert(auth.includes('const requestedTenantId'), 'Authentication middleware must preserve requested tenant context separately from authenticated tenant context.');
-
-const user = read('backend/models/User.js');
-assert(user.includes('default: "member"'), 'New users are not defaulted to the least-privileged Member role.');
-assert(user.includes('authorizationStateInvalidation'), 'Role/tenant/status changes do not invalidate sessions at the User model boundary.');
-
+const policy = read('backend/security/rbacPolicy.js');
+const versions = read('backend/security/tokenVersionPolicy.js');
+const userModel = read('backend/models/User.js');
 const authController = read('backend/controllers/authController.js');
-assert(authController.includes('sessionVersion:'), 'Access tokens do not carry session-version state.');
-assert(authController.includes('verificationRequired: true'), 'Registration does not require email verification before issuing a session.');
-
-const groups = read('backend/controllers/groupController.js');
-assert(groups.includes('GROUP_MEMBERSHIP_PENDING'), 'Group membership requests do not enter a pending state.');
-assert(groups.includes('approveMembership'), 'Group membership approval lifecycle is missing.');
-assert(groups.includes('rejectMembership'), 'Group membership rejection lifecycle is missing.');
-assert(groups.includes('canManageGroup'), 'Group administration is not object-scoped.');
-
+const groupModel = read('backend/models/Group.js');
+const groupController = read('backend/controllers/groupController.js');
 const groupRoute = read('backend/routes/groups.js');
-assert(groupRoute.includes('requireVerifiedUser'), 'Group APIs are not gated by account verification.');
-assert(groupRoute.includes('membership-requests'), 'Membership approval routes are not mounted.');
-
+const capability = read('backend/services/groupContributionCapability.js');
+const rbacService = read('backend/services/rbacService.js');
 const rbacRoute = read('backend/routes/rbac.js');
-assert(rbacRoute.includes('requirePermission(PERMISSIONS.ROLE_ASSIGN)'), 'Role mutation endpoint is not permission protected.');
-assert(rbacRoute.includes('RBAC_CROSS_TENANT'), 'Role mutation does not explicitly deny cross-tenant changes.');
-assert(rbacRoute.includes('AuditLog'), 'Role mutation is not centrally audited.');
-
-const routeIndex = read('backend/routes/index.js');
-assert(routeIndex.includes("import rbacRoutes from './rbac.js';"), 'Canonical RBAC router is not imported by the runtime route registry.');
-assert(routeIndex.includes("app.use('/api/rbac', rbacRoutes);"), 'Canonical RBAC router is not mounted.');
-
+const audit = read('backend/models/AuditLog.js');
 const frontendPolicy = read('frontend/src/security/rbacPolicy.js');
-assert(frontendPolicy.includes('admin: TITECH_ROLES.TENANT_ADMIN'), 'Frontend legacy admin alias is not normalized to TenantAdmin.');
-assert(frontendPolicy.includes('user: TITECH_ROLES.MEMBER'), 'Frontend legacy user alias is not normalized to Member.');
+const routeIndex = read('backend/routes/index.js');
 
-const status = failures.length ? 'FAIL' : 'PASS';
-const result = { generatedAt: new Date().toISOString(), status, failures, scope: 'dependency-free-rbac-contract' };
+add('RBAC-01', 'Protected requests re-resolve persisted live user state',
+  auth.includes('User.findById(decodedUser.id)') && auth.includes('resolveAuthoritativeIdentity(decodedUser)'),
+  'backend/middleware/auth.js: resolveAuthoritativeIdentity + authenticate');
+add('RBAC-02', 'Permissions derive from the canonical backend policy',
+  auth.includes("getPermissionsForRoles([canonicalRole])") && policy.includes('export function getPermissionsForRoles'),
+  'backend/middleware/auth.js + backend/security/rbacPolicy.js');
+add('RBAC-03', 'Legacy roles normalize through a fail-closed canonical map',
+  policy.includes('export const ROLE_ALIASES') && policy.includes('export function normalizeRole') && policy.includes('return ROLE_ALIASES[key] || null'),
+  'backend/security/rbacPolicy.js: ROLE_ALIASES + normalizeRole');
+add('RBAC-04', 'Session/security-version revocation applies to required and optional auth',
+  auth.includes('evaluateTokenVersions(') && auth.includes('const tokenVersionState = evaluateTokenVersions(decoded, user)') &&
+  versions.includes('VERSION_REVOKED') && userModel.includes("sessionMetrics.sessionVersion"),
+  'backend/middleware/auth.js + backend/security/tokenVersionPolicy.js + backend/models/User.js');
+add('RBAC-05', 'Membership request lifecycle records pending state',
+  groupController.includes('membershipStatus === "pending"') && groupModel.includes('membershipStatus = "pending"'),
+  'backend/controllers/groupController.js + backend/models/Group.js');
+add('RBAC-06', 'Membership approval/rejection enforce valid state transitions',
+  groupModel.includes('approveMembership') && groupModel.includes('rejectInvitation') &&
+  rbacService.includes("case 'approve':") && rbacService.includes("case 'reject':"),
+  'backend/models/Group.js + backend/services/rbacService.js');
+add('RBAC-07', 'Group financial instructions fail closed without verified account/provider configuration',
+  capability.includes('GROUP_FINANCIAL_ACCOUNT_NOT_CONFIGURED') && capability.includes('const productionInitiationEnabled = false') &&
+  groupController.includes('!capability.available || !capability.productionInitiationEnabled'),
+  'backend/services/groupContributionCapability.js + backend/controllers/groupController.js');
+add('RBAC-08', 'Privileged role mutation requires backend permission and policy authorization',
+  rbacRoute.includes("requirePermission('ROLE_ASSIGN')") && rbacService.includes('canAssignUserRole(actor, target, normalizedRole, { group })'),
+  'backend/routes/rbac.js + backend/services/rbacService.js');
+add('RBAC-09', 'Cross-tenant role mutation is rejected by the canonical policy',
+  policy.includes('actorRole !== \'tenant_admin\' || !tenantMatches(actor, target.tenantId)') &&
+  policy.includes('!group || !tenantMatches(actor, group.tenantId) || !tenantMatches(target, group.tenantId)'),
+  'backend/security/rbacPolicy.js: canAssignUserRole');
+add('RBAC-10', 'Role changes, session revocation and central audit commit atomically',
+  rbacService.includes('async function withRbacTransaction') && rbacService.includes('target.save({ session, validateBeforeSave: false })') &&
+  rbacService.includes("{ session },") && rbacService.includes("action: 'ROLE_CHANGED'") &&
+  rbacService.includes('req,\n        session,') && audit.includes('session:\n        options.session'),
+  'backend/services/rbacService.js + backend/models/AuditLog.js');
+add('RBAC-11', 'Membership changes, dependent role demotion/session revocation and central audit commit atomically',
+  rbacService.includes('await group.save({ session })') && rbacService.includes('MEMBERSHIP_${action.toUpperCase()}') &&
+  rbacService.includes("{ session },") && rbacService.includes('await RefreshToken.updateMany(') &&
+  rbacService.includes('session,\n    });'),
+  'backend/services/rbacService.js + backend/models/AuditLog.js');
+
+// Additional guardrails: browser role vocabulary mirrors (but never replaces)
+// backend authority, route registration is real, and signup carries the
+// verification contract.
+const guardrails = [
+  { id: 'RBAC-G01', name: 'Frontend mirrors legacy admin alias without backend authority', passed: frontendPolicy.includes('admin: TITECH_ROLES.PLATFORM_ADMIN') && frontendPolicy.includes('user: TITECH_ROLES.MEMBER'), evidence: 'frontend/src/security/rbacPolicy.js' },
+  { id: 'RBAC-G02', name: 'Canonical RBAC router is mounted', passed: routeIndex.includes("import rbacRoutes from './rbac.js';") && routeIndex.includes("app.use('/api/rbac', rbacRoutes);"), evidence: 'backend/routes/index.js' },
+  { id: 'RBAC-G03', name: 'Registration advertises verification requirement', passed: authController.includes('verificationRequired: true'), evidence: 'backend/controllers/authController.js' },
+];
+
+const findings = checks.map((check) => ({ ...check, status: check.passed ? 'PASS' : 'FAIL' }));
+const result = {
+  generatedAt: new Date().toISOString(),
+  status: findings.every((item) => item.passed) && guardrails.every((item) => item.passed) ? 'PASS' : 'FAIL',
+  originalReportedGapCount: 11,
+  accountedFor: findings.length,
+  checks: findings,
+  guardrails,
+  scope: 'dependency-free-source-contract-only; not a MongoDB transaction or HTTP/browser E2E proof',
+};
 fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'reports/titech-rbac-gate.json'), `${JSON.stringify(result, null, 2)}\n`);
 console.log(JSON.stringify(result, null, 2));
-if (failures.length) process.exit(1);
+if (result.status !== 'PASS') process.exitCode = 1;

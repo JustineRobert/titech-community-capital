@@ -23,6 +23,32 @@ function objectId(value, field) {
   return new mongoose.Types.ObjectId(value);
 }
 
+/**
+ * Privilege and membership changes must never commit without their central
+ * audit event. MongoDB transactions therefore form the commit boundary for
+ * these mutations. A standalone MongoDB deployment fails closed rather than
+ * persisting only one side of the operation.
+ */
+async function withRbacTransaction(work) {
+  const session = await mongoose.startSession();
+  let result;
+  try {
+    await session.withTransaction(
+      async () => {
+        result = await work(session);
+      },
+      {
+        readConcern: { level: 'snapshot' },
+        writeConcern: { w: 'majority' },
+        readPreference: 'primary',
+      },
+    );
+    return result;
+  } finally {
+    await session.endSession();
+  }
+}
+
 function safeUser(user) {
   if (!user) return null;
   return {
@@ -37,23 +63,28 @@ function safeUser(user) {
   };
 }
 
-async function appendTenantAudit({ tenantId, actorId, action, entityType, entityId, outcome = 'SUCCESS', metadata, req }) {
-  if (!tenantId) return null;
+async function appendTenantAudit({ tenantId, actorId, action, entityType, entityId, outcome = 'SUCCESS', metadata, req, session = null }) {
+  if (!tenantId) {
+    const error = new Error('Tenant context is required for authorization audit.');
+    error.code = 'RBAC_AUDIT_TENANT_REQUIRED';
+    throw error;
+  }
   try {
-    return await AuditLog.appendTenant({
-      tenantId,
-      userId: actorId || null,
-      action,
-      entityType,
-      entityId: entityId || null,
-      outcome,
-      metadata,
-      requestId: req?.requestId || null,
-      correlationId: req?.correlationId || null,
-    });
+    return await AuditLog.appendTenant(
+      {
+        tenantId,
+        userId: actorId || null,
+        action,
+        entityType,
+        entityId: entityId || null,
+        outcome,
+        metadata,
+        requestId: req?.requestId || null,
+        correlationId: req?.correlationId || null,
+      },
+      { session },
+    );
   } catch (error) {
-    // Authorization mutations have already committed; audit failures are made
-    // observable and fail closed only when explicitly required by policy.
     const auditError = new Error('Authorization audit persistence failed.');
     auditError.code = 'RBAC_AUDIT_PERSISTENCE_FAILED';
     auditError.cause = error;
@@ -79,9 +110,10 @@ export function permissionsForUser(user) {
   return getPermissionsForRoles([user?.role, ...(user?.roles || [])]);
 }
 
-async function resolveTargetUser(userId) {
+async function resolveTargetUser(userId, session = null) {
   const id = objectId(userId, 'userId');
-  const user = await User.findById(id).select('_id name email role tenantId status isActive isVerified deletedAt security sessionMetrics').exec();
+  const query = User.findById(id).select('_id name email role tenantId status isActive isVerified deletedAt security sessionMetrics');
+  const user = await query.session(session).exec();
   if (!user) {
     const error = new Error('Target user was not found.');
     error.code = 'RBAC_TARGET_USER_NOT_FOUND';
@@ -98,7 +130,6 @@ async function resolveTargetUser(userId) {
 }
 
 export async function assignUserRole({ actor, targetUserId, role, groupId = null, req = null }) {
-  const target = await resolveTargetUser(targetUserId);
   const normalizedRole = normalizeRole(role);
   if (!normalizedRole) {
     const error = new Error('Unsupported role.');
@@ -107,76 +138,87 @@ export async function assignUserRole({ actor, targetUserId, role, groupId = null
     throw error;
   }
 
-  let group = null;
-  if (groupId) {
-    group = await Group.findOne({
-      _id: objectId(groupId, 'groupId'),
-      tenantId: actor?.tenantId,
-      deletedAt: null,
-    });
-    if (!group) {
-      const error = new Error('Authorized group was not found.');
-      error.code = 'RBAC_GROUP_NOT_FOUND';
-      error.statusCode = 404;
+  return withRbacTransaction(async (session) => {
+    const target = await resolveTargetUser(targetUserId, session);
+    let group = null;
+    if (groupId) {
+      group = await Group.findOne({
+        _id: objectId(groupId, 'groupId'),
+        tenantId: actor?.tenantId,
+        deletedAt: null,
+      }).session(session).exec();
+      if (!group) {
+        const error = new Error('Authorized group was not found.');
+        error.code = 'RBAC_GROUP_NOT_FOUND';
+        error.statusCode = 404;
+        throw error;
+      }
+    }
+
+    const decision = canAssignUserRole(actor, target, normalizedRole, { group });
+    if (!decision.allowed) {
+      const error = new Error('Role assignment is not authorized.');
+      error.code = 'RBAC_ROLE_ASSIGNMENT_FORBIDDEN';
+      error.statusCode = 403;
+      error.reason = decision.reason;
       throw error;
     }
-  }
 
-  const decision = canAssignUserRole(actor, target, normalizedRole, { group });
-  if (!decision.allowed) {
-    const error = new Error('Role assignment is not authorized.');
-    error.code = 'RBAC_ROLE_ASSIGNMENT_FORBIDDEN';
-    error.statusCode = 403;
-    error.reason = decision.reason;
-    throw error;
-  }
+    const oldRole = normalizeRole(target.role) || 'member';
+    if (normalizedRole === 'group_admin' && group) {
+      const membership = group.getMembership(target._id);
+      if (!membership || membership.removedAt || membership.membershipStatus === 'suspended') {
+        const error = new Error('An active group membership is required before assigning the group administrator role.');
+        error.code = 'RBAC_GROUP_MEMBERSHIP_REQUIRED';
+        error.statusCode = 409;
+        throw error;
+      }
+    }
 
-  const oldRole = normalizeRole(target.role) || 'member';
+    target.role = normalizedRole;
+    if (!target.security) target.security = {};
+    if (!target.sessionMetrics) target.sessionMetrics = {};
+    target.security.securityVersion = Number(target.security.securityVersion || 1) + 1;
+    target.sessionMetrics.sessionVersion = Number(target.sessionMetrics.sessionVersion || 1) + 1;
+    target.sessionMetrics.activeSessions = 0;
+    target.sessionMetrics.lastSessionRevokedAt = new Date();
+    await target.save({ session, validateBeforeSave: false });
 
-  target.role = normalizedRole;
-  if (!target.security) target.security = {};
-  if (!target.sessionMetrics) target.sessionMetrics = {};
-  target.security.securityVersion = Number(target.security.securityVersion || 1) + 1;
-  target.sessionMetrics.sessionVersion = Number(target.sessionMetrics.sessionVersion || 1) + 1;
-  target.sessionMetrics.activeSessions = 0;
-  target.sessionMetrics.lastSessionRevokedAt = new Date();
-  await target.save({ validateBeforeSave: false });
+    await RefreshToken.updateMany(
+      { userId: target._id, revokedAt: null },
+      { $set: { revokedAt: new Date(), revokedReason: 'admin_revoked' } },
+      { session },
+    );
 
-  await RefreshToken.updateMany(
-    { userId: target._id, revokedAt: null },
-    { $set: { revokedAt: new Date(), revokedReason: 'admin_revoked' } },
-  );
-
-  if (normalizedRole === 'group_admin' && group) {
-    const membership = group.getMembership(target._id);
-    if (membership) {
+    if (normalizedRole === 'group_admin' && group) {
       group.changeMemberRole(target._id, 'group_admin');
       group.appendAudit({ action: 'member_role_changed', userId: actor?.id || actor?._id });
-      await group.save();
+      await group.save({ session });
     }
-  }
 
-  if (normalizedRole !== oldRole) {
-    await appendTenantAudit({
-      tenantId: target.tenantId,
-      actorId: actor?.id || actor?._id || null,
-      action: 'ROLE_CHANGED',
-      entityType: 'USER',
-      entityId: target._id,
-      metadata: { oldRole, newRole: normalizedRole, groupId: group?._id || null },
-      req,
-    });
-  }
+    if (normalizedRole !== oldRole) {
+      await appendTenantAudit({
+        tenantId: target.tenantId,
+        actorId: actor?.id || actor?._id || null,
+        action: 'ROLE_CHANGED',
+        entityType: 'USER',
+        entityId: target._id,
+        metadata: { oldRole, newRole: normalizedRole, groupId: group?._id || null },
+        req,
+        session,
+      });
+    }
 
-  return safeUser(target);
+    return safeUser(target);
+  });
 }
 
-async function resolveGroup(actor, groupId) {
+async function resolveGroup(actor, groupId, session = null) {
   const group = await Group.findOne({
     _id: objectId(groupId, 'groupId'),
     tenantId: actor?.tenantId,
     deletedAt: null,
-  });
+  }).session(session).exec();
   if (!group) {
     const error = new Error('Group not found.');
     error.code = 'RBAC_GROUP_NOT_FOUND';
@@ -222,111 +264,84 @@ export async function roleHasPermission(role, permission) {
 }
 
 export async function transitionMembership({ actor, groupId, memberUserId, action, role = null, req = null }) {
-  const group = await resolveGroup(actor, groupId);
-  if (!canManageMembership(actor, group)) {
-    const error = new Error('Membership administration is not authorized.');
-    error.code = 'RBAC_MEMBERSHIP_FORBIDDEN';
-    error.statusCode = 403;
-    throw error;
-  }
-
-  const targetId = objectId(memberUserId, 'memberUserId');
-  const targetMembership = group.getMembership(targetId);
-  if (!targetMembership) {
-    const error = new Error('Membership record not found.');
-    error.code = 'RBAC_MEMBERSHIP_NOT_FOUND';
-    error.statusCode = 404;
-    throw error;
-  }
-
-  const oldStatus = targetMembership.membershipStatus ||
-    (targetMembership.removedAt ? 'removed' : targetMembership.invitationStatus === 'accepted' ? 'active' : targetMembership.invitationStatus);
-  const oldRole = targetMembership.role;
-
-  switch (action) {
-    case 'approve':
-      group.approveMembership(targetId);
-      group.appendAudit({
-        action: 'membership_approved',
-        userId: actor?.id || actor?._id || null,
-        details: { memberUserId: String(targetId), decision: 'approved' },
-      });
-      break;
-    case 'reject':
-      group.rejectInvitation(targetId);
-      group.appendAudit({
-        action: 'membership_rejected',
-        userId: actor?.id || actor?._id || null,
-        details: { memberUserId: String(targetId), decision: 'rejected' },
-      });
-      break;
-    case 'revoke':
-      group.revokeInvitation(targetId, actor?.id || actor?._id || null);
-      group.appendAudit({
-        action: 'invitation_revoked',
-        userId: actor?.id || actor?._id || null,
-        details: { memberUserId: String(targetId), decision: 'revoked' },
-      });
-      break;
-    case 'suspend':
-      group.suspendMember(targetId, actor?.id || actor?._id);
-      break;
-    case 'reinstate':
-      group.reinstateMember(targetId);
-      break;
-    case 'remove':
-      group.removeMember(targetId, actor?.id || actor?._id);
-      break;
-    case 'role': {
-      const decision = canChangeMembershipRole(actor, group, targetMembership, role);
-      if (!decision.allowed) {
-        const error = new Error('Membership role change is not authorized.');
-        error.code = 'RBAC_MEMBERSHIP_ROLE_FORBIDDEN';
-        error.statusCode = 403;
-        error.reason = decision.reason;
-        throw error;
-      }
-      if (String(targetId) === String(actor?.id || actor?._id)) {
-        const error = new Error('Self role change is not permitted.');
-        error.code = 'RBAC_SELF_ROLE_CHANGE_FORBIDDEN';
-        error.statusCode = 403;
-        throw error;
-      }
-      group.changeMemberRole(targetId, role);
-      break;
-    }
-    default: {
-      const error = new Error('Unsupported membership action.');
-      error.code = 'RBAC_MEMBERSHIP_ACTION_INVALID';
-      error.statusCode = 400;
+  return withRbacTransaction(async (session) => {
+    const group = await resolveGroup(actor, groupId, session);
+    if (!canManageMembership(actor, group)) {
+      const error = new Error('Membership administration is not authorized.');
+      error.code = 'RBAC_MEMBERSHIP_FORBIDDEN';
+      error.statusCode = 403;
       throw error;
     }
-  }
 
-  await group.save();
+    const targetId = objectId(memberUserId, 'memberUserId');
+    const targetMembership = group.getMembership(targetId);
+    if (!targetMembership) {
+      const error = new Error('Membership record not found.');
+      error.code = 'RBAC_MEMBERSHIP_NOT_FOUND';
+      error.statusCode = 404;
+      throw error;
+    }
 
-  if (action === 'role') {
-    await appendTenantAudit({
-      tenantId: group.tenantId,
-      actorId: actor?.id || actor?._id || null,
-      action: 'MEMBERSHIP_ROLE_CHANGED',
-      entityType: 'GROUP',
-      entityId: group._id,
-      metadata: {
-        memberUserId: targetId,
-        oldRole,
-        newRole: role,
-      },
-      req,
-    });
-  } else {
+    const oldStatus = targetMembership.membershipStatus ||
+      (targetMembership.removedAt ? 'removed' : targetMembership.invitationStatus === 'accepted' ? 'active' : targetMembership.invitationStatus);
+    const oldRole = targetMembership.role;
+
+    switch (action) {
+      case 'approve':
+        group.approveMembership(targetId);
+        group.appendAudit({ action: 'membership_approved', userId: actor?.id || actor?._id || null, details: { memberUserId: String(targetId), decision: 'approved' } });
+        break;
+      case 'reject':
+        group.rejectInvitation(targetId);
+        group.appendAudit({ action: 'membership_rejected', userId: actor?.id || actor?._id || null, details: { memberUserId: String(targetId), decision: 'rejected' } });
+        break;
+      case 'revoke':
+        group.revokeInvitation(targetId, actor?.id || actor?._id || null);
+        group.appendAudit({ action: 'invitation_revoked', userId: actor?.id || actor?._id || null, details: { memberUserId: String(targetId), decision: 'revoked' } });
+        break;
+      case 'suspend':
+        group.suspendMember(targetId, actor?.id || actor?._id);
+        break;
+      case 'reinstate':
+        group.reinstateMember(targetId);
+        break;
+      case 'remove':
+        group.removeMember(targetId, actor?.id || actor?._id);
+        break;
+      case 'role': {
+        const decision = canChangeMembershipRole(actor, group, targetMembership, role);
+        if (!decision.allowed) {
+          const error = new Error('Membership role change is not authorized.');
+          error.code = 'RBAC_MEMBERSHIP_ROLE_FORBIDDEN';
+          error.statusCode = 403;
+          error.reason = decision.reason;
+          throw error;
+        }
+        if (String(targetId) === String(actor?.id || actor?._id)) {
+          const error = new Error('Self role change is not permitted.');
+          error.code = 'RBAC_SELF_ROLE_CHANGE_FORBIDDEN';
+          error.statusCode = 403;
+          throw error;
+        }
+        group.changeMemberRole(targetId, role);
+        break;
+      }
+      default: {
+        const error = new Error('Unsupported membership action.');
+        error.code = 'RBAC_MEMBERSHIP_ACTION_INVALID';
+        error.statusCode = 400;
+        throw error;
+      }
+    }
+
+    await group.save({ session });
     const newMembership = group.getMembership(targetId);
     const newStatus = newMembership?.membershipStatus ||
       (newMembership?.removedAt ? 'removed' : newMembership?.invitationStatus === 'accepted' ? 'active' : newMembership?.invitationStatus);
     await appendTenantAudit({
       tenantId: group.tenantId,
       actorId: actor?.id || actor?._id || null,
-      action: `MEMBERSHIP_${action.toUpperCase()}`,
+      action: action === 'role' ? 'MEMBERSHIP_ROLE_CHANGED' : `MEMBERSHIP_${action.toUpperCase()}`,
       entityType: 'GROUP',
       entityId: group._id,
       metadata: {
@@ -337,46 +352,53 @@ export async function transitionMembership({ actor, groupId, memberUserId, actio
         newRole: newMembership?.role || oldRole,
       },
       req,
+      session,
     });
-  }
 
-  // Keep the global user role aligned with the existence of group-admin
-  // memberships while preserving stronger tenant/platform roles.
-  const target = await User.findById(targetId).select('_id role tenantId').exec();
-  if (target && normalizeRole(target.role) === 'group_admin') {
-    const stillGroupAdmin = await Group.exists({
-      tenantId: target.tenantId,
-      memberRoles: {
-        $elemMatch: {
-          userId: targetId,
-          role: 'group_admin',
-          removedAt: null,
-          invitationStatus: 'accepted',
-          $or: [
-            { membershipStatus: 'active' },
-            { membershipStatus: 'reinstated' },
-            { membershipStatus: { $exists: false } },
-          ],
+    // Keep the global user role aligned with active group-admin memberships.
+    // The demotion, session invalidation and token revocation share this
+    // transaction with the membership mutation and audit event.
+    const target = await User.findById(targetId)
+      .select('_id role tenantId')
+      .session(session)
+      .exec();
+    if (target && normalizeRole(target.role) === 'group_admin') {
+      const stillGroupAdmin = await Group.exists({
+        tenantId: target.tenantId,
+        memberRoles: {
+          $elemMatch: {
+            userId: targetId,
+            role: 'group_admin',
+            removedAt: null,
+            invitationStatus: 'accepted',
+            $or: [
+              { membershipStatus: 'active' },
+              { membershipStatus: 'reinstated' },
+              { membershipStatus: { $exists: false } },
+            ],
+          },
         },
-      },
-      deletedAt: null,
-    });
-    if (!stillGroupAdmin) {
-      await User.updateOne(
-        { _id: targetId, role: { $in: ['group_admin'] } },
-        {
-          $set: { role: 'member' },
-          $inc: { 'security.securityVersion': 1, 'sessionMetrics.sessionVersion': 1 },
-        },
-      );
-      await RefreshToken.updateMany(
-        { userId: targetId, revokedAt: null },
-        { $set: { revokedAt: new Date(), revokedReason: 'admin_revoked' } },
-      );
+        deletedAt: null,
+      }).session(session);
+      if (!stillGroupAdmin) {
+        await User.updateOne(
+          { _id: targetId, role: { $in: ['group_admin'] } },
+          {
+            $set: { role: 'member' },
+            $inc: { 'security.securityVersion': 1, 'sessionMetrics.sessionVersion': 1 },
+          },
+          { session },
+        );
+        await RefreshToken.updateMany(
+          { userId: targetId, revokedAt: null },
+          { $set: { revokedAt: new Date(), revokedReason: 'admin_revoked' } },
+          { session },
+        );
+      }
     }
-  }
 
-  return group;
+    return group;
+  });
 }
 
 export default Object.freeze({

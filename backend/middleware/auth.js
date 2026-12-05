@@ -1392,16 +1392,22 @@ async function optionalAuth(
         token
       );
 
-    const user = normalizeUser(decoded);
-    if (user) {
-      user.role = normalizeCanonicalRole(user.role) || user.role;
-      user.roles = [user.role];
-      user.permissions = getPermissionsForRoles(user.roles);
-    }
+    const decodedUser = normalizeUser(decoded);
+    const user = await resolveAuthoritativeIdentity(decodedUser);
+    if (!user) return next();
 
-    if (!user) {
-      return next();
-    }
+    // Optional authentication must not become a stale-claims bypass. Resolve
+    // the live account and enforce the same versioned-session policy as the
+    // mandatory authentication middleware; invalid optional credentials are
+    // treated as anonymous rather than being granted JWT-derived privileges.
+    const tokenVersionState = evaluateTokenVersions(decoded, user);
+    if (!tokenVersionState.valid) return next();
+
+    const canonicalRole = normalizeCanonicalRole(user.role);
+    if (!canonicalRole) return next();
+    user.role = canonicalRole;
+    user.roles = [canonicalRole];
+    user.permissions = getPermissionsForRoles(user.roles);
 
     req.token = token;
     req.jwt = decoded;
