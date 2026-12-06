@@ -1,3 +1,17 @@
+# 6 December 2026 — zero-byte inventory and commercial revenue test remediation
+
+**Identity remains:** Product **TITech Community Capital** · Registered entity **TITECH CAPITAL - SMC LTD.** · ERN **80049233029029** · Email **titechcapital@gmail.com** · Telephone **+256782397907** · WhatsApp **+256772123546** · P.O. Box **601200** · Tagline **Community Finance. Stronger Together.** · Principle **FINANCIAL CORRECTNESS BEFORE CONVENIENCE.**
+
+The uploaded source ZIP comment identifies revision `58d448ed5a2ca0b7c0fdbfd94023dbc3736ccfa8`, which is the commit titled “feat(payments): strengthen golden money path and reconciliation controls” on the public repository. The ZIP has no `.git` directory; current remote `main` SHA, Git ancestry, local working-tree status and push state remain unverified. A direct Git remote fetch was blocked by DNS/network. The archive SHA-256 and supplied CSV hash are recorded in `reports/zero-byte-remediation/baseline.json`.
+
+The source inventory contains 206 original paths, all verified still present and zero bytes in the archive worktree. Their reconciled disposition is 10 `REPLACED` by an evidenced successor, 1 `INTENTIONAL_EMPTY` (`postman/reports/.gitkeep`), and 195 `PRESERVE_OWNER_REVIEW`. No original path was deleted or filled with placeholder code. Seven empty commercial transaction-revenue Jest paths are superseded by maintained native `.test.mjs` suites. Three new native suites add 20 tests for revenue entry, controlled reversal and settlement-evidence verification; the focused transaction-revenue suite passes 49/49 and is now included in the root CI chain.
+
+Other executed evidence: root `npm run test:ci` completed 474/474 native tests across 34 groups with zero failures/skips before stopping at the absent backend Jest executable; commercial core 57/57; transaction-revenue native suite 49/49; Golden Money Path contract 7/7; billing read 11/11; organization 4/4; company contacts 1/1; admin dashboard 9/9; Platform Home routes 9/9; theme audit 22 checks PASS; financial static gate 12 canonical files PASS; RBAC and enterprise contract gates PASS. Runtime import audit scans 2,138 backend files and retains 208 non-canonical/legacy missing-import warnings; canonical financial surface has zero missing local imports and zero mixed-module violations.
+
+The environment remains Node `22.16.0` / npm `10.9.2`, below declared Node `>=24.15.0` / npm `>=11.0.0`; dependencies are absent. The frontend Vite build, backend Jest CI, frontend Vitest and ESLint are blocked. MongoDB replica-set integration, Redis recovery, browser E2E, provider settlement, independent security review and deployment are not verified. Existing nine-colour branding, circular mark, semantic light/dark themes and read-only billing safety boundary are retained; no sample-only “Create Invoice” actions or fabricated billing data were introduced. **Release remains NOT READY; `productionApproved=false`.** See `reports/zero-byte-remediation/`.
+
+---
+
 # 5 December 2026 — E2E remediation, Golden Money Path and PensionConnect implementation increment
 
 **Current identity:** Product **TITech Community Capital** · Registered entity **TITECH CAPITAL - SMC LTD.** · Tagline **Community Finance. Stronger Together.** · Operating principle **FINANCIAL CORRECTNESS BEFORE CONVENIENCE.** · ERN **80049233029029** · Email **titechcapital@gmail.com** · Telephone **+256782397907** · WhatsApp **+256772123546** · Postal correspondence **P.O. Box 601200**.

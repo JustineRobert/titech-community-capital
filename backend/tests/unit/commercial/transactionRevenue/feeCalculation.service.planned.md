@@ -15,3 +15,7 @@
 ## Acceptance rule
 
 This artifact remains non-executable until the real tests are implemented and verified against the canonical TITech source.
+
+## Remediation disposition — 2026-12-06
+
+The legacy zero-byte `.test.js` entry is superseded by the executable native Node test suite with the matching `.test.mjs` filename in this directory. Run it with `npm run test:commercial:transaction-revenue:native` (or `node --test backend/tests/unit/commercial/transactionRevenue/*.test.mjs`). The suite is included in the root `test:ci` chain. The corresponding `.mjs` suite is the maintained test authority; the zero-byte `.test.js` path is retained for inventory/history reconciliation and is classified as REPLACED, not silently deleted.
