@@ -9,8 +9,8 @@ export class ConsentRepository {
     this.model = model;
   }
 
-  findActive({ tenantId, subjectType, subjectId, purpose, recipient, now = new Date() }) {
-    return this.model.findOne({
+  findActive({ tenantId, subjectType, subjectId, purpose, recipient, now = new Date(), session = null }) {
+    const query = this.model.findOne({
       tenantId,
       subjectType,
       subjectId,
@@ -20,6 +20,7 @@ export class ConsentRepository {
       startsAt: { $lte: now },
       $or: [{ expiresAt: null }, { expiresAt: { $gt: now } }],
     });
+    return session ? query.session(session) : query;
   }
 
   create(payload, options = {}) {
@@ -31,11 +32,12 @@ export class ConsentRepository {
     return session ? query.session(session) : query;
   }
 
-  updateById({ tenantId, id, update, options = {} }) {
+  updateById({ tenantId, id, update, options = {}, session = null }) {
     return this.model.findOneAndUpdate({ tenantId, _id: id }, update, {
       new: true,
       runValidators: true,
       ...options,
+      ...(session ? { session } : {}),
     });
   }
 

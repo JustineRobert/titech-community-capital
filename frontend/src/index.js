@@ -48,6 +48,7 @@ import App from './App.jsx';
 import './index.css';
 import './branding/brand.css';
 import './branding/official-theme.css';
+import './branding/dashboard-theme.css';
 import TITECH_BRAND from './branding/brand';
 import { applyTheme, getInitialTheme } from './branding/theme';
 

@@ -41,7 +41,7 @@
 .billing-safety-note { display: flex; align-items: flex-start; gap: 12px; border: 1px solid color-mix(in srgb, var(--titech-brand-gold) 48%, var(--titech-color-border)); border-left: 4px solid var(--titech-brand-gold); border-radius: 12px; padding: 14px 16px; margin: 0 0 22px; background: var(--titech-color-surface); color: var(--titech-color-text-muted); line-height: 1.55; font-size: .9rem; }
 .billing-safety-note svg { color: var(--titech-brand-deep-blue); flex: 0 0 auto; margin-top: 2px; }
 .billing-safety-note strong { color: var(--titech-color-text); }
-.billing-error { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; margin-bottom: 18px; border: 1px solid #c94a4a; border-radius: 10px; color: #a52d2d; background: var(--titech-color-surface); }
+.billing-error { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; margin-bottom: 18px; border: 1px solid var(--titech-danger-border); border-radius: 10px; color: var(--titech-state-danger); background: var(--titech-danger-surface); }
 .billing-loading { display: flex; align-items: center; gap: 12px; padding: 45px 10px; color: var(--titech-color-text-muted); }
 .billing-loader { width: 20px; height: 20px; border: 2px solid var(--titech-color-border); border-top-color: var(--titech-brand-electric-blue); border-radius: 50%; animation: billing-spin .8s linear infinite; }
 .is-spinning { animation: billing-spin .8s linear infinite; }
@@ -56,7 +56,7 @@
 .billing-metric--gold { border-top-color: var(--titech-brand-gold); }
 .billing-metric--gold .billing-metric__icon { color: var(--titech-brand-deep-blue); background: color-mix(in srgb, var(--titech-brand-gold) 26%, var(--titech-color-surface)); }
 .billing-metric--risk { border-top-color: var(--titech-brand-lime); }
-.billing-metric--risk .billing-metric__icon { color: #b43c3c; }
+.billing-metric--risk .billing-metric__icon { color: var(--titech-state-danger); background: var(--titech-danger-surface); }
 .billing-metric__label { color: var(--titech-color-text-muted); font-size: .82rem; font-weight: 650; }
 .billing-metric__value { overflow-wrap: anywhere; margin-top: 6px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 850; letter-spacing: -.04em; }
 .billing-metric__detail { margin-top: 4px; color: var(--titech-color-text-subtle); font-size: .75rem; }
@@ -72,7 +72,7 @@
 .billing-table td strong { font-weight: 750; }
 .billing-status { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 9px; font-size: .7rem; font-weight: 800; text-transform: capitalize; background: var(--titech-color-surface-muted); color: var(--titech-color-text-muted); }
 .billing-status.is-positive { background: color-mix(in srgb, var(--titech-brand-green) 13%, var(--titech-color-surface)); color: var(--titech-brand-green); }
-.billing-status.is-risk { background: #fbe9e9; color: #a52d2d; }
+.billing-status.is-risk { background: var(--titech-danger-surface); color: var(--titech-state-danger); }
 .billing-status.is-pending { background: color-mix(in srgb, var(--titech-brand-gold) 20%, var(--titech-color-surface)); color: var(--titech-brand-navy); }
 .billing-status.is-neutral { background: var(--titech-color-surface-muted); color: var(--titech-color-text-muted); }
 .billing-empty { padding: 22px 12px; text-align: center; color: var(--titech-color-text-muted); font-size: .86rem; }

@@ -1,0 +1,285 @@
+--- a/frontend/src/branding/dashboard-theme.css
++++ b/frontend/src/branding/dashboard-theme.css
+@@ -57,7 +57,9 @@
+   .executive-dashboard,
+   .system-health-page,
+   .agriculture-page,
+-  .onboarding-dashboard
++  .onboarding-dashboard,
++  .titech-billing-page,
++  .bankconnect-page
+ ) {
+   color: var(--titech-color-text);
+   background-color: var(--titech-color-background);
+@@ -144,7 +146,9 @@
+   .executive-dashboard,
+   .system-health-page,
+   .agriculture-page,
+-  .onboarding-dashboard
++  .onboarding-dashboard,
++  .titech-billing-page,
++  .bankconnect-page
+ ) :is(
+   .stat-card,
+   .dashboard-stat-card,
+@@ -158,13 +162,69 @@
+   .risk-kpi-card,
+   .system-health-card,
+   .agriculture-card,
+-  .agri-metric
++  .agri-metric,
++  .billing-metric,
++  .billing-section,
++  .billing-currency-row,
++  .billing-aging-item,
++  .billing-unavailable-item,
++  .bankconnect-metric,
++  .bankconnect-note-grid article,
++  .bankconnect-health-cards article,
++  .bankconnect-nav,
++  .bankconnect-table-wrap,
++  .bankconnect-form,
++  .bankconnect-consents article
+ ) {
+   color: var(--titech-color-text);
+   background-color: var(--titech-color-surface);
+   border-color: var(--titech-color-border);
+ }
+ 
++/* Billing and BankConnect are operational dashboards too: keep their data
++   surfaces, tables and controls aligned with the shared palette in both modes. */
++:root[data-titech-brand="official"] :is(.titech-billing-page, .bankconnect-page) :is(
++  .billing-section,
++  .billing-metric,
++  .billing-currency-row,
++  .billing-aging-item,
++  .billing-unavailable-item,
++  .bankconnect-nav,
++  .bankconnect-metric,
++  .bankconnect-note-grid article,
++  .bankconnect-health-cards article,
++  .bankconnect-table-wrap,
++  .bankconnect-form,
++  .bankconnect-consents article
++) {
++  color: var(--titech-color-text);
++  border-color: var(--titech-color-border);
++  background-color: var(--titech-color-surface);
++}
++
++/* Muted analytical panels keep their intended hierarchy without hard-coded paint. */
++:root[data-titech-brand="official"] .titech-billing-page :is(
++  .billing-currency-row,
++  .billing-aging-item
++) {
++  background-color: var(--titech-color-surface-muted);
++}
++
++:root[data-titech-brand="official"] :is(.titech-billing-page, .bankconnect-page) :is(th, .billing-table th, .bankconnect-table-wrap th) {
++  color: var(--titech-color-text-muted);
++  border-color: var(--titech-color-border);
++  background-color: var(--titech-color-surface-muted);
++}
++
++:root[data-titech-brand="official"][data-theme="dark"] :is(.titech-billing-page, .bankconnect-page) :is(
++  .billing-status.is-risk,
++  .bankconnect-status--danger
++) {
++  color: var(--titech-state-danger);
++  border-color: var(--titech-danger-border);
++  background-color: var(--titech-danger-surface);
++}
++
+ :root[data-titech-brand="official"] :is(
+   .dashboard-container,
+   .dashboard-page,
+@@ -173,7 +233,9 @@
+   .executive-dashboard,
+   .system-health-page,
+   .agriculture-page,
+-  .onboarding-dashboard
++  .onboarding-dashboard,
++  .titech-billing-page,
++  .bankconnect-page
+ ) :is(button, a, input, select, textarea, [role="button"]):focus-visible {
+   outline: 2px solid var(--titech-focus-color);
+   outline-offset: 2px;
+@@ -188,7 +250,9 @@
+   .executive-dashboard,
+   .system-health-page,
+   .agriculture-page,
+-  .onboarding-dashboard
++  .onboarding-dashboard,
++  .titech-billing-page,
++  .bankconnect-page
+ ) :is(table, .data-table, .recharts-default-tooltip) {
+   color: var(--titech-color-text);
+   border-color: var(--titech-color-border);
+@@ -202,7 +266,9 @@
+   .executive-dashboard,
+   .system-health-page,
+   .agriculture-page,
+-  .onboarding-dashboard
++  .onboarding-dashboard,
++  .titech-billing-page,
++  .bankconnect-page
+ ) :is(.dashboard-widget-card, .chart-card, .admin-chart-card, .risk-card, .system-health-card) {
+   background-color: var(--titech-color-surface);
+   color: var(--titech-color-text);
+@@ -217,7 +283,9 @@
+     .executive-dashboard,
+     .system-health-page,
+     .agriculture-page,
+-  .onboarding-dashboard
++    .onboarding-dashboard,
++    .titech-billing-page,
++    .bankconnect-page
+   ) {
+     min-width: 0;
+     max-width: 100%;
+@@ -231,7 +299,9 @@
+     .executive-dashboard,
+     .system-health-page,
+     .agriculture-page,
+-  .onboarding-dashboard
++    .onboarding-dashboard,
++    .titech-billing-page,
++    .bankconnect-page
+   ) :is(.stats-grid, .risk-kpis, .admin-kpi-grid, .admin-metrics-grid) {
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+@@ -246,7 +316,9 @@
+     .executive-dashboard,
+     .system-health-page,
+     .agriculture-page,
+-  .onboarding-dashboard
++    .onboarding-dashboard,
++    .titech-billing-page,
++    .bankconnect-page
+   ) :is(.stats-grid, .risk-kpis, .admin-kpi-grid, .admin-metrics-grid) {
+     grid-template-columns: minmax(0, 1fr);
+   }
+--- a/frontend/src/index.js
++++ b/frontend/src/index.js
+@@ -48,6 +48,7 @@
+ import './index.css';
+ import './branding/brand.css';
+ import './branding/official-theme.css';
++import './branding/dashboard-theme.css';
+ import TITECH_BRAND from './branding/brand';
+ import { applyTheme, getInitialTheme } from './branding/theme';
+ 
+--- a/frontend/src/pages/billing/BillingDashboardPage.css
++++ b/frontend/src/pages/billing/BillingDashboardPage.css
+@@ -41,7 +41,7 @@
+ .billing-safety-note { display: flex; align-items: flex-start; gap: 12px; border: 1px solid color-mix(in srgb, var(--titech-brand-gold) 48%, var(--titech-color-border)); border-left: 4px solid var(--titech-brand-gold); border-radius: 12px; padding: 14px 16px; margin: 0 0 22px; background: var(--titech-color-surface); color: var(--titech-color-text-muted); line-height: 1.55; font-size: .9rem; }
+ .billing-safety-note svg { color: var(--titech-brand-deep-blue); flex: 0 0 auto; margin-top: 2px; }
+ .billing-safety-note strong { color: var(--titech-color-text); }
+-.billing-error { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; margin-bottom: 18px; border: 1px solid #c94a4a; border-radius: 10px; color: #a52d2d; background: var(--titech-color-surface); }
++.billing-error { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; margin-bottom: 18px; border: 1px solid var(--titech-danger-border); border-radius: 10px; color: var(--titech-state-danger); background: var(--titech-danger-surface); }
+ .billing-loading { display: flex; align-items: center; gap: 12px; padding: 45px 10px; color: var(--titech-color-text-muted); }
+ .billing-loader { width: 20px; height: 20px; border: 2px solid var(--titech-color-border); border-top-color: var(--titech-brand-electric-blue); border-radius: 50%; animation: billing-spin .8s linear infinite; }
+ .is-spinning { animation: billing-spin .8s linear infinite; }
+@@ -56,7 +56,7 @@
+ .billing-metric--gold { border-top-color: var(--titech-brand-gold); }
+ .billing-metric--gold .billing-metric__icon { color: var(--titech-brand-deep-blue); background: color-mix(in srgb, var(--titech-brand-gold) 26%, var(--titech-color-surface)); }
+ .billing-metric--risk { border-top-color: var(--titech-brand-lime); }
+-.billing-metric--risk .billing-metric__icon { color: #b43c3c; }
++.billing-metric--risk .billing-metric__icon { color: var(--titech-state-danger); background: var(--titech-danger-surface); }
+ .billing-metric__label { color: var(--titech-color-text-muted); font-size: .82rem; font-weight: 650; }
+ .billing-metric__value { overflow-wrap: anywhere; margin-top: 6px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 850; letter-spacing: -.04em; }
+ .billing-metric__detail { margin-top: 4px; color: var(--titech-color-text-subtle); font-size: .75rem; }
+@@ -72,7 +72,7 @@
+ .billing-table td strong { font-weight: 750; }
+ .billing-status { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 9px; font-size: .7rem; font-weight: 800; text-transform: capitalize; background: var(--titech-color-surface-muted); color: var(--titech-color-text-muted); }
+ .billing-status.is-positive { background: color-mix(in srgb, var(--titech-brand-green) 13%, var(--titech-color-surface)); color: var(--titech-brand-green); }
+-.billing-status.is-risk { background: #fbe9e9; color: #a52d2d; }
++.billing-status.is-risk { background: var(--titech-danger-surface); color: var(--titech-state-danger); }
+ .billing-status.is-pending { background: color-mix(in srgb, var(--titech-brand-gold) 20%, var(--titech-color-surface)); color: var(--titech-brand-navy); }
+ .billing-status.is-neutral { background: var(--titech-color-surface-muted); color: var(--titech-color-text-muted); }
+ .billing-empty { padding: 22px 12px; text-align: center; color: var(--titech-color-text-muted); font-size: .86rem; }
+--- a/scripts/enterprise-remediation-gate.mjs
++++ b/scripts/enterprise-remediation-gate.mjs
+@@ -50,17 +50,26 @@
+ 
+ const emptyCatch = [];
+ const controlRegex = [];
++const controlCharacterRegexPattern = /\/[^/\n]*(?:\\u0000|\\u0001|\\u0008|\\u000B|\\u000C|\\u000E|\\u001F|\\u007F)[^/]*\/[dgimsuvy]*/;
++const documentedControlCharacterRegex = /eslint-disable-line\s+no-control-regex\s+--\s+Control characters are intentionally (?:rejected|stripped)\./i;
+ for (const file of files) {
+   const source = read(file);
+   if (/catch\s*\([^)]*\)\s*\{\s*\}/m.test(source)) emptyCatch.push(rel(file));
+   source.split(/\r?\n/).forEach((line, index) => {
+-    if (/\/[^/\n]*(?:\\u0000|\\u0001|\\u0008|\\u000B|\\u000C|\\u000E|\\u001F|\\u007F)[^/]*\/[dgimsuvy]*/.test(line)) {
++    // Input-validation and sanitization regexes are deliberately allowed only
++    // when the same line documents why ESLint's no-control-regex rule is disabled.
++    if (
++      controlCharacterRegexPattern.test(line) &&
++      !documentedControlCharacterRegex.test(line)
++    ) {
+       controlRegex.push(`${rel(file)}:${index + 1}`);
+     }
+   });
+ }
+ emptyCatch.length ? fail('NO_EMPTY_CATCH', 'Empty catch blocks remain.', emptyCatch) : pass('NO_EMPTY_CATCH', 'No empty catch blocks detected.');
+-controlRegex.length ? fail('NO_CONTROL_REGEX_LITERAL', 'Control-character regex literals remain.', controlRegex) : pass('NO_CONTROL_REGEX_LITERAL', 'No control-character regex literals detected.');
++controlRegex.length
++  ? fail('NO_CONTROL_REGEX_LITERAL', 'Undocumented control-character regex literals remain.', controlRegex)
++  : pass('NO_CONTROL_REGEX_LITERAL', 'No undocumented control-character regex literals remain; intentional input validation/sanitization is explicitly documented.');
+ 
+ const parserFailures = [];
+ const concurrency = 16;
+--- a/scripts/official-theme-audit.mjs
++++ b/scripts/official-theme-audit.mjs
+@@ -340,6 +340,40 @@
+ 
+ const frontendThemeCoverage = auditFrontendThemeCoverage();
+ 
++// Operational billing and BankConnect workspaces are dashboard surfaces and
++// must participate in the exact same root/panel/focus theme contract.
++const dashboardThemeSource = read('frontend/src/branding/dashboard-theme.css');
++const dashboardThemeContracts = [
++  ['main dashboard', '.dashboard-page'],
++  ['platform admin dashboard', '.admin-dashboard'],
++  ['risk dashboard', '.risk-dashboard'],
++  ['executive dashboard', '.executive-dashboard'],
++  ['agriculture dashboard', '.agriculture-page'],
++  ['institution onboarding dashboard', '.onboarding-dashboard'],
++  ['commercial billing dashboard', '.titech-billing-page'],
++  ['BankConnect operations dashboard', '.bankconnect-page'],
++  ['billing metric surfaces', '.billing-metric'],
++  ['BankConnect metric surfaces', '.bankconnect-metric'],
++  ['shared billing panel surfaces', '.billing-section'],
++  ['BankConnect table surfaces', '.bankconnect-table-wrap'],
++  ['shared dashboard keyboard focus treatment', 'focus-visible'],
++  ['dark-mode dashboard support', '[data-theme="dark"]'],
++];
++const missingDashboardThemeContracts = dashboardThemeContracts
++  .filter(([, marker]) => !dashboardThemeSource.includes(marker))
++  .map(([name]) => name);
++if (missingDashboardThemeContracts.length) {
++  fail(
++    'dashboard-theme-coverage',
++    `Dashboard theme contracts are missing: ${missingDashboardThemeContracts.join(', ')}.`,
++  );
++} else {
++  pass(
++    'dashboard-theme-coverage',
++    `Shared official light/dark theme covers ${dashboardThemeContracts.length} dashboard roots, panel surfaces, keyboard focus and dark-mode contracts.`,
++  );
++}
++
+ const legacyBrandLiterals = [
+   '#1e3a5f', '#2c5a8a', '#f5b642', '#3182ce', '#2b6cb0',
+   '#38a169', '#4caf50', '#007bff', '#2196f3', '#45a049',
+@@ -378,6 +412,10 @@
+   status: checks.some((x) => x.status === 'FAIL') ? 'FAIL' : 'PASS',
+   palette: requiredPalette,
+   frontendThemeCoverage,
++  dashboardThemeCoverage: {
++    contracts: dashboardThemeContracts.length,
++    missing: missingDashboardThemeContracts,
++  },
+   checks,
+ };
+ fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });

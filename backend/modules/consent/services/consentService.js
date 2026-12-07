@@ -28,6 +28,7 @@ function normalizeContext(context = {}) {
   return {
     tenantId: String(context.tenantId).trim(),
     actorId: context.actorId ? String(context.actorId).trim() : null,
+    session: context.session || null,
   };
 }
 
@@ -72,6 +73,7 @@ export async function grantConsent(payload, context = {}) {
     subjectId,
     purpose,
     recipient,
+    session: trusted.session,
   });
 
   if (existing) return existing;
@@ -94,13 +96,13 @@ export async function grantConsent(payload, context = {}) {
     metadata: payload.metadata || {},
     createdBy: trusted.actorId,
     updatedBy: trusted.actorId,
-  });
+  }, trusted.session ? { session: trusted.session } : {});
 }
 
 export async function withdrawConsent(consentId, context = {}) {
   const trusted = normalizeContext(context);
   if (!trusted.actorId) throw Object.assign(new Error('Actor identity is required.'), { code: 'ACTOR_REQUIRED', statusCode: 401 });
-  const current = await repository.findById({ tenantId: trusted.tenantId, id: consentId });
+  const current = await repository.findById({ tenantId: trusted.tenantId, id: consentId, session: trusted.session });
   if (!current) throw Object.assign(new Error('Consent record not found.'), { code: 'CONSENT_NOT_FOUND', statusCode: 404 });
   if (current.status !== CONSENT_STATUS.GRANTED) return current;
   return repository.updateById({
@@ -110,6 +112,7 @@ export async function withdrawConsent(consentId, context = {}) {
       $set: { status: CONSENT_STATUS.WITHDRAWN, withdrawnAt: new Date(), withdrawnBy: trusted.actorId, updatedBy: trusted.actorId },
       $inc: { version: 1 },
     },
+    options: trusted.session ? { session: trusted.session } : {},
   });
 }
 

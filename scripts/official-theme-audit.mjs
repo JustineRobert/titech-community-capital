@@ -340,6 +340,50 @@ function auditFrontendThemeCoverage() {
 
 const frontendThemeCoverage = auditFrontendThemeCoverage();
 
+// Operational billing and BankConnect workspaces are dashboard surfaces and
+// must participate in the exact same root/panel/focus theme contract.
+const dashboardThemeSource = read('frontend/src/branding/dashboard-theme.css');
+const dashboardThemeContracts = [
+  ['main dashboard', '.dashboard-page'],
+  ['platform admin dashboard', '.admin-dashboard'],
+  ['risk dashboard', '.risk-dashboard'],
+  ['executive dashboard', '.executive-dashboard'],
+  ['agriculture dashboard', '.agriculture-page'],
+  ['institution onboarding dashboard', '.onboarding-dashboard'],
+  ['inclusive refugee and host-community workspace', '.titech-inclusive-page'],
+  ['inclusive participant cards', '.titech-inclusive-card'],
+  ['inclusive review and consent panels', '.titech-inclusive-review-panel'],
+  ['commercial billing dashboard', '.titech-billing-page'],
+  ['BankConnect operations dashboard', '.bankconnect-page'],
+  ['billing metric surfaces', '.billing-metric'],
+  ['BankConnect metric surfaces', '.bankconnect-metric'],
+  ['shared billing panel surfaces', '.billing-section'],
+  ['BankConnect table surfaces', '.bankconnect-table-wrap'],
+  ['shared dashboard keyboard focus treatment', 'focus-visible'],
+  ['dark-mode dashboard support', '[data-theme="dark"]'],
+];
+const inclusiveWorkspaceCss = read('frontend/src/pages/inclusive-onboarding/InclusiveOnboardingPage.css');
+if (/#(?:[0-9a-f]{3,8})\b/i.test(inclusiveWorkspaceCss)) {
+  fail('inclusive-workspace-semantic-colors', 'Inclusive onboarding CSS contains fixed hexadecimal colours instead of canonical theme/state tokens.');
+} else {
+  pass('inclusive-workspace-semantic-colors', 'Inclusive onboarding surfaces and status states use canonical light/dark semantic tokens.');
+}
+
+const missingDashboardThemeContracts = dashboardThemeContracts
+  .filter(([, marker]) => !dashboardThemeSource.includes(marker))
+  .map(([name]) => name);
+if (missingDashboardThemeContracts.length) {
+  fail(
+    'dashboard-theme-coverage',
+    `Dashboard theme contracts are missing: ${missingDashboardThemeContracts.join(', ')}.`,
+  );
+} else {
+  pass(
+    'dashboard-theme-coverage',
+    `Shared official light/dark theme covers ${dashboardThemeContracts.length} dashboard roots, panel surfaces, keyboard focus and dark-mode contracts.`,
+  );
+}
+
 const legacyBrandLiterals = [
   '#1e3a5f', '#2c5a8a', '#f5b642', '#3182ce', '#2b6cb0',
   '#38a169', '#4caf50', '#007bff', '#2196f3', '#45a049',
@@ -378,6 +422,10 @@ const result = {
   status: checks.some((x) => x.status === 'FAIL') ? 'FAIL' : 'PASS',
   palette: requiredPalette,
   frontendThemeCoverage,
+  dashboardThemeCoverage: {
+    contracts: dashboardThemeContracts.length,
+    missing: missingDashboardThemeContracts,
+  },
   checks,
 };
 fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });

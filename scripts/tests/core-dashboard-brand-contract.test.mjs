@@ -128,3 +128,18 @@ test('brand identity remains centralized in the official platform contract', () 
   assert.equal(profile.officialContacts.whatsapp, '+256772123546');
   assert.equal(profile.postalAddress, 'P.O. Box 601200');
 });
+
+test('inclusive participant and insurer workspace follows the official light/dark theme', () => {
+  const sharedTheme = read('frontend/src/branding/dashboard-theme.css');
+  const inclusiveStyles = read('frontend/src/pages/inclusive-onboarding/InclusiveOnboardingPage.css');
+  assert.match(sharedTheme, /\.titech-inclusive-page/);
+  assert.match(sharedTheme, /\.titech-inclusive-review-panel/);
+  assert.match(sharedTheme, /\[data-theme=\"dark\"\]/);
+  assert.match(inclusiveStyles, /var\(--titech-color-surface\)/);
+  assert.match(inclusiveStyles, /var\(--titech-color-background\)/);
+  assert.match(inclusiveStyles, /var\(--titech-state-danger\)/);
+  assert.match(inclusiveStyles, /var\(--titech-state-success\)/);
+  assert.match(inclusiveStyles, /var\(--titech-warning-surface\)/);
+  assert.doesNotMatch(inclusiveStyles, /#[0-9a-f]{3,8}\b/i, 'inclusive workspace must not pin fixed light-mode colours');
+});
+

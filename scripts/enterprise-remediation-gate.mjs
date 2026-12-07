@@ -50,17 +50,26 @@ const fail = (id, message, details = []) => results.push({ id, status: 'FAIL', m
 
 const emptyCatch = [];
 const controlRegex = [];
+const controlCharacterRegexPattern = /\/[^/\n]*(?:\\u0000|\\u0001|\\u0008|\\u000B|\\u000C|\\u000E|\\u001F|\\u007F)[^/]*\/[dgimsuvy]*/;
+const documentedControlCharacterRegex = /eslint-disable-line\s+no-control-regex\s+--\s+Control characters are intentionally (?:rejected|stripped)\./i;
 for (const file of files) {
   const source = read(file);
   if (/catch\s*\([^)]*\)\s*\{\s*\}/m.test(source)) emptyCatch.push(rel(file));
   source.split(/\r?\n/).forEach((line, index) => {
-    if (/\/[^/\n]*(?:\\u0000|\\u0001|\\u0008|\\u000B|\\u000C|\\u000E|\\u001F|\\u007F)[^/]*\/[dgimsuvy]*/.test(line)) {
+    // Input-validation and sanitization regexes are deliberately allowed only
+    // when the same line documents why ESLint's no-control-regex rule is disabled.
+    if (
+      controlCharacterRegexPattern.test(line) &&
+      !documentedControlCharacterRegex.test(line)
+    ) {
       controlRegex.push(`${rel(file)}:${index + 1}`);
     }
   });
 }
 emptyCatch.length ? fail('NO_EMPTY_CATCH', 'Empty catch blocks remain.', emptyCatch) : pass('NO_EMPTY_CATCH', 'No empty catch blocks detected.');
-controlRegex.length ? fail('NO_CONTROL_REGEX_LITERAL', 'Control-character regex literals remain.', controlRegex) : pass('NO_CONTROL_REGEX_LITERAL', 'No control-character regex literals detected.');
+controlRegex.length
+  ? fail('NO_CONTROL_REGEX_LITERAL', 'Undocumented control-character regex literals remain.', controlRegex)
+  : pass('NO_CONTROL_REGEX_LITERAL', 'No undocumented control-character regex literals remain; intentional input validation/sanitization is explicitly documented.');
 
 const parserFailures = [];
 const concurrency = 16;

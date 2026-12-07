@@ -57,7 +57,10 @@
   .executive-dashboard,
   .system-health-page,
   .agriculture-page,
-  .onboarding-dashboard
+  .onboarding-dashboard,
+  .titech-inclusive-page,
+  .titech-billing-page,
+  .bankconnect-page
 ) {
   color: var(--titech-color-text);
   background-color: var(--titech-color-background);
@@ -144,7 +147,10 @@
   .executive-dashboard,
   .system-health-page,
   .agriculture-page,
-  .onboarding-dashboard
+  .onboarding-dashboard,
+  .titech-inclusive-page,
+  .titech-billing-page,
+  .bankconnect-page
 ) :is(
   .stat-card,
   .dashboard-stat-card,
@@ -158,11 +164,97 @@
   .risk-kpi-card,
   .system-health-card,
   .agriculture-card,
-  .agri-metric
+  .titech-inclusive-card,
+  .titech-inclusive-status,
+  .titech-inclusive-review-panel,
+  .titech-inclusive-records article,
+  .agri-metric,
+  .billing-metric,
+  .billing-section,
+  .billing-currency-row,
+  .billing-aging-item,
+  .billing-unavailable-item,
+  .bankconnect-metric,
+  .bankconnect-note-grid article,
+  .bankconnect-health-cards article,
+  .bankconnect-nav,
+  .bankconnect-table-wrap,
+  .bankconnect-form,
+  .bankconnect-consents article
 ) {
   color: var(--titech-color-text);
   background-color: var(--titech-color-surface);
   border-color: var(--titech-color-border);
+}
+
+/* Refugee/host-community participant onboarding and insurer consent workspace. */
+:root[data-titech-brand="official"] .titech-inclusive-page {
+  color: var(--titech-color-text);
+  background-color: var(--titech-color-background);
+}
+
+:root[data-titech-brand="official"] .titech-inclusive-page :is(
+  .titech-inclusive-card,
+  .titech-inclusive-status,
+  .titech-inclusive-review-panel,
+  .titech-inclusive-records article,
+  .titech-inclusive-consent-text
+) {
+  color: var(--titech-color-text);
+  background-color: var(--titech-color-surface);
+  border-color: var(--titech-color-border);
+}
+
+:root[data-titech-brand="official"] .titech-inclusive-page :is(
+  .titech-inclusive-help,
+  .titech-inclusive-translation-note,
+  .titech-inclusive-records article span
+) {
+  color: var(--titech-color-text-muted);
+}
+
+/* Billing and BankConnect are operational dashboards too: keep their data
+   surfaces, tables and controls aligned with the shared palette in both modes. */
+:root[data-titech-brand="official"] :is(.titech-billing-page, .bankconnect-page) :is(
+  .billing-section,
+  .billing-metric,
+  .billing-currency-row,
+  .billing-aging-item,
+  .billing-unavailable-item,
+  .bankconnect-nav,
+  .bankconnect-metric,
+  .bankconnect-note-grid article,
+  .bankconnect-health-cards article,
+  .bankconnect-table-wrap,
+  .bankconnect-form,
+  .bankconnect-consents article
+) {
+  color: var(--titech-color-text);
+  border-color: var(--titech-color-border);
+  background-color: var(--titech-color-surface);
+}
+
+/* Muted analytical panels keep their intended hierarchy without hard-coded paint. */
+:root[data-titech-brand="official"] .titech-billing-page :is(
+  .billing-currency-row,
+  .billing-aging-item
+) {
+  background-color: var(--titech-color-surface-muted);
+}
+
+:root[data-titech-brand="official"] :is(.titech-billing-page, .bankconnect-page) :is(th, .billing-table th, .bankconnect-table-wrap th) {
+  color: var(--titech-color-text-muted);
+  border-color: var(--titech-color-border);
+  background-color: var(--titech-color-surface-muted);
+}
+
+:root[data-titech-brand="official"][data-theme="dark"] :is(.titech-billing-page, .bankconnect-page) :is(
+  .billing-status.is-risk,
+  .bankconnect-status--danger
+) {
+  color: var(--titech-state-danger);
+  border-color: var(--titech-danger-border);
+  background-color: var(--titech-danger-surface);
 }
 
 :root[data-titech-brand="official"] :is(
@@ -173,7 +265,10 @@
   .executive-dashboard,
   .system-health-page,
   .agriculture-page,
-  .onboarding-dashboard
+  .onboarding-dashboard,
+  .titech-inclusive-page,
+  .titech-billing-page,
+  .bankconnect-page
 ) :is(button, a, input, select, textarea, [role="button"]):focus-visible {
   outline: 2px solid var(--titech-focus-color);
   outline-offset: 2px;
@@ -188,7 +283,10 @@
   .executive-dashboard,
   .system-health-page,
   .agriculture-page,
-  .onboarding-dashboard
+  .onboarding-dashboard,
+  .titech-inclusive-page,
+  .titech-billing-page,
+  .bankconnect-page
 ) :is(table, .data-table, .recharts-default-tooltip) {
   color: var(--titech-color-text);
   border-color: var(--titech-color-border);
@@ -202,7 +300,10 @@
   .executive-dashboard,
   .system-health-page,
   .agriculture-page,
-  .onboarding-dashboard
+  .onboarding-dashboard,
+  .titech-inclusive-page,
+  .titech-billing-page,
+  .bankconnect-page
 ) :is(.dashboard-widget-card, .chart-card, .admin-chart-card, .risk-card, .system-health-card) {
   background-color: var(--titech-color-surface);
   color: var(--titech-color-text);
@@ -217,7 +318,10 @@
     .executive-dashboard,
     .system-health-page,
     .agriculture-page,
-  .onboarding-dashboard
+    .onboarding-dashboard,
+  .titech-inclusive-page,
+    .titech-billing-page,
+    .bankconnect-page
   ) {
     min-width: 0;
     max-width: 100%;
@@ -231,7 +335,10 @@
     .executive-dashboard,
     .system-health-page,
     .agriculture-page,
-  .onboarding-dashboard
+    .onboarding-dashboard,
+  .titech-inclusive-page,
+    .titech-billing-page,
+    .bankconnect-page
   ) :is(.stats-grid, .risk-kpis, .admin-kpi-grid, .admin-metrics-grid) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -246,7 +353,10 @@
     .executive-dashboard,
     .system-health-page,
     .agriculture-page,
-  .onboarding-dashboard
+    .onboarding-dashboard,
+  .titech-inclusive-page,
+    .titech-billing-page,
+    .bankconnect-page
   ) :is(.stats-grid, .risk-kpis, .admin-kpi-grid, .admin-metrics-grid) {
     grid-template-columns: minmax(0, 1fr);
   }
