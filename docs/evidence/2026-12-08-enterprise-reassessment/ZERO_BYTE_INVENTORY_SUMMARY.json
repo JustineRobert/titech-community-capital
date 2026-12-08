@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-08T07:57:45.014Z",
+  "sourceInventory": "docs/evidence/2026-12-05-e2e-remediation/ZERO_BYTE_FILE_INVENTORY.csv",
+  "sourceArchiveHasGitMetadata": false,
+  "historicalEntries": 206,
+  "reconciledEntries": 206,
+  "currentZeroByteFilesScanned": 201,
+  "newlyDiscoveredZeroBytePaths": [],
+  "statusCounts": {
+    "DOCUMENTATION_AUTHORED_FROM_CANONICAL_CONTRACT": 5,
+    "PRESERVE_EMPTY_PATH_CANONICAL_SUCCESSOR_CONFIRMED": 10,
+    "PRESERVE_INTENTIONAL_MARKER": 1,
+    "PRESERVE_OWNER_AND_GIT_HISTORY_REVIEW": 189,
+    "PRESERVE_UNTIL_VERIFIED_BUILD": 1
+  },
+  "classificationCounts": {
+    "AMBIGUOUS_EMPTY_ARTIFACT": 19,
+    "A_INTENTIONAL_MARKER_CANDIDATE": 1,
+    "C_ACTIVE_CODE_CANDIDATE": 160,
+    "F_EMPTY_TEST_OR_FIXTURE": 26
+  },
+  "outputs": {
+    "csv": "docs/evidence/2026-12-08-enterprise-reassessment/ZERO_BYTE_FILE_INVENTORY.csv",
+    "json": "docs/evidence/2026-12-08-enterprise-reassessment/ZERO_BYTE_INVENTORY_SUMMARY.json"
+  },
+  "caveat": "The archive has no .git directory. Tracking status, historical intent, latest remote main SHA and commit ancestry are not established by this inventory."
+}

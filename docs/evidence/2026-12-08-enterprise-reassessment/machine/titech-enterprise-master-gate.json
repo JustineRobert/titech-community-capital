@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-08T07:54:16.655Z",
+  "strict": false,
+  "status": "PILOT_HARDENED_WITH_EXTERNAL_GATES_OPEN",
+  "productionApproved": false,
+  "targetRuntime": "Node 24.15.x / npm 11.x",
+  "observedRuntime": {
+    "node": "v22.16.0",
+    "nodeExecutable": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "10.9.2"
+  },
+  "checks": [
+    {
+      "id": "matrix-schema",
+      "status": "PASS",
+      "message": "Readiness matrix contains all required control and evidence columns."
+    },
+    {
+      "id": "matrix",
+      "status": "PASS",
+      "message": "Readiness matrix contains 38 controlled capability rows."
+    },
+    {
+      "id": "required-docs",
+      "status": "PASS",
+      "message": "All 31 master-package documents are present and non-zero."
+    },
+    {
+      "id": "canonical-financial",
+      "status": "PASS",
+      "message": "Canonical financial/payment implementation surface is present and non-zero."
+    },
+    {
+      "id": "financial-placeholders",
+      "status": "PASS",
+      "message": "No known placeholder markers found in the canonical financial/payment surface."
+    },
+    {
+      "id": "gate:financial-static",
+      "status": "PASS",
+      "message": "scripts/financial-static-gate.mjs returned exit code 0."
+    },
+    {
+      "id": "gate:enterprise-contracts",
+      "status": "PASS",
+      "message": "scripts/enterprise-contract-contracts.mjs returned exit code 0."
+    },
+    {
+      "id": "gate:runtime-imports",
+      "status": "PASS",
+      "message": "scripts/runtime-import-audit.mjs returned exit code 0."
+    },
+    {
+      "id": "gate:source-contracts",
+      "status": "PASS",
+      "message": "scripts/source-contract-smoke.mjs returned exit code 0."
+    },
+    {
+      "id": "gate:golden-proof",
+      "status": "PASS",
+      "message": "scripts/golden-money-path-proof.mjs returned exit code 0."
+    },
+    {
+      "id": "target-runtime",
+      "status": "WARN",
+      "message": "Observed Node v22.16.0/npm 10.9.2; required Node 24.15.x/npm 11.x. Dependency-backed runtime evidence is not verified."
+    },
+    {
+      "id": "dependencies-installed",
+      "status": "WARN",
+      "message": "Required dependency artifacts are missing/empty: backend/node_modules/jest/package.json, backend/node_modules/jest/bin/jest.js, frontend/node_modules/vite/package.json, frontend/node_modules/vite/bin/vite.js."
+    },
+    {
+      "id": "no-false-green",
+      "status": "PASS",
+      "message": "Inspected 1 source-truth document(s); none asserts production approval."
+    },
+    {
+      "id": "external-evidence",
+      "status": "WARN",
+      "message": "23 blocking readiness rows remain outside PASS/VERIFIED state."
+    }
+  ],
+  "failures": [],
+  "warnings": [
+    "Observed Node v22.16.0/npm 10.9.2; required Node 24.15.x/npm 11.x. Dependency-backed runtime evidence is not verified.",
+    "Required dependency artifacts are missing/empty: backend/node_modules/jest/package.json, backend/node_modules/jest/bin/jest.js, frontend/node_modules/vite/package.json, frontend/node_modules/vite/bin/vite.js.",
+    "23 blocking readiness rows remain outside PASS/VERIFIED state."
+  ],
+  "readinessMatrix": {
+    "path": "docs/evidence/production-readiness-matrix.csv",
+    "rowCount": 38,
+    "blockingRowCount": 24,
+    "unresolvedBlockingRowCount": 23
+  },
+  "blockingRows": [
+    {
+      "gate": "1",
+      "capability": "Dependency installation",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "RUNTIME",
+      "evidence": "npm test/build blocked by missing node_modules in current environment",
+      "nextRequirement": "Run npm ci under Node 24.15.x",
+      "owner": "DevOps"
+    },
+    {
+      "gate": "1",
+      "capability": "Frontend build artifact",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "RUNTIME",
+      "evidence": "Current npm run build blocked: vite not installed",
+      "nextRequirement": "Build exact artifact and retain hash",
+      "owner": "Frontend"
+    },
+    {
+      "gate": "1",
+      "capability": "Browser E2E",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "E2E",
+      "evidence": "docs/enterprise/e2e-strategy.md",
+      "nextRequirement": "Run against built artifact",
+      "owner": "QA"
+    },
+    {
+      "gate": "2",
+      "capability": "Duplicate/replay safety",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "INTEGRATION",
+      "evidence": "docs/enterprise/financial-invariant-specification.md",
+      "nextRequirement": "MongoDB/Redis concurrency proof",
+      "owner": "Financial Engineering"
+    },
+    {
+      "gate": "2",
+      "capability": "Reversal/refund",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "INTEGRATION",
+      "evidence": "docs/enterprise/financial-invariant-specification.md",
+      "nextRequirement": "Runtime transaction + audit proof",
+      "owner": "Financial Engineering"
+    },
+    {
+      "gate": "3",
+      "capability": "MTN sandbox",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "PROVIDER",
+      "evidence": "docs/evidence/10-mtn-sandbox-proof.md; docs/enterprise/provider-contract-mtn.md",
+      "nextRequirement": "Execute controlled MTN sandbox transaction",
+      "owner": "Provider Engineering"
+    },
+    {
+      "gate": "3",
+      "capability": "Provider production",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "PROVIDER",
+      "evidence": "docs/evidence/11-mtn-production-proof.md",
+      "nextRequirement": "Only after legal/partner approvals",
+      "owner": "Provider Engineering"
+    },
+    {
+      "gate": "4",
+      "capability": "Reconciliation matching",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "RUNTIME",
+      "evidence": "docs/enterprise/reconciliation-control-model.md",
+      "nextRequirement": "Execute populated settlement window",
+      "owner": "Financial Ops"
+    },
+    {
+      "gate": "5",
+      "capability": "Independent security assessment",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "EXTERNAL",
+      "evidence": "docs/evidence/13-security-assessment.md",
+      "nextRequirement": "Independent assessment required",
+      "owner": "Security"
+    },
+    {
+      "gate": "5",
+      "capability": "Data protection",
+      "status": "EXTERNAL_REQUIRED",
+      "evidenceLevel": "LEGAL",
+      "evidence": "docs/regulatory/data-processing-and-controller-processor-matrix.md",
+      "nextRequirement": "Qualified Ugandan legal/privacy review",
+      "owner": "Privacy/Legal"
+    },
+    {
+      "gate": "6",
+      "capability": "Regulatory boundary",
+      "status": "EXTERNAL_REQUIRED",
+      "evidenceLevel": "LEGAL",
+      "evidence": "docs/regulatory/regulatory-boundary-memo.md",
+      "nextRequirement": "Counsel + partner review",
+      "owner": "Legal/Compliance"
+    },
+    {
+      "gate": "7",
+      "capability": "Pilot 01",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "PILOT",
+      "evidence": "docs/evidence/25-pilot-01-evidence.md",
+      "nextRequirement": "Live pilot + acceptance",
+      "owner": "Commercial"
+    },
+    {
+      "gate": "7",
+      "capability": "Pilot 02",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "PILOT",
+      "evidence": "docs/evidence/26-pilot-02-evidence.md",
+      "nextRequirement": "Live pilot + acceptance",
+      "owner": "Commercial"
+    },
+    {
+      "gate": "7",
+      "capability": "Pilot 03",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "PILOT",
+      "evidence": "docs/evidence/27-pilot-03-evidence.md",
+      "nextRequirement": "Live pilot + acceptance",
+      "owner": "Commercial"
+    },
+    {
+      "gate": "7",
+      "capability": "Pilot ROI",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "PILOT",
+      "evidence": "docs/commercial/roi-measurement-template.md",
+      "nextRequirement": "Measured customer ROI",
+      "owner": "Commercial"
+    },
+    {
+      "gate": "8",
+      "capability": "Paid customer",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "COMMERCIAL",
+      "evidence": "docs/evidence/28-first-paying-customer.md",
+      "nextRequirement": "Invoice/payment evidence",
+      "owner": "Commercial"
+    },
+    {
+      "gate": "8",
+      "capability": "Renewal/retention",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "COMMERCIAL",
+      "evidence": "docs/investor/evidence-room-index.md",
+      "nextRequirement": "Renewal or paid continuation",
+      "owner": "Commercial"
+    },
+    {
+      "gate": "8",
+      "capability": "Deployment repeatability",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "OPERATIONAL",
+      "evidence": "docs/ops/deployment-runbook.md",
+      "nextRequirement": "Run 2+ measured deployments",
+      "owner": "Operations"
+    },
+    {
+      "gate": "8",
+      "capability": "Backup/restore",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "RECOVERY",
+      "evidence": "docs/ops/backup-restore-runbook.md; docs/evidence/18-backup-restore-drill.md",
+      "nextRequirement": "Execute real restore and financial validation",
+      "owner": "SRE"
+    },
+    {
+      "gate": "8",
+      "capability": "Rollback",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "RECOVERY",
+      "evidence": "docs/ops/rollback-runbook.md; docs/evidence/21-rollback-proof.md",
+      "nextRequirement": "Execute real rollback",
+      "owner": "SRE"
+    },
+    {
+      "gate": "8",
+      "capability": "Production approval",
+      "status": "BLOCKED",
+      "evidenceLevel": "APPROVAL",
+      "evidence": "scripts/production-approval-gate.mjs; reports/titech-enterprise-master-gate.json",
+      "nextRequirement": "All blocking evidence must be PASS and approval recorded",
+      "owner": "Release Owner"
+    },
+    {
+      "gate": "5",
+      "capability": "Private-document malware scanning",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "INTEGRATION",
+      "evidence": "backend/modules/secure-documents/documentMalwareScan.js; scripts/document-malware-scan.test.mjs",
+      "nextRequirement": "Provision private clamd endpoint; verify scanner health and safe test-signature verdict; exercise upload path and alerting",
+      "owner": "Security/SRE"
+    },
+    {
+      "gate": "8",
+      "capability": "Private-document durable storage",
+      "status": "NOT_VERIFIED",
+      "evidenceLevel": "OPERATIONAL",
+      "evidence": "docker/docker-compose.prod.yml; docs/REFUGEE_INCLUSIVE_INSURANCE_RUNBOOK.md",
+      "nextRequirement": "Configure TITECH_PRIVATE_DOCUMENTS_DIR on encrypted persistent storage; test ownership, retention, backup, restore and document-key recovery",
+      "owner": "SRE"
+    }
+  ]
+}

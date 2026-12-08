@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-08T07:54:16.507Z",
+  "repository": "https://github.com/JustineRobert/titech-community-capital",
+  "evidenceClass": "TESTED",
+  "verificationScope": "dependency-free-reference-harness",
+  "evidence": {
+    "status": "PASS",
+    "scenario": "provider-timeout recovery and reversal, plus simulator-only loan request → approval → disbursement → two settled repayments",
+    "guarantees": {
+      "exactlyOneOriginalPayment": true,
+      "exactlyOneOriginalLedgerPosting": true,
+      "duplicateCallbackSafe": true,
+      "timeoutDoesNotDuplicateProviderPayment": true,
+      "restartRecoveredState": true,
+      "ledgerBalanced": true,
+      "tenantIsolationEnforced": true,
+      "idempotencyConflictDetected": true,
+      "offlineReplayIdempotent": true,
+      "reconciliationMismatchHeld": true,
+      "auditComplete": true,
+      "loanRequestApprovedAndDisbursedInSimulator": true,
+      "multipleLoanRepaymentsSettled": true,
+      "loanRepaymentReplayDoesNotDoubleApply": true
+    },
+    "loanPaymentJourney": {
+      "scope": "simulator-only-reference-flow",
+      "loanId": "loan-simulator-001",
+      "applicationStatus": "APPROVED",
+      "finalStatus": "PAID",
+      "statusHistory": [
+        "PENDING",
+        "APPROVED",
+        "DISBURSED",
+        "ACTIVE",
+        "PAID"
+      ],
+      "requestedAmount": "50000",
+      "outstanding": "0",
+      "disbursementPaymentId": "pay-5981d8b7-23b2-4975-bd88-578c8e7d9383",
+      "repaymentPaymentIds": [
+        "pay-aa2616a3-6025-4d9f-b588-b37339c9b6fa",
+        "pay-f2c8db42-e148-4ab4-be5a-1d174ad3b500"
+      ],
+      "realProviderCalls": 0,
+      "realFundsMoved": false
+    },
+    "metrics": {
+      "totalLedgerPostingsAcrossHarnessScenarios": 6,
+      "originalLedgerPostingsForPrimaryScenario": 1,
+      "auditEvents": 50,
+      "traceEvents": 50,
+      "providerPaymentsAcrossHarnessScenarios": 6,
+      "providerCreateRequestsForPrimaryScenario": 1,
+      "simulatedLoanPayments": 3
+    }
+  },
+  "limitations": [
+    "Does not contact MTN, Airtel, banks, Redis or MongoDB.",
+    "Does not certify provider credentials, network SLAs, licensing or regulator approval.",
+    "Must be supplemented by environment-backed integration and pilot evidence before Production-Approved."
+  ]
+}

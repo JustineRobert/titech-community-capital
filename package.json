@@ -215,7 +215,8 @@
     "test:saas-billing-foundation": "node --test backend/tests/unit/commercial/saas/*.test.mjs",
     "test:tenant-finance-contract": "node --test scripts/tenant-finance-route-contract.test.mjs",
     "test:offline-outbox-owner": "node --test scripts/tests/offline-outbox-owner.test.mjs",
-    "test:commercial:transaction-revenue:native": "node --test backend/tests/unit/commercial/transactionRevenue/*.test.mjs"
+    "test:commercial:transaction-revenue:native": "node --test backend/tests/unit/commercial/transactionRevenue/*.test.mjs",
+    "audit:zero-byte-remediation": "node scripts/zero-byte-remediation-inventory.mjs"
   },
   "devDependencies": {
     "ts-node": "^10.9.2",
