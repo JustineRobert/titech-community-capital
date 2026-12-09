@@ -1,0 +1,29 @@
+{
+  "executionDate": "2026-12-09",
+  "product": "TITech Community Capital",
+  "registeredOrganization": "TITECH CAPITAL - SMC LTD.",
+  "tagline": "Community Finance. Stronger Together.",
+  "operatingPrinciple": "FINANCIAL CORRECTNESS BEFORE CONVENIENCE.",
+  "archive": {
+    "uploadedName": "titech-community-capital-main.zip",
+    "sha256": "1e1b128aad1d035a5ab42cf7ba340e571b7cb8d082bce1517acbc45504e3ff85",
+    "zipComment": "334edb8b793333e9825587843e718f26b512b641",
+    "zipCommentIsVerifiedGitCommit": false,
+    "regularFileEntries": 4432,
+    "zeroByteFiles": 201,
+    "containsGitMetadata": false,
+    "containsNodeModules": false
+  },
+  "runtime": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "requiredNode": ">=24.15.0",
+    "requiredNpm": ">=11.0.0",
+    "status": "BLOCKED"
+  },
+  "network": {
+    "githubGitLsRemote": "BLOCKED_DNS",
+    "renderCurlHealth": "BLOCKED_DNS"
+  },
+  "productionApproved": false
+}

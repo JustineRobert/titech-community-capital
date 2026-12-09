@@ -43,6 +43,7 @@ test('the old disabled capability middleware returns the exact 503 response seen
     assert.equal(statusCode, 503);
     assert.equal(payload?.error?.code, 'CAPABILITY_DISABLED');
     assert.equal(payload?.error?.capability, key);
+    assert.equal(payload?.error?.retryable, false);
   } finally {
     if (previous === undefined) delete process.env[key];
     else process.env[key] = previous;

@@ -1,0 +1,76 @@
+{
+  "productionApproved": false,
+  "decision": "NOT_READY",
+  "gates": [
+    {
+      "id": "repository-provenance",
+      "status": "BLOCKED",
+      "evidence": "ZIP has no .git metadata"
+    },
+    {
+      "id": "runtime",
+      "status": "BLOCKED",
+      "evidence": "Node/npm below declared minimum"
+    },
+    {
+      "id": "deterministic-install",
+      "status": "NOT_RUN",
+      "evidence": "npm ci not attempted under unsupported runtime"
+    },
+    {
+      "id": "render-deployment-contract",
+      "status": "PASS",
+      "evidence": "32 static source checks pass"
+    },
+    {
+      "id": "frontend-production-build",
+      "status": "NOT_RUN",
+      "evidence": "Vite dependency absent"
+    },
+    {
+      "id": "backend-production-build",
+      "status": "BLOCKED",
+      "evidence": "missing pino import due dependencies absent"
+    },
+    {
+      "id": "live-render-deployment",
+      "status": "NOT_VERIFIED",
+      "evidence": "No Render access/network"
+    },
+    {
+      "id": "health-readiness-live",
+      "status": "NOT_VERIFIED",
+      "evidence": "No live HTTP response"
+    },
+    {
+      "id": "brand-theme-source",
+      "status": "PASS",
+      "evidence": "9 colors, 87 CSS files, 17 dashboard contracts"
+    },
+    {
+      "id": "faith-giving-disabled-state",
+      "status": "PASS",
+      "evidence": "18 policy + 4 route + 4 UI contract tests"
+    },
+    {
+      "id": "financial-runtime-golden-path",
+      "status": "NOT_RUN",
+      "evidence": "No MongoDB replica-set/provider settlement run"
+    },
+    {
+      "id": "onboarding-browser-e2e",
+      "status": "NOT_RUN",
+      "evidence": "No browser E2E"
+    },
+    {
+      "id": "security-review",
+      "status": "PARTIAL",
+      "evidence": "source gates only"
+    },
+    {
+      "id": "external-legal-partner-approval",
+      "status": "PENDING_EXTERNAL_APPROVAL",
+      "evidence": "No partner/regulatory approval evidence"
+    }
+  ]
+}

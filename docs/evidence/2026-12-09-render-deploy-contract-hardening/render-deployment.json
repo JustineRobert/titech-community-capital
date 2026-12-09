@@ -1,0 +1,172 @@
+{
+  "gate": "render-deployment-contract",
+  "status": "PASS",
+  "checkCount": 32,
+  "passed": 32,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "root-manifest-present",
+      "status": "PASS",
+      "detail": "root package.json is readable."
+    },
+    {
+      "id": "root-lock-present",
+      "status": "PASS",
+      "detail": "root package-lock.json is readable."
+    },
+    {
+      "id": "root-node-engine",
+      "status": "PASS",
+      "detail": "root declares Node >=24.15.0."
+    },
+    {
+      "id": "root-npm-engine",
+      "status": "PASS",
+      "detail": "root declares npm >=11.0.0."
+    },
+    {
+      "id": "root-lock-contract",
+      "status": "PASS",
+      "detail": "root lockfile v3 root package name and runtime engines match its manifest."
+    },
+    {
+      "id": "backend-manifest-present",
+      "status": "PASS",
+      "detail": "backend package.json is readable."
+    },
+    {
+      "id": "backend-lock-present",
+      "status": "PASS",
+      "detail": "backend package-lock.json is readable."
+    },
+    {
+      "id": "backend-node-engine",
+      "status": "PASS",
+      "detail": "backend declares Node >=24.15.0."
+    },
+    {
+      "id": "backend-npm-engine",
+      "status": "PASS",
+      "detail": "backend declares npm >=11.0.0."
+    },
+    {
+      "id": "backend-lock-contract",
+      "status": "PASS",
+      "detail": "backend lockfile v3 root package name and runtime engines match its manifest."
+    },
+    {
+      "id": "frontend-manifest-present",
+      "status": "PASS",
+      "detail": "frontend package.json is readable."
+    },
+    {
+      "id": "frontend-lock-present",
+      "status": "PASS",
+      "detail": "frontend package-lock.json is readable."
+    },
+    {
+      "id": "frontend-node-engine",
+      "status": "PASS",
+      "detail": "frontend declares Node >=24.15.0."
+    },
+    {
+      "id": "frontend-npm-engine",
+      "status": "PASS",
+      "detail": "frontend declares npm >=11.0.0."
+    },
+    {
+      "id": "frontend-lock-contract",
+      "status": "PASS",
+      "detail": "frontend lockfile v3 root package name and runtime engines match its manifest."
+    },
+    {
+      "id": "runtime-pins",
+      "status": "PASS",
+      "detail": ".nvmrc and .node-version both pin Node 24.15.0."
+    },
+    {
+      "id": "production-root-start",
+      "status": "PASS",
+      "detail": "npm start delegates to the canonical backend production script."
+    },
+    {
+      "id": "backend-production-entry",
+      "status": "PASS",
+      "detail": "Backend production start invokes Node on server.js, not nodemon or Vite."
+    },
+    {
+      "id": "development-start-is-separate",
+      "status": "PASS",
+      "detail": "Development orchestration remains separate from the production process."
+    },
+    {
+      "id": "root-build-order",
+      "status": "PASS",
+      "detail": "Root build validates backend before building the frontend."
+    },
+    {
+      "id": "backend-build-is-not-a-noop",
+      "status": "PASS",
+      "detail": "Backend build runs syntax and ESM bootstrap checks instead of only printing a success message."
+    },
+    {
+      "id": "frontend-production-build",
+      "status": "PASS",
+      "detail": "Frontend production build uses Vite build, not the Vite development server."
+    },
+    {
+      "id": "safe-three-package-install",
+      "status": "PASS",
+      "detail": "The supported installer performs npm ci for root, backend and frontend."
+    },
+    {
+      "id": "hosted-install-is-explicit",
+      "status": "PASS",
+      "detail": "Hosted process-inspection bypass requires explicit opt-in plus a Render marker."
+    },
+    {
+      "id": "render-build-command-documented",
+      "status": "PASS",
+      "detail": "Render build instructions install all lockfiles before running the production build."
+    },
+    {
+      "id": "render-start-command-documented",
+      "status": "PASS",
+      "detail": "Render start instructions select npm start."
+    },
+    {
+      "id": "render-health-path-documented",
+      "status": "PASS",
+      "detail": "Render health-check path is documented as /api/v1/health."
+    },
+    {
+      "id": "frontend-hosting-boundary-documented",
+      "status": "PASS",
+      "detail": "Documentation does not claim the Render API service serves the React frontend."
+    },
+    {
+      "id": "dynamic-host-and-port",
+      "status": "PASS",
+      "detail": "HTTP server configuration respects HOST and Render-provided PORT."
+    },
+    {
+      "id": "health-and-readiness-registered",
+      "status": "PASS",
+      "detail": "Canonical route registry registers /api/v1/health and /api/v1/ready."
+    },
+    {
+      "id": "vercel-static-frontend",
+      "status": "PASS",
+      "detail": "Vercel configuration provides SPA fallback and a server-only API origin."
+    },
+    {
+      "id": "vercel-proxy-is-path-bounded",
+      "status": "PASS",
+      "detail": "Vercel API bridge forwards API paths to a configured backend origin rather than accepting a client-supplied host."
+    }
+  ],
+  "remoteRenderSettingsVerified": false,
+  "liveDeploymentVerified": false,
+  "note": "This is a repository-side static contract; live Render dashboard settings, logs, deployed SHA and HTTP behavior require external verification."
+}

@@ -15,6 +15,7 @@ export function requireCapabilityFlag(name) {
           code: 'CAPABILITY_DISABLED',
           message: 'This capability is disabled until its configuration and required readiness approvals are complete.',
           capability: requiredName,
+          retryable: false,
         },
         requestId: req.requestId || null,
         correlationId: req.correlationId || req.requestId || null,

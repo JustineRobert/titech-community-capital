@@ -1,0 +1,135 @@
+{
+  "executionDate": "2026-12-09",
+  "commands": [
+    {
+      "command": "node scripts/render-deploy-contract-gate.mjs",
+      "status": "PASS",
+      "note": "32 contract checks"
+    },
+    {
+      "command": "node --test scripts/tests/render-deploy-contract-gate.test.mjs scripts/tests/deployment-contract.test.mjs scripts/tests/safe-install-policy.test.mjs",
+      "status": "PASS",
+      "note": "14 tests"
+    },
+    {
+      "command": "node --test backend/modules/faith-community-giving/faithGiving.policy.test.js",
+      "status": "PASS",
+      "note": "18 tests"
+    },
+    {
+      "command": "node --test backend/modules/faith-community-giving/faithGiving.public.routes.test.js",
+      "status": "PASS",
+      "note": "4 tests"
+    },
+    {
+      "command": "node --test scripts/tests/faith-giving-donations-contract.test.mjs",
+      "status": "PASS",
+      "note": "4 tests"
+    },
+    {
+      "command": "node scripts/official-theme-audit.mjs",
+      "status": "PASS",
+      "note": "87 CSS files; 17 dashboard theme contracts"
+    },
+    {
+      "command": "node scripts/organization-profile-gate.mjs",
+      "status": "PASS",
+      "note": "organization profile source contract"
+    },
+    {
+      "command": "node scripts/official-company-contact-gate.mjs",
+      "status": "PASS",
+      "note": "378 frontend files scanned"
+    },
+    {
+      "command": "node scripts/zero-byte-regression-gate.mjs",
+      "status": "PASS",
+      "note": "201 historical empty paths; no unreviewed new files"
+    },
+    {
+      "command": "node scripts/financial-static-gate.mjs",
+      "status": "PASS",
+      "note": "12 canonical financial files"
+    },
+    {
+      "command": "node scripts/rbac-security-gate.mjs",
+      "status": "PASS",
+      "note": "RBAC source gate"
+    },
+    {
+      "command": "node scripts/enterprise-gate.mjs --syntax",
+      "status": "PASS",
+      "note": "2,682 JS/TS-family files parsed"
+    },
+    {
+      "command": "node scripts/titech-hosting-gate.mjs",
+      "status": "PASS",
+      "note": "hosting/theme source contract"
+    },
+    {
+      "command": "node scripts/titech-supported-runtime-gate.mjs",
+      "status": "BLOCKED",
+      "note": "Node 22.16.0 / npm 10.9.2 below contract"
+    },
+    {
+      "command": "npm run check",
+      "status": "BLOCKED",
+      "note": "runtime gate stops execution"
+    },
+    {
+      "command": "npm run test:ci",
+      "status": "BLOCKED",
+      "note": "38 TAP summary blocks complete; backend Jest missing"
+    },
+    {
+      "command": "npm run build",
+      "status": "BLOCKED",
+      "note": "check:bootstrap cannot import pino without backend dependencies"
+    },
+    {
+      "command": "npm ci",
+      "status": "NOT_RUN",
+      "note": "unsupported runtime; installation intentionally not attempted"
+    },
+    {
+      "command": "npm run check:render-deploy-contract",
+      "status": "PASS",
+      "note": "32 contract checks through package script"
+    },
+    {
+      "command": "npm run test:render-deploy-contract",
+      "status": "PASS",
+      "note": "6 focused tests; overlaps the 14-test deployment/installer command"
+    },
+    {
+      "command": "npm run test:faith-giving",
+      "status": "PASS",
+      "note": "18 policy tests; rerun of the same suite"
+    },
+    {
+      "command": "npm run test:faith-giving-donations",
+      "status": "PASS",
+      "note": "4 frontend contract tests; rerun of the same suite"
+    },
+    {
+      "command": "npm run test:company-contacts",
+      "status": "PASS",
+      "note": "1 official identity/contact regression test"
+    },
+    {
+      "command": "npm --prefix backend run check:syntax",
+      "status": "PASS",
+      "note": "five canonical backend entry/bootstrap files passed node --check"
+    }
+  ],
+  "rootCi": {
+    "tapSummaryBlocks": 38,
+    "failuresPerCompletedTapBlock": 0,
+    "skipsPerCompletedTapBlock": 0,
+    "blockedAt": "backend Jest executable missing",
+    "countsNotAggregatedAsUnique": true
+  },
+  "browserE2E": "NOT_RUN",
+  "mongodbRedis": "NOT_RUN",
+  "renderLive": "NOT_VERIFIED"
+}

@@ -1,0 +1,38 @@
+{
+  "renderExit127": {
+    "status": "UNCONFIRMED_HISTORICAL_REMOTE_ROOT_CAUSE",
+    "locallyReproducedCandidate": {
+      "command": "npm run build",
+      "phase": "frontend Vite build after old backend echo-only build",
+      "error": "sh: 1: vite: not found",
+      "exitCode": 127,
+      "reason": "frontend dependencies absent in local workspace"
+    },
+    "currentCorrection": {
+      "backendBuild": "npm run check:bootstrap",
+      "rootBuild": "npm run build:backend && npm run build:frontend"
+    },
+    "currentLocalBuildOutcome": {
+      "status": "BLOCKED",
+      "error": "ERR_MODULE_NOT_FOUND: pino",
+      "reason": "backend dependencies not installed"
+    },
+    "remoteEvidenceAvailable": false,
+    "requiredNextEvidence": [
+      "Render full build log",
+      "actual Render Build Command",
+      "actual Render Root Directory",
+      "effective Node/npm version",
+      "selected deploy commit SHA",
+      "actual service environment marker"
+    ]
+  },
+  "faithGiving503": {
+    "sourceSemantics": "requireCapabilityFlag(TITECH_FAITH_GIVING_ENABLED) returns 503 CAPABILITY_DISABLED unless flag is exactly true",
+    "exampleConfig": "backend/.env.example sets flag false",
+    "publicReads": "mounted separately and not protected by management capability middleware",
+    "managementAndWriteOperations": "capability gated",
+    "responseRetryable": false,
+    "liveDeploymentFlagVerified": false
+  }
+}

@@ -11,7 +11,7 @@
 
 This document corrects the repository-side production command contract for the existing Render Node web service. It does not assert that the Render dashboard, deploy history, service settings, secrets, build logs or deployed commit were accessed or changed. Those values require authorized service access.
 
-The repository is a multi-package project with independent root, backend and frontend lockfiles. A root-only dependency installation does not install the `vite` executable from `frontend/package-lock.json`. The root production build therefore must follow the complete installation step.
+The repository is a multi-package project with independent root, backend and frontend lockfiles. A root-only dependency installation does not install the `vite` executable from `frontend/package-lock.json`. The root production build therefore must follow the complete installation step. The backend build command now executes the existing `check:bootstrap` contract (syntax validation plus ESM bootstrap-module imports) before the Vite production build; it is not a print-only success placeholder.
 
 ## Apply to the existing Render service
 
@@ -50,7 +50,7 @@ After applying the settings, retain the Render deploy log and verify these items
 2. Render selects Node 24.x and npm 11 or newer.
 3. The build log reports the explicit hosted-build process-guard mode.
 4. Root, backend and frontend `npm ci` steps all complete from their committed lockfiles.
-5. The backend build-validation command completes.
+5. The backend `check:bootstrap` build step completes (source syntax and ESM bootstrap imports).
 6. `vite build` completes and emits `frontend/dist`.
 7. The start phase invokes `npm start`, which delegates to `npm run start:backend`.
 8. The process binds to `0.0.0.0` and Render's assigned `PORT`.
@@ -61,7 +61,7 @@ A green build does not prove MongoDB replica-set transactions, Redis recovery, b
 
 ## Exit-status-127 diagnostic
 
-The uploaded repository contains a root build script that now runs backend validation followed by frontend Vite build. In the supplied execution environment, the backend build validation passed, then `vite build` failed with `sh: 1: vite: not found` and exit status `127`, because the frontend dependencies were not installed in this workspace. This reproduces a concrete missing-executable path that can cause status 127 if a hosted build runs the frontend build without first installing the frontend package.
+The uploaded repository contains a root build script that runs backend `check:bootstrap` validation followed by frontend Vite build. In the supplied execution environment, the backend build step was previously only a success-message placeholder; the current source now executes `check:bootstrap`. The frontend `vite build` then failed with `sh: 1: vite: not found` and exit status `127`, because the frontend dependencies were not installed in this workspace. This reproduces a concrete missing-executable path that can cause status 127 if a hosted build runs the frontend build without first installing the frontend package.
 
 It does **not** prove that this was the exact historical Render failure. The Render build command, complete log and failing phase were not supplied through an authorized Render connection. The hosted `ss` process-inspection portability issue was also hardened by the explicit hosted-build mode, but the supplied logs do not establish that `ss` caused the reported Render error.
 

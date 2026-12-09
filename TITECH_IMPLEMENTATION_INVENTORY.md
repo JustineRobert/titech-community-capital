@@ -1,3 +1,11 @@
+# 9 December 2026 — Render deployment-contract hardening (latest archive-local increment)
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The newly supplied archive SHA-256 is `1e1b128aad1d035a5ab42cf7ba340e571b7cb8d082bce1517acbc45504e3ff85`; ZIP comment `334edb8b793333e9825587843e718f26b512b641` is metadata only, not a verified Git SHA. The archive contains no `.git` metadata. This increment replaced the backend's echo-only build with `check:bootstrap`, added the 31-check Render deployment contract gate and six negative/positive tests, made disabled Faith Giving responses `retryable:false`, aligned README runtime prerequisites and restored the exact Unicode seal-image path. Focused deployment tests pass 14/14; Faith Giving suites pass 18/18, 4/4 and 4/4. Theme/identity/contact, financial static, RBAC, syntax, hosting and zero-byte gates pass. `npm run check` is blocked by Node 22.16.0/npm 10.9.2; the strengthened build detects absent backend `pino`; `npm run test:ci` stops at missing backend Jest after 38 passing TAP summary blocks. Full build, database/Redis, browser E2E, live Render and financial provider tests remain unverified. The historical Render status-127 root cause is not confirmed without the complete Render log/settings. **Release remains NOT READY; `productionApproved=false`.** Exact evidence: [`docs/evidence/2026-12-09-render-deploy-contract-hardening/`](docs/evidence/2026-12-09-render-deploy-contract-hardening/).
+
+---
+
 # 4 December 2026 — current capability inventory overlay
 
 The current uploaded source includes an integrated, route-mounted inclusive participant identity/consent foundation, refugee-serving partner verification, insurer institution/licence review and insurer workflow references. Partner registration/review has received transactional audit-integrity hardening in this increment. These modules remain feature-flagged and do not establish verified real-world partner, insurer, regulatory or production authority.
