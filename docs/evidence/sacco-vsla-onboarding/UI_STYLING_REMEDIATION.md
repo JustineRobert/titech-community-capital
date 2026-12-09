@@ -75,3 +75,8 @@ A browser and installed frontend dependencies were not available. Therefore no s
 `node scripts/official-theme-audit.mjs` was rerun against the updated archive and returned **PASS**. Current scope: 87 frontend CSS files scanned, zero hardcoded official palette hex occurrences in non-brand CSS, all nine official palette values match the canonical brand manifest, and explicit light/dark values remain wired through the existing theme runtime. The global dashboard semantic bridge remains imported by the main application entrypoint and covers the existing dashboard wrapper/KPI/chart patterns.
 
 No additional dashboard CSS or theme-token rewrite was required for this delta. Because browser automation and frontend dependencies were unavailable, this is a static theme-contract result only: no screenshot baseline comparison, pixel regression, mobile visual check, or WCAG 2.2 AA measurement was performed in this execution. Dashboard visual acceptance remains OPEN until those browser checks are completed.
+
+## 9 December 2026 theme audit refresh
+
+The current `official-theme-audit.mjs` execution passes across **87 CSS files**, with **0** audited hard-coded official palette occurrences and **17/17** dashboard theme contracts present. This verifies the token/source contract only. No browser runner or built frontend was available for responsive screenshots, visual regression or keyboard/accessibility acceptance; the visual acceptance gate remains open.
+

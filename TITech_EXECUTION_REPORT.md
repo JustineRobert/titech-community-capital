@@ -197,3 +197,12 @@ The official-theme audit passes across 84 non-brand CSS files with zero hard-cod
 MindCare remains an informational discovery page with fail-closed capability policy only; clinical intake, screening, appointment booking, clinical records, telehealth, crisis response and minor-user workflows remain unimplemented/disabled. Billing retains its three read-oriented dashboard experiences and tested read model, but its full subscription/invoice/payment/settlement write lifecycle is incomplete; 22 commercial model/service/repository/config/bridge files are zero-byte in the supplied archive. No live payment, banking, insurance, clinical or institutional-partner integration is claimed. `productionApproved=false` remains unchanged.
 
 The uploaded ZIP contains no `.git` metadata. This increment is not a Git commit, push or deployment. The dated evidence package is `docs/evidence/2026-11-29-mindcare-billing-homepage-update/` and includes test logs, file-level SHA-256 traceability, platform progress and release gates.
+
+
+# 9 December 2026 — E2E archive-local remediation update
+
+**Result:** a zero-byte regression gate, 201-entry reviewed-exception baseline, four tests, package CI wiring, and refreshed platform/readiness evidence have been added. The official brand, company details and current nine-colour light/dark theme already pass source audits and were preserved.
+
+**Verification:** the dependency-free portion of `npm run test:ci` passed **485/485 native test cases across 35 batches with zero failures/skips** before stopping at missing backend Jest. The eight focused native commands passed 71/71 as a separately executed overlapping subset; Golden Money Path proof PASS; theme/organization/contact/financial-static/RBAC/runtime-import/syntax gates PASS; syntax gate parsed 2,677 JS/TS-family files. Runtime import audit still reports 208 legacy/non-critical missing-local-import warnings, with zero missing imports on the canonical financial surface.
+
+**Limitations:** 201 zero-byte files remain; 189 require owner/Git-history review. The legacy SACCO route/page remains unmounted. Node/npm are below the declared baseline and Vite/Vitest/Jest/ESLint are absent; full build/tests, MongoDB/Redis and browser/provider E2E were not available. Master gate: 23 unresolved blocking rows. **Release NOT READY; `productionApproved=false`.** Detailed evidence: `docs/evidence/2026-12-09-e2e-remediation/`.

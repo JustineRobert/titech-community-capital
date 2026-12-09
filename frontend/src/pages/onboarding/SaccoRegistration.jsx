@@ -1,5 +1,4 @@
 import React, {
-  useEffect,
   useMemo,
   useState,
   useCallback,
@@ -13,20 +12,10 @@ import {
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Yup from "yup";
 
-import { useDispatch } from "react-redux";
-
-import {
-  saveDraft,
-  clearDraft,
-} from "../../features/onboarding/onboardingSlice";
-
 import OnboardingAPI from "../../services/onboardingService";
 import BrandLogo from "../../components/BrandLogo";
 
 import "./SaccoRegistration.css";
-
-const STORAGE_KEY =
-  "titech_sacco_registration_draft";
 
 const validationSchema = Yup.object({
   saccoName: Yup.string().required(
@@ -85,9 +74,6 @@ const defaultValues = {
 };
 
 function SaccoRegistration() {
-  const dispatch =
-    useDispatch();
-
   const [step, setStep] =
     useState(1);
 
@@ -118,7 +104,6 @@ function SaccoRegistration() {
   const {
     register,
     handleSubmit,
-    watch,
     getValues,
     setValue,
     reset,
@@ -137,57 +122,10 @@ function SaccoRegistration() {
     [step]
   );
 
-  /**
-   * ============================================================
-   * RESTORE DRAFT
-   * ============================================================
-   */
-  useEffect(() => {
-    const draft =
-      localStorage.getItem(
-        STORAGE_KEY
-      );
-
-    if (!draft) return;
-
-    try {
-      const parsed =
-        JSON.parse(draft);
-
-      reset({
-        ...defaultValues,
-        ...parsed,
-      });
-    } catch {
-      localStorage.removeItem(
-        STORAGE_KEY
-      );
-    }
-  }, [reset]);
-
-  /**
-   * ============================================================
-   * AUTOSAVE
-   * ============================================================
-   */
-  useEffect(() => {
-    const subscription =
-      watch((values) => {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(
-            values
-          )
-        );
-
-        dispatch(
-          saveDraft(values)
-        );
-      });
-
-    return () =>
-      subscription.unsubscribe();
-  }, [watch, dispatch]);
+  // Do not persist institution, representative, tax or identity details in
+  // browser storage. The legacy registration screen is not mounted in the
+  // canonical route registry; any future activation must use an approved,
+  // server-side draft workflow with explicit access and retention controls.
 
   /**
    * ============================================================
@@ -333,14 +271,6 @@ function SaccoRegistration() {
           await OnboardingAPI.registerSacco(
             formData
           );
-
-        localStorage.removeItem(
-          STORAGE_KEY
-        );
-
-        dispatch(
-          clearDraft()
-        );
 
         reset(
           defaultValues

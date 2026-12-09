@@ -101,3 +101,13 @@ Do not delete or migrate `CreateGroup.jsx`, `CreateGroupV2.jsx`, `GroupWallet.js
 - **P1:** Mount and integrate one canonical institution onboarding workflow; persist pilot lifecycle; distinguish organization type from legal/licence status; implement group-type-specific financial rules only after domain/accounting decisions and approvals.
 - **P1:** Execute Mongo replica-set, Redis, API, role-isolation and browser E2E tests on isolated test infrastructure.
 - **P2:** Visual regression, mobile/low-bandwidth review, operational metrics and incident response proof.
+
+## 9 December 2026 archive reassessment
+
+The new archive still has no `.git` metadata. Current route search confirms `SaccoRegistration.jsx` and `OnboardingDashboard.jsx` remain unreferenced by the active route registry, and `backend/modules/onboarding/onboarding.routes.js` is not mounted in `backend/routes/index.js`. The mounted `/inclusive-onboarding` route is present in both the primary and secondary route trees. The latest targeted inclusive-onboarding tests pass 33/33 and group policy tests pass 18/18; these do not close the institution-to-pilot E2E gap. The legacy registration page's former browser-local draft persistence has now been removed and guarded by a native source-contract test; the flow must still be reconciled with canonical identity/tenant/RBAC services before any activation. See `docs/evidence/2026-12-09-e2e-remediation/SACCO_AND_INCLUSIVE_ONBOARDING_STATUS.md`.
+
+
+
+## 9 December 2026 privacy remediation addendum
+
+The unmounted `frontend/src/pages/onboarding/SaccoRegistration.jsx` form previously wrote institution, TIN, representative and identity fields into browser `localStorage`. That persistence has been removed. The screen remains unmounted; future activation must use an approved server-side draft workflow with explicit authorization, retention and audit controls. A native Node contract test now checks both the absence of browser storage persistence and the continued unmounted status.

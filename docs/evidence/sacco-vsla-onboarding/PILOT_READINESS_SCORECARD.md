@@ -47,3 +47,8 @@ The pilot cannot progress to financial activity until the supported runtime and 
 The current source snapshot has a passing official theme, organization/company-contact, RBAC, financial static and implementation gate; the 65-test targeted regression set and 2,651-file syntax gate also pass. A client offline queue ownership risk was hardened by scoping records to tenant/user/device.
 
 **Pilot readiness remains NOT READY.** No real institution application was completed and independently verified, no tenant/group/member/account-map workflow was exercised against MongoDB, no live provider or telecom sandbox was used, no browser offline recovery/visual test was run, and the offline sync service still fails closed until device registration/signature verification, durable idempotency, receipt/reconciliation and atomic financial dependencies are proven ready. External institution, telecom, insurer, privacy, security and regulatory approvals remain unprovided. Missing metrics are unknown, not zero.
+
+## 9 December 2026 reassessment addendum
+
+Latest targeted native suites pass 71/71 across eight commands and the official theme audit passes across 87 CSS files/17 dashboard theme contracts. The exact zero-byte regression baseline now prevents unreviewed new empty files, but **201 existing zero-byte paths remain** (189 require owner/Git-history review). `SaccoRegistration.jsx`, `OnboardingDashboard.jsx` and the legacy backend onboarding routes remain unmounted. Runtime remains Node 22.16/npm 10.9 versus Node >=24.15/npm >=11; frontend Vite/Vitest and backend Jest are absent. The enterprise master gate still reports 23 unresolved blockers. **Pilot remains NOT READY; `productionApproved=false`.**
+

@@ -1,3 +1,17 @@
+---
+
+# 9 December 2026 — E2E archive-local remediation update
+
+**Identity:** TITech Community Capital · TITECH CAPITAL - SMC LTD. · ERN 80049233029029 · `titechcapital@gmail.com` · +256782397907 · WhatsApp +256772123546 · P.O. Box 601200 · **Community Finance. Stronger Together.** · **FINANCIAL CORRECTNESS BEFORE CONVENIENCE.**
+
+The source archive identifies revision `99bdcf6270130f62286b0c0c69b5639abaaf0df0` in its ZIP comment and has SHA-256 `93553fb2fe9488e7e304c4051457b6491707b17ca016711d585b2b9be8b2daf0`. It has no `.git` directory; current branch/HEAD, local modifications and remote-main equality are therefore not established.
+
+Added `scripts/config/zero-byte-baseline.json`, `scripts/zero-byte-regression-gate.mjs` and its native tests; wired the new gate into `check` and `test:ci`. It records 201 pre-existing empty paths without claiming that these paths are implemented. The regression test rejects unreviewed additions. Current disposition: 189 owner/Git-history review, 10 canonical successor paths, one intentional marker and one pending build-hash artifact.
+
+Official theme/source audit passes (87 CSS files; 17 dashboard theme contracts); organization/contact, financial static, RBAC, syntax and canonical financial import gates pass. The dependency-free portion of `npm run test:ci` passed 485/485 native test cases across 35 batches with zero failures/skips, then stopped at missing backend Jest; eight focused regression commands also passed 71/71 (overlapping, not additive). The master gate still reports 23 unresolved blockers. `SaccoRegistration.jsx`/`OnboardingDashboard.jsx` and the legacy backend onboarding route remain unmounted; inclusive refugee/host/insurer workflows are mounted and 33 unit tests pass, but no browser/database-backed journey was run.
+
+Node 22.16.0/npm 10.9.2 are below required Node >=24.15/npm >=11; Vite/Vitest/Jest/ESLint are absent. MongoDB/Redis, browser E2E, actual provider settlement, live bank/insurer/pension connections, backup/restore and external approvals remain unverified. **`productionApproved=false`; release remains NOT READY.** See `docs/evidence/2026-12-09-e2e-remediation/`.
+
 # 8 December 2026 — enterprise reassessment and controlled remediation
 
 **Identity:** Product **TITech Community Capital** · Registered organization **TITECH CAPITAL - SMC LTD.** · ERN **80049233029029** · P.O. Box **601200** · Email **titechcapital@gmail.com** · Telephone **+256782397907** · WhatsApp **+256772123546** · Active tagline **Community Finance. Stronger Together.** · Principle **FINANCIAL CORRECTNESS BEFORE CONVENIENCE.**

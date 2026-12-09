@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-09",
+  "sourceArchive": "titech-community-capital-main.zip",
+  "sourceArchiveSha256": "93553fb2fe9488e7e304c4051457b6491707b17ca016711d585b2b9be8b2daf0",
+  "archiveRevisionIdentifier": "99bdcf6270130f62286b0c0c69b5639abaaf0df0",
+  "archiveHasGitMetadata": false,
+  "historicalInventoryEntries": 206,
+  "currentZeroByteFiles": 201,
+  "newZeroBytePathsAgainstHistoricalInventory": [],
+  "statusCounts": {
+    "PRESERVE_OWNER_AND_GIT_HISTORY_REVIEW": 189,
+    "PRESERVE_EMPTY_PATH_CANONICAL_SUCCESSOR_CONFIRMED": 10,
+    "PRESERVE_UNTIL_VERIFIED_BUILD": 1,
+    "PRESERVE_INTENTIONAL_MARKER": 1
+  },
+  "runtime": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "requiredNode": ">=24.15.0",
+    "requiredNpm": ">=11.0.0"
+  },
+  "zeroByteRegressionGate": {
+    "status": "PASS",
+    "baselineEntries": 201,
+    "discoveredZeroByteFiles": 201,
+    "newZeroByteFiles": 0
+  },
+  "release": {
+    "decision": "NOT READY",
+    "enterpriseMasterGate": "PILOT_HARDENED_WITH_EXTERNAL_GATES_OPEN",
+    "unresolvedBlockingRows": 23,
+    "productionApproved": false
+  },
+  "limitations": [
+    "The ZIP contains no .git directory; working-tree status, branch ancestry and remote-main equality cannot be verified locally.",
+    "Node/npm versions are below the declared support baseline.",
+    "Frontend Vite/Vitest and backend Jest dependencies are absent.",
+    "MongoDB replica-set, Redis runtime, browser automation, provider sandbox/live settlement, and independent security/recovery environments were not available.",
+    "The legacy SACCO onboarding route/page is not mounted in the active application route tree; no complete institution-to-pilot E2E claim is made."
+  ],
+  "testPreflight": {
+    "command": "npm run test:ci",
+    "nativeTestCasesPassed": 485,
+    "nativeTestBatches": 35,
+    "focusedNativeTestsPassed": 71,
+    "focusedCommands": 8,
+    "failed": 0,
+    "skipped": 0,
+    "terminalBlocker": "backend/node_modules/jest/bin/jest.js is absent"
+  },
+  "rootCheck": {
+    "command": "npm run check",
+    "result": "BLOCKED",
+    "reason": "Node 22.16.0/npm 10.9.2 below declared runtime requirements"
+  }
+}

@@ -84,3 +84,13 @@ Six new source-contract tests, two existing source-level gates and five JavaScri
 A fresh targeted native Node run executed 13 test files / 65 assertions and completed with **65 passed, 0 failed, 0 skipped**. Coverage included USSD contracts (10), offline contracts, group wallet and membership/invitation policies, group contribution capability, SACCO/VSLA source contract, new offline outbox ownership tests (5), group security and UI styling contracts, and official company identity/contact gates.
 
 The enterprise syntax gate passed with 2,651 executable JavaScript/TypeScript-family files parsed. The official theme audit passed with 87 frontend CSS files scanned. This is source-contract and native test evidence only. MongoDB/Redis, browser/IndexedDB, live API, provider sandbox and full integration/E2E tests were not run because the available runtime was Node 22.16/npm 10.9, dependencies were absent, and the required services were unavailable. Raw TAP evidence is stored in `docs/evidence/2026-12-03-offline-ussd-e2e/TEST_RESULTS.tap`.
+
+## 9 December 2026 targeted reassessment
+
+Additional native suites executed in the latest archive: inclusive onboarding **33/33**, group policy **18/18**, startup failure contracts **4/4**, Golden Money Path contracts **7/7**, zero-byte baseline reconciliation **1/1**, company/organization contracts **2/2**, and the new zero-byte regression gate **4/4**. Combined, these seven commands returned **69 passed, 0 failed, 0 skipped**. The frontend build, Vite/Vitest, backend Jest and MongoDB/Redis/browser E2E remain blocked/unavailable; do not count source tests as integration or browser proof.
+
+
+
+## 9 December 2026 privacy contract addendum
+
+`node --test scripts/tests/sacco-registration-privacy-contract.test.mjs` passed 2/2 tests: the legacy SACCO form no longer uses browser local/session storage for institution/identity drafts, and its UI remains unmounted in both checked application route trees. This is a source-contract safeguard, not a browser E2E or onboarding-completion claim.

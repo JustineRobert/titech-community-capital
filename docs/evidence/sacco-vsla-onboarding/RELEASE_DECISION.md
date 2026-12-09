@@ -55,3 +55,8 @@ Do not automatically merge, push or deploy. After a supported environment and ex
 **Current decision remains: NOT READY. Do not activate production or a real-money community-finance pilot.** The updated archive adds local offline outbox owner scoping, tests and evidence; the targeted regression suite passed 65/65 and the syntax gate passed 2,651-file parsing. The static theme audit passed across 87 CSS files.
 
 The source-level changes do not close the previously identified institutional onboarding, persisted pilot lifecycle, distinct group financial lifecycle, canonical account mapping, live provider, database integration, browser E2E, security assessment, operational restore or external approval blockers. Node/npm in the execution container remains below the repository requirement, and dependencies/DB/Redis/browser services were not available. `productionApproved` remains `false`.
+
+## 9 December 2026 reassessment addendum
+
+The latest archive-local update adds zero-byte regression protection and updated evidence, but does not close the core institution-onboarding or operational gates. The active route tree still does not mount the legacy SACCO registration page or backend onboarding router; there is no completed MongoDB-backed browser journey through tenant provisioning, group/member lifecycle, canonical account mapping, verified settlement, ledger and reconciliation. Node/npm remain below repository requirements and dependencies/services are absent. **Decision remains NOT READY. Do not deploy or activate a real-money pilot. `productionApproved=false`.**
+

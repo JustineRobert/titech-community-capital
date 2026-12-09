@@ -1,0 +1,1617 @@
+{
+  "schemaVersion": 1,
+  "baselineDate": "2026-12-08",
+  "sourceInventory": "docs/evidence/2026-12-08-enterprise-reassessment/ZERO_BYTE_FILE_INVENTORY.csv",
+  "sourceArchiveHasGitMetadata": false,
+  "entries": [
+    {
+      "path": "backend/application/index.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/application/MiddlewareRegistrar.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/integrations/airtel/airtel.constants.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/integrations/airtel/airtel.controller.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/integrations/airtel/airtel.events.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/integrations/airtel/airtel.routes.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/integrations/airtel/airtel.service.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/integrations/airtel/airtel.validator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/integrations/airtel/airtel.webhook.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/authorization/approvalWorkflow.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/authorization/permissionRegistry.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/authorization/policyEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/authorization/resourceAuthorization.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/authorization/roleHierarchy.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/dashboards/executiveSecurityDashboard.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/persistence/models/ResilienceCheckpoint.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/persistence/models/ResilienceFailure.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/persistence/models/ResilienceRecovery.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/pipeline/index.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "Existing middleware import resolves to the non-empty sibling module. Preserve this empty folder index until Git history and runtime registration are available; do not create a parallel pipeline implementation.",
+      "successorPath": "backend/middleware/pipeline.js"
+    },
+    {
+      "path": "backend/middleware/pipeline/PipelineBuilder.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/pipeline/StageValidator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/admin/resilienceAdminController.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/admin/resilienceAuditController.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/control-plane/resilienceAdminController.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/event-bus/resilienceEventProcessor.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/fabric/fabricSnapshot.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/enterpriseFederationManager.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/globalIncidentIntelligence.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/globalNetworkAudit.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/globalNetworkBootstrap.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/globalRiskAssessmentEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/industryBenchmarkEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/multiCloudFailoverManager.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/resilienceConsensusEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/resilienceFederationRegistry.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/resilienceKnowledgeGraph.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/global/resilienceMeshNetwork.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/runtime/resilienceCircuitRegistration.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/runtime/resilienceHealthRegistration.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/runtime/resilienceMiddlewareRegistration.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/runtime/resiliencePolicyLoader.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/runtime/resilienceRetryRegistration.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/runtime/resilienceShutdownRegistration.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/runtime/resilienceStrategyRegistration.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/resilience/testing/chaosEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/assurance/assuranceReporter.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/assurance/attackPathAnalyzer.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/assurance/certificateHealthMonitor.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/assurance/complianceEvidenceCollector.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/assurance/configurationDriftDetector.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/assurance/controlValidator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/assurance/postureScorer.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/assurance/runtimePolicyValidator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/assurance/secretsExposureScanner.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/middleware/security/securityAssurancePlatform.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/controllers/financeController.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/audit/ledgerAudit.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/audit/periodAudit.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/audit/postingAudit.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/audit/reversalAudit.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/cache/balanceCache.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/cache/ledgerCache.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/cache/snapshotCache.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/events/balanceEvents.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/events/ledgerEvents.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/events/periodEvents.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/events/reversalEvents.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/events/snapshotEvents.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/jobs/balanceRebuildJob.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/jobs/dailySnapshotJob.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/jobs/ledgerIntegrityJob.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/jobs/monthlySnapshotJob.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/jobs/periodCloseJob.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/jobs/yearlySnapshotJob.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/metrics/balanceMetrics.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/metrics/ledgerMetrics.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/metrics/periodMetrics.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/metrics/snapshotMetrics.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/policies/balancePolicy.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/policies/closePolicy.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/policies/postingPolicy.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/policies/reversalPolicy.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/policies/snapshotPolicy.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/repositories/auditRepository.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/repositories/balanceRepository.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/repositories/journalRepository.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/repositories/ledgerRepository.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/repositories/periodRepository.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/repositories/snapshotRepository.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/utils/balanceMath.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/utils/dateUtils.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/utils/hashChain.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/utils/journalNumberGenerator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/utils/reconciliationMath.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/validators/accountValidator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/validators/balanceValidator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/validators/journalValidator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/validators/periodValidator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/validators/postingValidator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/ledger/validators/reversalValidator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/services/auditVerificationService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/services/impairmentProvisionService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/services/interestAccrualService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "The job explicitly imports the existing .cjs service. Do not recreate a second finance service in the empty .js path.",
+      "successorPath": "backend/modules/finance/services/interestAccrualService.cjs"
+    },
+    {
+      "path": "backend/modules/finance/services/mobileMoneySettlementService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/finance/services/regulatoryReportingService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/airtel/intelligence/command-center/alertManager.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackAudit.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackAuditService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackAuthenticator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackDeduplicator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackFactory.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackLifecycle.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackMetrics.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackPersistence.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackReplayService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/callbackRouter.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/bootstrap/callbackIntelligenceBootstrap.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/callbackFraudSignalEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/callbackSlaMonitor.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/models/CallbackProfile.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/models/FraudSignal.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/models/ProviderHealth.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/models/SettlementPrediction.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/paymentKnowledgeGraph.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/providerFailoverEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/providerReliabilityEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/scoring/anomalyScoreCalculator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/scoring/fraudRiskCalculator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/scoring/reliabilityScoreCalculator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/settlementPredictionEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/business/businessImpactScorer.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/business/businessValueAggregator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/business/executiveScoreEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/business/kpiCorrelationEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/business/weightedKpiCalculator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/constants/strategicPlanningConstants.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/investment/businessKpiMappingEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/investment/executiveInvestmentRoadmapBuilder.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/investment/investmentConstants.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/investment/investmentPortfolioOptimizer.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/investment/portfolioBalancingEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/investment/regulatoryAlignmentEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/investment/reliabilityBudgetAllocator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/investment/strategicRecommendationEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/models/ScenarioAnalysis.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/models/StrategicInitiative.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/models/StrategicPlan.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/planning/businessAlignmentEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/planning/initiativePrioritizer.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/planning/investmentOptimizer.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/planning/maturityForecaster.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/planning/modernizationRoadmapBuilder.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/planning/scenarioPlanner.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/planning/strategicRecommendationEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/planning/strategicRiskAnalyzer.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/regulatory/auditEvidenceLinker.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/regulatory/complianceScoreEngine.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/regulatory/financialControlEvaluator.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/regulatory/jurisdictionPolicyRegistry.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/regulatory/regulatorReportingBuilder.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/intelligence/strategy/regulatory/regulatoryRequirementMapper.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/middleware/callbackAudit.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/middleware/callbackIdempotency.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/middleware/callbackSecurity.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/security/callbackReplayProtection.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/services/callbackEventService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/services/callbackLedgerService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/modules/payment/callbacks/services/callbackReconciliationService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/services/commercial/stage01dShadowReadService.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/chat.permissions.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/chat.realtime.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/chat.routes.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/chat.service.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/chat.validation.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/chatController.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/chatRoutes.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/chatService.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/chatSocket.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/Conversation.model.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/conversationModel.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/Message.model.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/chat/messageModel.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/commercial/compatibility/billingRuntime.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/commercial/models/commercial.models.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/commercial/services.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/commercial/stage01d/stage01d.reconciliation.test.cjs",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/commercial/stage01d/stage01d.shadowRead.test.cjs",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/integration/commercial/transactionRevenue.integration.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "backend/tests/unit/commercial/transactionRevenue/feeAssessment.service.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "The maintained native Node test suite is the active test authority in the root CI orchestration. The empty legacy Jest path is preserved pending Git history; it is not populated with a duplicate test implementation.",
+      "successorPath": "backend/tests/unit/commercial/transactionRevenue/feeAssessment.service.test.mjs"
+    },
+    {
+      "path": "backend/tests/unit/commercial/transactionRevenue/feeCalculation.service.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "The maintained native Node test suite is the active test authority in the root CI orchestration. The empty legacy Jest path is preserved pending Git history; it is not populated with a duplicate test implementation.",
+      "successorPath": "backend/tests/unit/commercial/transactionRevenue/feeCalculation.service.test.mjs"
+    },
+    {
+      "path": "backend/tests/unit/commercial/transactionRevenue/feeRule.service.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "The maintained native Node test suite is the active test authority in the root CI orchestration. The empty legacy Jest path is preserved pending Git history; it is not populated with a duplicate test implementation.",
+      "successorPath": "backend/tests/unit/commercial/transactionRevenue/feeRule.service.test.mjs"
+    },
+    {
+      "path": "backend/tests/unit/commercial/transactionRevenue/revenueEntry.service.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "The maintained native Node test suite is the active test authority in the root CI orchestration. The empty legacy Jest path is preserved pending Git history; it is not populated with a duplicate test implementation.",
+      "successorPath": "backend/tests/unit/commercial/transactionRevenue/revenueEntry.service.test.mjs"
+    },
+    {
+      "path": "backend/tests/unit/commercial/transactionRevenue/revenueReversal.service.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "The maintained native Node test suite is the active test authority in the root CI orchestration. The empty legacy Jest path is preserved pending Git history; it is not populated with a duplicate test implementation.",
+      "successorPath": "backend/tests/unit/commercial/transactionRevenue/revenueReversal.service.test.mjs"
+    },
+    {
+      "path": "backend/tests/unit/commercial/transactionRevenue/settlement.service.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "The maintained native Node test suite is the active test authority in the root CI orchestration. The empty legacy Jest path is preserved pending Git history; it is not populated with a duplicate test implementation.",
+      "successorPath": "backend/tests/unit/commercial/transactionRevenue/settlement.service.test.mjs"
+    },
+    {
+      "path": "backend/tests/unit/commercial/transactionRevenue/transactionRevenue.service.test.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "The maintained native Node test suite is the active test authority in the root CI orchestration. The empty legacy Jest path is preserved pending Git history; it is not populated with a duplicate test implementation.",
+      "successorPath": "backend/tests/unit/commercial/transactionRevenue/transactionRevenue.service.test.mjs"
+    },
+    {
+      "path": "docs/build-artifact-hashes.txt",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "GENERATED_BUILD_EVIDENCE_PENDING",
+      "reason": "Do not invent build hashes. Populate only from a successful, identified production build and record its exact artifact paths and SHA-256 values.",
+      "successorPath": null
+    },
+    {
+      "path": "frontend/src/mocks/handlers/index.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PRESERVE_SUCCESSOR_CONFIRMED",
+      "reason": "The current mock-server import uses the non-empty sibling handlers.js module. Preserve the empty folder index; do not duplicate mock handler registries.",
+      "successorPath": "frontend/src/mocks/handlers.js"
+    },
+    {
+      "path": "frontend/src/mocks/server.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "frontend/src/redux/selectors/settingsSelectors.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "frontend/src/ui/uiSlice.js",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW",
+      "reason": "Keep the path unchanged. A speculative export, placeholder, copied implementation or deletion could create a second authority or alter behavior. Recover the intended contract from Git history and the subsystem owner before implementing.",
+      "successorPath": null
+    },
+    {
+      "path": "postman/reports/.gitkeep",
+      "expectedBytes": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "INTENTIONAL_MARKER",
+      "reason": "Conventional .gitkeep directory marker is intentionally zero-byte and is preserved.",
+      "successorPath": null
+    }
+  ],
+  "policy": "These entries are exceptions for pre-existing empty paths in the supplied source archive, not evidence that the files are implemented or safe. Each must be removed from this list only after a documented restore, implementation, verified successor, intentional-marker determination or safe deletion. New empty files are prohibited."
+}
