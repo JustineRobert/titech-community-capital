@@ -1,3 +1,95 @@
+# 9 December 2026 — Render start/build and hosted-installer remediation (latest archive-local increment)
+
+**Product:** TITech Community Capital  
+**Registered organization:** TITECH CAPITAL - SMC LTD.  
+**ERN:** 80049233029029  
+**Official contacts:** titechcapital@gmail.com · Tel. +256782397907 · WhatsApp +256772123546  
+**P.O. Box:** 601200  
+**Official tagline:** Community Finance. Stronger Together.  
+**Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+## Source provenance
+
+- Input archive: `titech-community-capital-main.zip`.
+- Archive SHA-256: `eac662dd7ca7a60f61d309f74fefd26bdad664009aa16e9d094074b1317603c1`.
+- Uploaded ZIP before this increment: 4,460 regular file entries; the updated source tree now contains 4,502 files after 42 additions; 201 zero-byte files; no `.git` metadata; no installed `node_modules`.
+- This SHA is archive evidence, not a Git commit. Remote `main`, ancestry, deployed SHA and Render service configuration remain unverified.
+
+## Implemented and locally verified
+
+- Root `npm start` delegates to the existing backend production start script; `npm run dev` remains the development launcher.
+- Root `npm run build` now runs backend build validation then frontend Vite production build.
+- Added `.node-version` aligned with `.nvmrc` at `24.15.0`; runtime gate checks alignment.
+- Added a fail-closed Render-only installer mode. It requires `TITECH_HOSTED_BUILD=1` plus `RENDER=true` or `RENDER_SERVICE_ID`; generic/self-hosted CI does not bypass process inspection.
+- New safe-installer policy tests: 4/4 pass; deployment-contract tests: 4/4 pass.
+- Existing theme, organization, official contact, RBAC, financial static, implementation, hosting and zero-byte source gates were re-executed; exact results and raw logs are in `docs/evidence/2026-12-09-archive-local-update/`.
+
+## Current build limitation and release status
+
+- Available runtime was Node `22.16.0` / npm `10.9.2`, below the repository's declared Node `>=24.15.0` / npm `>=11.0.0`. The runtime gate correctly blocks installation/build under this incompatible toolchain.
+- Backend build validation passed, then the root build exited `127` because frontend Vite was not installed in the workspace. This demonstrates a local missing-executable case; it does not prove the exact historical Render failure.
+- Actual Render logs/settings/deployed SHA, GitHub remote state, Vercel deployment, MongoDB replica-set and Redis runtime tests, browser E2E, payment settlement, billing E2E, external approvals and backup restore were not verified.
+- The 201 empty files remain unchanged: 189 owner/Git-history decisions are pending, 10 successor mappings still need full consumer/runtime validation, 1 generated build-hash artifact is pending a successful build, and 1 intentional `.gitkeep` is preserved. The zero-byte gate PASS means inventory matches the reviewed baseline only; it does not mean 201 files were implemented.
+
+**Release decision: NOT READY. `productionApproved=false`.** No GitHub commit/push, Render/Vercel deployment, live payment, partnership, licence, institutional pilot acceptance or revenue is claimed. Preserve previous historical reports below; this entry supersedes earlier archive-specific measurements only for the uploaded archive identified above.
+
+---
+
+# 9 December 2026 — owner-directed archive refresh (current uploaded snapshot)
+
+**Product:** TITech Community Capital  
+**Registered entity:** TITECH CAPITAL - SMC LTD.  
+**ERN:** 80049233029029  
+**Official contacts:** titechcapital@gmail.com · Tel. +256782397907 · WhatsApp +256772123546  
+**Postal correspondence:** P.O. Box 601200, Uganda  
+**Active tagline:** Community Finance. Stronger Together.  
+**Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+## Source provenance
+
+- Uploaded archive SHA-256: `0650ba33b5361b63d6330043e3ac12f75ded0f89fbcdf50406db9a179488747f`.
+- ZIP comment marker: `a6667a49fc1d71703f74b80189cb7fe7adbb4a7b` (archive metadata only; not independently verified as a Git commit).
+- Regular files in extracted source tree: 4,418.
+- Zero-byte files currently present: 201.
+- `.git` directories: 0; installed `node_modules` directories: 0.
+- Remote GitHub `main`, branch ancestry, local Git working-tree state and deployed SHA cannot be established from this ZIP.
+
+## Current verification
+
+- Official theme audit: PASS; all 9 palette values match, 87 frontend CSS files scanned, 0 hard-coded official palette occurrences in those CSS files, and 17 dashboard theme contracts pass.
+- Organization profile gate: PASS.
+- Official contacts/tagline gate: PASS.
+- Dashboard brand contract: 5/5 PASS.
+- Admin dashboard contract: 9/9 PASS.
+- Inclusive onboarding unit suite: 33/33 PASS.
+- BankConnect contract suite: 19/19 PASS.
+- Golden Money Path contract/proof: 7/7 PASS and proof script PASS (contract/source proof, not MongoDB/provider E2E).
+- Financial product rules: 5/5 PASS.
+- Organization/financial-metric tests: 4/4 PASS.
+- Company contact test: 1/1 PASS.
+- Zero-byte regression tests: 4/4 PASS.
+- Pilot-readiness contract tests: 5/5 PASS.
+- Syntax gate: PASS; 2,677 executable JS/TS-family files parsed.
+- Financial static gate: PASS; 12 canonical files checked.
+- RBAC source gate: PASS.
+- Implementation and hosting source gates: PASS.
+- Dependency-free part of `npm run test:ci`: 485/485 test executions across 35 batches, 0 failures and 0 skips; the command then stopped at the missing backend Jest executable. Batch totals overlap with separately executed focused suites and must not be added to them as unique coverage.
+- Release readiness audit command: exit 0 with warnings for the runtime mismatch and 208 repository-wide legacy/missing-import findings. This is not a production approval.
+
+## Remaining release blockers
+
+The current master gate reports 23 blocking rows and `PILOT_HARDENED_WITH_EXTERNAL_GATES_OPEN`; `productionApproved` remains `false`. Node `22.16.0`/npm `10.9.2` do not meet the declared Node `>=24.15.0`/npm `>=11.0.0` requirements. Frontend build and lint are unavailable (`vite` and `eslint` are not installed); backend Jest is absent. Browser E2E, MongoDB replica-set/Redis runtime integration, live provider settlement, populated reconciliation, independent security assessment, backup/restore, rollback and real pilot acceptance are not verified.
+
+The historical SACCO registration dashboard/page and its corresponding onboarding API remain unmounted. They were deliberately not activated: the repository's onboarding status assessment requires consolidation with canonical tenant, RBAC, consent, draft-storage and ledger-account contracts before exposure. Inclusive participant/insurer workflow tests pass, but tests do not grant insurer authorization or establish external partner agreements.
+
+## Release position
+
+**NOT READY.** No GitHub push, production deployment, real-money transaction, external partnership, licence, regulatory approval or paid-customer evidence is claimed. Preserve the existing fail-closed financial controls and `productionApproved=false` until missing technical and external evidence is completed.
+
+Detailed evidence is in `docs/evidence/2026-12-09-owner-directed-platform-update/`.
+
+---
+
 ---
 
 # 9 December 2026 — E2E archive-local remediation update

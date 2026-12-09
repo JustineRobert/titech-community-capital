@@ -1,0 +1,31 @@
+change_type,path,description
+MODIFIED,README.md,"Updated official organization/contact block, tagline, current repository status and archive evidence notice."
+MODIFIED,TITECH_PLATFORM_TRUTH.md,"Prepended current uploaded archive provenance, current gate outcomes and release limitations."
+GENERATED,reports/official-theme-audit.json,Refreshed by npm run audit:theme.
+GENERATED,reports/official-company-contact-gate.json,Refreshed by npm run audit:contacts.
+GENERATED,reports/evidence/golden-money-path-proof.json,Refreshed by npm run test:e2e:golden-money-path.
+GENERATED,reports/titech-enterprise-master-gate.json,Refreshed by npm run enterprise:master-gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/REPOSITORY_BASELINE.md,Source provenance and folder/source-of-truth inspection.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/IMPLEMENTATION_REPORT.md,Scope and implementation outcomes.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/PLATFORM_PROGRESS.md,"Verified, partial and blocked capability status."
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/UI_STYLING_REMEDIATION.md,Official theme/dashboard static evidence and visual QA gap.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/TEST_EVIDENCE.md,"Commands, outcomes and execution limitations."
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/CHANGE_DISCOVERY.md,Step-by-step folder and file discovery.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/RELEASE_DECISION.md,Evidence-based NOT READY release decision.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/PILOT_READINESS_SCORECARD.md,Institutional pilot acceptance gate status.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/RELEASE_BLOCKER_SNAPSHOT.csv,Current 23 master-gate blocking rows.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/CHANGE_MANIFEST.csv,This manifest.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/*,Raw stdout/stderr for executed checks.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/zero_byte_gate.log,Raw stdout/stderr for the current zero-byte baseline regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_1.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_10.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_2.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_3.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_4.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_5.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_6.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_7.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_8.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/logs/final_9.log,Raw stdout/stderr from final post-update regression gate.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/FILE_SHA256SUMS.csv,Per-file SHA-256 and size index for modified and new artifacts.
+ADDED,docs/evidence/2026-12-09-owner-directed-platform-update/FILE_SHA256SUMS_NOTE.txt,Documents hash-list self-exclusion.

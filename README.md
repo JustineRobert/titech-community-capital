@@ -1,3 +1,5 @@
+> **9 December 2026 — owner-directed identity, dashboard-theme and release-evidence refresh (uploaded archive):** This update was applied to the supplied source archive with SHA-256 `0650ba33b5361b63d6330043e3ac12f75ded0f89fbcdf50406db9a179488747f`; the ZIP comment contains marker `a6667a49fc1d71703f74b80189cb7fe7adbb4a7b`, which is archive metadata and is **not independently verified as the remote GitHub `main` SHA**. The archive has 4,418 regular files, 201 zero-byte files, no `.git` directory and no installed `node_modules`. Official identity, contact and nine-colour light/dark theme contracts were revalidated: all 9 palette values match, 87 frontend CSS files use shared tokens, 0 hard-coded palette literals were found in those files, and 17 dashboard theme contracts pass. Targeted source/contract suites passed; the dependency-free portion of `npm run test:ci` passed 485/485 executions across 35 batches, then stopped because backend Jest is not installed. Node 22.16.0/npm 10.9.2 are below the project requirement (Node >=24.15.0/npm >=11). Vite build, ESLint, browser E2E and database-backed tests remain unverified. The master gate still reports 23 blocking rows; the legacy SACCO onboarding page/API remain unmounted pending canonical tenant/RBAC/consent/ledger integration; **`productionApproved=false` and release remains NOT READY**. No GitHub push or deployment is claimed. See [`docs/evidence/2026-12-09-owner-directed-platform-update/`](docs/evidence/2026-12-09-owner-directed-platform-update/).
+
 > **9 December 2026 — archive-local zero-byte regression prevention and E2E reassessment:** The supplied ZIP identifies revision `99bdcf6270130f62286b0c0c69b5639abaaf0df0` in its archive comment (the public GitHub commit page for that SHA describes the 8 December reassessment); its SHA-256 is `93553fb2fe9488e7e304c4051457b6491707b17ca016711d585b2b9be8b2daf0`, and it contains no `.git` directory. The official product/legal identity and tagline **Community Finance. Stronger Together.** remain correct. The official theme audit passes across 87 CSS files and 17 dashboard theme contracts. The unmounted legacy SACCO form no longer stores institution/representative/identity draft data in browser storage; a native privacy guard test keeps it unmounted until a governed workflow exists. Added an exact 201-path zero-byte baseline, a no-new-empty-file regression gate and four native tests; the gate passes with zero unreviewed empty files. The full dependency-free portion of `npm run test:ci` executed **485 native test cases across 35 batches with 0 failures and 0 skips**, then stopped when backend Jest was not installed. The focused 71-case onboarding/group/startup/Golden-Money/zero-byte/identity/privacy set also passed independently (overlapping with the root preflight, not additive). Finance, RBAC, company/contact, theme, syntax and canonical financial import gates pass. However 189 empty paths remain under owner/Git-history review; Node/npm are below the required versions and Vite/Vitest/Jest/ESLint dependencies are absent. The legacy SACCO page/API is not mounted; MongoDB/Redis/browser E2E, provider settlement, full reconciliation, independent security and external partner/legal/regulatory approvals remain unverified. Enterprise master gate: 23 blockers; **`productionApproved=false`; release NOT READY.** No GitHub push or production deployment is claimed. See [`docs/evidence/2026-12-09-e2e-remediation/`](docs/evidence/2026-12-09-e2e-remediation/).
 > **8 December 2026 — archive-local enterprise reassessment and zero-byte documentation remediation:** The owner-supplied archive was re-inspected (SHA-256 `a210c3eb3d1b58d8cb1ea0987a3c7ccf888ab5946d16cf9b8edb3a32fdb7d33a`; 4,368 source files; no `.git` directory). Product identity remains **TITech Community Capital**; registered entity remains **TITECH CAPITAL - SMC LTD.**; active tagline remains **Community Finance. Stronger Together.** The official nine-colour palette and existing light/dark theme system already pass their platform-wide source audit, so no competing theme or dashboard redesign was introduced. Five empty onboarding/retry documents were authored from current canonical repository contracts (new controlled documentation, not recovery of historical content), and the incomplete KYC/AML guide was rewritten to remove one-size-fits-all identity assumptions and unsupported compliance claims. The zero-byte inventory command now falls back to the repository's historical 206-path register, re-scans the archive and emits a per-file disposition report; it records five authored documents, 10 preserved paths with verified canonical successors, one intentional `.gitkeep`, one build-hash file held for a future verified build, and 189 paths still requiring owner/Git-history review. The root dependency-free CI preflight executed 479 passing test runs across 34 batches (zero failures/skips) before stopping at missing backend Jest. The supported runtime is still Node `>=24.15.0`/npm `>=11`, while this runner has Node `22.16.0`/npm `10.9.2`; Vite, Vitest, Jest, MongoDB/Redis runtime integration, browser E2E, live payment settlement, live bank/insurer/pension connections and production approval remain blocked or unverified. **`productionApproved=false`; no GitHub push or production deployment is claimed.** See [`docs/evidence/2026-12-08-enterprise-reassessment/`](docs/evidence/2026-12-08-enterprise-reassessment/).
 
@@ -120,11 +122,24 @@ The product intent remains infrastructure-first: TITech connects savings groups,
 
 ## 🚀 Project Status
 
-**Status:** Active Development / Production Hardening
+**Status:** Active Development / Production Hardening — release NOT READY
 **Version:** 2.1
-**Organization:** TITECH CAPITAL - SMC LTD
+**Organization:** TITECH CAPITAL - SMC LTD.
 **Product:** TITech Community Capital
-**Last Updated:** 23 November 2026
+**Tagline:** Community Finance. Stronger Together.
+**Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+**Last Updated:** 9 December 2026
+
+### Official company details
+
+- **Registered entity:** TITECH CAPITAL - SMC LTD.
+- **Entity Registration Number (ERN):** 80049233029029
+- **Postal correspondence:** P.O. Box 601200, Uganda
+- **Email:** [titechcapital@gmail.com](mailto:titechcapital@gmail.com)
+- **Telephone:** +256782397907
+- **WhatsApp:** +256772123546
+
+The repository records the registration certificate as user-provided evidence; it does not independently authenticate the certificate or confirm current registry standing. The postal box is a correspondence address and is not represented as the registered office.
 
 TITech has evolved beyond a basic community savings application toward a broader financial infrastructure platform incorporating:
 

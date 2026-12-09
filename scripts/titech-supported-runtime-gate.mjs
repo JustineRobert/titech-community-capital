@@ -79,10 +79,19 @@ export function evaluateRuntime({ nodeVersion = process.versions.node, npmVersio
     if (rootPackage.engines?.node !== '>=24.15.0') failures.push('Root package.json must declare Node >=24.15.0.');
     if (rootPackage.engines?.npm !== '>=11.0.0') failures.push('Root package.json must declare npm >=11.0.0.');
   }
+  let nvmPin = null;
   try {
-    const pin = fs.readFileSync(path.join(root, '.nvmrc'), 'utf8').trim();
-    if (pin !== '24.15.0') failures.push(`.nvmrc must pin 24.15.0 for reproducible CI; found ${pin || '(empty)'}.`);
+    nvmPin = fs.readFileSync(path.join(root, '.nvmrc'), 'utf8').trim();
+    if (nvmPin !== '24.15.0') failures.push(`.nvmrc must pin 24.15.0 for reproducible CI; found ${nvmPin || '(empty)'}.`);
   } catch { failures.push('.nvmrc is missing.'); }
+
+  try {
+    const deploymentPin = fs.readFileSync(path.join(root, '.node-version'), 'utf8').trim();
+    if (!deploymentPin) failures.push('.node-version is empty.');
+    if (nvmPin !== null && deploymentPin !== nvmPin) {
+      failures.push(`.node-version (${deploymentPin}) must match .nvmrc (${nvmPin}) to prevent hosted runtime drift.`);
+    }
+  } catch { failures.push('.node-version is missing.'); }
 
   for (const relativePath of ['package-lock.json', 'backend/package-lock.json', 'frontend/package-lock.json']) {
     try {

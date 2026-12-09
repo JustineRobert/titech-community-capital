@@ -9,6 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { evaluateRuntime } from './titech-supported-runtime-gate.mjs';
+import { resolveInstallGuardMode } from './safe-install-policy.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORTS = Object.freeze({ all: [3000, 5000, 9090], backend: [5000, 9090], frontend: [3000] });
@@ -86,26 +87,34 @@ function main() {
   }
 
   const ports = PORTS[target];
-  let listeners;
-  try {
-    listeners = inspectListeners(ports);
-  } catch (error) {
-    console.error(`TITech installation blocked: could not safely inspect process ownership: ${error.message}`);
-    console.error('Inspect ports 3000, 5000 and 9090 manually before dependency installation.');
-    return 1;
-  }
+  const guardMode = resolveInstallGuardMode();
 
-  const classified = listeners.map((listener) => ({ ...listener, classification: classifyListener(listener) }));
-  if (listeners.length) {
-    console.log('Listening processes found on TITech development ports:');
-    for (const listener of classified) {
-      console.log(`- ${listener.classification}: port ${listener.Port}, PID ${listener.PID}, process ${listener.Name || 'unknown'}: ${listener.CommandLine || 'command line unavailable'}`);
+  if (guardMode === 'HOSTED_BUILD_ISOLATED') {
+    console.log('Explicit hosted-build mode detected; skipping local port inspection on the isolated build worker.');
+    console.log(`This mode is enabled only by TITECH_HOSTED_BUILD=1 plus Render's RENDER or RENDER_SERVICE_ID marker.`);
+  } else {
+    let listeners;
+    try {
+      listeners = inspectListeners(ports);
+    } catch (error) {
+      console.error(`TITech installation blocked: could not safely inspect process ownership: ${error.message}`);
+      console.error('Inspect ports 3000, 5000 and 9090 manually before dependency installation.');
+      console.error('For an isolated Render build worker only, set TITECH_HOSTED_BUILD=1 in the build command.');
+      return 1;
     }
-  }
-  if (classified.some((listener) => listener.classification !== 'UNRELATED')) {
-    console.error('TITech installation blocked: stop the identified TITech process, or manually verify an unknown Node listener, before replacing dependencies.');
-    console.error('Use Ctrl+C in the owning development terminal. No process is terminated automatically; unrelated services are not killed.');
-    return 1;
+
+    const classified = listeners.map((listener) => ({ ...listener, classification: classifyListener(listener) }));
+    if (listeners.length) {
+      console.log('Listening processes found on TITech development ports:');
+      for (const listener of classified) {
+        console.log(`- ${listener.classification}: port ${listener.Port}, PID ${listener.PID}, process ${listener.Name || 'unknown'}: ${listener.CommandLine || 'command line unavailable'}`);
+      }
+    }
+    if (classified.some((listener) => listener.classification !== 'UNRELATED')) {
+      console.error('TITech installation blocked: stop the identified TITech process, or manually verify an unknown Node listener, before replacing dependencies.');
+      console.error('Use Ctrl+C in the owning development terminal. No process is terminated automatically; unrelated services are not killed.');
+      return 1;
+    }
   }
 
   const packages = target === 'all'

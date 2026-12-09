@@ -1,0 +1,1 @@
+FILE_SHA256SUMS.csv hashes the modified root files, refreshed report files, and evidence artifacts that existed at generation time. It does not hash itself or this note. Recompute hashes after any further edits.

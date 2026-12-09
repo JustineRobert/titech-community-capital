@@ -1,0 +1,24 @@
+gate,capability,status,owner,evidenceLevel,evidence,nextRequirement
+1,Dependency installation,NOT_VERIFIED,DevOps,RUNTIME,npm test/build blocked by missing node_modules in current environment,Run npm ci under Node 24.15.x
+1,Frontend build artifact,NOT_VERIFIED,Frontend,RUNTIME,Current npm run build blocked: vite not installed,Build exact artifact and retain hash
+1,Browser E2E,NOT_VERIFIED,QA,E2E,docs/enterprise/e2e-strategy.md,Run against built artifact
+2,Duplicate/replay safety,NOT_VERIFIED,Financial Engineering,INTEGRATION,docs/enterprise/financial-invariant-specification.md,MongoDB/Redis concurrency proof
+2,Reversal/refund,NOT_VERIFIED,Financial Engineering,INTEGRATION,docs/enterprise/financial-invariant-specification.md,Runtime transaction + audit proof
+3,MTN sandbox,NOT_VERIFIED,Provider Engineering,PROVIDER,docs/evidence/10-mtn-sandbox-proof.md; docs/enterprise/provider-contract-mtn.md,Execute controlled MTN sandbox transaction
+3,Provider production,NOT_VERIFIED,Provider Engineering,PROVIDER,docs/evidence/11-mtn-production-proof.md,Only after legal/partner approvals
+4,Reconciliation matching,NOT_VERIFIED,Financial Ops,RUNTIME,docs/enterprise/reconciliation-control-model.md,Execute populated settlement window
+5,Independent security assessment,NOT_VERIFIED,Security,EXTERNAL,docs/evidence/13-security-assessment.md,Independent assessment required
+5,Data protection,EXTERNAL_REQUIRED,Privacy/Legal,LEGAL,docs/regulatory/data-processing-and-controller-processor-matrix.md,Qualified Ugandan legal/privacy review
+6,Regulatory boundary,EXTERNAL_REQUIRED,Legal/Compliance,LEGAL,docs/regulatory/regulatory-boundary-memo.md,Counsel + partner review
+7,Pilot 01,NOT_VERIFIED,Commercial,PILOT,docs/evidence/25-pilot-01-evidence.md,Live pilot + acceptance
+7,Pilot 02,NOT_VERIFIED,Commercial,PILOT,docs/evidence/26-pilot-02-evidence.md,Live pilot + acceptance
+7,Pilot 03,NOT_VERIFIED,Commercial,PILOT,docs/evidence/27-pilot-03-evidence.md,Live pilot + acceptance
+7,Pilot ROI,NOT_VERIFIED,Commercial,PILOT,docs/commercial/roi-measurement-template.md,Measured customer ROI
+8,Paid customer,NOT_VERIFIED,Commercial,COMMERCIAL,docs/evidence/28-first-paying-customer.md,Invoice/payment evidence
+8,Renewal/retention,NOT_VERIFIED,Commercial,COMMERCIAL,docs/investor/evidence-room-index.md,Renewal or paid continuation
+8,Deployment repeatability,NOT_VERIFIED,Operations,OPERATIONAL,docs/ops/deployment-runbook.md,Run 2+ measured deployments
+8,Backup/restore,NOT_VERIFIED,SRE,RECOVERY,docs/ops/backup-restore-runbook.md; docs/evidence/18-backup-restore-drill.md,Execute real restore and financial validation
+8,Rollback,NOT_VERIFIED,SRE,RECOVERY,docs/ops/rollback-runbook.md; docs/evidence/21-rollback-proof.md,Execute real rollback
+8,Production approval,BLOCKED,Release Owner,APPROVAL,scripts/production-approval-gate.mjs; reports/titech-enterprise-master-gate.json,All blocking evidence must be PASS and approval recorded
+5,Private-document malware scanning,NOT_VERIFIED,Security/SRE,INTEGRATION,backend/modules/secure-documents/documentMalwareScan.js; scripts/document-malware-scan.test.mjs,Provision private clamd endpoint; verify scanner health and safe test-signature verdict; exercise upload path and alerting
+8,Private-document durable storage,NOT_VERIFIED,SRE,OPERATIONAL,docker/docker-compose.prod.yml; docs/REFUGEE_INCLUSIVE_INSURANCE_RUNBOOK.md,"Configure TITECH_PRIVATE_DOCUMENTS_DIR on encrypted persistent storage; test ownership, retention, backup, restore and document-key recovery"

@@ -1,3 +1,25 @@
+# 9 December 2026 — Render start/build and dependency-installer remediation
+
+**Product:** TITech Community Capital  
+**Registered organization:** TITECH CAPITAL - SMC LTD.  
+**ERN:** 80049233029029  
+**Contacts:** titechcapital@gmail.com · +256782397907 · WhatsApp +256772123546  
+**P.O. Box:** 601200  
+**Tagline:** Community Finance. Stronger Together.  
+**Financial principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+A focused archive-local remediation updated the root production command contract and deployment checks. `npm start` now invokes the existing backend production command, while `npm run dev` remains the local development orchestrator. The root `build` command now sequences backend build validation and the frontend Vite build. A `.node-version` pin is aligned with `.nvmrc`; the runtime gate verifies that alignment.
+
+The safe installer now has a narrowly scoped hosted-build mode requiring both `TITECH_HOSTED_BUILD=1` and Render's `RENDER=true` or `RENDER_SERVICE_ID` marker. Generic `CI=true` and `GITHUB_ACTIONS=true` do not bypass process inspection, protecting self-hosted runners. The new safe-install policy tests pass 4/4 and deployment-contract tests pass 4/4.
+
+The official TITech identity, nine-colour palette, circular logo, light/dark semantic theme tokens, authentication, tenant/RBAC, Redis, financial ledger/payment/reconciliation architecture and existing user work were preserved. No CSS/dashboard or financial state machine changes were needed for this deployment-contract increment. The 201 zero-byte paths were inventoried and retained; their PASS gate is not a claim that they have been implemented.
+
+The execution container had Node `22.16.0` and npm `10.9.2`, below the declared Node `>=24.15.0` and npm `>=11.0.0`. The runtime gate blocked a supported install. Backend build validation passed, then the root build exited `127` because the frontend Vite binary was not installed. This is a reproduced local missing-executable condition, not proof of the exact Render outage cause. Render settings/full logs/deploy SHA and GitHub remote `main` were unavailable; no remote deploy was performed. Browser/database E2E, live provider settlement, commercial billing lifecycle, backup/restore and external partner/regulatory approvals remain unverified. **Release remains NOT READY; `productionApproved=false`.**
+
+Evidence and the exact file-level changes are in `docs/evidence/2026-12-09-archive-local-update/`. The full source archive SHA-256 used for this increment is `eac662dd7ca7a60f61d309f74fefd26bdad664009aa16e9d094074b1317603c1`.
+
+---
+
 # 4 December 2026 — Integrated enterprise remediation execution update
 
 A current archive-local increment strengthened refugee-serving organisation profile submission and reviewer decisions: tenant-scoped private evidence validation, profile persistence and append-only audit events now execute inside one MongoDB transaction. Two new Node-native source-contract tests verify transaction/session propagation and evidence isolation. The official theme (87 non-brand CSS files), organization profile (14 checks), official company contacts/tagline (377 frontend files), RBAC and canonical financial static (12 files) gates passed. The new partner transaction tests pass 2/2. Inclusive onboarding had passed 27/27 before the new test was added; the fresh combined run is recorded in `docs/evidence/2026-12-04-integrated-enterprise-remediation/TEST_RESULTS.md`.
