@@ -442,6 +442,14 @@
   white-space: nowrap;
 }
 
+.footer-social__label {
+  color: var(--titech-footer-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* ============================================================================
  * Footer Bottom
  * ========================================================================== */

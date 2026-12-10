@@ -31,6 +31,19 @@ add(
   'Organization profile contains the exact owner-supplied email, telephone and WhatsApp numbers.',
 );
 
+const linkedinGroup = profile.socialMedia?.linkedinGroup;
+add(
+  'official-linkedin-social-channel',
+  linkedinGroup?.url === 'https://www.linkedin.com/groups/40605720/'
+    && linkedinGroup?.sourceStatus === 'USER_SUPPLIED_LINK'
+    && brandSource.includes("linkedinGroup: 'https://www.linkedin.com/groups/40605720/'")
+    && read('frontend/src/components/Footer.jsx').includes('titech-footer-linkedin')
+    && read('frontend/src/components/Footer.jsx').includes('target=\"_blank\"')
+    && read('frontend/src/components/Footer.jsx').includes('rel=\"noopener noreferrer\"')
+    && read('frontend/src/components/Footer.jsx').includes('aria-label={`Open the ${companyName} LinkedIn group`}'),
+  'The owner-supplied LinkedIn group is recorded in the organization profile and exposed through the shared application footer.',
+);
+
 add(
   'runtime-contact-source-of-truth',
   TITECH_OFFICIAL_CONTACTS.email === expected.email

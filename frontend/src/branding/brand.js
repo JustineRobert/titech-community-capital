@@ -195,6 +195,10 @@ export const TITECH_ORGANIZATION = Object.freeze({
     whatsapp: '+256772123546',
     sourceStatus: 'USER_SUPPLIED_CONTACT_RECORD',
   }),
+  socialMedia: Object.freeze({
+    linkedinGroup: 'https://www.linkedin.com/groups/40605720/',
+    sourceStatus: 'USER_SUPPLIED_LINK',
+  }),
 });
 
 export const TITECH_BRAND = Object.freeze({

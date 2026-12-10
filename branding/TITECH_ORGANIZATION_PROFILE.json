@@ -40,5 +40,12 @@
     "telephone": "+256782397907",
     "whatsapp": "+256772123546",
     "sourceStatus": "USER_SUPPLIED_CONTACT_RECORD"
+  },
+  "socialMedia": {
+    "linkedinGroup": {
+      "label": "TITech Community Capital on LinkedIn",
+      "url": "https://www.linkedin.com/groups/40605720/",
+      "sourceStatus": "USER_SUPPLIED_LINK"
+    }
   }
 }

@@ -60,6 +60,7 @@ import {
   Phone,
   ArrowUpRight,
   MessageCircle,
+  Linkedin,
 } from 'lucide-react';
 
 import PropTypes from 'prop-types';
@@ -945,6 +946,27 @@ function Footer({
                   <span className="sr-only">
                     View address
                   </span>
+                </a>
+              </nav>
+            ) : null}
+
+            {showSocialActions && TITECH_BRAND.organization.socialMedia?.linkedinGroup ? (
+              <nav
+                className="footer-social footer-social--platforms"
+                aria-label={`${companyName} social media`}
+              >
+                <span className="footer-social__label">Social media</span>
+                <a
+                  href={TITECH_BRAND.organization.socialMedia.linkedinGroup}
+                  className="social-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open the ${companyName} LinkedIn group`}
+                  title="LinkedIn group"
+                  data-testid="titech-footer-linkedin"
+                >
+                  <Linkedin size={20} aria-hidden="true" focusable="false" />
+                  <span className="sr-only">LinkedIn group</span>
                 </a>
               </nav>
             ) : null}
