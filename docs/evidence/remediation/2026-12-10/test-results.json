@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-10",
+  "environment": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "requiredNode": ">=24.15.0",
+    "requiredNpm": ">=11.0.0",
+    "dependenciesInstalled": false,
+    "mongoReplicaSetAvailable": false,
+    "redisAvailable": false,
+    "browserAutomationAvailable": false
+  },
+  "checks": [
+    {
+      "name": "Changed JavaScript syntax",
+      "command": "15 individual `node --check <path>` commands; see execution-commands.log",
+      "status": "PASS",
+      "passed": 15,
+      "failed": 0,
+      "files": [
+        {
+          "path": "backend/modules/chat/chat.service.js",
+          "command": "node --check backend/modules/chat/chat.service.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "backend/modules/chat/chat.routes.js",
+          "command": "node --check backend/modules/chat/chat.routes.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "backend/sockets/chatSocket.js",
+          "command": "node --check backend/sockets/chatSocket.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "backend/services/socket.js",
+          "command": "node --check backend/services/socket.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "backend/middleware/auth.js",
+          "command": "node --check backend/middleware/auth.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "backend/models/Message.js",
+          "command": "node --check backend/models/Message.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "backend/migrations/20261210_143000_chat_message_idempotency.js",
+          "command": "node --check backend/migrations/20261210_143000_chat_message_idempotency.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "backend/routes/index.js",
+          "command": "node --check backend/routes/index.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "scripts/chat-production-gate.mjs",
+          "command": "node --check scripts/chat-production-gate.mjs",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "scripts/chat-production-gate.test.mjs",
+          "command": "node --check scripts/chat-production-gate.test.mjs",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "frontend/src/services/chatApi.js",
+          "command": "node --check frontend/src/services/chatApi.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "frontend/src/services/chatService.js",
+          "command": "node --check frontend/src/services/chatService.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "frontend/src/sockets/chatSocket.js",
+          "command": "node --check frontend/src/sockets/chatSocket.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "frontend/src/store/chat/chatOperations.js",
+          "command": "node --check frontend/src/store/chat/chatOperations.js",
+          "exitCode": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "frontend/src/__tests__/chat/chatApi.test.js",
+          "command": "node --check frontend/src/__tests__/chat/chatApi.test.js",
+          "exitCode": 0,
+          "status": "PASS"
+        }
+      ],
+      "limitation": "JSX parsing and bundling require the Vite/Babel toolchain, which is not installed."
+    },
+    {
+      "name": "Chat gate unit tests",
+      "command": "node --test scripts/chat-production-gate.test.mjs",
+      "status": "PASS",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 86.123
+    },
+    {
+      "name": "Chat production gate",
+      "command": "TITECH_I18N_RUN_ID=2026-12-10-chat-remediation-final node scripts/chat-production-gate.mjs",
+      "status": "BLOCKED",
+      "passCount": 6,
+      "total": 8,
+      "blockers": [
+        {
+          "id": "redis-socket-adapter",
+          "reason": "No Socket.IO Redis adapter configuration or verified multi-instance Redis environment."
+        },
+        {
+          "id": "multi-user-browser-e2e",
+          "reason": "No executed authenticated multi-user Playwright evidence for persistence, delivery, receipts, reload/recovery and tenant-isolation scenarios."
+        }
+      ],
+      "productionApproved": false
+    },
+    {
+      "name": "Official theme audit",
+      "command": "node scripts/official-theme-audit.mjs",
+      "status": "PASS",
+      "cssFilesScanned": 87,
+      "dashboardContracts": 17,
+      "missingDashboardContracts": [],
+      "paletteColours": 9
+    },
+    {
+      "name": "Organization profile",
+      "command": "node scripts/organization-profile-gate.mjs",
+      "status": "PASS",
+      "checks": 14,
+      "note": "Repository metadata gate; not independent verification of registration documentation."
+    },
+    {
+      "name": "Company contacts",
+      "command": "node scripts/official-company-contact-gate.mjs",
+      "status": "PASS",
+      "checks": 9
+    },
+    {
+      "name": "USSD contract",
+      "command": "node scripts/ussd-contract-gate.mjs",
+      "status": "PASS",
+      "capabilityStatus": "IMPLEMENTED_CONTRACT_ONLY",
+      "providerVerified": false,
+      "networkVerified": false,
+      "productionApproved": false
+    },
+    {
+      "name": "Financial static gate",
+      "command": "node scripts/financial-static-gate.mjs",
+      "status": "PASS",
+      "details": "12 canonical files checked; static contract only."
+    },
+    {
+      "name": "RBAC source gate",
+      "command": "node scripts/rbac-security-gate.mjs",
+      "status": "PASS",
+      "details": "Source contract only; no live cross-tenant API/browser suite was run."
+    },
+    {
+      "name": "Zero-byte regression",
+      "command": "node scripts/zero-byte-regression-gate.mjs",
+      "status": "PASS",
+      "baseline": 201,
+      "current": 201,
+      "changedOrMissing": [],
+      "dispositions": {
+        "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW": 189,
+        "PRESERVE_SUCCESSOR_CONFIRMED": 10,
+        "GENERATED_BUILD_EVIDENCE_PENDING": 1,
+        "INTENTIONAL_MARKER": 1
+      }
+    },
+    {
+      "name": "Root preflight",
+      "command": "npm run check",
+      "status": "BLOCKED",
+      "exitCode": 1,
+      "reason": "Runtime contract blocked before downstream checks: observed Node v22.16.0/npm 10.9.2; required Node >=24.15.0/npm >=11.0.0."
+    },
+    {
+      "name": "Backend build",
+      "command": "npm --prefix backend run build",
+      "status": "BLOCKED",
+      "exitCode": 1,
+      "reason": "Bootstrap ESM import cannot resolve package `pino`; dependencies were not installed."
+    },
+    {
+      "name": "Frontend build",
+      "command": "npm --prefix frontend run build",
+      "status": "BLOCKED",
+      "exitCode": 127,
+      "reason": "Vite executable not found because frontend dependencies were not installed."
+    },
+    {
+      "name": "Mongo replica-set integration",
+      "status": "NOT_RUN",
+      "reason": "No isolated transaction-capable MongoDB replica set or test credentials were available."
+    },
+    {
+      "name": "Redis/two-instance Socket.IO",
+      "status": "BLOCKED",
+      "reason": "No Redis service or approved Socket.IO Redis adapter dependency/configuration was available."
+    },
+    {
+      "name": "Authenticated Chat browser E2E",
+      "status": "NOT_RUN",
+      "reason": "No Playwright/browser automation installation or synthetic authenticated test accounts were available."
+    },
+    {
+      "name": "USSD provider UAT",
+      "status": "BLOCKED",
+      "reason": "No provider agreement, shortcode, credentials, sandbox UAT or certification evidence was supplied."
+    },
+    {
+      "name": "Offline encryption/sync E2E",
+      "status": "NOT_RUN",
+      "reason": "Active browser outbox payload encryption/key lifecycle is not implemented; browser restart/sync proof unavailable."
+    },
+    {
+      "name": "Render deployment",
+      "status": "BLOCKED",
+      "reason": "No Render dashboard/log access or verified deployed SHA. Public health/readiness requests could not be verified."
+    },
+    {
+      "name": "Vercel deployment",
+      "status": "PARTIAL",
+      "reason": "Public URL returned a JavaScript-required shell; deployment settings, logs, deployed SHA and authenticated browser verification unavailable."
+    }
+  ],
+  "overall": "SOURCE_REMEDIATION_PARTIAL; OPERATIONAL_AND_PRODUCTION_VERIFICATION_BLOCKED",
+  "interpretation": "Passing source gates and syntax checks do not establish runtime integration, real-time delivery, transaction persistence, production deployment or regulatory authorization."
+}

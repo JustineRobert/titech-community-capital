@@ -1,0 +1,11 @@
+d62b177f48d3b0aaf91649160f7c36f828b4ffd5217757a39fec464547de834c  docs/evidence/remediation/2026-12-10/CHANGED_FILES_AND_DISCOVERY.md
+3a2c61e496f3249bc97ff65d5213a7758821b887d9f7a21e5b253893eeb562d6  docs/evidence/remediation/2026-12-10/EXECUTION_REPORT.md
+5c1e65aa0f9ab68d0e09cf6ba9e63b8021f42fc8c04d981a960f9fd2275d96fd  docs/evidence/remediation/2026-12-10/RELEASE_DECISION.txt
+6e8369c16e558037bf11fd3f6f2a7bedee5480f87729c1bae148640451c4fec9  docs/evidence/remediation/2026-12-10/changed-file-checksums.json
+e731609ac4a8dc71580f99f3f85f60e9679a816e63e0af3fddd8108c71c2fd8d  docs/evidence/remediation/2026-12-10/changed-files.csv
+37fc9a773d178b8d43f9425208f1f6114842178dc237866fa5556c14f0fcee9e  docs/evidence/remediation/2026-12-10/changed-files.json
+5451721b688938cadbd877b589147203376086fc7190f68e962d7869288491e9  docs/evidence/remediation/2026-12-10/execution-commands.log
+35c4c0b5643751dfc327ebf6bf8aac9e52088dbc9906d0041c5b3afdbf22fa5c  docs/evidence/remediation/2026-12-10/external-dependencies.json
+4ba32b1a1abb6688067d105525c33626b8b9eca897b3ab60ab190965749efe5f  docs/evidence/remediation/2026-12-10/platform-truth.json
+927910a738b7ae6e16223426e420575166b737cd85e095e66a940259bbc3d770  docs/evidence/remediation/2026-12-10/release-gates.json
+22cd8baa8192f9a47af37c64583bc78899a3863888507f28da0d1a36961dc4d2  docs/evidence/remediation/2026-12-10/test-results.json

@@ -1028,6 +1028,48 @@ async function resolveAuthoritativeIdentity(decodedUser) {
   };
 }
 
+/**
+ * Authenticate a Socket.IO handshake through the same persisted identity and
+ * token-version checks as HTTP requests. Callers receive canonical user data,
+ * never client-supplied tenant or role claims.
+ */
+async function authenticateSocketToken(token) {
+  const decoded = verifyJwtToken(token);
+  const decodedUser = normalizeUser(decoded);
+  if (!decodedUser) {
+    const error = new Error('Socket identity is invalid.');
+    error.code = CODE.TOKEN_INVALID;
+    throw error;
+  }
+  const user = await resolveAuthoritativeIdentity(decodedUser);
+  if (!user) {
+    const error = new Error('Authenticated account is unavailable.');
+    error.code = 'AUTH_ACCOUNT_NOT_FOUND';
+    throw error;
+  }
+  const tokenVersionState = evaluateTokenVersions(decoded, user);
+  if (!tokenVersionState.valid) {
+    const error = new Error('Socket session has been revoked or is no longer current.');
+    error.code = 'TOKEN_REVOKED';
+    throw error;
+  }
+  const canonicalRole = normalizeCanonicalRole(user.role);
+  if (!canonicalRole) {
+    const error = new Error('Authenticated role is unavailable.');
+    error.code = 'ROLE_INVALID';
+    throw error;
+  }
+  return {
+    decoded,
+    user: {
+      ...user,
+      role: canonicalRole,
+      roles: [canonicalRole],
+      permissions: getPermissionsForRoles([canonicalRole]),
+    },
+  };
+}
+
 // ============================================================================
 // AUTH CONTEXT
 // ============================================================================
@@ -2061,6 +2103,7 @@ const authModule = {
   // --------------------------------------------------------------------------
 
   authenticate,
+  authenticateSocketToken,
 
   /*
    * Legacy compatibility alias.

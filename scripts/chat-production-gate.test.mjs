@@ -9,9 +9,9 @@ const source = {
   bootstrap: 'createSocketServer(server)',
   chatSocket: "socket.on('room:join', (id) => joinRoom(socket, id));",
   socketConfig: 'createAdapter(redisPubClient, redisSubClient)',
-  messageService: "const msg = await Message.create({ conversationId, body });",
+  messageService: "const identity = { tenantObjectId }; Message.create({ tenantId: identity.tenantId }); Conversation.find({ tenantId: identity.tenantObjectId });",
   messageQueries: 'Message.find({ conversationId })',
-  backendPackage: '{"type":"module"}',
+  backendPackage: '{"type":"module","dependencies":{"@socket.io/redis-adapter":"^8.3.0"}}',
   e2eEvidence: { status: 'NOT_RUN', testIds: [] },
 };
 
@@ -28,10 +28,10 @@ test('a complete evidence profile may advance only to independent E2E review, ne
   const ready = evaluateChatReadiness({
     ...source,
     routeRegistry: "router.use('/api/v1/chat', authenticate, tenantAuthorization, chatRoutes);",
-    frontendRoutes: "<Route path='/chat' element={<TITechChat />} />",
+    frontendRoutes: "const ROUTES = { CHAT: '/chat' }; <Route element={<ProtectedRoute />}><Route element={<ProtectedLayout />}><Route path={ROUTES.CHAT} element={import.meta.env.VITE_TITECH_CHAT_ENABLED ? <TITechChatPage /> : <Navigate />} /></Route></Route>;",
     socketService: "initChatSocket(io);",
     chatSocket: 'authorizeConversation(socket.userId, socket.tenantId, conversationId); socket.join(room);',
-    messageService: 'Message.create({ tenantId: tenantId, conversationId, body });',
+    messageService: 'const identity = { tenantObjectId }; Message.create({ tenantId: identity.tenantId }); Conversation.find({ tenantId: identity.tenantObjectId });',
     messageQueries: 'Message.find({ tenantId: tenantId, conversationId: conversationId });',
     e2eEvidence: { status: 'PASS', testIds: ['chat-multi-user-1'] },
   });

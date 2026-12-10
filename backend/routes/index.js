@@ -28,6 +28,7 @@ import { payrollApiRouter, payrollWebhookRouter } from '../modules/payroll/payro
 import LoansController from '../controllers/loansController.js';
 import groupWalletControllerModule from '../controllers/groupWalletController.js';
 import offlineSyncRoutes from '../modules/offline/routes/offline-sync.routes.js';
+import chatRoutes from '../modules/chat/chat.routes.js';
 import meetingsRoutes from '../modules/meetings/meetings.routes.js';
 import agricultureRoutes from '../modules/agriculture/routes/agriculture.routes.js';
 import notificationsRoutes from './notifications.js';
@@ -1191,6 +1192,13 @@ router.post(
                 next,
             ),
     ),
+);
+
+router.use(
+    `${API_PREFIX}/chat`,
+    authenticate,
+    tenantAuthorization,
+    chatRoutes,
 );
 
 router.use(

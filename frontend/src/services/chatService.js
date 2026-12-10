@@ -1,242 +1,94 @@
-'use strict';
-
 /**
- * ============================================================================
- * CHAT SERVICE (FRONTEND - TITech ENTERPRISE EDITION)
- * ============================================================================
- * TITech Community Capital
- *
- * PURPOSE
- * ----------------------------------------------------------------------------
- * Central API client for TITechChat frontend module.
- *
- * FEATURES
- * ----------------------------------------------------------------------------
- * ✅ Conversation management APIs
- * ✅ Message sending
- * ✅ Export & compliance operations
- * ✅ Consistent Axios instance with interceptors support
- * ✅ Error normalization for UI layer
- *
- * ARCHITECTURE NOTE
- * ----------------------------------------------------------------------------
- * This service is intentionally thin:
- * - No business logic here
- * - Only API communication
- *
- * ============================================================================
+ * Canonical TITechChat transport adapter.
+ * All HTTP requests use the platform API client for its configured API origin,
+ * in-memory bearer token, refresh handling and shared security headers.
  */
+import api, { generateIdempotencyKey } from './api';
 
-import axios from 'axios';
-import { getToken } from './api';
+const chatPath = (suffix = '') => `/api/v1/chat${suffix}`;
+const segment = (value) => encodeURIComponent(String(value));
+const resultData = (response) => response?.data?.data ?? null;
 
-/*
-|--------------------------------------------------------------------------
-| Axios Instance
-|--------------------------------------------------------------------------
-*/
-
-const api = axios.create({
-  baseURL: '/api/chat',
-  timeout: 30000,
-});
-
-/*
-|--------------------------------------------------------------------------
-| Request Interceptor (Auth injection placeholder)
-|--------------------------------------------------------------------------
-*/
-
-api.interceptors.request.use(
-  (config) => {
-    const token = getToken();
-
-    if (token) {
-      config.headers.Authorization =
-        `Bearer ${token}`;
-    }
-
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-/*
-|--------------------------------------------------------------------------
-| Response Interceptor (Normalize Errors)
-|--------------------------------------------------------------------------
-*/
-
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    const normalizedError = {
-      message:
-        error?.response?.data?.message ||
-        error.message ||
-        'Chat service error',
-      status:
-        error?.response?.status,
-      data:
-        error?.response?.data,
-    };
-
-    return Promise.reject(
-      normalizedError
-    );
-  }
-);
-
-/*
-|--------------------------------------------------------------------------
-| CONVERSATIONS
-|--------------------------------------------------------------------------
-*/
-
-/**
- * Fetch all user conversations
- */
-export async function fetchConversations() {
-  const res = await api.get(
-    '/conversations'
-  );
-  return res.data;
+export async function fetchConversations(options = {}) {
+  const response = await api.get(chatPath('/conversations'), options);
+  return Array.isArray(response?.data?.data) ? response.data.data : [];
 }
 
-/**
- * Fetch single conversation
- */
-export async function fetchConversation(
-  conversationId
-) {
-  const res = await api.get(
-    `/conversations/${conversationId}`
-  );
-  return res.data;
+export async function fetchConversation(conversationId, options = {}) {
+  const id = segment(conversationId);
+  const [conversationResponse, messagesResponse] = await Promise.all([
+    api.get(chatPath(`/conversations/${id}`), options),
+    api.get(chatPath(`/conversations/${id}/messages`), {
+      ...options,
+      params: { limit: 50, ...(options.params || {}) },
+    }),
+  ]);
+  const conversation = resultData(conversationResponse);
+  if (!conversation) return null;
+  return {
+    ...conversation,
+    messages: Array.isArray(messagesResponse?.data?.data)
+      ? messagesResponse.data.data
+      : [],
+    pagination: messagesResponse?.data?.pagination ?? null,
+  };
 }
 
-/*
-|--------------------------------------------------------------------------
-| MESSAGES
-|--------------------------------------------------------------------------
-*/
-
-/**
- * Send message to conversation
- */
-export async function postMessage(
-  payload
-) {
-  const res = await api.post(
-    `/conversations/${payload.conversationId}/messages`,
-    payload
-  );
-  return res.data;
-}
-
-/**
- * Edit message
- */
-export async function editMessage(
-  messageId,
-  body
-) {
-  const res = await api.patch(
-    `/messages/${messageId}`,
-    { body }
-  );
-  return res.data;
-}
-
-/**
- * Delete message
- */
-export async function deleteMessage(
-  messageId
-) {
-  const res = await api.delete(
-    `/messages/${messageId}`
-  );
-  return res.data;
-}
-
-/*
-|--------------------------------------------------------------------------
-| EXPORT / COMPLIANCE
-|--------------------------------------------------------------------------
-*/
-
-/**
- * Export full conversation history
- */
-export async function exportConversation(
-  conversationId
-) {
-  const res = await api.post(
-    `/conversations/${conversationId}/export`
-  );
-  return res.data;
-}
-
-/**
- * Get export status/file
- */
-export async function getExport(
-  exportId
-) {
-  const res = await api.get(
-    `/exports/${exportId}`
-  );
-  return res.data;
-}
-
-/*
-|--------------------------------------------------------------------------
-| SEARCH
-|--------------------------------------------------------------------------
-*/
-
-/**
- * Search messages in conversation
- */
-export async function searchMessages(
-  conversationId,
-  query
-) {
-  const res = await api.get(
-    `/conversations/${conversationId}/search`,
+export async function postMessage(payload = {}) {
+  if (!payload.conversationId) throw new TypeError('Conversation ID is required.');
+  const idempotencyKey = payload.idempotencyKey
+    || payload.clientMessageId
+    || generateIdempotencyKey();
+  const response = await api.post(
+    chatPath(`/conversations/${segment(payload.conversationId)}/messages`),
     {
-      params: { q: query },
-    }
+      body: payload.body ?? payload.content,
+      content: payload.body ?? payload.content,
+      clientMessageId: idempotencyKey,
+      attachments: Array.isArray(payload.attachments) ? payload.attachments : [],
+    },
+    { headers: { 'Idempotency-Key': idempotencyKey } },
   );
-
-  return res.data;
+  return resultData(response);
 }
 
-/*
-|--------------------------------------------------------------------------
-| THREAD HELPERS
-|--------------------------------------------------------------------------
-*/
-
-/**
- * Create support thread
- */
-export async function createSupportThread(
-  payload
-) {
-  const res = await api.post(
-    '/support/threads',
-    payload
+export async function editMessage(messageId, body) {
+  const response = await api.patch(
+    chatPath(`/messages/${segment(messageId)}`),
+    { body },
   );
-  return res.data;
+  return resultData(response);
 }
 
-/*
-|--------------------------------------------------------------------------
-| EXPORT
-|--------------------------------------------------------------------------
-*/
+export async function deleteMessage(messageId) {
+  const response = await api.delete(chatPath(`/messages/${segment(messageId)}`));
+  return resultData(response);
+}
+
+export async function searchMessages(conversationId, query, options = {}) {
+  const response = await api.get(
+    chatPath(`/conversations/${segment(conversationId)}/search`),
+    { params: { q: query, ...options } },
+  );
+  return Array.isArray(response?.data?.data) ? response.data.data : [];
+}
+
+// These legacy routes are retained as explicit API boundaries, but are not
+// presented as available until the corresponding server capabilities exist.
+export async function exportConversation(conversationId) {
+  const response = await api.post(chatPath(`/conversations/${segment(conversationId)}/export`));
+  return response.data;
+}
+
+export async function getExport(exportId) {
+  const response = await api.get(chatPath(`/exports/${segment(exportId)}`));
+  return response.data;
+}
+
+export async function createSupportThread(payload) {
+  const response = await api.post(chatPath('/support/threads'), payload);
+  return response.data;
+}
 
 export default {
   fetchConversations,

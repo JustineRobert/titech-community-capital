@@ -1,0 +1,31 @@
+{
+  "generatedAtUtc": "2026-12-10T06:43:52.190649+00:00",
+  "inputArchive": {
+    "fileName": "titech-community-capital-main.zip",
+    "sha256": "718e1d1facaab2d9d1ec113cb025f48580046890a32b593a48a08b8f2bffd0ca",
+    "zipComment": "b306dab1a680d19ffdffabc75dee74bc1db2531e",
+    "zipCommentMeaning": "Archive metadata only; not independently verified Git ancestry or deployed SHA.",
+    "regularFileEntries": 4468
+  },
+  "repository": {
+    "url": "https://github.com/JustineRobert/titech-community-capital",
+    "targetBranch": "main",
+    "gitMetadataIncluded": false,
+    "remoteMainSha": "UNVERIFIED",
+    "remoteProbe": "git ls-remote failed in this runtime because github.com DNS resolution was unavailable."
+  },
+  "environment": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "requiredNode": ">=24.15.0",
+    "requiredNpm": ">=11.0.0",
+    "rootNodeModulesPresent": false,
+    "backendNodeModulesPresent": false,
+    "frontendNodeModulesPresent": false
+  },
+  "preEvidenceWorkingTree": {
+    "regularFileCount": 4497,
+    "zeroByteCount": 201,
+    "canonicalSealImageUnicodePathRestored": true
+  }
+}

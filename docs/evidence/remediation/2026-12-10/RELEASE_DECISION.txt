@@ -1,0 +1,3 @@
+NOT_READY_FOR_PRODUCTION
+productionApproved=false
+Reason: runtime mismatch; blocked builds; no MongoDB/Redis/browser E2E; Chat 6/8; Render/Vercel deployed SHA unknown; no provider authorization or external compliance approval.

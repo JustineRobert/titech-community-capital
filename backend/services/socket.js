@@ -1,15 +1,19 @@
-// services/socket.js
-// Socket.IO initialization and helper utilities (backend version)
-
+// Canonical Socket.IO initialization for TITech Community Capital.
 import { Server as SocketIOServer } from 'socket.io';
-import jwt from 'jsonwebtoken';
 import config from '../config/index.js';
+import authModule from '../middleware/auth.js';
 import logger from '../utils/logger.js';
+import initChatSocket from '../sockets/chatSocket.js';
+
+function userPresenceRoom(tenantId, userId) {
+  return `titech:presence:${String(tenantId)}:${String(userId)}`;
+}
 
 function createSocketServer(httpServer, options = {}) {
   const allowedOrigins = (config.corsOrigins || 'http://localhost:3000')
     .split(',')
-    .map((o) => o.trim());
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
   const io = new SocketIOServer(httpServer, {
     cors: {
@@ -23,94 +27,71 @@ function createSocketServer(httpServer, options = {}) {
     maxHttpBufferSize: options.maxHttpBufferSize || 1e6,
   });
 
-  // Authentication middleware
-  io.use((socket, next) => {
+  // HTTP and WebSocket connections resolve the same persisted identity and
+  // session-version policy; claims supplied by the browser are not authority.
+  io.use(async (socket, next) => {
     try {
-      const token =
-        socket.handshake.auth?.token ||
-        (socket.handshake.headers?.authorization
-          ? socket.handshake.headers.authorization.split(' ')[1]
-          : null);
-
+      const authorization = socket.handshake.headers?.authorization || '';
+      const headerToken = /^Bearer\s+(.+)$/i.exec(authorization)?.[1] || null;
+      const token = socket.handshake.auth?.token || headerToken;
       if (!token) {
-        return next(new Error('Authentication error: token missing'));
+        const error = new Error('Authentication required.');
+        error.code = 'AUTH_REQUIRED';
+        throw error;
       }
-
-      const secrets = [
-        process.env.JWT_ACCESS_SECRET,
-        process.env.ACCESS_TOKEN_SECRET,
-        process.env.JWT_SECRET,
-        config.auth.jwtSecret,
-      ].filter((secret, index, values) =>
-        typeof secret === 'string' &&
-        secret.length > 0 &&
-        values.indexOf(secret) === index
-      );
-
-      let decoded;
-      let verificationError;
-      for (const secret of secrets) {
-        try {
-          decoded = jwt.verify(token, secret);
-          break;
-        } catch (error) {
-          verificationError = error;
-        }
+      const authenticated = await authModule.authenticateSocketToken(token);
+      const user = authenticated.user;
+      if (!user?.tenantId) {
+        const error = new Error('Tenant-scoped socket access is required.');
+        error.code = 'TENANT_REQUIRED';
+        throw error;
       }
-
-      if (!decoded) {
-        throw verificationError || new Error('JWT verification failed');
-      }
-      socket.user = decoded.user || decoded;
-      socket.userId =
-        decoded.userId ||
-        decoded.id ||
-        decoded.user?.userId ||
-        decoded.user?.id ||
-        decoded.user?._id;
-      socket.tenantId =
-        decoded.tenantId ||
-        decoded.user?.tenantId ||
-        decoded.user?.tenant?.id ||
-        decoded.user?.tenant?._id;
-
-      if (!socket.userId) {
-        return next(new Error('Authentication error: user identity missing'));
-      }
+      socket.user = user;
+      socket.userId = String(user.id);
+      socket.tenantId = String(user.tenantId);
+      socket.userRole = String(user.role);
+      socket.authenticatedAt = new Date();
       return next();
-    } catch (err) {
-      logger.error('Socket authentication failed', { error: err.message });
+    } catch (error) {
+      logger.warn?.('Socket authentication rejected.', {
+        code: error?.code || 'SOCKET_AUTH_FAILED',
+      });
       return next(new Error('Authentication error'));
     }
   });
 
-  // Connection handlers
+  // Chat real-time handlers remain fail-closed until the release gates pass.
+  // When enabled, they attach to this existing Socket.IO instance only.
+  if (process.env.TITECH_CHAT_ENABLED === 'true') {
+    initChatSocket(io);
+  }
+
   io.on('connection', (socket) => {
+    const room = userPresenceRoom(socket.tenantId, socket.userId);
     logger.info('WebSocket connected', { socketId: socket.id, userId: socket.userId });
-    socket.join(`user:${socket.userId}`);
+    socket.join(room);
 
     socket.on('presence:status', (status) => {
       const validStatuses = ['online', 'away', 'offline', 'busy'];
-      if (validStatuses.includes(status)) {
-        io.to(`user:${socket.userId}`).emit('presence:updated', {
-          userId: socket.userId,
-          status,
-          timestamp: new Date(),
-        });
-      }
+      if (!validStatuses.includes(status)) return;
+      socket.to(room).emit('presence:updated', {
+        userId: socket.userId,
+        status,
+        timestamp: new Date(),
+      });
     });
 
     socket.on('disconnect', () => {
       logger.info('WebSocket disconnected', { socketId: socket.id, userId: socket.userId });
-      io.emit('presence:updated', {
+      socket.to(room).emit('presence:updated', {
         userId: socket.userId,
         status: 'offline',
         timestamp: new Date(),
       });
     });
 
-    socket.on('error', (err) => {
-      logger.error('Socket error', { socketId: socket.id, error: err?.message });
+    socket.on('error', (error) => {
+      logger.error('Socket error', { socketId: socket.id, error: error?.message || 'SOCKET_ERROR' });
     });
   });
 
@@ -118,3 +99,4 @@ function createSocketServer(httpServer, options = {}) {
 }
 
 export { createSocketServer };
+export default { createSocketServer };

@@ -1,0 +1,57 @@
+{
+  "generatedAtUtc": "2026-12-10T06:43:52.249868+00:00",
+  "decision": "NOT_READY_FOR_PRODUCTION",
+  "productionApproved": false,
+  "gates": [
+    {
+      "id": "repository-provenance",
+      "status": "BLOCKED",
+      "reason": "ZIP contains no .git; remote main SHA and ancestry unverified."
+    },
+    {
+      "id": "runtime-and-clean-install",
+      "status": "BLOCKED",
+      "reason": "Node/npm versions below project requirements; dependencies absent."
+    },
+    {
+      "id": "source-static-controls",
+      "status": "PASS",
+      "reason": "Theme, identity, contacts, financial static, RBAC, hosting, Render contract, syntax and zero-byte regression gates pass."
+    },
+    {
+      "id": "dependency-backed-build-and-tests",
+      "status": "BLOCKED",
+      "reason": "Missing pino prevents bootstrap ESM validation; missing backend Jest prevents full CI completion."
+    },
+    {
+      "id": "institutional-onboarding",
+      "status": "PARTIAL",
+      "reason": "Legacy UI exists but is unmounted; no proven institution approval/tenant provisioning E2E."
+    },
+    {
+      "id": "financial-runtime-and-provider",
+      "status": "NOT_VERIFIED",
+      "reason": "No live MongoDB/Redis or provider settlement/real-money test."
+    },
+    {
+      "id": "browser-and-visual-e2e",
+      "status": "NOT_VERIFIED",
+      "reason": "No installed browser tooling/dependencies; no screenshot/viewport run."
+    },
+    {
+      "id": "render-vercel-deployment",
+      "status": "NOT_VERIFIED",
+      "reason": "No service dashboard access, deployed SHA or live endpoint confirmation."
+    },
+    {
+      "id": "security-privacy-regulatory-and-partner",
+      "status": "EXTERNAL_REQUIRED",
+      "reason": "Independent assessment and authorized external/legal evidence remain outstanding."
+    },
+    {
+      "id": "commercial-pilot",
+      "status": "NOT_VERIFIED",
+      "reason": "No accepted paying institution or pilot acceptance evidence."
+    }
+  ]
+}

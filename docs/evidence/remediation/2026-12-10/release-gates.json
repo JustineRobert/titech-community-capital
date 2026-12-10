@@ -1,0 +1,46 @@
+{
+  "releaseDecision": "NOT_READY_FOR_PRODUCTION",
+  "productionApproved": false,
+  "gates": [
+    {
+      "gate": "Repository integrity",
+      "status": "PARTIAL",
+      "reason": "Source ZIP hashes and file manifest established; no .git history, branch or SHA."
+    },
+    {
+      "gate": "Build and deployment",
+      "status": "BLOCKED",
+      "reason": "Declared runtime mismatch, dependencies not installed, frontend/backend builds blocked; Render/Vercel serving SHA unknown."
+    },
+    {
+      "gate": "Identity and security",
+      "status": "PARTIAL",
+      "reason": "Existing auth/tenant middleware reused; static RBAC source gate passes; runtime IDOR/two-tenant browser tests not run."
+    },
+    {
+      "gate": "Financial correctness",
+      "status": "PARTIAL",
+      "reason": "Static gate only; no replica-set transaction, ledger golden-path or provider settlement test."
+    },
+    {
+      "gate": "Payments and reconciliation",
+      "status": "BLOCKED",
+      "reason": "No authorized provider, settlement, bank statement or reconciliation E2E evidence."
+    },
+    {
+      "gate": "Governance and billing",
+      "status": "NOT_REASSESSED_IN_THIS_CHANGESET",
+      "reason": "No source/runtime proof for these workstreams in this bounded change set."
+    },
+    {
+      "gate": "Operational resilience",
+      "status": "BLOCKED",
+      "reason": "No MongoDB/Redis/worker/backup-restore environment."
+    },
+    {
+      "gate": "Pilot and compliance",
+      "status": "BLOCKED",
+      "reason": "No institution/provider agreements or qualified legal/regulatory signoff evidenced."
+    }
+  ]
+}

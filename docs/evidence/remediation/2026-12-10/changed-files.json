@@ -1,0 +1,217 @@
+{
+  "baselineFiles": 4507,
+  "finalFiles": 4531,
+  "addedTotal": 24,
+  "modifiedTotal": 19,
+  "removedTotal": 0,
+  "listedAdded": 21,
+  "listedModified": 19,
+  "manifestSelfExclusions": [
+    "docs/evidence/remediation/2026-12-10/changed-file-checksums.json",
+    "docs/evidence/remediation/2026-12-10/changed-files.csv",
+    "docs/evidence/remediation/2026-12-10/changed-files.json"
+  ],
+  "note": "Three self-descriptive manifest/checksum files are excluded from the manifest to avoid self-referential hashing. Totals include them.",
+  "changes": [
+    {
+      "change_type": "ADDED",
+      "path": "backend/migrations/20261210_143000_chat_message_idempotency.js",
+      "description": "Additive unique-index migration with duplicate historical-key preflight; not executed."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "backend/modules/chat/chat.routes.js",
+      "description": "New fail-closed authenticated /api/v1/chat routes; direct text chat only."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "backend/modules/chat/chat.service.js",
+      "description": "New ESM domain service reusing canonical models, tenant scoping, transaction/idempotency/audit."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/communication/TITECHCHAT_API_SOCKET_CONTRACT.md",
+      "description": "Documents implemented REST/socket surface and unavailable capabilities."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/communication/TITECHCHAT_ARCHITECTURE.md",
+      "description": "Documents canonical Chat architecture and boundaries."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/communication/TITECHCHAT_DEPLOYMENT_RUNBOOK.md",
+      "description": "Fail-closed deployment, migration, verification and rollback guidance."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/communication/TITECHCHAT_IMPLEMENTATION_SPEC.md",
+      "description": "Source-scope implementation status."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/communication/TITECHCHAT_RELEASE_READINESS.md",
+      "description": "Chat gate statuses and outstanding release blockers."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/communication/TITECHCHAT_SECURITY_THREAT_MODEL.md",
+      "description": "Chat threat model and remaining verification."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/evidence/remediation/2026-12-10/CHANGED_FILES_AND_DISCOVERY.md",
+      "description": "Step-by-step source and evidence change discovery report."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/evidence/remediation/2026-12-10/EXECUTION_REPORT.md",
+      "description": "Full final execution report."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/evidence/remediation/2026-12-10/RELEASE_DECISION.txt",
+      "description": "Machine-readable release decision label and summary."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/evidence/remediation/2026-12-10/evidence-files.sha256",
+      "description": "Execution evidence artifact."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/evidence/remediation/2026-12-10/execution-commands.log",
+      "description": "Exact command list and execution exit summaries."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/evidence/remediation/2026-12-10/external-dependencies.json",
+      "description": "External access and provider dependency register."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/evidence/remediation/2026-12-10/platform-truth.json",
+      "description": "Machine-readable baseline, platform and release truth."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/evidence/remediation/2026-12-10/release-gates.json",
+      "description": "Machine-readable release gate status."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/evidence/remediation/2026-12-10/test-results.json",
+      "description": "Machine-readable executed test and blocker results."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "docs/ussd-offline/EXECUTION_STATUS_2026-12-10.md",
+      "description": "USSD contract-only and offline encryption gap report."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "reports/i18n-human-review/2026-12-10-chat-remediation-final/chat-production-gate.json",
+      "description": "Execution evidence artifact."
+    },
+    {
+      "change_type": "ADDED",
+      "path": "reports/i18n-human-review/2026-12-10-chat-remediation/chat-production-gate.json",
+      "description": "Fresh Chat production gate output; 6 PASS / 2 BLOCKED."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "backend/middleware/auth.js",
+      "description": "Adds Socket.IO token authentication using persisted canonical identity/session-version checks."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "backend/models/Message.js",
+      "description": "Adds optional immutable idempotency key and partial unique index."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "backend/routes/index.js",
+      "description": "Mounts Chat under canonical API with existing auth and tenant middleware."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "backend/services/socket.js",
+      "description": "Uses single canonical Socket.IO instance; authenticated handshake and gated Chat handlers."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "backend/sockets/chatSocket.js",
+      "description": "Adds ESM tenant-qualified, membership-checked socket rooms and typing."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "frontend/src/__tests__/chat/chatApi.test.js",
+      "description": "Aligns Chat API tests with shared authenticated client and endpoints."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "frontend/src/components/Navbar.jsx",
+      "description": "Adds Chat icon mapping."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "frontend/src/navigation/navigationRegistry.js",
+      "description": "Adds feature-flagged role-aware Chat navigation entry."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "frontend/src/routes/AppRoutes.jsx",
+      "description": "Adds protected /chat route; public FAQ remains separate."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "frontend/src/services/chatApi.js",
+      "description": "Uses shared authenticated API client and versioned route; idempotency."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "frontend/src/services/chatService.js",
+      "description": "Aligns Chat service transport with platform API client."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "frontend/src/sockets/chatSocket.js",
+      "description": "Fixes token getter import to use shared in-memory API token accessor."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "frontend/src/store/chat/chatOperations.js",
+      "description": "Creates client-side message idempotency identifiers."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "reports/i18n-human-review/2026-11-21-1146Z/chat-production-gate.json",
+      "description": "Reconstructed historical baseline report; explicitly not a fresh test run."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "reports/official-company-contact-gate.json",
+      "description": "Refreshed source gate evidence for organization contacts."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "reports/official-theme-audit.json",
+      "description": "Refreshed source gate evidence for official theme palette and dashboard contracts."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "reports/rbac-security-gate.json",
+      "description": "Refreshed RBAC source gate evidence."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "scripts/chat-production-gate.mjs",
+      "description": "Corrects protected route discovery and dual tenant-identifier source checks."
+    },
+    {
+      "change_type": "MODIFIED",
+      "path": "scripts/chat-production-gate.test.mjs",
+      "description": "Updates source-gate fixtures and regression assertions."
+    }
+  ]
+}

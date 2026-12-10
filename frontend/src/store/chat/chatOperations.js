@@ -44,7 +44,7 @@
 
 "use strict";
 
-import api from "../../services/api";
+import api, { generateIdempotencyKey } from "../../services/api";
 
 // ============================================================================
 // Optional logger
@@ -137,25 +137,25 @@ export const CHAT_OPERATION_TYPES = Object.freeze({
 
 const ENDPOINTS = Object.freeze({
   conversations:
-    "/api/chat/conversations",
+    "/api/v1/chat/conversations",
 
   conversation: (conversationId) =>
-    `/api/chat/conversations/${encodeURIComponent(
+    `/api/v1/chat/conversations/${encodeURIComponent(
       conversationId
     )}`,
 
   messages: (conversationId) =>
-    `/api/chat/conversations/${encodeURIComponent(
+    `/api/v1/chat/conversations/${encodeURIComponent(
       conversationId
     )}/messages`,
 
   read: (conversationId) =>
-    `/api/chat/conversations/${encodeURIComponent(
+    `/api/v1/chat/conversations/${encodeURIComponent(
       conversationId
     )}/read`,
 
   archive: (conversationId) =>
-    `/api/chat/conversations/${encodeURIComponent(
+    `/api/v1/chat/conversations/${encodeURIComponent(
       conversationId
     )}/archive`,
 });
@@ -951,18 +951,13 @@ export function sendMessage(
       );
 
     const clientMessageId =
-      normalizeId(
-        message.clientMessageId
-      ) ||
-      normalizeId(
-        message.clientId
-      ) ||
-      null;
+      normalizeId(message.clientMessageId) ||
+      normalizeId(message.clientId) ||
+      normalizeId(options.idempotencyKey) ||
+      generateIdempotencyKey();
 
     const idempotencyKey =
-      options.idempotencyKey ||
-      clientMessageId ||
-      null;
+      options.idempotencyKey || clientMessageId;
 
     const payload = {
       ...message,

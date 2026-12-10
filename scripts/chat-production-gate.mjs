@@ -24,8 +24,15 @@ export function evaluateChatReadiness(sources) {
     || /chatRoutes|chatRouter|communicationRoutes/.test(sources.routeRegistry);
   add('backend-api-mounted', backendRoutesMounted, 'Canonical backend route registry scan.', 'The chat API is not mounted in backend/routes/index.js. The existing legacy route modules are not composed into the canonical API registry.');
 
-  const protectedWorkspaceRegistered = /<Route\b[^>]*path\s*=\s*\{?[^>]*(?:CHAT|chat)[^>]*element\s*=\s*\{\s*<[^>]*(?:TITechChat|ConversationList|SupportChat)/s.test(sources.frontendRoutes)
-    || /<Route\b[^>]*path\s*=\s*['"][^'"]*\/chat(?:\/[^'"]*)?['"][^>]*element\s*=\s*\{\s*<[^>]*(?:TITechChat|ConversationList|SupportChat)/s.test(sources.frontendRoutes);
+  // Support route constants and feature-flagged JSX elements. The real
+  // AppRoutes implementation intentionally uses a conditional element, so a
+  // tag-immediately-after-element regex would incorrectly mark it missing.
+  const protectedWrapper = /<Route\s+element=\{\s*<ProtectedRoute\s*\/>\s*\}\s*>[\s\S]*?<Route\s+element=\{\s*<ProtectedLayout\s*\/>\s*\}\s*>/s.exec(sources.frontendRoutes);
+  const chatRouteIndex = sources.frontendRoutes.indexOf('path={ROUTES.CHAT}');
+  const protectedWorkspaceRegistered = /CHAT\s*:\s*['"]\/chat['"]/.test(sources.frontendRoutes)
+    && /TITechChatPage/.test(sources.frontendRoutes)
+    && /VITE_TITECH_CHAT_ENABLED/.test(sources.frontendRoutes)
+    && Boolean(protectedWrapper && chatRouteIndex > protectedWrapper.index);
   add('protected-workspace-route', protectedWorkspaceRegistered, 'Protected React Router registration scan.', 'No authenticated member-to-member Chat workspace route is registered; /chat-with-titech resolves to the public guided-chat page.');
 
   const chatHandlerAttached = /initChatSocket|registerChatSocket|attachChatHandlers|chat:message/.test(sources.socketService)
@@ -36,12 +43,20 @@ export function evaluateChatReadiness(sources) {
     && /tenantId/.test(sources.chatSocket);
   add('socket-room-authorization', roomAuthorization, 'Chat socket room-join implementation scan.', 'The legacy room manager joins arbitrary conversation rooms without tenant-scoped membership verification.');
 
-  const durableRedisAdapter = /@socket\.io\/redis-adapter|createAdapter\s*\(/.test(sources.socketService + sources.socketConfig);
+  let backendPackage = {};
+  try { backendPackage = JSON.parse(sources.backendPackage || '{}'); } catch { backendPackage = {}; }
+  const hasRedisAdapterDependency = Boolean(
+    backendPackage.dependencies?.['@socket.io/redis-adapter'] ||
+    backendPackage.optionalDependencies?.['@socket.io/redis-adapter']
+  );
+  const durableRedisAdapter = hasRedisAdapterDependency && /createAdapter\s*\(/.test(sources.socketService + sources.socketConfig);
   add('redis-socket-adapter', durableRedisAdapter, 'Socket.IO Redis adapter configuration scan.', 'No Redis Socket.IO adapter configuration was found in the canonical Socket.IO service/configuration.');
 
-  const tenantScopedMessagePersistence = /tenantId\s*:\s*[^,\n]+/.test(sources.messageService)
+  const tenantScopedMessagePersistence = /tenantObjectId/.test(sources.messageService)
+    && /tenantId\s*:\s*identity\.tenantId/.test(sources.messageService)
+    && /tenantId\s*:\s*identity\.tenantObjectId/.test(sources.messageService)
     && /tenantId\s*:\s*[^,\n]+/.test(sources.messageQueries);
-  add('tenant-scoped-message-persistence', tenantScopedMessagePersistence, 'Canonical message service/query source scan.', 'Existing legacy message service creates messages without the required tenantId and reads messages by conversationId without an explicit tenant filter.');
+  add('tenant-scoped-message-persistence', tenantScopedMessagePersistence, 'Canonical dual tenant-identifier and message-query source scan.', 'Chat must preserve TITech tenant identity types: Tenant._id ObjectId for User/Conversation ownership and the server-resolved tenant key string for Message/MessageAudit partitioning.');
 
   const supportedMessageModule = !/require\s*\(/.test(sources.messageService) && /"type"\s*:\s*"module"/.test(sources.backendPackage);
   add('module-format-compatibility', supportedMessageModule, 'Backend package module type and canonical message service scan.', 'The legacy chat services use CommonJS require() inside the backend ESM package scope, so the legacy service cannot be treated as an operational ESM integration.');
@@ -57,7 +72,7 @@ export function evaluateChatReadiness(sources) {
     productionApproved: false,
     checks,
     blockers: failures,
-    architectureDecision: 'Do not mount the legacy chat routes or create a second Socket.IO server. First consolidate the existing module onto the canonical ESM route registry, authentication/tenant context, RBAC, MongoDB models and already-created Socket.IO server.',
+    architectureDecision: 'The active Chat path reuses canonical ESM routes, authenticated tenant context, existing Conversation/Message/MessageAudit models and the single bootstrap-created Socket.IO server. Legacy CommonJS routes/handlers remain unmounted. Redis multi-instance delivery and authenticated multi-user browser proof remain mandatory release blockers.',
     note: 'Static source checks are discovery evidence only. This gate does not substitute for running MongoDB, Redis, authenticated API tests or multi-browser Playwright tests.',
   };
 }
@@ -72,8 +87,8 @@ export function runChatGate() {
     bootstrap: read('backend/bootstrap/ApplicationBootstrap.js'),
     chatSocket: read('backend/sockets/chatSocket.js'),
     socketConfig: read('backend/config/index.js'),
-    messageService: read('backend/services/chat/messageService.js'),
-    messageQueries: read('backend/services/chat/messageService.js'),
+    messageService: read('backend/modules/chat/chat.service.js'),
+    messageQueries: read('backend/modules/chat/chat.service.js'),
     backendPackage: read('backend/package.json'),
     e2eEvidence,
   });

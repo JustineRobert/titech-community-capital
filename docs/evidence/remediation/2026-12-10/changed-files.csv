@@ -1,0 +1,41 @@
+change_type,path,description
+ADDED,backend/migrations/20261210_143000_chat_message_idempotency.js,Additive unique-index migration with duplicate historical-key preflight; not executed.
+ADDED,backend/modules/chat/chat.routes.js,New fail-closed authenticated /api/v1/chat routes; direct text chat only.
+ADDED,backend/modules/chat/chat.service.js,"New ESM domain service reusing canonical models, tenant scoping, transaction/idempotency/audit."
+ADDED,docs/communication/TITECHCHAT_API_SOCKET_CONTRACT.md,Documents implemented REST/socket surface and unavailable capabilities.
+ADDED,docs/communication/TITECHCHAT_ARCHITECTURE.md,Documents canonical Chat architecture and boundaries.
+ADDED,docs/communication/TITECHCHAT_DEPLOYMENT_RUNBOOK.md,"Fail-closed deployment, migration, verification and rollback guidance."
+ADDED,docs/communication/TITECHCHAT_IMPLEMENTATION_SPEC.md,Source-scope implementation status.
+ADDED,docs/communication/TITECHCHAT_RELEASE_READINESS.md,Chat gate statuses and outstanding release blockers.
+ADDED,docs/communication/TITECHCHAT_SECURITY_THREAT_MODEL.md,Chat threat model and remaining verification.
+ADDED,docs/evidence/remediation/2026-12-10/CHANGED_FILES_AND_DISCOVERY.md,Step-by-step source and evidence change discovery report.
+ADDED,docs/evidence/remediation/2026-12-10/EXECUTION_REPORT.md,Full final execution report.
+ADDED,docs/evidence/remediation/2026-12-10/RELEASE_DECISION.txt,Machine-readable release decision label and summary.
+ADDED,docs/evidence/remediation/2026-12-10/evidence-files.sha256,Execution evidence artifact.
+ADDED,docs/evidence/remediation/2026-12-10/execution-commands.log,Exact command list and execution exit summaries.
+ADDED,docs/evidence/remediation/2026-12-10/external-dependencies.json,External access and provider dependency register.
+ADDED,docs/evidence/remediation/2026-12-10/platform-truth.json,"Machine-readable baseline, platform and release truth."
+ADDED,docs/evidence/remediation/2026-12-10/release-gates.json,Machine-readable release gate status.
+ADDED,docs/evidence/remediation/2026-12-10/test-results.json,Machine-readable executed test and blocker results.
+ADDED,docs/ussd-offline/EXECUTION_STATUS_2026-12-10.md,USSD contract-only and offline encryption gap report.
+ADDED,reports/i18n-human-review/2026-12-10-chat-remediation-final/chat-production-gate.json,Execution evidence artifact.
+ADDED,reports/i18n-human-review/2026-12-10-chat-remediation/chat-production-gate.json,Fresh Chat production gate output; 6 PASS / 2 BLOCKED.
+MODIFIED,backend/middleware/auth.js,Adds Socket.IO token authentication using persisted canonical identity/session-version checks.
+MODIFIED,backend/models/Message.js,Adds optional immutable idempotency key and partial unique index.
+MODIFIED,backend/routes/index.js,Mounts Chat under canonical API with existing auth and tenant middleware.
+MODIFIED,backend/services/socket.js,Uses single canonical Socket.IO instance; authenticated handshake and gated Chat handlers.
+MODIFIED,backend/sockets/chatSocket.js,"Adds ESM tenant-qualified, membership-checked socket rooms and typing."
+MODIFIED,frontend/src/__tests__/chat/chatApi.test.js,Aligns Chat API tests with shared authenticated client and endpoints.
+MODIFIED,frontend/src/components/Navbar.jsx,Adds Chat icon mapping.
+MODIFIED,frontend/src/navigation/navigationRegistry.js,Adds feature-flagged role-aware Chat navigation entry.
+MODIFIED,frontend/src/routes/AppRoutes.jsx,Adds protected /chat route; public FAQ remains separate.
+MODIFIED,frontend/src/services/chatApi.js,Uses shared authenticated API client and versioned route; idempotency.
+MODIFIED,frontend/src/services/chatService.js,Aligns Chat service transport with platform API client.
+MODIFIED,frontend/src/sockets/chatSocket.js,Fixes token getter import to use shared in-memory API token accessor.
+MODIFIED,frontend/src/store/chat/chatOperations.js,Creates client-side message idempotency identifiers.
+MODIFIED,reports/i18n-human-review/2026-11-21-1146Z/chat-production-gate.json,Reconstructed historical baseline report; explicitly not a fresh test run.
+MODIFIED,reports/official-company-contact-gate.json,Refreshed source gate evidence for organization contacts.
+MODIFIED,reports/official-theme-audit.json,Refreshed source gate evidence for official theme palette and dashboard contracts.
+MODIFIED,reports/rbac-security-gate.json,Refreshed RBAC source gate evidence.
+MODIFIED,scripts/chat-production-gate.mjs,Corrects protected route discovery and dual tenant-identifier source checks.
+MODIFIED,scripts/chat-production-gate.test.mjs,Updates source-gate fixtures and regression assertions.

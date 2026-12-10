@@ -1,0 +1,251 @@
+{
+  "algorithm": "SHA-256",
+  "selfExclusions": [
+    "docs/evidence/remediation/2026-12-10/changed-file-checksums.json",
+    "docs/evidence/remediation/2026-12-10/changed-files.csv",
+    "docs/evidence/remediation/2026-12-10/changed-files.json",
+    "docs/evidence/remediation/2026-12-10/evidence-files.sha256"
+  ],
+  "files": [
+    {
+      "path": "backend/middleware/auth.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "fdc6a362e09a5d34c039cf7b582c28c7ed1d8bf16a2089b38bc63083749310af",
+      "currentSha256": "0c41eb5ddcd71f456c554809472a3e839fc330475aefb3f112b1d6ea16e17115"
+    },
+    {
+      "path": "backend/migrations/20261210_143000_chat_message_idempotency.js",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "00969767c005076fc0f018657c77a91a972e625147b8490dd764792b322804ef"
+    },
+    {
+      "path": "backend/models/Message.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "ad05616afb8d6effb0ef6c222e3f914afb69fdc16623c200892bdbac894ce4b0",
+      "currentSha256": "9ac07b2a9c36156de70468db29ccf9daeeea4393be3fae1c13aeb3f63668ac04"
+    },
+    {
+      "path": "backend/modules/chat/chat.routes.js",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "88750f204115cc28c5b3f46fec2aee1b7e5266b93f5a49d9a72f2b7f5943cf2c"
+    },
+    {
+      "path": "backend/modules/chat/chat.service.js",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "0dfc0952068720261b4c99a37b5d3725f2d2316ec5849e655d2fa893770bad70"
+    },
+    {
+      "path": "backend/routes/index.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "c39f3fdcd181e3c5ba1ef1e62139dfa5563d05ad4d5b28e4b7090c96ad711e61",
+      "currentSha256": "f64ab29ef88ceb565f84342338c476c70dfed00394b6ce3909034f2946eb1935"
+    },
+    {
+      "path": "backend/services/socket.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "0c7258069e3896cfa27c46329d31d5c324f4af7fdde808ab609e5c9c4255fe29",
+      "currentSha256": "419cc10902817f87eab91ed822c184b79bf3e76c333e550c6a3137ef901c10d9"
+    },
+    {
+      "path": "backend/sockets/chatSocket.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "2df6ef5f63089789d3603e01f8e8bf8b2707be151efefea046d00cd4e81edb8a",
+      "currentSha256": "7563676f883072c1d02b441620c64478a054af81123da8465ab5f97f3998ae10"
+    },
+    {
+      "path": "docs/communication/TITECHCHAT_API_SOCKET_CONTRACT.md",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "62a9d2748efed7d7f3d649f86749a41e17253e6e0311b845e382c42743abea00"
+    },
+    {
+      "path": "docs/communication/TITECHCHAT_ARCHITECTURE.md",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "0b8974141e90c06ee73b69d6f6d70f3133dc8ffb69bbbfd5fa83bd5b2e75cc5e"
+    },
+    {
+      "path": "docs/communication/TITECHCHAT_DEPLOYMENT_RUNBOOK.md",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "f54d9945ea01b4f0c3ddba31e3e5a7ff1fb43911060a6c69c80f177a9a18fd70"
+    },
+    {
+      "path": "docs/communication/TITECHCHAT_IMPLEMENTATION_SPEC.md",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "e2e2a158ce272058e56a5de392d9b71a023ff24a1b583a02604d4c7394494e22"
+    },
+    {
+      "path": "docs/communication/TITECHCHAT_RELEASE_READINESS.md",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "872101259cf774b6ead17924af58573585dc5919b5d142350b24d53956d7b60f"
+    },
+    {
+      "path": "docs/communication/TITECHCHAT_SECURITY_THREAT_MODEL.md",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "cd10c61c463340d3136a77fd23c0b41da2a7da499a2cdf179f64db61471d9d6b"
+    },
+    {
+      "path": "docs/evidence/remediation/2026-12-10/CHANGED_FILES_AND_DISCOVERY.md",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "d62b177f48d3b0aaf91649160f7c36f828b4ffd5217757a39fec464547de834c"
+    },
+    {
+      "path": "docs/evidence/remediation/2026-12-10/EXECUTION_REPORT.md",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "3a2c61e496f3249bc97ff65d5213a7758821b887d9f7a21e5b253893eeb562d6"
+    },
+    {
+      "path": "docs/evidence/remediation/2026-12-10/RELEASE_DECISION.txt",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "5c1e65aa0f9ab68d0e09cf6ba9e63b8021f42fc8c04d981a960f9fd2275d96fd"
+    },
+    {
+      "path": "docs/evidence/remediation/2026-12-10/evidence-files.sha256",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "62283a22bb90d29010fd6416262459f940812f416fd1dd6a371afab6b4b2257c"
+    },
+    {
+      "path": "docs/evidence/remediation/2026-12-10/execution-commands.log",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "5451721b688938cadbd877b589147203376086fc7190f68e962d7869288491e9"
+    },
+    {
+      "path": "docs/evidence/remediation/2026-12-10/external-dependencies.json",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "35c4c0b5643751dfc327ebf6bf8aac9e52088dbc9906d0041c5b3afdbf22fa5c"
+    },
+    {
+      "path": "docs/evidence/remediation/2026-12-10/platform-truth.json",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "4ba32b1a1abb6688067d105525c33626b8b9eca897b3ab60ab190965749efe5f"
+    },
+    {
+      "path": "docs/evidence/remediation/2026-12-10/release-gates.json",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "927910a738b7ae6e16223426e420575166b737cd85e095e66a940259bbc3d770"
+    },
+    {
+      "path": "docs/evidence/remediation/2026-12-10/test-results.json",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "22cd8baa8192f9a47af37c64583bc78899a3863888507f28da0d1a36961dc4d2"
+    },
+    {
+      "path": "docs/ussd-offline/EXECUTION_STATUS_2026-12-10.md",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "b3fba84c40074bb6c97863d4ab49957ebbd41a67d2530b72fe876aca2f3064fd"
+    },
+    {
+      "path": "frontend/src/__tests__/chat/chatApi.test.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "aa4be2fc7a6d25b854eeb65399ab8c1074947877c1acd967c1768ada6cface12",
+      "currentSha256": "476ec86f520b96e73b7f9c70a620f0bb8c98ec1be39026fe52e5e0a6c7ff1b51"
+    },
+    {
+      "path": "frontend/src/components/Navbar.jsx",
+      "changeType": "MODIFIED",
+      "baselineSha256": "7e9a466f443523bc02c10ceeb9ffa3c9e69a26fbb16a35323c5d0b7d123d6b7f",
+      "currentSha256": "4ab784afce7a38a4879fd563d33911a6284a0a624791ae4489a7ed7caf94809a"
+    },
+    {
+      "path": "frontend/src/navigation/navigationRegistry.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "18b2621c543aadc6a274089f462e1144513c1a7e5d8ea52c289d9903257a6fe8",
+      "currentSha256": "09df20799511cbd7850eb43d1317681aca817656d714cc82f7112565e59334ea"
+    },
+    {
+      "path": "frontend/src/routes/AppRoutes.jsx",
+      "changeType": "MODIFIED",
+      "baselineSha256": "c00944ac65b187c0674b3e89308350b7a688c831f4a0a3b873a13fca56f7d8ed",
+      "currentSha256": "59f0ed9885ca53dd57d0e3b8f909bcd62b09d6e242b09d3f16be102c455e8a53"
+    },
+    {
+      "path": "frontend/src/services/chatApi.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "798bb0d9a0ad8c678879ccd94dafea1cfe37ab78dcc71b60f67dc1bdfaa26b13",
+      "currentSha256": "4b7c40eca873b37bebc4a4b8180a2c7bba2271d3bda38d4315e3ae1211666253"
+    },
+    {
+      "path": "frontend/src/services/chatService.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "4e7ebca59c63f14342c3b71bd525bc42cc8848419be44f67710e5e19619c4541",
+      "currentSha256": "c69762ad7bba142bf5c3cb625171d714d5567d5e06a43438d90168ec498a37a3"
+    },
+    {
+      "path": "frontend/src/sockets/chatSocket.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "c7ddde70d34ad3c8fbfd3910e032dfb9ed289a9b91aa589c292f0a274ff2b1ea",
+      "currentSha256": "db05060b9a967fe526f3b3e0b79220520b1844158607373423cdd3be5e77b648"
+    },
+    {
+      "path": "frontend/src/store/chat/chatOperations.js",
+      "changeType": "MODIFIED",
+      "baselineSha256": "f4356fb3f3db56185cd0cd65155dd9383eba9cdbcd693e06ef6f53e26930b65d",
+      "currentSha256": "8056ca5055e72750d293109169e7f6201c50bcc4c80d6ad6377e7655a127e69d"
+    },
+    {
+      "path": "reports/i18n-human-review/2026-11-21-1146Z/chat-production-gate.json",
+      "changeType": "MODIFIED",
+      "baselineSha256": "987217ed3bb379e4f6b01f3ac5d15a632a6965e7d30d2bb42bdee50cd54caa41",
+      "currentSha256": "6e6ea29de8ef11ae30a9455ad57bedbe663f8595a55843184941b075b9732125"
+    },
+    {
+      "path": "reports/i18n-human-review/2026-12-10-chat-remediation-final/chat-production-gate.json",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "70446a7325a60354fb5a391e49ba655ef5c8b9e91b1d5b0dbc8767066e61ede5"
+    },
+    {
+      "path": "reports/i18n-human-review/2026-12-10-chat-remediation/chat-production-gate.json",
+      "changeType": "ADDED",
+      "baselineSha256": null,
+      "currentSha256": "b35317ddf8951ea5ca80ed3bbf09a1047810b19e50b08f69ba25427cde4f2a3a"
+    },
+    {
+      "path": "reports/official-company-contact-gate.json",
+      "changeType": "MODIFIED",
+      "baselineSha256": "e8aeff54c52f9de5ccf0cf215fa0ef7692a97052336dea509680a4216fa4a5c8",
+      "currentSha256": "5cdf4026eb708f5f487883448f431795b63dc074a6818c1a295462873a3bf665"
+    },
+    {
+      "path": "reports/official-theme-audit.json",
+      "changeType": "MODIFIED",
+      "baselineSha256": "5f44d3489988d2b388ccfe284283c4d4f12b9ba883e61feb8f949c2eabce45ce",
+      "currentSha256": "8092f1dd30ee9071830478d31e55c1787cf4b252eb9164ba9abfb053d2df6c58"
+    },
+    {
+      "path": "reports/rbac-security-gate.json",
+      "changeType": "MODIFIED",
+      "baselineSha256": "2a74bbaac9b0d778971e24713936b8cc1d6c6182b3363f75f5a6be89cbf19500",
+      "currentSha256": "63426d4bfbb7772256108d0e50be02cc14011d1c298416a5360dbb1e0e680bbf"
+    },
+    {
+      "path": "scripts/chat-production-gate.mjs",
+      "changeType": "MODIFIED",
+      "baselineSha256": "71f8edb8470656c97f292c200d6a9c9d34e18b46bac7843c50ed9d6261d351f2",
+      "currentSha256": "d08cc040311b24a1d94b3eeb2a47f8a7e25b04a5bdb5d32ce27c27a0b68ddb11"
+    },
+    {
+      "path": "scripts/chat-production-gate.test.mjs",
+      "changeType": "MODIFIED",
+      "baselineSha256": "3b4b3ba97e75110b4f928b48cbe1d56a493b01455b8fb3fa4e63f5c25fabd4d8",
+      "currentSha256": "b1d1d5b7d8f2d274662f50a4b9b1f148b2f79fce5e64c4896d7516921c6ba28a"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "Render": {
+    "status": "BLOCKED_EXTERNAL_ACCESS",
+    "required": [
+      "service settings and deployment history",
+      "build/start logs",
+      "verified serving SHA",
+      "authorized staging deploy permission"
+    ]
+  },
+  "Vercel": {
+    "status": "BLOCKED_EXTERNAL_ACCESS",
+    "required": [
+      "project settings",
+      "production branch/build configuration",
+      "build logs",
+      "deployed commit SHA",
+      "preview deploy access"
+    ]
+  },
+  "MongoDB": {
+    "status": "NOT_AVAILABLE",
+    "required": [
+      "isolated replica-set service",
+      "test credentials",
+      "migration approval"
+    ]
+  },
+  "Redis": {
+    "status": "NOT_AVAILABLE",
+    "required": [
+      "isolated Redis service",
+      "approved Socket.IO Redis adapter",
+      "two-instance test"
+    ]
+  },
+  "MTN/Airtel USSD": {
+    "status": "EXTERNAL_PROVIDER_DEPENDENCY",
+    "required": [
+      "commercial agreement",
+      "approved shortcode",
+      "adapter documentation and sandbox credentials",
+      "callback security",
+      "UAT and certification"
+    ]
+  },
+  "Live payments, banks and insurers": {
+    "status": "EXTERNAL_AUTHORIZATION_REQUIRED",
+    "required": [
+      "authorized partner arrangements",
+      "provider credentials",
+      "institutional contracts",
+      "qualified legal/compliance review"
+    ]
+  }
+}

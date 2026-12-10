@@ -414,6 +414,18 @@ const MessageSchema = new Schema(
       trim: true,
     },
 
+    // Optional on historical messages; mandatory for newly accepted API writes.
+    // The unique partial index makes retry protection concurrency-safe.
+    idempotencyKey: {
+      type: String,
+      trim: true,
+      minlength: 8,
+      maxlength: 128,
+      immutable: true,
+      select: false,
+      default: undefined,
+    },
+
     body: {
       type: String,
       trim: true,
@@ -650,6 +662,15 @@ MessageSchema.index({
   createdAt: -1,
   _id: -1,
 });
+
+MessageSchema.index(
+  { tenantId: 1, senderId: 1, idempotencyKey: 1 },
+  {
+    name: 'message_tenant_sender_idempotency_unique',
+    unique: true,
+    partialFilterExpression: { idempotencyKey: { $type: 'string' } },
+  },
+);
 
 MessageSchema.index({
   tenantId: 1,

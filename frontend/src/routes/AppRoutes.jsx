@@ -118,6 +118,7 @@ const ROUTES = Object.freeze({
   CONTACT_US: '/contact-us',
   MINDCARE: '/mindcare',
   CHAT_WITH_TITECH: '/chat-with-titech',
+  CHAT: '/chat',
   EDUCATION_SUPPORT: '/education-support',
   EDUFINANCE: '/edufinance',
   GROUPS: '/groups',
@@ -325,6 +326,7 @@ const GroupDetails = lazyWithRecovery(() => import('../pages/GroupDetails'), 'Gr
 const CreateGroup = lazyWithRecovery(() => import('../pages/CreateGroupV2'), 'CreateGroup');
 const TenantJoinPage = lazyWithRecovery(() => import('../pages/TenantJoinPage'), 'TenantJoinPage');
 const Meetings = lazyWithRecovery(() => import('../pages/meetings/Meetings'), 'Meetings');
+const TITechChatPage = lazyWithRecovery(() => import('../pages/TITechChat'), 'TITechChatPage');
 const InclusiveOnboardingPage = lazyWithRecovery(() => import('../pages/inclusive-onboarding/InclusiveOnboardingPage'), 'InclusiveOnboardingPage');
 const RetirementSupportPage = lazyWithRecovery(() => import('../pages/retirement-support/RetirementSupportPage'), 'RetirementSupportPage');
 const EducationSupportPage = lazyWithRecovery(() => import('../pages/education-support/EducationSupportPage'), 'EducationSupportPage');
@@ -799,6 +801,12 @@ function ApplicationRouteTree() {
           <Route path={ROUTES.TENANT} element={<TenantGatewayPage />} />
           <Route path={ROUTES.TENANT_JOIN} element={<TenantJoinPage />} />
           <Route path={ROUTES.MEETINGS} element={<Meetings />} />
+          <Route
+            path={ROUTES.CHAT}
+            element={import.meta.env?.VITE_TITECH_CHAT_ENABLED === 'true'
+              ? <TITechChatPage />
+              : <Navigate to={ROUTES.DASHBOARD} replace />}
+          />
           <Route path={ROUTES.INCLUSIVE_ONBOARDING} element={<InclusiveOnboardingPage />} />
           <Route path={ROUTES.RETIREMENT_SUPPORT} element={<RetirementSupportPage />} />
           <Route path={ROUTES.AGRICULTURE} element={<AgriculturePage />} />

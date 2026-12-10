@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-10",
+  "product": "TITech Community Capital",
+  "organization": "TITECH CAPITAL - SMC LTD.",
+  "tagline": "Community Finance. Stronger Together.",
+  "operatingPrinciple": "FINANCIAL CORRECTNESS BEFORE CONVENIENCE.",
+  "repository": "https://github.com/JustineRobert/titech-community-capital",
+  "sourceArchiveSha256": "3f3d055878e31422d4d8232c5d7efba122117e6c6305ff5e20b4d29286e4813d",
+  "git": {
+    "metadataPresent": false,
+    "remoteMainVerified": false,
+    "implementationBranchCreated": false,
+    "commitCreated": false,
+    "pushPerformed": false,
+    "reason": "Source ZIP contains no .git metadata."
+  },
+  "files": {
+    "baseline": 4507,
+    "updated": 4531,
+    "added": 24,
+    "modified": 19,
+    "removed": 0,
+    "manifestListedAdded": 21,
+    "manifestExclusions": [
+      "docs/evidence/remediation/2026-12-10/changed-file-checksums.json",
+      "docs/evidence/remediation/2026-12-10/changed-files.csv",
+      "docs/evidence/remediation/2026-12-10/changed-files.json"
+    ],
+    "zeroByteFiles": 201,
+    "zeroByteFilesChanged": false
+  },
+  "runtime": {
+    "observedNode": "v22.16.0",
+    "observedNpm": "10.9.2",
+    "requiredNode": ">=24.15.0",
+    "requiredNpm": ">=11.0.0"
+  },
+  "branding": {
+    "status": "PASS",
+    "palette": {
+      "deepBlue": "#0030A0",
+      "electricBlue": "#0058D8",
+      "brightBlue": "#0066E8",
+      "cyan": "#00B8F8",
+      "africaGreen": "#008000",
+      "limeGreen": "#A8F000",
+      "goldYellow": "#F8D800",
+      "navyInk": "#082B67",
+      "white": "#FFFFFF"
+    },
+    "cssFiles": 87,
+    "dashboardContracts": 17,
+    "missing": []
+  },
+  "organizationGate": "PASS",
+  "contactsGate": "PASS",
+  "chat": {
+    "status": "BLOCKED",
+    "passed": 6,
+    "total": 8,
+    "productionApproved": false,
+    "blockers": [
+      "redis-socket-adapter",
+      "multi-user-browser-e2e"
+    ],
+    "scope": "Source-level implementation; runtime Chat behavior not independently verified."
+  },
+  "ussd": {
+    "status": "IMPLEMENTED_CONTRACT_ONLY",
+    "providerVerified": false,
+    "networkVerified": false,
+    "productionApproved": false
+  },
+  "offline": {
+    "status": "PARTIAL_SOURCE_ONLY",
+    "outbox": "IndexedDB with owner scope and integrity hash",
+    "encryptionAtRest": "NOT_IMPLEMENTED_IN_ACTIVE_OUTBOX",
+    "browserSyncE2E": "NOT_RUN"
+  },
+  "deployment": {
+    "render": "NOT_VERIFIED",
+    "vercel": "PUBLIC_SHELL_ONLY",
+    "servingSha": "UNKNOWN",
+    "deployedByThisExecution": false
+  },
+  "releaseDecision": "NOT_READY_FOR_PRODUCTION",
+  "productionApproved": false
+}

@@ -1,3 +1,11 @@
+
+
+# 10 December 2026 — archive-local verification refresh
+
+This revalidation added the new evidence bundle at `docs/evidence/2026-12-10-enterprise-e2e-verification-refresh/`, refreshed machine reports emitted by the checks, and restored the exact U+202F seal-image filename after archive extraction. No application business-logic files were changed in this increment because the requested official tagline, nine-colour light/dark theme contract and LinkedIn footer link were already present and passed their source gates. See `CHANGED_FILES_DISCOVERY.md` in the evidence folder for the stepwise inventory.
+
+---
+
 # 9 December 2026 — Render deployment-contract hardening (latest archive-local increment)
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.

@@ -27,7 +27,7 @@
  */
 
 import { io } from 'socket.io-client';
-import { getJwt } from '../auth';
+import { getToken } from '../services/api';
 
 /*
 |--------------------------------------------------------------------------
@@ -49,8 +49,8 @@ export function initSocket() {
   }
 
   socket = io('/', {
-    auth: {
-      token: getJwt(),
+    auth: (callback) => {
+      callback({ token: getToken() });
     },
     autoConnect: true,
     reconnection: true,
@@ -64,17 +64,8 @@ export function initSocket() {
   |--------------------------------------------------------------------------
   */
 
-  socket.on('connect', () => {
-    console.log('[ChatSocket] Connected:', socket.id);
-  });
-
-  socket.on('disconnect', (reason) => {
-    console.warn('[ChatSocket] Disconnected:', reason);
-  });
-
-  socket.on('connect_error', (err) => {
-    console.error('[ChatSocket] Connection error:', err.message);
-  });
+  // Connection status is surfaced through the owning Chat hook/UI; tokens
+  // remain in the platform's in-memory auth provider.
 
   return socket;
 }
