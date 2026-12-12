@@ -1,0 +1,19 @@
+{
+  "deployment": "BUILD_VERIFIED_NOT_DEPLOYED is not satisfied; frontend build blocked. Current classification: DEPLOYMENT_NOT_READY.",
+  "programme_module": "LEVEL 1 \u2014 SOURCE IMPLEMENTED",
+  "productionApproved": false,
+  "flags": {
+    "TITECH_GOVERNMENT_PROGRAMMES_ENABLED": false,
+    "TITECH_GOVERNMENT_PROGRAMMES_EXTERNAL_APPROVALS_VERIFIED": false,
+    "VITE_GOVERNMENT_PROGRAMMES_ENABLED": false
+  },
+  "external_gates_open": [
+    "current official PDM/Emyooga policy source verification",
+    "government/MSC/local-government interface contracts and approvals",
+    "authorized institution and fund source verification",
+    "financial account mapping and canonical payment/ledger/reconciliation integration",
+    "DPIA/legal review and partner approvals",
+    "transaction-capable MongoDB integration and backup/restore evidence",
+    "browser E2E and staging/Render deployment verification"
+  ]
+}

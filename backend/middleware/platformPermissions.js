@@ -42,6 +42,7 @@ const ROLE_PERMISSIONS = Object.freeze({
     'edufinance:application:create:own', 'edufinance:application:read:own',
     'retirement:case:read:own', 'retirement:case:create:own', 'retirement:financial-support:create:own', 'retirement:financial-support:read:own', 'offline:sync:submit',
     'meetings:read', 'meetings:read:any', 'meetings:create', 'meetings:write', 'meetings:manage:any', 'meetings:attendance:record', 'meetings:minutes:write', 'meetings:minutes:publish', 'meetings:decision:record', 'meetings:action-item:write', 'meetings:video:manage', 'meetings:video:join',
+    'programmes:read', 'programmes:manage', 'programmes:organisation:create', 'programmes:organisation:submit', 'programmes:beneficiary:create', 'programmes:application:create', 'programmes:application:submit', 'programmes:application:funding-request',
   ]),
   COMPLIANCE_OFFICER: new Set([
     'consent:read', 'consent:withdraw', 'capital:share:read', 'capital:share:approve',
@@ -91,6 +92,11 @@ const ROLE_PERMISSIONS = Object.freeze({
   RETIREMENT_AUTHORITY_VERIFIER: new Set(['retirement:case:read', 'retirement:verification:record', 'retirement:contribution:read', 'retirement:contribution:record-credit']),
   EMPLOYER_PAYROLL_OFFICER: new Set(['retirement:case:read', 'retirement:contribution:read', 'retirement:contribution:create', 'retirement:contribution:reconcile']),
   RETIREMENT_PROVIDER_OFFICER: new Set(['retirement:financial-support:read', 'retirement:financial-support:provider-outcome']),
+  PROGRAMME_ADMIN: new Set(['programmes:read', 'programmes:manage', 'programmes:organisation:create', 'programmes:organisation:submit', 'programmes:beneficiary:create', 'programmes:application:create', 'programmes:application:submit', 'programmes:application:funding-request']),
+  PROGRAMME_OFFICER: new Set(['programmes:read', 'programmes:organisation:create', 'programmes:organisation:submit', 'programmes:beneficiary:create', 'programmes:application:create', 'programmes:application:submit']),
+  PROGRAMME_REVIEWER: new Set(['programmes:read', 'programmes:policy:review', 'programmes:organisation:review', 'programmes:beneficiary:review', 'programmes:application:review']),
+  PROGRAMME_ACTIVATION_AUTHORITY: new Set(['programmes:read', 'programmes:activate']),
+  PROGRAMME_AUDITOR: new Set(['programmes:read']),
 });
 
 function normalizedPermissions(user = {}) {

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "baselineEntries": 201,
+  "discoveredZeroByteFiles": 201,
+  "unreviewedNewZeroByteFiles": [],
+  "changedOrMissingBaselineEntries": [],
+  "statusCounts": {
+    "BLOCKED_OWNER_AND_GIT_HISTORY_REVIEW": 189,
+    "PRESERVE_SUCCESSOR_CONFIRMED": 10,
+    "GENERATED_BUILD_EVIDENCE_PENDING": 1,
+    "INTENTIONAL_MARKER": 1
+  }
+}

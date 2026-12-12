@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "product": "TITech Community Capital",
+  "registered_entity": "TITECH CAPITAL - SMC LTD.",
+  "tagline": "Community Finance. Stronger Together.",
+  "principle": "FINANCIAL CORRECTNESS BEFORE CONVENIENCE.",
+  "archive_sha256": "6011b42797d807308df9f438248f58856a37e0084027a758c12c0298d9a945ca",
+  "archive_entries": 5221,
+  "git_metadata_present": false,
+  "remote_sha_verified": false,
+  "local_runtime": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "required_node": ">=24.15.0",
+    "required_npm": ">=11.0.0"
+  },
+  "dependencies_installed": false,
+  "pre_change_pdm_emyooga_module_found": false,
+  "theme_audit": {
+    "status": "PASS",
+    "css_files_scanned": 88,
+    "dashboard_contracts": 17,
+    "hardcoded_official_color_literals": 0,
+    "official_palette_colours": 9
+  },
+  "release_state": "LEVEL 1 \u2014 SOURCE IMPLEMENTED; FULL E2E AND PRODUCTION NOT VERIFIED"
+}

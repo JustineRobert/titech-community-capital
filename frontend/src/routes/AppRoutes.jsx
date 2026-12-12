@@ -95,6 +95,7 @@ const ROUTES = Object.freeze({
   PLATFORM_BILLING: '/platform/billing',
   MY_BILLING: '/settings/billing',
   FINANCE: '/finance',
+  GOVERNMENT_PROGRAMMES: '/programmes',
 
   LEGAL: '/legal',
   TERMS: '/terms',
@@ -332,6 +333,7 @@ const RetirementSupportPage = lazyWithRecovery(() => import('../pages/retirement
 const EducationSupportPage = lazyWithRecovery(() => import('../pages/education-support/EducationSupportPage'), 'EducationSupportPage');
 const EduFinancePage = lazyWithRecovery(() => import('../pages/edufinance/EduFinancePage'), 'EduFinancePage');
 const AgriculturePage = lazyWithRecovery(() => import('../pages/agriculture/AgricultureDashboard'), 'AgriculturePage');
+const GovernmentProgrammesPage = lazyWithRecovery(() => import('../pages/government-programmes/GovernmentProgrammesPage'), 'GovernmentProgrammesPage');
 const UbuntuFloatPage = lazyWithRecovery(() => import('../pages/ubuntu-float/UbuntuFloatPage'), 'UbuntuFloatPage');
 const PartnerSupportPage = lazyWithRecovery(() => import('../pages/PartnerPortal'), 'PartnerSupportPage');
 const BankConnectPage = lazyWithRecovery(() => import('../pages/bankconnect/BankConnectPage'), 'BankConnectPage');
@@ -793,6 +795,12 @@ function ApplicationRouteTree() {
             }
           />
 
+          <Route
+            path={ROUTES.GOVERNMENT_PROGRAMMES}
+            element={import.meta.env?.VITE_GOVERNMENT_PROGRAMMES_ENABLED === 'true'
+              ? <GovernmentProgrammesPage />
+              : <Navigate to={ROUTES.DASHBOARD} replace />}
+          />
           <Route path={ROUTES.BANKCONNECT} element={<BankConnectPage />} />
           <Route path={ROUTES.GROUPS} element={<GroupList />} />
           <Route path={ROUTES.GROUP_DETAILS} element={<GroupDetails />} />

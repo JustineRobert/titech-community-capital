@@ -31,6 +31,7 @@ import offlineSyncRoutes from '../modules/offline/routes/offline-sync.routes.js'
 import chatRoutes from '../modules/chat/chat.routes.js';
 import meetingsRoutes from '../modules/meetings/meetings.routes.js';
 import agricultureRoutes from '../modules/agriculture/routes/agriculture.routes.js';
+import governmentProgrammeRoutes from '../modules/government-programmes/governmentProgramme.routes.js';
 import notificationsRoutes from './notifications.js';
 import platformDashboardRoutes from './platformDashboard.js';
 import express from 'express';
@@ -1350,6 +1351,18 @@ router.use(
     authenticate,
     tenantAuthorization,
     agricultureRoutes,
+);
+
+/**
+ * Government/community development programme orchestration. PDM and Emyooga
+ * reuse the canonical tenant, action-RBAC, audit and financial authorities.
+ * Programme approval/funding records never post money from this module.
+ */
+router.use(
+    `${API_PREFIX}/government-programmes`,
+    authenticate,
+    tenantAuthorization,
+    governmentProgrammeRoutes,
 );
 
 

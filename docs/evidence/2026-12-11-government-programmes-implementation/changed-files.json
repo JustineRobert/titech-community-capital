@@ -1,0 +1,286 @@
+{
+  "generated_at": "2026-12-11",
+  "comparison": "SHA-256 comparison of all regular-file members in uploaded source ZIP against extracted working tree",
+  "source_archive": "titech-community-capital-main.zip",
+  "source_archive_sha256": "6011b42797d807308df9f438248f58856a37e0084027a758c12c0298d9a945ca",
+  "git_metadata_present": false,
+  "source_file_count": 4498,
+  "current_file_count": 4546,
+  "modified_count": 15,
+  "added_count": 48,
+  "missing_count": 0,
+  "modified": [
+    {
+      "path": "README.md",
+      "source_sha256": "4d3a212a165f4068540a4c7517f1eb65c0c4030be624c67a8e35eeb7fa51dd9b",
+      "current_sha256": "01e0e34c644f80dcf87594f78693580ce21b37587d9ca49e25f1808dedc823d6"
+    },
+    {
+      "path": "TITECH_IMPLEMENTATION_INVENTORY.md",
+      "source_sha256": "60280d4b2e2da69c0f19fc7fc3a5f26e4d72e68dc0a765dedafa5eb5a5965145",
+      "current_sha256": "4639daaa866d77061d9966ee94288f730c7dd36bf3f0180ac075714fa3bf8184"
+    },
+    {
+      "path": "TITECH_PLATFORM_TRUTH.md",
+      "source_sha256": "4cf5561e394e3af174db632812250804e9b0c3c084158cab995eff1d74dc598c",
+      "current_sha256": "22a779e176b8339c3003485039a81707b01471d2915268f5870e3c2919ff5525"
+    },
+    {
+      "path": "TITech_EXECUTION_CHANGED_FILES.md",
+      "source_sha256": "2b883ff4ba43a1db67f29c9e252f86e4c0bcb9310caf8c762a12c079d9a17147",
+      "current_sha256": "bb11bcb8d2ac310481b3e3048329ecdbcc64d4f9dfd30acc0ba625cc4c60e97c"
+    },
+    {
+      "path": "TITech_EXECUTION_REPORT.md",
+      "source_sha256": "7ce0a2e0845e9527f62b03680b9fffdf09616def57f81c04ce44a34ea847b85e",
+      "current_sha256": "ce6b26e2cda84a0a3befa67ce601ff9646fe52f6506c978d346a78f7113d744d"
+    },
+    {
+      "path": "backend/.env.example",
+      "source_sha256": "e5c71b962b57a9082e8ddd045324b54febd9b6e57e7f2554a7204ae311d2962f",
+      "current_sha256": "508674fd7f14056dbbf733cf2a9f5f1973cc6c3213fd966e96b386ddf04aaa34"
+    },
+    {
+      "path": "backend/.env.production.example",
+      "source_sha256": "e6cbd60e28fbb21f2b4c2af64df789c7b9f43bd7983cc29471451ce55331c637",
+      "current_sha256": "ba26d734ec3183432a53a59fe4b60170253275edaf791c66fbc60b17059ed749"
+    },
+    {
+      "path": "backend/middleware/platformPermissions.js",
+      "source_sha256": "bc331fd37e6e8cb4020bf9f10194f4e7ab8d1f0daf806cc1d039ef141ac8d8ac",
+      "current_sha256": "c91b7f7381520df6ca6fd471a94518fc7991ba21af6b9f6202f8e936a3b3a423"
+    },
+    {
+      "path": "backend/routes/index.js",
+      "source_sha256": "f64ab29ef88ceb565f84342338c476c70dfed00394b6ce3909034f2946eb1935",
+      "current_sha256": "9c8c3b3858ff45c3bc7514a2b8bc2c460bafba78e2a62686382a7858dafe4c92"
+    },
+    {
+      "path": "frontend/.env.example",
+      "source_sha256": "3fcd9d873486303974f0c0cafaa2b5c28f3c6dd3311c241aad1a678afd20b9b8",
+      "current_sha256": "0f366805f4722d14cef048248ce96e797d51d98a5679eb0eebecf01ca3d92590"
+    },
+    {
+      "path": "frontend/.env.production.example",
+      "source_sha256": "3d61f8c84219ebcbc45535c7f9e3895483964d1b780bb847f8bb9519585c6be0",
+      "current_sha256": "272fd7664784ec626339b4b32eaadc1260f60982086f54f7e17b7a8d8d02ef28"
+    },
+    {
+      "path": "frontend/src/navigation/navigationRegistry.js",
+      "source_sha256": "09df20799511cbd7850eb43d1317681aca817656d714cc82f7112565e59334ea",
+      "current_sha256": "68f63736a30a5289bb93c914f44108bff58acab1c0f06c7479abd86066f8bb58"
+    },
+    {
+      "path": "frontend/src/routes/AppRoutes.jsx",
+      "source_sha256": "59f0ed9885ca53dd57d0e3b8f909bcd62b09d6e242b09d3f16be102c455e8a53",
+      "current_sha256": "78b9ec3b7b71baf7acd39362e18b6631114c6aa0d12e9072d1f4c3a7ceb7e226"
+    },
+    {
+      "path": "package.json",
+      "source_sha256": "ae17eefdf39f8b2c993ae6fc4b3b0800b02c5eec2f26b64349cbdcfca1fdff3c",
+      "current_sha256": "50c11ee8bb1a712438d804d9dba3ffdc41b90171937f598126cd3b0a776736ab"
+    },
+    {
+      "path": "scripts/tests/navigation-routes-contract.test.mjs",
+      "source_sha256": "b664d3231ac3c4a9dfe9fc96a19c786d4636e1676be5f3e805f5a852f4446f0e",
+      "current_sha256": "62ea396ff0d62ae189e2b1e60c1e235ea10f2557a9648a4c3461d7f96983949f"
+    }
+  ],
+  "added": [
+    {
+      "path": "backend/modules/government-programmes/governmentProgramme.controller.js",
+      "current_sha256": "127fd9e8c0ea2a01dddb4b31cf5f49f778e699d3cb753d52008d4acd646e5792"
+    },
+    {
+      "path": "backend/modules/government-programmes/governmentProgramme.policy.js",
+      "current_sha256": "65dfd162d8e868767fb11a09a43708714c486a2811f47408f72b0df0dd33e1ba"
+    },
+    {
+      "path": "backend/modules/government-programmes/governmentProgramme.routes.js",
+      "current_sha256": "e21f434651a910627555ab182204a6209184e902b1a8d141e4204b2b2574513d"
+    },
+    {
+      "path": "backend/modules/government-programmes/governmentProgramme.service.js",
+      "current_sha256": "330b07b76ccecbc374315aa806fdafd40cdc214a29665a4c16e54295fe669acf"
+    },
+    {
+      "path": "backend/modules/government-programmes/models/GovernmentProgramme.js",
+      "current_sha256": "ebe62d0eb098fdbc0437ddaa47834a33f05af1f33659df24954312158f3f9b23"
+    },
+    {
+      "path": "backend/modules/government-programmes/models/ProgrammeApplication.js",
+      "current_sha256": "b60b60032c1efbe1e889aa9cd57dc27c1319eab2a0eab9fbfdd99d9c56922f0d"
+    },
+    {
+      "path": "backend/modules/government-programmes/models/ProgrammeBeneficiary.js",
+      "current_sha256": "d50c1b699bbd4541e2805d9f492e27d95070bd2eaa09b74c109277a0771c2fca"
+    },
+    {
+      "path": "backend/modules/government-programmes/models/ProgrammeOrganisation.js",
+      "current_sha256": "4ec2158c1838c26fdbfab25faff8643803eb8c0e11d12ec6c227f491c116fe3b"
+    },
+    {
+      "path": "backend/modules/government-programmes/tests/governmentProgramme.policy.test.mjs",
+      "current_sha256": "26715ef3a9bcfd00315669c415c7db4cd91e5fad2917fae9d745fc1fe88ba8e0"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/BASELINE.md",
+      "current_sha256": "27069c071c458eb38f9e29de272048a05f7d0fb7166815490f599e5014c3a316"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/CHANGED_FILES.md",
+      "current_sha256": "741e2e5ad8098e58004cdf67a28d97ee9487123ab8ef62d723c8e6541edae835"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/README.md",
+      "current_sha256": "ff9622e50d2d9017683c5cb42fd9e8a0cb2a9df88c952f1d1c740afc037e8ec6"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/RELEASE_DECISION.md",
+      "current_sha256": "3eabacd99d72ea854dba3578910c26a7e29f2eff05dde96ab6da0fbe847c722e"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/TEST_RESULTS.md",
+      "current_sha256": "da70366baa7086e48a2b7aa6a3d9984c32e0e14d0a428399e30e61bdf70caa04"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/baseline.json",
+      "current_sha256": "ceb53435b436677a96ee7773db0b3eda67621ee87bff3645dd9324c31af68e78"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/logs/backend-node-check.log",
+      "current_sha256": "c1f2ab66adfe40d73beecab86961e037bd17a8f72aab5d1461586f0a1384c7cd"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/logs/final-verification.log",
+      "current_sha256": "1df2df5eb4d4a53528d41f568d1d3a19239daf73dd2c914ee7d9a2927c4e098a"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/release-gates.json",
+      "current_sha256": "b9c019a35dd21bbfb926233f0fcef4e88e2c9e1bedda36052471271322f9dab6"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/test-results.json",
+      "current_sha256": "314363513bd1363beadb65f0ac7c307a0b8e31d67017e584974799ab7a5d8e26"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/zero-byte-inventory.json",
+      "current_sha256": "845fe18dc52804d1a3c7fd5fe97cafd9f6f2067747e098bbc62d04ab9786f342"
+    },
+    {
+      "path": "docs/government-programmes/API_REFERENCE.md",
+      "current_sha256": "a4c61ad29bb2ad99997b6d01149e88937e4a982db1328247acd8116c08644dd9"
+    },
+    {
+      "path": "docs/government-programmes/BASELINE_ASSESSMENT.md",
+      "current_sha256": "a154f11d47a6988b97268adeab0ed4f690123b45038b933d468cc50f7f590202"
+    },
+    {
+      "path": "docs/government-programmes/BENEFICIARY_AND_HOUSEHOLD_MODEL.md",
+      "current_sha256": "96ad48f5b96fb8c6bec75bdf4edb4375d8cf9c10936234f3570d320b40a0ef59"
+    },
+    {
+      "path": "docs/government-programmes/DATABASE_MIGRATION_REGISTER.md",
+      "current_sha256": "7e6ec5aec9eb68c51a5291b50b9c359d8dae0748a319d10a4befa5f182856d38"
+    },
+    {
+      "path": "docs/government-programmes/DEPLOYMENT_AND_OPERATIONS_RUNBOOK.md",
+      "current_sha256": "941b8fb6a5b7823c822b631a8fdbc3aedb6a308365d9426d0445f28c3e11f107"
+    },
+    {
+      "path": "docs/government-programmes/E2E_TEST_RESULTS.md",
+      "current_sha256": "4fa4e6c146efd46edb634fbed068d89cc64b4fedaf17a6ee5c95714044ed89a6"
+    },
+    {
+      "path": "docs/government-programmes/E2E_TEST_STRATEGY.md",
+      "current_sha256": "68bbe4641e4a9e65702d6bc8a8d24919f58aa1b67bbde9beedea58368c8885bc"
+    },
+    {
+      "path": "docs/government-programmes/EMYOOGA_IMPLEMENTATION_SPECIFICATION.md",
+      "current_sha256": "ec3eaed15c4dc89ddb64c1926620d11a0a232952c259cf93ec1d3b47b0e9fcb7"
+    },
+    {
+      "path": "docs/government-programmes/EMYOOGA_SEED_CAPITAL_WORKFLOW.md",
+      "current_sha256": "38d5ae250303dde91ad3b0f4109109300fd54b1209531e900aac690a2f711c10"
+    },
+    {
+      "path": "docs/government-programmes/FINAL_IMPLEMENTATION_REPORT.md",
+      "current_sha256": "e6933f07064d714152e38c56c61ad4482cba124e2bbecaf97d9b373f935b814a"
+    },
+    {
+      "path": "docs/government-programmes/GOVERNMENT_INTEROPERABILITY_SPECIFICATION.md",
+      "current_sha256": "0c62197ec10bd7f4b9569d6750c93942069f3a9778a7994932d13957240f2123"
+    },
+    {
+      "path": "docs/government-programmes/IMPLEMENTATION_GAP_REGISTER.md",
+      "current_sha256": "d8e132834e17eaa69b8de1ddf9a3f5661e5e6d2b9c91cfdbc9c22d25163f1480"
+    },
+    {
+      "path": "docs/government-programmes/OFFLINE_FIELD_OPERATIONS.md",
+      "current_sha256": "fa582faaff458e1cb189b1440c79f9b3695f05528ba12342a2bd830a8c7c77aa"
+    },
+    {
+      "path": "docs/government-programmes/PDM_IMPLEMENTATION_SPECIFICATION.md",
+      "current_sha256": "aead6fb0740cbf6f0b0f95d42be2fd3cc2b6ab6daf45dafcfd7f7a1ed5788b0f"
+    },
+    {
+      "path": "docs/government-programmes/PRF_FINANCIAL_WORKFLOW.md",
+      "current_sha256": "ac9fd383fcd8a7b9346c825f7cbf9cb297f1c2dd0c68d62a49cea9fd11b01289"
+    },
+    {
+      "path": "docs/government-programmes/PROGRAMME_ENGINE_ARCHITECTURE.md",
+      "current_sha256": "910fceab2ac2b58c17c153324dc02132af8ea703009a1511c2f52a0dcdc0a9cf"
+    },
+    {
+      "path": "docs/government-programmes/PROGRAMME_POLICY_CONFIGURATION.md",
+      "current_sha256": "11cd5d2e0f9c6c05660503550e73145b564a02e633b1c005745d9760a0e5fbd5"
+    },
+    {
+      "path": "docs/government-programmes/README.md",
+      "current_sha256": "7b4c49cd657b5eeb87d176e051d376a8540556bd1439bee3d5b6ed7dc9b8a64b"
+    },
+    {
+      "path": "docs/government-programmes/SACCO_AND_ASSOCIATION_LIFECYCLE.md",
+      "current_sha256": "7d21048e061487a71b0187c88a07ca35d29138b4dba1f553e715033c344dc462"
+    },
+    {
+      "path": "docs/government-programmes/SCOPE_COMPLETENESS_MATRIX.md",
+      "current_sha256": "297d1e2c6992d514542f089ea552fe280e15ec54cc88f67008e3f5dc9b26238e"
+    },
+    {
+      "path": "docs/government-programmes/SECURITY_AND_DATA_PROTECTION.md",
+      "current_sha256": "f3c40204a5c76dc5d110c54f7504ffabf50cdda2c1c2cf4b64214965f6df1e2d"
+    },
+    {
+      "path": "frontend/src/pages/government-programmes/GovernmentProgrammesPage.css",
+      "current_sha256": "c4789fbbfb046f8d341c3427b9f2f9fcbe27fe44cb2e215df7ea3c2d3b1b2369"
+    },
+    {
+      "path": "frontend/src/pages/government-programmes/GovernmentProgrammesPage.jsx",
+      "current_sha256": "5a6077ac05d3ccd2a8abe8d6067c72975747e4ec0accc5c3328e59f8000685ce"
+    },
+    {
+      "path": "reports/official-company-contact-gate.json",
+      "current_sha256": "625515641ab4cdadefa989f53c7e4f1dcf9c293c265c8ba9dfb7b58e7ec7dbc2"
+    },
+    {
+      "path": "reports/official-theme-audit.json",
+      "current_sha256": "f30f220126958aa0cc46e41421823a601c68cb59e87c71d8aa1ad0428f610acd"
+    },
+    {
+      "path": "reports/rbac-security-gate.json",
+      "current_sha256": "e8937a33c668fc80a384b8c7e68d0fdc8b709e52445ff993e960bccebe9dca30"
+    },
+    {
+      "path": "scripts/government-programme-contract-gate.mjs",
+      "current_sha256": "a299e8fc75dc8689e4a3caebeb4d71e44a61e3b158e360a4ddd347d85df14fe3"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-government-programmes-implementation/changed-files.json",
+      "self_manifest": true,
+      "note": "Generated last; intentionally excludes its own checksum."
+    }
+  ],
+  "missing": [],
+  "interpretation": "Archive comparison only; not a Git diff. No Git commit, branch synchronization or remote push is established."
+}

@@ -1,0 +1,87 @@
+{
+  "inputArchiveSha256": "ceb13b16d632318f5f3af985cc25325045c8e8d4dce8f4478d35954b89c81fd4",
+  "comparisonType": "extracted archive vs modified worktree; not a Git diff",
+  "changedFiles": [
+    {
+      "path": "backend/modules/government-programmes/governmentProgramme.policy.js",
+      "sizeBytes": 14189,
+      "sha256": "543ccabd26704a1afa3c028eb995031e6ed19554335d06cc3c40ffbd4f157f86"
+    },
+    {
+      "path": "backend/modules/government-programmes/governmentProgramme.service.js",
+      "sizeBytes": 35808,
+      "sha256": "4f519ebfe75390a68647b46227b093977df50f02531ca69ee1ce9b27c4a5523f"
+    },
+    {
+      "path": "backend/modules/government-programmes/tests/governmentProgramme.policy.test.mjs",
+      "sizeBytes": 7826,
+      "sha256": "993f321be82ea3e0a8dcc8afb252b8d5872f7262001d09b29365b84cab181343"
+    },
+    {
+      "path": "scripts/government-programme-contract-gate.mjs",
+      "sizeBytes": 7260,
+      "sha256": "e9e7602a52e0eb936bf8729710bf0287a003f8261bb76e3413f3b25435a97be3"
+    },
+    {
+      "path": "TITECH_PLATFORM_TRUTH.md",
+      "sizeBytes": 124595,
+      "sha256": "8c4cb4977848cad1d54e43734ddfac26f4039556da80f7af31c4094d7a577fdb"
+    },
+    {
+      "path": "docs/government-programmes/IMPLEMENTATION_GAP_REGISTER.md",
+      "sizeBytes": 4537,
+      "sha256": "faac8b223f634519a79bad26bcd41f216ba073bd27e78a1c14d5eb48b812c2ef"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/BASELINE.md",
+      "sizeBytes": 1740,
+      "sha256": "92a36810c9f73f783989414528e2d9f81b60f943c4cee213947997f39fa8e3e2"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/CHANGED_FILES.md",
+      "sizeBytes": 3786,
+      "sha256": "4f8b8d52ad286553d2cc9597c56fda75fb9e78c997494477d0048c2aece35720"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/README.md",
+      "sizeBytes": 625,
+      "sha256": "840bc32df91358913bfb151afaf94a573f6bd5a424d454cda29ad0508bc2b0bf"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/RELEASE_DECISION.md",
+      "sizeBytes": 2003,
+      "sha256": "01115bfa1c68b867d12b6f17c28ff988b6a05724f9142dbb366882c92ea27b22"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/TEST_RESULTS.md",
+      "sizeBytes": 3239,
+      "sha256": "241cc62331a5d8485d61ea8d5566dc85d4e161d32f5e5e57f59c6e1f13d59528"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/FINAL_PROGRESS_AND_CHANGE_REPORT.md",
+      "sizeBytes": 11733,
+      "sha256": "657585a629573b31f7f8cb86feb25debdde79f0de8af853dcbdeee0fe5b4ef67"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/baseline.json",
+      "sizeBytes": 792,
+      "sha256": "a2162c998828389ae35b63b6f82d4c96b3909d6f3a176996dad7c0bf3ad7974a"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/test-results.json",
+      "sizeBytes": 982,
+      "sha256": "7e1e52d60fb6acfe63653f0515da495c59a1560d709d182c282481050909fb24"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/logs/verification-run.log",
+      "sizeBytes": 129612,
+      "sha256": "e9798b03833d37115b42bf5fec52e6194737c87d0ed3846856ba069a0b42c3bd"
+    },
+    {
+      "path": "docs/evidence/2026-12-11-application-approval-revalidation/logs/focused-final-rerun.log",
+      "sizeBytes": 19718,
+      "sha256": "dad05eebe67dd562c628f69bb0da2f0675908cce0007c49637f34c4e34bc4ed2"
+    }
+  ],
+  "note": "This manifest intentionally does not contain its own SHA-256. The complete package SHA-256 is recorded separately in the delivery report."
+}

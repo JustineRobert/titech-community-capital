@@ -87,3 +87,12 @@ The implemented slice is **feature-flagged application intake only**. It validat
 ## Execution constraints
 
 The ZIP has no `.git` directory and cannot establish branch, commit, local uncommitted state or equivalence with the public remote. The execution container is Node `22.16.0` / npm `10.9.2`; the repo requires Node `24.15.0` / npm `11.x`. There is no installed `node_modules` tree. Source/static gates and selected dependency-free tests ran; full install, app startup, frontend build, DB/Redis, full suite, E2E, security scans and recovery drills did not.
+
+
+## 11 December 2026 — Government & Community Development Programme foundation
+
+An archive-local PDM/Emyooga source foundation has been added under `backend/modules/government-programmes/` and `frontend/src/pages/government-programmes/`. It uses the existing authenticated tenant route registry, action RBAC, canonical consent check, transactional Mongoose/audit path, React route/navigation registry and official semantic light/dark theme tokens. It contains programme drafts, policy-source attestation, organisation and beneficiary review, PRF/seed-capital application draft/review and a funding-request reference only. It does **not** post to the ledger, initiate payment, confirm public funding receipt or provide an official government integration.
+
+The PDM seven-pillar and Emyooga 18-category entries are reference catalogues based on the user-supplied brief; current official policy and effective rules still require verification. All programme flags remain false and `productionApproved=false`. Unit, source-contract, route/navigation, theme, organization, contact, RBAC, zero-byte and selected existing USSD suites passed as recorded in `docs/evidence/2026-12-11-government-programmes-implementation/`. The archive has no Git metadata; no GitHub push or Render deployment is claimed. Node/npm in this workspace are below the repository contract and dependencies were absent, so database integration, complete build and browser E2E remain blocked.
+
+See `docs/government-programmes/README.md` and the dated [evidence package](docs/evidence/2026-12-11-government-programmes-implementation/README.md). Current active identity remains **TITech Community Capital**, registered entity **TITECH CAPITAL - SMC LTD.**, tagline **Community Finance. Stronger Together.**

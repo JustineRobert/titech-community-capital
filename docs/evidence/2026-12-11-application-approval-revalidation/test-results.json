@@ -1,0 +1,40 @@
+{
+  "unit": {
+    "command": "npm run test:government-programmes",
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "programmeContract": {
+    "command": "npm run check:government-programmes",
+    "passed": 17,
+    "failed": 0
+  },
+  "renderContract": {
+    "command": "npm run test:render-deploy-contract",
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  "rootCiPreflight": {
+    "tapBlocks": 39,
+    "passed": 512,
+    "failed": 0,
+    "skipped": 0,
+    "stoppedAt": "backend Jest: backend/node_modules/jest/bin/jest.js missing"
+  },
+  "runtime": {
+    "status": "BLOCKED",
+    "observed": "Node 22.16.0 / npm 10.9.2",
+    "required": "Node >=24.15.0 / npm >=11.0.0"
+  },
+  "build": {
+    "status": "BLOCKED",
+    "reason": "pino package missing during backend bootstrap ESM import"
+  },
+  "databaseIntegration": "NOT RUN",
+  "browserE2E": "NOT RUN",
+  "renderDeployment": "NOT VERIFIED",
+  "providerSettlement": "NOT VERIFIED",
+  "productionApproved": false
+}

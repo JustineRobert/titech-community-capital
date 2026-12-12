@@ -1,3 +1,15 @@
+# 11 December 2026 — programme application approval and funding-request revalidation
+
+**Input archive SHA-256:** `ceb13b16d632318f5f3af985cc25325045c8e8d4dce8f4478d35954b89c81fd4`. This archive has no `.git` directory; direct remote lookup could not resolve GitHub in this execution environment. No local Git commit, remote `main` SHA, push or deployment is claimed.
+
+The PDM/Emyooga application service has received a focused financial-governance hardening increment. Application submission, review/approval and funding-request recording now pass through the declared application transition map. Before approving an application or recording a funding request, the service rechecks that the programme remains active under the same verified policy reference/version and that its household beneficiary or organisation applicant remains verified in the same tenant and programme. Funding-request recording also rechecks the stored approval amount and all three required reviewer attestations. The feature remains a **non-posting workflow**: this service does not initiate provider disbursements or post to the canonical ledger.
+
+Evidence: `docs/evidence/2026-12-11-application-approval-revalidation/`. Focused tests pass 13/13; programme contract checks pass 17/17; Render contract tests pass 6/6; repository syntax parses 2,696 JavaScript/TypeScript-family files; official theme, organization/contact, RBAC, hosting and zero-byte regression gates pass. The root CI preflight executed 512 passing TAP tests across 39 blocks, then stopped at backend Jest because the Jest executable is absent. Runtime remains Node 22.16.0/npm 10.9.2 against the declared Node >=24.15.0/npm >=11.0.0 contract; the build is blocked by missing `pino`. MongoDB/Redis integration, browser E2E, provider settlement, live Render deployment and external approval remain unverified. The official nine-colour palette, circular logo, semantic light/dark themes and all 17 dashboard theme contracts were preserved; no CSS palette or theme rewrite was needed.
+
+**Release remains NOT READY. `productionApproved=false`.** The programme feature flags remain false; do not execute live funding or claim official programme integration or production pilot readiness.
+
+---
+
 
 
 ---
@@ -544,3 +556,12 @@ See [`docs/architecture/ussd-multi-telco-implementation.md`](docs/architecture/u
 ## Inclusive partner operating boundary
 
 Refugee and host-community participants may be served only through verified, appropriately authorised institutional partners, with institution-scoped tenancy, consent, privacy, identity verification and safeguarding controls. Insurance-related workflows must remain bounded to authorised insurers and appropriately authorised distribution/service partners. TITech infrastructure does not itself confer payment, deposit-taking, lending, underwriting, insurance-distribution or telecommunications permission. The corresponding features remain gated until applicable legal, provider and partner evidence is independently reviewed.
+
+
+## 11 December 2026 — Government & Community Development Programme foundation
+
+An archive-local PDM/Emyooga source foundation has been added under `backend/modules/government-programmes/` and `frontend/src/pages/government-programmes/`. It uses the existing authenticated tenant route registry, action RBAC, canonical consent check, transactional Mongoose/audit path, React route/navigation registry and official semantic light/dark theme tokens. It contains programme drafts, policy-source attestation, organisation and beneficiary review, PRF/seed-capital application draft/review and a funding-request reference only. It does **not** post to the ledger, initiate payment, confirm public funding receipt or provide an official government integration.
+
+The PDM seven-pillar and Emyooga 18-category entries are reference catalogues based on the user-supplied brief; current official policy and effective rules still require verification. All programme flags remain false and `productionApproved=false`. Unit, source-contract, route/navigation, theme, organization, contact, RBAC, zero-byte and selected existing USSD suites passed as recorded in `docs/evidence/2026-12-11-government-programmes-implementation/`. The archive has no Git metadata; no GitHub push or Render deployment is claimed. Node/npm in this workspace are below the repository contract and dependencies were absent, so database integration, complete build and browser E2E remain blocked.
+
+See `docs/government-programmes/README.md` and the dated [evidence package](docs/evidence/2026-12-11-government-programmes-implementation/README.md). Current active identity remains **TITech Community Capital**, registered entity **TITECH CAPITAL - SMC LTD.**, tagline **Community Finance. Stronger Together.**

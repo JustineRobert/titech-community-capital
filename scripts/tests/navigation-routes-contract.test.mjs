@@ -18,7 +18,7 @@ test('the actual mounted router registers every navigation destination', () => {
     ['/retirement-support', 'RETIREMENT_SUPPORT'], ['/education-support', 'EDUCATION_SUPPORT'],
     ['/edufinance', 'EDUFINANCE'], ['/agriculture', 'AGRICULTURE'],
     ['/ubuntu-float', 'UBUNTU_FLOAT'], ['/partner-support', 'PARTNER_SUPPORT'],
-    ['/bankconnect', 'BANKCONNECT'],
+    ['/bankconnect', 'BANKCONNECT'], ['/chat', 'CHAT'], ['/programmes', 'GOVERNMENT_PROGRAMMES'],
     ['/platform/billing', 'PLATFORM_BILLING'],
     ['/settings/billing', 'MY_BILLING'],
     ['/finance', 'FINANCE'],

@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-11",
+  "executed": [
+    {
+      "command": "npm run test:government-programmes",
+      "status": "PASS",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run check:government-programmes",
+      "status": "PASS",
+      "checks": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "command": "npm run test:navigation-groups",
+      "status": "PASS",
+      "tests": 35,
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run test:platform-home",
+      "status": "PASS",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run test:organization",
+      "status": "PASS",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run test:company-contacts",
+      "status": "PASS",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run test:ussd",
+      "status": "PASS",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node scripts/official-theme-audit.mjs",
+      "status": "PASS",
+      "css_files_scanned": 88,
+      "dashboard_theme_contracts": 17
+    },
+    {
+      "command": "node scripts/organization-profile-gate.mjs",
+      "status": "PASS"
+    },
+    {
+      "command": "node scripts/official-company-contact-gate.mjs",
+      "status": "PASS"
+    },
+    {
+      "command": "node scripts/ussd-contract-gate.mjs",
+      "status": "PASS",
+      "capabilityStatus": "IMPLEMENTED_CONTRACT_ONLY",
+      "providerVerified": false,
+      "networkVerified": false,
+      "productionApproved": false
+    },
+    {
+      "command": "node scripts/zero-byte-regression-gate.mjs",
+      "status": "PASS",
+      "discoveredZeroByteFiles": 201,
+      "unreviewedNewZeroByteFiles": 0,
+      "changedOrMissingBaselineEntries": 0
+    },
+    {
+      "command": "node scripts/rbac-security-gate.mjs",
+      "status": "PASS"
+    },
+    {
+      "command": "node scripts/enterprise-gate.mjs --syntax",
+      "status": "PASS",
+      "javascript_typescript_files_parsed": 2696,
+      "warning": "Observed Node.js v22.16.0 below the Node 24.15.x target."
+    },
+    {
+      "command": "node --check <8 new/updated backend module files>",
+      "status": "PASS",
+      "files": 8
+    },
+    {
+      "command": "node -e JSON.parse(package.json)",
+      "status": "PASS"
+    }
+  ],
+  "blocked_or_failed": [
+    {
+      "command": "node scripts/titech-supported-runtime-gate.mjs",
+      "status": "BLOCKED",
+      "exit_code": 1,
+      "reason": "Observed Node 22.16.0 and npm 10.9.2 are below required Node >=24.15.0 and npm >=11.0.0."
+    },
+    {
+      "command": "npm --prefix frontend run build",
+      "status": "BLOCKED",
+      "exit_code": 127,
+      "reason": "vite: not found because dependencies are not installed in this workspace. This is not evidence of the Render service root cause."
+    },
+    {
+      "command": "Clean npm ci / backend build / MongoDB+Redis integration / browser E2E",
+      "status": "NOT RUN",
+      "reason": "Supported runtime and dependencies/services/browser runner unavailable."
+    },
+    {
+      "command": "Render deployment, GitHub remote sync and live endpoint verification",
+      "status": "NOT VERIFIED",
+      "reason": "No .git metadata, GitHub remote authentication or Render service access/log export supplied."
+    }
+  ]
+}

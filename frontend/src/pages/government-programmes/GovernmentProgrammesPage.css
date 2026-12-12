@@ -1,0 +1,466 @@
+.titech-programme-page {
+  display: grid;
+  gap: 1.25rem;
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  color: var(--titech-color-text);
+  background: var(--titech-color-background);
+}
+
+.titech-programme-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  overflow: hidden;
+  padding: clamp(1.35rem, 3vw, 2.5rem);
+  border: 1px solid var(--titech-color-border);
+  border-radius: 1.35rem;
+  background: linear-gradient(128deg, var(--titech-color-surface), var(--titech-color-surface-muted));
+  box-shadow: var(--titech-shadow-md);
+}
+
+.titech-programme-eyebrow,
+.titech-programme-kicker {
+  margin: 0 0 0.45rem;
+  color: var(--titech-official-electric-blue);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.titech-programme-hero h1 {
+  max-width: 900px;
+  margin: 0;
+  color: var(--titech-color-text);
+  font-size: clamp(1.55rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.titech-programme-hero p:not(.titech-programme-eyebrow):not(.titech-programme-tagline) {
+  max-width: 850px;
+  margin: 0.8rem 0 0;
+  color: var(--titech-color-text-muted);
+  line-height: 1.65;
+}
+
+.titech-programme-tagline {
+  margin: 0.9rem 0 0;
+  color: var(--titech-official-deep-blue);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.titech-programme-hero-mark {
+  display: grid;
+  flex: 0 0 auto;
+  width: clamp(86px, 10vw, 132px);
+  aspect-ratio: 1;
+  place-content: center;
+  border: 1px solid var(--titech-color-border-strong);
+  border-radius: 50%;
+  color: var(--titech-official-deep-blue);
+  background: var(--titech-color-surface);
+  font-size: clamp(1.1rem, 2.2vw, 1.65rem);
+  font-weight: 900;
+  box-shadow: inset 0 0 0 8px var(--titech-color-surface-muted), var(--titech-shadow-md);
+}
+
+.titech-programme-hero-mark span {
+  color: var(--titech-official-electric-blue);
+  text-align: center;
+  line-height: 0.9;
+}
+
+.titech-programme-alert {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.titech-programme-alert--error {
+  border-color: var(--titech-danger-border);
+  color: var(--titech-state-danger);
+  background: var(--titech-danger-surface);
+}
+
+.titech-programme-alert--success {
+  border-color: var(--titech-success-border, var(--titech-color-border));
+  color: var(--titech-state-success);
+  background: var(--titech-success-surface);
+}
+
+.titech-programme-metrics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.titech-programme-metric,
+.titech-programme-panel {
+  min-width: 0;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 1rem;
+  background: var(--titech-color-surface);
+  box-shadow: var(--titech-shadow-sm);
+}
+
+.titech-programme-metric {
+  display: grid;
+  gap: 0.42rem;
+  padding: 1rem;
+  border-top: 3px solid var(--titech-official-electric-blue);
+}
+
+.titech-programme-metric:nth-child(3n + 2) { border-top-color: var(--titech-official-cyan); }
+.titech-programme-metric:nth-child(3n + 3) { border-top-color: var(--titech-official-green); }
+
+.titech-programme-metric span {
+  color: var(--titech-color-text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.titech-programme-metric strong {
+  color: var(--titech-color-text);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.titech-programme-metric small {
+  color: var(--titech-color-text-subtle);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.titech-programme-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(310px, 0.8fr);
+  align-items: start;
+  gap: 1.15rem;
+}
+
+.titech-programme-main-column,
+.titech-programme-side-column {
+  display: grid;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.titech-programme-panel {
+  padding: clamp(1rem, 2vw, 1.4rem);
+}
+
+.titech-programme-panel h2 {
+  margin: 0.1rem 0 0.5rem;
+  color: var(--titech-color-text);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.titech-programme-panel h3 {
+  margin: 0;
+  color: var(--titech-color-text);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.titech-programme-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.titech-programme-section-heading h2 { margin-bottom: 0; }
+
+.titech-programme-muted,
+.titech-programme-note {
+  color: var(--titech-color-text-muted);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.titech-programme-note {
+  margin: 0.7rem 0 0;
+  color: var(--titech-color-text-subtle);
+  font-size: 0.75rem;
+}
+
+.titech-programme-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.titech-programme-card {
+  padding: 0.85rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 0.85rem;
+  background: var(--titech-color-surface);
+}
+
+.titech-programme-card.is-selected {
+  border-color: var(--titech-official-electric-blue);
+  outline: 2px solid var(--titech-focus-color); outline-offset: 1px;
+}
+
+.titech-programme-card__select {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.titech-programme-card__code {
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.75rem;
+  color: var(--titech-on-primary);
+  background: var(--titech-official-deep-blue);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.titech-programme-card:nth-child(even) .titech-programme-card__code { background: var(--titech-official-green); }
+
+.titech-programme-card__body {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.titech-programme-card__body strong {
+  overflow-wrap: anywhere;
+  color: var(--titech-color-text);
+  font-size: 0.88rem;
+}
+
+.titech-programme-card__body small,
+.titech-programme-card__meta {
+  color: var(--titech-color-text-subtle);
+  font-size: 0.72rem;
+}
+
+.titech-programme-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.7rem 0 0 4rem;
+}
+
+.titech-programme-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 999px;
+  color: var(--titech-color-text-muted);
+  background: var(--titech-color-surface-muted);
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.titech-programme-status--active,
+.titech-programme-status--verified,
+.titech-programme-status--approved-awaiting-funding { color: var(--titech-state-success); background: var(--titech-success-surface); border-color: var(--titech-success-border, var(--titech-color-border)); }
+.titech-programme-status--rejected,
+.titech-programme-status--closed { color: var(--titech-state-danger); background: var(--titech-danger-surface); border-color: var(--titech-danger-border); }
+.titech-programme-status--submitted,
+.titech-programme-status--funding-requested,
+.titech-programme-status--pending,
+.titech-programme-status--pending-verification { color: var(--titech-state-warning); background: var(--titech-warning-surface); border-color: var(--titech-warning-border); }
+
+.titech-programme-inline-details {
+  margin: 0.75rem 0 0 4rem;
+  color: var(--titech-color-text);
+  font-size: 0.8rem;
+}
+
+.titech-programme-inline-details summary { cursor: pointer; font-weight: 750; }
+.titech-programme-checklist { display: grid; gap: 0.65rem; margin-top: 0.8rem; }
+.titech-programme-checklist label { display: flex; align-items: center; gap: 0.55rem; color: var(--titech-color-text-muted); font-size: 0.77rem; }
+.titech-programme-checklist input { accent-color: var(--titech-official-electric-blue); }
+
+.titech-programme-empty {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.2rem;
+  border: 1px dashed var(--titech-color-border-strong);
+  border-radius: 0.8rem;
+  color: var(--titech-color-text-muted);
+  font-size: 0.82rem;
+}
+.titech-programme-empty strong { color: var(--titech-color-text); }
+
+.titech-programme-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.titech-programme-form--single { grid-template-columns: minmax(0, 1fr); }
+
+.titech-programme-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.38rem;
+  color: var(--titech-color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.titech-programme-field--wide { grid-column: 1 / -1; }
+.titech-programme-field small { color: var(--titech-color-text-subtle); font-size: 0.68rem; font-weight: 450; line-height: 1.4; }
+.titech-programme-field input,
+.titech-programme-field select,
+.titech-programme-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.65rem 0.72rem;
+  border: 1px solid var(--titech-color-border-strong);
+  border-radius: 0.65rem;
+  color: var(--titech-color-text);
+  background: var(--titech-color-surface);
+  font: inherit;
+  font-size: 0.82rem;
+}
+.titech-programme-field textarea { min-height: 86px; resize: vertical; }
+.titech-programme-field input:disabled,
+.titech-programme-field select:disabled,
+.titech-programme-field textarea:disabled { opacity: 0.62; background: var(--titech-color-surface-muted); cursor: not-allowed; }
+.titech-programme-field input:focus-visible,
+.titech-programme-field select:focus-visible,
+.titech-programme-field textarea:focus-visible { outline: 2px solid var(--titech-focus-color); outline-offset: 2px; }
+
+.titech-programme-form__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.titech-programme-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+.titech-programme-button:hover:not(:disabled) { transform: translateY(-1px); }
+.titech-programme-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.titech-programme-button--primary { color: var(--titech-on-primary); background: var(--titech-official-electric-blue); }
+.titech-programme-button--primary:hover:not(:disabled) { background: var(--titech-official-deep-blue); }
+.titech-programme-button--secondary { border-color: var(--titech-color-border-strong); color: var(--titech-color-text); background: var(--titech-color-surface); }
+
+.titech-programme-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.titech-programme-subnav span {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 999px;
+  color: var(--titech-color-text-muted);
+  background: var(--titech-color-surface-muted);
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+.titech-programme-data-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.titech-programme-data-card {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 0.75rem;
+  background: var(--titech-color-surface-muted);
+}
+.titech-programme-data-card p { margin: 0; color: var(--titech-color-text-muted); font-size: 0.72rem; line-height: 1.5; }
+.titech-programme-data-card strong { color: var(--titech-official-deep-blue); font-size: 0.8rem; }
+
+.titech-programme-records { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+.titech-programme-record { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0; border-bottom: 1px solid var(--titech-color-border); }
+.titech-programme-record > div { display: grid; flex: 1; min-width: 0; gap: 0.22rem; }
+.titech-programme-record strong { overflow-wrap: anywhere; color: var(--titech-color-text); font-size: 0.77rem; }
+.titech-programme-record small { color: var(--titech-color-text-muted); font-size: 0.68rem; }
+
+.titech-programme-financial-boundary {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--titech-warning-border);
+  border-radius: 0.85rem;
+  color: var(--titech-color-text-muted);
+  background: var(--titech-warning-surface);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+.titech-programme-financial-boundary strong { color: var(--titech-color-text); }
+
+.titech-programme-disabled { max-width: 900px; }
+.titech-programme-disabled code { padding: 0.1rem 0.25rem; border-radius: 0.25rem; background: var(--titech-color-surface-muted); }
+
+@media (max-width: 1200px) {
+  .titech-programme-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .titech-programme-layout { grid-template-columns: minmax(0, 1fr); }
+  .titech-programme-side-column { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .titech-programme-side-column > :last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+  .titech-programme-page { padding: 0.85rem; gap: 0.85rem; }
+  .titech-programme-hero { align-items: flex-start; padding: 1.1rem; }
+  .titech-programme-hero-mark { width: 66px; font-size: 0.9rem; }
+  .titech-programme-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+  .titech-programme-metric { padding: 0.8rem; }
+  .titech-programme-side-column { grid-template-columns: minmax(0, 1fr); }
+  .titech-programme-side-column > :last-child { grid-column: auto; }
+  .titech-programme-form { grid-template-columns: minmax(0, 1fr); }
+  .titech-programme-field--wide { grid-column: auto; }
+  .titech-programme-data-grid { grid-template-columns: minmax(0, 1fr); }
+  .titech-programme-card__select { flex-wrap: wrap; }
+  .titech-programme-card__select > .titech-programme-status { margin-inline-start: auto; }
+  .titech-programme-card__meta,
+  .titech-programme-inline-details { margin-inline-start: 0; }
+  .titech-programme-record { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titech-programme-button { transition: none; }
+  .titech-programme-button:hover:not(:disabled) { transform: none; }
+}
