@@ -1152,10 +1152,11 @@ function isValidPlan(
 }
 
 /**
- * React.lazy() returns a lazy component object rather than a plain function.
- * The previous route validator rejected those valid references, including
- * routes already declared in this registry. Accept function components and
- * React's documented lazy/memo wrapper markers without importing internals.
+ * The imported lazy() API returns a component wrapper rather than a plain
+ * function. The previous route validator rejected those valid references,
+ * including routes already declared in this registry. Accept function
+ * components and the documented lazy/memo wrapper markers without importing
+ * framework internals.
  */
 function isComponentReference(component) {
   if (typeof component === 'function') return true;

@@ -1,0 +1,20 @@
+# Remaining blockers and next implementation stages
+
+| Priority | Blocker | Why it remains open | Evidence required to close |
+|---|---|---|---|
+| P0 | Supported runtime and deterministic install | The execution host is Node 22.16.0/npm 10.9.2; repository requires Node >=24.15.0/npm >=11. Dependencies are absent. | Re-run root/backend/frontend `npm ci` under Node 24.15.0+ and npm 11+; retain logs and lock integrity. |
+| P0 | Frontend/backend production builds | Vite is missing; backend dependencies are absent. | Successful clean install, backend build/check and Vite production build on supported runtime. |
+| P0 | Exact Render exit-127 root cause | Render build logs/settings are not accessible; local missing-Vite result is not proof of the historical Render command. | Full log around first failing command, service build/start commands, root directory, `NODE_VERSION`, deployed commit and environment marker evidence. |
+| P0 | Authenticated institution onboarding | Legacy SACCO page/API are intentionally unmounted pending canonical integration. | One institution application flow integrated with canonical tenant/user/role/consent/document/approval/provisioning/account contracts and database/browser verification. |
+| P0 | Canonical group financial account and golden money path | Static financial checks do not demonstrate database-backed provider outcome, settlement, ledger posting and reconciliation. | Replica-set integration and authorized provider sandbox evidence; no real funds in tests. |
+| P0 | Multi-tenant adversarial and browser E2E | No running frontend/backend stack or two isolated test tenants was available. | Browser traces/screenshots plus API/database assertions proving two-tenant isolation. |
+| P1 | Complete PDM domain workflows | Seven-pillar discovery/information architecture is not the same as seven fully operational pillars; no external PDMIS/PBMIS integration is established. | Pillar-level approved requirements, policy-source provenance, role flows, persisted data and authorized external interfaces. |
+| P1 | Complete Emyooga lifecycle | Existing programme application workflow does not prove full occupational association, constituency SACCO and member savings/credit lifecycles. | Versioned current category registry, validated hierarchy, member lifecycle and partner/official programme approvals. |
+| P1 | Government/MSC/PDMIS/PBMIS authority | No official current policy or external system approval evidence was independently verified. | Official source, authorized technical/operating agreement, credentials and sandbox verification. |
+| P1 | Database migrations, backup/restore and resilience | No MongoDB/Redis services were exercised. | Isolated migration tests, backup/restore evidence, Redis recovery, consistency checks and runbooks. |
+| P1 | License metadata | Root `package.json` and lockfile declare `ISC`, while README claims MIT and a root `LICENSE` file was not present in this archive. | Owner/legal decision on intended license; then align package metadata, lockfile, README and license text consistently. |
+| P1 | Remote repository synchronization | ZIP has no `.git`; `github.com` DNS resolution failed in this environment. | Reopen the true Git checkout, fetch remote `main`, reconcile source changes, commit and verify remote SHA. |
+| P1 | Render deployment | No Render service access; no deployment was requested/performed by a connected hosting tool. | Authorized dashboard settings, successful deploy log, deployed SHA and health/readiness smoke tests. |
+| P1 | Regulatory, privacy, insurer and provider approvals | Code cannot establish statutory authorization, contracts, insurer authority or provider settlement. | Responsible-party legal/compliance review, regulator/partner evidence, privacy review and provider agreement/sandbox approval. |
+
+**Release decision:** `PARTIALLY COMPLETED — SOURCE-LEVEL PROGRAMME DISCOVERY UPDATE`. `productionApproved=false`. This increment does not establish internal engineering readiness, sandbox-pilot readiness or production authorization.

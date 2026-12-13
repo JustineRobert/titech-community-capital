@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getNavigationItems } from '../../frontend/src/navigation/navigationRegistry.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
@@ -35,12 +36,29 @@ test('an unconfigured programme remains selectable rather than being replaced by
   assert.match(page, /selectedProgramme\?\.name \|\| selectedCode/);
 });
 
-test('navigation retains canonical route, authentication roles and feature-flag gate', () => {
+test('authorized users can discover programmes while operational APIs remain backend-gated', () => {
   assert.match(navigation, /label: 'Government & Community Development Programmes'/);
   assert.match(navigation, /to: '\/programmes'/);
-  assert.match(navigation, /featureFlag: 'VITE_GOVERNMENT_PROGRAMMES_ENABLED'/);
-  assert.match(routes, /VITE_GOVERNMENT_PROGRAMMES_ENABLED === 'true'/);
+  assert.match(navigation, /roles: \[TITECH_ROLES\.PLATFORM_ADMIN, TITECH_ROLES\.TENANT_ADMIN/);
+  assert.doesNotMatch(navigation, /id: 'governmentProgrammes'[^\n]*featureFlag:/);
+  assert.match(routes, /path=\{ROUTES\.GOVERNMENT_PROGRAMMES\}[\s\S]{0,700}element=\{<GovernmentProgrammesPage \/>\}/);
+  assert.doesNotMatch(routes, /VITE_GOVERNMENT_PROGRAMMES_ENABLED/);
   assert.match(backendRoutes, /requirePermission\('programmes:read'\)/);
+  assert.match(backendRoutes, /requireCapabilityFlag\('TITECH_GOVERNMENT_PROGRAMMES_ENABLED'\)/);
+  assert.match(page, /Programme operations are disabled/);
+  assert.match(page, /CAPABILITY_DISABLED/);
+});
+
+test('the canonical dashboard directory exposes programmes only to its approved role set', () => {
+  const platformAdminItems = getNavigationItems(true, ['platform_admin']);
+  const programmeReviewerItems = getNavigationItems(true, ['PROGRAMME_REVIEWER']);
+  const memberItems = getNavigationItems(true, ['member']);
+  const signedOutItems = getNavigationItems(false, ['platform_admin']);
+
+  assert.ok(platformAdminItems.some((item) => item.id === 'governmentProgrammes'));
+  assert.ok(programmeReviewerItems.some((item) => item.id === 'governmentProgrammes'));
+  assert.ok(!memberItems.some((item) => item.id === 'governmentProgrammes'));
+  assert.ok(!signedOutItems.some((item) => item.id === 'governmentProgrammes'));
 });
 
 test('programme selector uses shared semantic colors and responsive layout', () => {

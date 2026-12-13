@@ -1,0 +1,142 @@
+{
+  "execution_date": "2026-12-13",
+  "tests": [
+    {
+      "name": "government-programme-policy-and-discovery",
+      "status": "PASS",
+      "passed": 21,
+      "failed": 0,
+      "kind": "node_source_contract"
+    },
+    {
+      "name": "government-programme-contract-gate",
+      "status": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "kind": "static_domain_contract"
+    },
+    {
+      "name": "render-deployment-contract-tests",
+      "status": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "kind": "node_source_contract"
+    },
+    {
+      "name": "startup-and-deployment-contract-tests",
+      "status": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "kind": "node_source_contract"
+    },
+    {
+      "name": "sacco-onboarding-safety-contract-tests",
+      "status": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "kind": "guard_boundary_contract_not_e2e"
+    },
+    {
+      "name": "official-theme-audit",
+      "status": "PASS",
+      "checks": 24,
+      "failed": 0,
+      "css_files_scanned": 88,
+      "dashboard_theme_contracts": 17,
+      "kind": "static_theme_contract"
+    },
+    {
+      "name": "official-company-contact-gate",
+      "status": "PASS",
+      "checks": 9,
+      "failed": 0,
+      "kind": "static_identity_contact_contract"
+    },
+    {
+      "name": "financial-static-gate",
+      "status": "PASS",
+      "canonical_files_checked": 12,
+      "kind": "static_financial_contract"
+    },
+    {
+      "name": "rbac-security-gate",
+      "status": "PASS",
+      "checks": 25,
+      "kind": "static_security_contract"
+    },
+    {
+      "name": "zero-byte-regression-gate",
+      "status": "PASS",
+      "historical_empty_paths": 201,
+      "new_unreviewed_empty_paths": 0,
+      "kind": "repository_inventory"
+    },
+    {
+      "name": "repository-syntax-gate",
+      "status": "PASS",
+      "files_parsed": 2697,
+      "kind": "syntax_static_gate"
+    },
+    {
+      "name": "frontend-runtime-audit-after-fix",
+      "status": "PASS_WITH_WARNINGS",
+      "pass": 11,
+      "fail": 0,
+      "warn": 1,
+      "warning": "frontend/dist absent; no built bundle evidence",
+      "kind": "static_runtime_audit"
+    },
+    {
+      "name": "frontend-runtime-tests",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "kind": "node_source_contract"
+    },
+    {
+      "name": "root-test-ci",
+      "status": "BLOCKED_AFTER_NATIVE_PREFLIGHT",
+      "tap_test_executions": 523,
+      "tap_result_blocks": 39,
+      "failed": 0,
+      "skipped": 0,
+      "blocker": "backend Jest executable absent",
+      "kind": "aggregate_test_chain_not_unique_coverage"
+    },
+    {
+      "name": "supported-runtime",
+      "status": "BLOCKED",
+      "observed_node": "v22.16.0",
+      "observed_npm": "10.9.2",
+      "required_node": ">=24.15.0",
+      "required_npm": ">=11.0.0"
+    },
+    {
+      "name": "safe-install",
+      "status": "BLOCKED",
+      "reason": "runtime guard rejects unsupported Node/npm before npm ci"
+    },
+    {
+      "name": "frontend-production-build",
+      "status": "BLOCKED",
+      "exit_code": 127,
+      "reason": "vite executable missing because dependencies are absent"
+    },
+    {
+      "name": "backend-production-build",
+      "status": "BLOCKED",
+      "reason": "pino package missing while loading bootstrap ESM modules"
+    },
+    {
+      "name": "mongodb-redis-browser-provider-and-render-e2e",
+      "status": "NOT_RUN",
+      "reason": "required services, credentials, browser application and hosting access unavailable"
+    }
+  ],
+  "counts_are_overlapping_or_executions_not_unique_coverage": true,
+  "browser_e2e_verified": false,
+  "database_persistence_verified": false,
+  "provider_settlement_verified": false,
+  "render_deployment_verified": false,
+  "productionApproved": false
+}

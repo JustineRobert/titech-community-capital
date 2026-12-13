@@ -797,9 +797,11 @@ function ApplicationRouteTree() {
 
           <Route
             path={ROUTES.GOVERNMENT_PROGRAMMES}
-            element={import.meta.env?.VITE_GOVERNMENT_PROGRAMMES_ENABLED === 'true'
-              ? <GovernmentProgrammesPage />
-              : <Navigate to={ROUTES.DASHBOARD} replace />}
+            // Keep programme discovery reachable for authorized users even
+            // while programme operations are disabled. The backend remains
+            // the authority and returns CAPABILITY_DISABLED (503) until its
+            // own feature and external-approval gates are satisfied.
+            element={<GovernmentProgrammesPage />}
           />
           <Route path={ROUTES.BANKCONNECT} element={<BankConnectPage />} />
           <Route path={ROUTES.GROUPS} element={<GroupList />} />

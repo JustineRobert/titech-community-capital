@@ -1,0 +1,31 @@
+{
+  "execution_date": "2026-12-13",
+  "source_change": "Separate authenticated PDM/Emyooga discovery from server-side operational feature enablement.",
+  "tests": [
+    { "name": "programme-navigation-router-and-sacoo-unmounted-regressions", "status": "PASS", "passed": 15, "failed": 0, "kind": "node_source_contract" },
+    { "name": "government-programme-unit-tests", "status": "PASS", "passed": 21, "failed": 0, "kind": "backend_policy_and_frontend_source_contract_tests" },
+    { "name": "government-programme-contract-gate", "status": "PASS", "passed": 17, "failed": 0, "kind": "static_domain_contract" },
+    { "name": "render-deployment-contract-tests", "status": "PASS", "passed": 6, "failed": 0, "kind": "node_source_contract" },
+    { "name": "render-deployment-static-gate", "status": "PASS", "kind": "repository_static_contract_only" },
+    { "name": "official-theme-audit", "status": "PASS", "css_files_scanned": 88, "official_palette_literals": 0, "dashboard_theme_contracts": 17, "kind": "static_theme_audit" },
+    { "name": "organization-profile-gate", "status": "PASS", "kind": "static_identity_gate" },
+    { "name": "official-company-contact-gate", "status": "PASS", "kind": "static_contact_gate" },
+    { "name": "financial-static-gate", "status": "PASS", "canonical_files_checked": 12, "kind": "static_financial_gate" },
+    { "name": "rbac-security-gate", "status": "PASS", "kind": "static_security_gate" },
+    { "name": "zero-byte-regression-gate", "status": "PASS", "historical_empty_paths": 201, "new_unreviewed_empty_paths": 0, "kind": "repository_inventory_gate" },
+    { "name": "repository-syntax-gate", "status": "PASS", "files_parsed": 2697, "warning": "Executed on Node 22.16.0, below declared runtime.", "kind": "syntax_static_gate" },
+    { "name": "supported-runtime-gate", "status": "BLOCKED", "observed_node": "22.16.0", "observed_npm": "10.9.2", "required_node": ">=24.15.0", "required_npm": ">=11.0.0" },
+    { "name": "safe-installer-dry-run", "status": "BLOCKED", "reason": "Runtime gate correctly refused unsupported Node/npm before installation." },
+    { "name": "frontend-production-build", "status": "BLOCKED", "exit_code": 127, "reason": "vite executable not found because dependencies are absent; local reproduction does not prove historical Render root cause." },
+    { "name": "backend-build-and-jest", "status": "NOT_RUN", "reason": "Dependencies absent and supported runtime unavailable." },
+    { "name": "browser-e2e", "status": "NOT_RUN", "reason": "Application not installed or running; no browser automation suite could be executed." },
+    { "name": "mongodb-redis-integration", "status": "NOT_RUN", "reason": "No isolated MongoDB replica-set/Redis test environment was established." },
+    { "name": "provider-sandbox-settlement", "status": "NOT_RUN", "reason": "No provider sandbox configuration or credentials supplied; live money movement not authorized." },
+    { "name": "render-deployment", "status": "NOT_RUN", "reason": "No Render dashboard/log access or verified deployed SHA." }
+  ],
+  "unique_test_counts_are_not_combined": true,
+  "browser_e2e_verified": false,
+  "database_persistence_verified": false,
+  "production_verified": false,
+  "productionApproved": false
+}

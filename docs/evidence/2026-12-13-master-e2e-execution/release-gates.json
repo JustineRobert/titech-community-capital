@@ -1,0 +1,78 @@
+{
+  "release_classification": "PARTIALLY_COMPLETED_ARCHIVE_LOCAL_SOURCE_REMEDIATION",
+  "productionApproved": false,
+  "gates": [
+    {
+      "gate": "PDM_Emyooga_authorized_dashboard_discovery_in_uploaded_archive",
+      "status": "PASS_SOURCE_CONTRACT"
+    },
+    {
+      "gate": "backend_tenant_permission_capability_and_external_approval_controls",
+      "status": "PASS_STATIC_CONTRACT"
+    },
+    {
+      "gate": "official_identity_contacts_and_brand_theme",
+      "status": "PASS_STATIC_CONTRACT"
+    },
+    {
+      "gate": "financial_static_contract",
+      "status": "PASS_STATIC_CONTRACT"
+    },
+    {
+      "gate": "RBAC_static_contract",
+      "status": "PASS_STATIC_CONTRACT"
+    },
+    {
+      "gate": "supported_node_and_npm_runtime",
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "clean_install_and_build",
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "institutional_sacco_onboarding_e2e",
+      "status": "NOT_VERIFIED_LEGACY_UNMOUNTED"
+    },
+    {
+      "gate": "sacco_vsla_chama_rosca_operational_e2e",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "gate": "PDM_seven_pillar_persisted_workflows",
+      "status": "INCOMPLETE"
+    },
+    {
+      "gate": "Emyooga_association_sacco_member_finance",
+      "status": "INCOMPLETE"
+    },
+    {
+      "gate": "golden_money_path_database_provider_ledger_settlement",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "mongodb_replica_set_and_redis",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "two_tenant_browser_adversarial_tests",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "backup_restore",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "github_remote_exact_sha_and_push",
+      "status": "NOT_ESTABLISHED"
+    },
+    {
+      "gate": "render_deploy_and_live_health",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "gate": "legal_regulatory_partner_and_insurer_authority",
+      "status": "PENDING"
+    }
+  ]
+}
