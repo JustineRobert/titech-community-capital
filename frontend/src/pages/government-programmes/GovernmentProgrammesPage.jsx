@@ -1,8 +1,27 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { get, post } from '../../services/api.js';
 import './GovernmentProgrammesPage.css';
 
 const API = '/api/v1/government-programmes';
+const EMPTY_OPTIONS = Object.freeze([]);
+const PROGRAMME_OPTIONS = Object.freeze([
+  {
+    code: 'PDM',
+    label: 'Parish Development Model',
+    description: 'Parish-based community development, household economic transformation and Parish Revolving Fund monitoring.',
+  },
+  {
+    code: 'EMYOOGA',
+    label: 'Emyooga — Occupational Groups and SACCO Development',
+    description: 'Occupational group development, association and SACCO governance, and seed-capital request monitoring.',
+  },
+]);
+
+function normalizeProgrammeSelection(value) {
+  const code = String(value || '').trim().toUpperCase();
+  return PROGRAMME_OPTIONS.some((programme) => programme.code === code) ? code : null;
+}
 const EMPTY_PROGRAMME = {
   programmeCode: 'PDM', name: '', sponsoringInstitution: '', responsibleImplementingAgency: '', objectives: '',
   geographicalCoverage: '', policyReference: '', policyVersion: '', policyEffectiveAt: '', policyDocumentReference: '',
@@ -40,10 +59,12 @@ function Field({ label, children, wide = false, hint }) {
 }
 
 export default function GovernmentProgrammesPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedProgrammeCode = normalizeProgrammeSelection(searchParams.get('programme')) || 'PDM';
   const [catalogue, setCatalogue] = useState(null);
   const [summary, setSummary] = useState(null);
   const [programmes, setProgrammes] = useState([]);
-  const [selectedCode, setSelectedCode] = useState('PDM');
+  const [selectedCode, setSelectedCode] = useState(() => requestedProgrammeCode);
   const [organisations, setOrganisations] = useState([]);
   const [beneficiaries, setBeneficiaries] = useState([]);
   const [applications, setApplications] = useState([]);
@@ -63,7 +84,7 @@ export default function GovernmentProgrammesPage() {
 
   const selectedProgramme = useMemo(() => programmes.find((item) => item.programmeCode === selectedCode) || null, [programmes, selectedCode]);
   const activeProgramme = selectedProgramme?.status === 'ACTIVE';
-  const organisationTypes = catalogue?.programmeOrganisationTypes?.[selectedCode] || [];
+  const organisationTypes = catalogue?.programmeOrganisationTypes?.[selectedCode] || EMPTY_OPTIONS;
   const applicantTypes = selectedCode === 'PDM' ? ['HOUSEHOLD', 'ENTERPRISE_GROUP'] : ['EMYOOGA_ASSOCIATION', 'EMYOOGA_SACCO'];
   const occupationalCategories = catalogue?.emyoogaOccupationalCategories || [];
 
@@ -76,7 +97,6 @@ export default function GovernmentProgrammesPage() {
     const rows = listOf(programmeResponse);
     setProgrammes(rows);
     setCapabilityDisabled(false);
-    setSelectedCode((current) => rows.some((row) => row.programmeCode === current) ? current : (rows[0]?.programmeCode || 'PDM'));
   }, []);
 
   const loadDetail = useCallback(async (programmeCode) => {
@@ -108,12 +128,27 @@ export default function GovernmentProgrammesPage() {
 
   useEffect(() => { void refresh(); }, [refresh]);
   useEffect(() => {
+    if (requestedProgrammeCode !== selectedCode) setSelectedCode(requestedProgrammeCode);
+  }, [requestedProgrammeCode, selectedCode]);
+
+  const selectProgramme = useCallback((programmeCode) => {
+    const nextCode = normalizeProgrammeSelection(programmeCode);
+    if (!nextCode) return;
+    setSelectedCode(nextCode);
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      next.set('programme', nextCode);
+      return next;
+    });
+  }, [setSearchParams]);
+  useEffect(() => {
     if (capabilityDisabled || !selectedCode || !programmes.some((item) => item.programmeCode === selectedCode)) {
       setOrganisations([]); setBeneficiaries([]); setApplications([]); return;
     }
     loadDetail(selectedCode).catch((caught) => setError(errorText(caught)));
   }, [capabilityDisabled, loadDetail, programmes, selectedCode]);
   useEffect(() => {
+    setProgrammeForm((current) => ({ ...current, programmeCode: selectedCode }));
     setOrganisationForm((current) => ({ ...current, organisationType: organisationTypes[0] || '' }));
     setApplicationForm((current) => ({
       ...current,
@@ -227,7 +262,7 @@ export default function GovernmentProgrammesPage() {
     decision === 'VERIFIED' ? 'Beneficiary verification recorded.' : 'Beneficiary rejection recorded.',
   );
 
-  const pageTitle = 'Government & Community Programmes';
+  const pageTitle = 'Government & Community Development Programmes';
 
   return (
     <main className="titech-programme-page">
@@ -240,6 +275,37 @@ export default function GovernmentProgrammesPage() {
         </div>
         <div className="titech-programme-hero-mark" aria-hidden="true">PDM<span>+</span>E</div>
       </header>
+
+      <section className="titech-programme-selector" aria-labelledby="titech-programme-selector-title">
+        <div className="titech-programme-selector__heading">
+          <span className="titech-programme-kicker">Programme workspaces</span>
+          <h2 id="titech-programme-selector-title">Choose a programme</h2>
+          <p>Open PDM or Emyooga directly. Your selection is retained in the page URL for refresh, sharing within an authorized tenant, and browser back/forward navigation.</p>
+        </div>
+        <div className="titech-programme-selector__options" role="group" aria-label="Select government development programme">
+          {PROGRAMME_OPTIONS.map((programme) => {
+            const configured = programmes.some((row) => row.programmeCode === programme.code);
+            const selected = selectedCode === programme.code;
+            return (
+              <button
+                key={programme.code}
+                type="button"
+                className={`titech-programme-choice${selected ? ' is-selected' : ''}`}
+                aria-pressed={selected}
+                onClick={() => selectProgramme(programme.code)}
+              >
+                <span className="titech-programme-choice__code">{programme.code}</span>
+                <span className="titech-programme-choice__content">
+                  <strong>{programme.label}</strong>
+                  <small>{programme.description}</small>
+                  <em>{loading ? 'Checking configuration…' : (configured ? 'Programme record configured' : 'Not configured — create a draft to begin')}</em>
+                </span>
+                <span className="titech-programme-choice__indicator" aria-hidden="true">{selected ? 'Selected' : 'Open'}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {error ? <div className="titech-programme-alert titech-programme-alert--error" role="alert">{error}</div> : null}
       {notice ? <div className="titech-programme-alert titech-programme-alert--success" role="status" aria-live="polite">{notice}</div> : null}
@@ -274,7 +340,7 @@ export default function GovernmentProgrammesPage() {
                   <div className="titech-programme-list">
                     {programmes.map((programme) => (
                       <article key={programme.id} className={`titech-programme-card${selectedCode === programme.programmeCode ? ' is-selected' : ''}`}>
-                        <button type="button" className="titech-programme-card__select" onClick={() => setSelectedCode(programme.programmeCode)} aria-pressed={selectedCode === programme.programmeCode}>
+                        <button type="button" className="titech-programme-card__select" onClick={() => selectProgramme(programme.programmeCode)} aria-pressed={selectedCode === programme.programmeCode}>
                           <span className="titech-programme-card__code">{programme.programmeCode}</span>
                           <span className="titech-programme-card__body"><strong>{programme.name}</strong><small>{programme.sponsoringInstitution} · Policy {programme.policy?.version || 'not recorded'}</small></span>
                           <Status value={programme.status} />
@@ -306,7 +372,7 @@ export default function GovernmentProgrammesPage() {
                 <h2>Create a programme draft</h2>
                 <p className="titech-programme-muted">A programme must have a versioned official policy reference. Eligibility thresholds, financial ceilings and rates are not hard-coded by this workspace.</p>
                 <form className="titech-programme-form" onSubmit={saveProgramme}>
-                  <Field label="Programme"><select value={programmeForm.programmeCode} onChange={(event) => update(setProgrammeForm, 'programmeCode', event.target.value)}><option value="PDM">Parish Development Model (PDM)</option><option value="EMYOOGA">Emyooga</option></select></Field>
+                  <Field label="Programme"><select value={programmeForm.programmeCode} onChange={(event) => selectProgramme(event.target.value)}><option value="PDM">Parish Development Model (PDM)</option><option value="EMYOOGA">Emyooga</option></select></Field>
                   <Field label="Programme display name"><input required minLength={3} maxLength={160} value={programmeForm.name} onChange={(event) => update(setProgrammeForm, 'name', event.target.value)} placeholder="Official programme name" /></Field>
                   <Field label="Sponsoring institution"><input required minLength={2} maxLength={180} value={programmeForm.sponsoringInstitution} onChange={(event) => update(setProgrammeForm, 'sponsoringInstitution', event.target.value)} /></Field>
                   <Field label="Responsible implementing agency"><input required minLength={2} maxLength={180} value={programmeForm.responsibleImplementingAgency} onChange={(event) => update(setProgrammeForm, 'responsibleImplementingAgency', event.target.value)} /></Field>
@@ -324,9 +390,9 @@ export default function GovernmentProgrammesPage() {
                 <div className="titech-programme-section-heading"><div><span className="titech-programme-kicker">Selected programme</span><h2>{selectedProgramme?.name || selectedCode}</h2></div>{selectedProgramme ? <Status value={selectedProgramme.status} /> : null}</div>
                 {!selectedProgramme ? <p className="titech-programme-muted">Select or create a programme to view its tenant-scoped workspace.</p> : (
                   <>
-                    <div className="titech-programme-subnav" role="tablist" aria-label="Programme workspace sections">
-                      <span>Organisations ({organisations.length})</span><span>Beneficiaries ({beneficiaries.length})</span><span>Applications ({applications.length})</span>
-                    </div>
+                    <ul className="titech-programme-subnav" aria-label="Selected programme record counts">
+                      <li>Organisations ({organisations.length})</li><li>Beneficiaries ({beneficiaries.length})</li><li>Applications ({applications.length})</li>
+                    </ul>
                     <div className="titech-programme-data-grid">
                       <div className="titech-programme-data-card"><h3>Organisations & groups</h3><p>Register PDM SACCOs, enterprise groups, Emyooga associations and SACCOs. Every record requires independent documentary verification.</p><strong>{formatInteger(organisations.length)} records</strong></div>
                       <div className="titech-programme-data-card"><h3>Beneficiary records</h3><p>Use TITech member references and a purpose-bound consent reference. Avoid duplicating sensitive identity data in this programme module.</p><strong>{formatInteger(beneficiaries.length)} records</strong></div>

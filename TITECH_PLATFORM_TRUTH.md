@@ -1,3 +1,33 @@
+# 12 December 2026 — PDM and Emyooga programme discovery update
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Official tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The supplied archive (`titech-community-capital-main.zip`, SHA-256 `617953a07139527af8da8cb1a98517564f07cf63c45119b7be3d6e11367df20a`) was extended with a persistent PDM/Emyooga programme chooser, URL-backed selection (`/programmes?programme=PDM` and `/programmes?programme=EMYOOGA`), browser-history synchronization through the existing React Router, responsive semantic-token styling and accessible list semantics for programme record counts. The canonical navigation item is labelled **Government & Community Development Programmes**. Six new source-contract tests pass; existing programme unit tests pass 13/13 and the programme source-contract gate passes 17/17.
+
+The existing official nine-colour palette, circular logo, explicit light/dark theme and all 17 dashboard theme contracts were preserved. Theme audit: 88 CSS files scanned, zero hard-coded official palette occurrences. Organization and contact gates pass. The current source already contains a first-stage, disabled-by-default PDM/Emyooga administrative workflow with tenant-scoped models, action permissions, policy review, consent references, application review and non-posting funding-request references. It does **not** establish full seven-pillar PDM workflows, the complete Emyooga association/SACCO financial lifecycle, live PRF/seed-capital disbursement, current external programme policy authorization or government/MSC/PDMIS/PBMIS connectivity.
+
+The archive has no `.git` metadata. Remote GitHub resolution failed, so no current remote `main` SHA, commit, push or deployment is claimed. Node 22.16.0/npm 10.9.2 are below the declared Node >=24.15.0/npm >=11 contract; dependencies, MongoDB, Redis and browser tooling are unavailable. Database integration, full builds, browser E2E and staging/production verification remain unperformed. Programme flags remain false by default and `productionApproved=false`. Detailed evidence: [`docs/evidence/2026-12-12-pdm-emyooga-e2e/`](docs/evidence/2026-12-12-pdm-emyooga-e2e/).
+
+---
+
+# 12 December 2026 — inclusive-finance, insurer boundary and offline outbox integrity increment
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **ERN:** 80049233029029 · **Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The owner-supplied company profile already contains `titechcapital@gmail.com`, `+256782397907`, `+256772123546` and P.O. Box 601200. The organization-profile and official-contact gates pass; the active frontend tagline is the official Community Finance line, not “BUILD LESS. PROVE MORE.” The theme audit passes for all nine palette values, explicit light/dark themes, 88 CSS files and 17 dashboard theme contracts. No redundant branding/theme system or CSS palette rewrite was introduced.
+
+The uploaded source archive SHA-256 is `489689f265c7ba8574beda174420d6bdedc4535afc5977ad9007ba645ebc78ad`; it contains 4,550 file entries and no `.git` metadata. GitHub remote lookup was unavailable in this environment, so no remote `main` SHA, ancestry, commit or push is claimed. The archive is the source baseline for this local increment.
+
+Hardened `frontend/src/offline/browserOutbox.js`: IndexedDB schema v3 adds owner-scoped idempotency lookup; conflicting/ambiguous duplicates fail closed; event IDs require Web Crypto; payloads are copied and validated as JSON; immutable event hashes are checked again before enqueue; and local updates cannot rewrite event identity or mark an event `SYNCED`. Added matching tests and updated `docs/OFFLINE_SYNC.md` with queue security and data-minimization limits. Detailed files and evidence: [`docs/evidence/2026-12-12-inclusive-insurance-offline-remediation/`](docs/evidence/2026-12-12-inclusive-insurance-offline-remediation/).
+
+Targeted PDM/Emyooga, inclusive-onboarding, refugee-partner, insurer and offline regression run: **54/54 passed**. Government programme contract gate: **17/17**; organization-profile gate: **14/14**; official company-contact gate: **9/9**; RBAC security gate: **PASS**; financial static gate: **12 canonical files PASS**; implementation/bootstrap gate: **PASS**; zero-byte regression gate: **PASS** (201 historic paths, no new unreviewed path); official theme audit: **PASS**. These are native source/policy/contract checks, not full service/browser E2E. PDM/Emyooga, refugee partner onboarding, insurer onboarding/operations and offline sync flags remain false pending their documented external and technical prerequisites. The server offline sync readiness gate remains `NOT_READY`; this increment does not add device signature verification, durable idempotency reservations or atomic event/receipt/ledger/reconciliation adapters. No offline or live insurer money movement is enabled.
+
+**Environment limitation:** observed Node 22.16.0/npm 10.9.2 are below the declared Node >=24.15.0/npm >=11.0.0 contract, and dependencies are not installed. Full Vite build, lint, Jest/Vitest, real IndexedDB/browser E2E, MongoDB/Redis integration, external licence/government verification, live provider settlement, independent security/legal review, GitHub CI and Render/Vercel deployment were not run or verified.
+
+**Release remains NOT READY. `productionApproved=false`.** No regulatory authorization, insurer appointment, government partnership, production pilot, deployment or production money movement is claimed.
+
+---
+
 # 11 December 2026 — programme application approval and funding-request revalidation
 
 **Input archive SHA-256:** `ceb13b16d632318f5f3af985cc25325045c8e8d4dce8f4478d35954b89c81fd4`. This archive has no `.git` directory; direct remote lookup could not resolve GitHub in this execution environment. No local Git commit, remote `main` SHA, push or deployment is claimed.

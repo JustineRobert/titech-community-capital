@@ -1,3 +1,15 @@
+# 12 December 2026 — PDM and Emyooga programme discovery update
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Official tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The supplied archive (`titech-community-capital-main.zip`, SHA-256 `617953a07139527af8da8cb1a98517564f07cf63c45119b7be3d6e11367df20a`) was extended with a persistent PDM/Emyooga programme chooser, URL-backed selection (`/programmes?programme=PDM` and `/programmes?programme=EMYOOGA`), browser-history synchronization through the existing React Router, responsive semantic-token styling and accessible list semantics for programme record counts. The canonical navigation item is labelled **Government & Community Development Programmes**. Six new source-contract tests pass; existing programme unit tests pass 13/13 and the programme source-contract gate passes 17/17.
+
+The existing official nine-colour palette, circular logo, explicit light/dark theme and all 17 dashboard theme contracts were preserved. Theme audit: 88 CSS files scanned, zero hard-coded official palette occurrences. Organization and contact gates pass. The current source already contains a first-stage, disabled-by-default PDM/Emyooga administrative workflow with tenant-scoped models, action permissions, policy review, consent references, application review and non-posting funding-request references. It does **not** establish full seven-pillar PDM workflows, the complete Emyooga association/SACCO financial lifecycle, live PRF/seed-capital disbursement, current external programme policy authorization or government/MSC/PDMIS/PBMIS connectivity.
+
+The archive has no `.git` metadata. Remote GitHub resolution failed, so no current remote `main` SHA, commit, push or deployment is claimed. Node 22.16.0/npm 10.9.2 are below the declared Node >=24.15.0/npm >=11 contract; dependencies, MongoDB, Redis and browser tooling are unavailable. Database integration, full builds, browser E2E and staging/production verification remain unperformed. Programme flags remain false by default and `productionApproved=false`. Detailed evidence: [`docs/evidence/2026-12-12-pdm-emyooga-e2e/`](docs/evidence/2026-12-12-pdm-emyooga-e2e/).
+
+---
+
 # 9 December 2026 — Render deployment-contract hardening (latest archive-local increment)
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.

@@ -4,6 +4,8 @@ import {
   createOfflineEvent,
   matchesOfflineEventOwner,
   normalizeOfflineOwner,
+  normalizeOfflineEventUpdates,
+  verifyOfflineEventIntegrity,
 } from '../../frontend/src/offline/browserOutbox.js';
 
 const owner = Object.freeze({
@@ -66,5 +68,75 @@ test('offline event creation rejects missing ownership and non-object payloads',
   await assert.rejects(
     createOfflineEvent({ eventType: 'MEETING_UPDATED', payload: [], ...owner, idempotencyKey: 'idem-2' }),
     error => error?.code === 'OFFLINE_EVENT_INVALID'
+  );
+});
+
+
+test('offline event payload is copied as bounded JSON and cannot be changed after hashing', async () => {
+  const payload = { meetingId: 'meeting-1', details: { minutes: 'Draft' } };
+  const event = await createOfflineEvent({
+    eventType: 'MEETING_UPDATED',
+    payload,
+    ...owner,
+    idempotencyKey: 'idem-immutable-1',
+  });
+
+  payload.details.minutes = 'Changed outside the outbox';
+  assert.equal(event.payload.details.minutes, 'Draft');
+  assert.equal(await verifyOfflineEventIntegrity(event), true);
+  assert.equal(await verifyOfflineEventIntegrity({
+    ...event,
+    payload: { ...event.payload, details: { minutes: 'Tampered' } },
+  }), false);
+});
+
+test('offline event payload rejects non-JSON, circular and non-finite values', async () => {
+  const circular = {};
+  circular.self = circular;
+  const invalidPayloads = [
+    { amount: Number.NaN },
+    { amount: Infinity },
+    { value: undefined },
+    circular,
+    { when: new Date() },
+  ];
+  for (let index = 0; index < invalidPayloads.length; index += 1) {
+    await assert.rejects(
+      createOfflineEvent({
+        eventType: 'MEETING_UPDATED',
+        payload: invalidPayloads[index],
+        ...owner,
+        idempotencyKey: `idem-invalid-${index}`,
+      }),
+      error => error?.code === 'OFFLINE_EVENT_INVALID'
+    );
+  }
+});
+
+test('local queue updates cannot rewrite event identity or falsely mark server acknowledgement', () => {
+  assert.deepEqual(normalizeOfflineEventUpdates({
+    status: 'FAILED',
+    attempts: 2,
+    lastError: { code: 'NETWORK_TIMEOUT', message: 'Try again', internal: 'discarded' },
+  }), {
+    status: 'FAILED',
+    attempts: 2,
+    lastError: { code: 'NETWORK_TIMEOUT', message: 'Try again' },
+  });
+  assert.throws(
+    () => normalizeOfflineEventUpdates({ status: 'SYNCED' }),
+    error => error?.code === 'OFFLINE_EVENT_STATUS_INVALID'
+  );
+  assert.throws(
+    () => normalizeOfflineEventUpdates({ status: 'FAILED', payload: { forged: true } }),
+    error => error?.code === 'OFFLINE_EVENT_IMMUTABLE'
+  );
+  assert.throws(
+    () => normalizeOfflineEventUpdates({ status: 'FAILED', tenantId: 'other-tenant' }),
+    error => error?.code === 'OFFLINE_EVENT_IMMUTABLE'
+  );
+  assert.throws(
+    () => normalizeOfflineEventUpdates({ status: 'CONFLICT', attempts: 1.5 }),
+    error => error?.code === 'OFFLINE_EVENT_UPDATE_INVALID'
   );
 });

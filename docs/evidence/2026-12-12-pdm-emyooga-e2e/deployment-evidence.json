@@ -1,0 +1,11 @@
+{
+  "render_url": "https://titech-community-capital.onrender.com/",
+  "vercel_url": "https://titech-community-capital.vercel.app/",
+  "deployment_checked": false,
+  "deployed_sha": "NOT_ESTABLISHED",
+  "health": "NOT_CHECKED",
+  "readiness": "NOT_CHECKED",
+  "staging_deployment": "NOT_PERFORMED",
+  "production_deployment": "NOT_PERFORMED",
+  "reason": "No authenticated hosting settings/log access or live runtime verification was available in this task."
+}

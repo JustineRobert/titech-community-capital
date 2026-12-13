@@ -1,0 +1,119 @@
+{
+  "execution_date": "2026-12-12",
+  "runtime": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "runtime_gate": "BLOCKED"
+  },
+  "tests": [
+    {
+      "name": "government-programmes",
+      "command": "npm run test:government-programmes",
+      "status": "PASS",
+      "passed": 20,
+      "failed": 0,
+      "kind": "policy_unit_and_source_contract"
+    },
+    {
+      "name": "government-programme-contract",
+      "command": "node scripts/government-programme-contract-gate.mjs",
+      "status": "PASS",
+      "passed": 17,
+      "failed": 0,
+      "kind": "source_gate"
+    },
+    {
+      "name": "navigation-registry",
+      "command": "node --test scripts/tests/navigation-registry-contract.test.mjs scripts/tests/navigation-routes-contract.test.mjs scripts/tests/navbar-discovery-contract.test.mjs",
+      "status": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "kind": "source_contract"
+    },
+    {
+      "name": "official-theme-audit",
+      "command": "node scripts/official-theme-audit.mjs",
+      "status": "PASS",
+      "css_files_scanned": 88,
+      "hardcoded_palette_occurrences": 0,
+      "dashboard_contracts": 17,
+      "kind": "static_audit"
+    },
+    {
+      "name": "organization-profile-gate",
+      "command": "node scripts/organization-profile-gate.mjs",
+      "status": "PASS",
+      "checks": 14,
+      "kind": "static_gate"
+    },
+    {
+      "name": "official-company-contact-gate",
+      "command": "node scripts/official-company-contact-gate.mjs",
+      "status": "PASS",
+      "checks": 9,
+      "kind": "static_gate"
+    },
+    {
+      "name": "financial-static-gate",
+      "command": "node scripts/financial-static-gate.mjs",
+      "status": "PASS",
+      "canonical_files_checked": 12,
+      "kind": "static_gate"
+    },
+    {
+      "name": "rbac-security-gate",
+      "command": "node scripts/rbac-security-gate.mjs",
+      "status": "PASS",
+      "kind": "static_gate"
+    },
+    {
+      "name": "i18n-validation",
+      "command": "node scripts/i18n-validation.mjs",
+      "status": "PASS",
+      "checks": 33,
+      "kind": "structure_validation",
+      "human_review_pending": [
+        "sw",
+        "fr",
+        "ar"
+      ]
+    },
+    {
+      "name": "zero-byte-regression-gate",
+      "command": "node scripts/zero-byte-regression-gate.mjs",
+      "status": "PASS",
+      "baseline_paths": 201,
+      "unreviewed_new_paths": 0,
+      "remaining_owner_history_review": 189,
+      "kind": "static_gate"
+    },
+    {
+      "name": "source-syntax",
+      "command": "node scripts/enterprise-gate.mjs --syntax",
+      "status": "PASS",
+      "files_parsed": 2697,
+      "kind": "syntax_gate"
+    },
+    {
+      "name": "supported-runtime-gate",
+      "command": "node scripts/titech-supported-runtime-gate.mjs",
+      "status": "BLOCKED",
+      "exit_code": 1,
+      "detail": "Node 22.16.0/npm 10.9.2 are below repository engine requirements.",
+      "kind": "environment_gate"
+    }
+  ],
+  "not_run": [
+    "npm ci",
+    "npm run build",
+    "npm run test:ci",
+    "browser E2E",
+    "MongoDB replica-set integration",
+    "Redis integration",
+    "provider sandbox/settlement",
+    "staging deployment",
+    "production deployment",
+    "backup restore",
+    "penetration testing"
+  ]
+}

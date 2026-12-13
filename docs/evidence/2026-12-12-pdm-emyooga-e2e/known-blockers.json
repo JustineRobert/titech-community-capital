@@ -1,0 +1,58 @@
+{
+  "blockers": [
+    {
+      "id": "RUNTIME",
+      "severity": "P0",
+      "status": "BLOCKED",
+      "detail": "Executor Node/npm versions do not meet declared package engine contract."
+    },
+    {
+      "id": "DEPENDENCIES",
+      "severity": "P0",
+      "status": "BLOCKED",
+      "detail": "Root, backend and frontend dependencies are absent; Vite and Jest cannot execute."
+    },
+    {
+      "id": "DATABASE",
+      "severity": "P0",
+      "status": "NOT_RUN",
+      "detail": "No transaction-capable MongoDB test replica set is available."
+    },
+    {
+      "id": "REDIS",
+      "severity": "P0",
+      "status": "NOT_RUN",
+      "detail": "No Redis integration/recovery test service is available."
+    },
+    {
+      "id": "BROWSER_E2E",
+      "severity": "P0",
+      "status": "NOT_RUN",
+      "detail": "No Playwright/Cypress browser run or actual UI screenshot was produced."
+    },
+    {
+      "id": "PROGRAMME_DOMAIN_COMPLETENESS",
+      "severity": "P0",
+      "status": "INCOMPLETE",
+      "detail": "PDM seven-pillar operations and Emyooga association/SACCO/member-finance operational lifecycles remain partial."
+    },
+    {
+      "id": "EXTERNAL_PROGRAMME_AUTHORITY",
+      "severity": "P1",
+      "status": "PENDING",
+      "detail": "Current government policy and official programme/MSC/PDMIS/PBMIS authority or integration permissions not verified."
+    },
+    {
+      "id": "REMOTE_GIT_SHA",
+      "severity": "P1",
+      "status": "NOT_ESTABLISHED",
+      "detail": "Archive has no .git metadata and DNS/network prevented git ls-remote."
+    },
+    {
+      "id": "DEPLOYMENT",
+      "severity": "P1",
+      "status": "NOT_RUN",
+      "detail": "No Render/Vercel settings, deployed SHA, health/readiness or deployment smoke test were verified."
+    }
+  ]
+}

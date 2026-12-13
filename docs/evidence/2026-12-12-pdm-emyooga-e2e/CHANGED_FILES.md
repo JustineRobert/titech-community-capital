@@ -1,0 +1,24 @@
+# Changed files — step-by-step discovery and change rationale
+
+The update is an archive-local, focused PDM/Emyooga discoverability and evidence increment. Compared with the exact uploaded ZIP entries, there are **30 added files, 11 modified files and 0 removed files**. The original Unicode filename `frontend/public/images/independent Circular Seal.png` is preserved. No authentication, tenancy, permission semantics, financial posting, provider integration, database schema or migration was changed.
+
+| Step | Path | Change | Why / effect | Verification |
+|---:|---|---|---|---|
+| 1 | `frontend/src/navigation/navigationRegistry.js` | Expanded the authenticated navigation label to “Government & Community Development Programmes”; retained `/programmes`, role allow-list, discovery metadata and Vite flag | Makes the workspace label match the actual government/community scope | Navigation-registry and discovery source tests |
+| 2 | `frontend/src/pages/government-programmes/GovernmentProgrammesPage.jsx` | Added permanent PDM and Emyooga chooser buttons, programme descriptions, `aria-pressed`, URL query selection, refresh/deep-link/back-forward state sync, and selected-code propagation to the draft form | Removes the dependency on existing programme records for discovering either programme; enables stable `/programmes?programme=...` links | New 6-case source-contract suite; syntax gate |
+| 3 | `frontend/src/pages/government-programmes/GovernmentProgrammesPage.jsx` | Changed noninteractive section count labels from a false `tablist` to a semantic list | Avoids misleading screen-reader tab semantics | New source-contract test |
+| 4 | `frontend/src/pages/government-programmes/GovernmentProgrammesPage.css` | Added responsive two-option chooser and focus/selected styles using existing TITech semantic theme tokens | Makes both programme workspaces visually discoverable across desktop/mobile without a new palette | Theme audit; zero hard-coded palette check |
+| 5 | `scripts/tests/government-programme-discovery-contract.test.mjs` | Added six contract tests for independent choices, URL state, unconfigured state, canonical feature/security gates, token styling and ARIA semantics | Prevents regression of programme discoverability | 6/6 passed |
+| 6 | `package.json` | Included the new discovery contract suite in the existing `test:government-programmes` script, which is already part of `test:ci` | Ensures the added tests run with the established programme CI task | Package script inspected; Node native tests executed directly |
+| 7 | `docs/government-programmes/README.md` | Added current navigation/deep-link behavior and clarifications on remaining feature gaps | Keeps programme module documentation aligned with source | Documentation review |
+| 8 | `README.md` | Added dated execution note and a pointer to the evidence package | Makes current archive-local delivery discoverable | Documentation review |
+| 9 | `TITECH_PLATFORM_TRUTH.md` | Added current programme discovery status, verification and release limitation | Updates canonical platform truth without inflating PDM/Emyooga maturity | Documentation review |
+| 10 | `TITECH_IMPLEMENTATION_INVENTORY.md` | Added current programme visibility delta and implementation classification | Updates the capability inventory while retaining dated history | Documentation review |
+| 11 | `reports/official-theme-audit.json` | Refreshed theme audit output from the official gate | Records the current nine-colour, 88-CSS-file and 17-dashboard-contract result | Theme audit PASS |
+| 12 | `reports/official-company-contact-gate.json` | Refreshed official organization/contact gate output | Records the active tagline and contact consistency results | Contact gate PASS |
+| 13 | `reports/rbac-security-gate.json` | Refreshed RBAC static gate output | Records the source-level permission gate outcome | RBAC gate PASS |
+| 14 | `reports/i18n-coverage-2026-12-12.json` | Added the generated locale coverage snapshot | Records key parity and outstanding human-review status for SW/FR/AR | i18n validation PASS |
+| 15 | `docs/evidence/2026-12-12-pdm-emyooga-e2e/` | Added baseline, route/visibility/scope reports, test and release evidence, plus JSON manifests and retained logs | Provides repeatable change discovery and clear blocked gates | Artifact and JSON validation |
+| 16 | Separate delivery artifact `TITech_Community_Capital_Changed_File_SHA256SUMS.txt` | Supplied SHA-256 checksums for every added or modified repository file | Allows integrity checks after download/extraction without adding a self-referential file to the source tree | SHA-256 manifest generation |
+
+No existing business model or zero-byte file was filled, removed or overwritten. The original ZIP upload was not modified. The separately supplied checksum manifest covers all 41 added/modified repository files.

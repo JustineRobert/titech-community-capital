@@ -180,7 +180,7 @@
     "db:indexes:edufinance": "npm --prefix backend run index:create:edufinance",
     "check:ussd": "node scripts/ussd-contract-gate.mjs",
     "check:government-programmes": "node scripts/government-programme-contract-gate.mjs",
-    "test:government-programmes": "node --test backend/modules/government-programmes/tests/*.test.mjs",
+    "test:government-programmes": "node --test backend/modules/government-programmes/tests/*.test.mjs scripts/tests/government-programme-discovery-contract.test.mjs",
     "test:ussd": "node --test backend/modules/ussd/tests/*.test.mjs",
     "test:navigation-groups": "node --test scripts/tests/navigation-registry-contract.test.mjs scripts/tests/navbar-discovery-contract.test.mjs scripts/tests/navigation-routes-contract.test.mjs scripts/tests/group-management-ui-contract.test.mjs scripts/tests/group-details-style-contract.test.mjs scripts/tests/group-list-style-contract.test.mjs backend/tests/unit/groups/group-membership-requests-contract.test.mjs scripts/tests/error-boundary-privacy-contract.test.mjs scripts/tests/group-creation-security-contract.test.mjs",
     "check:faith-giving": "node scripts/faith-giving-contract-gate.mjs",

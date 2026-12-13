@@ -2,6 +2,11 @@
 
 This module adds an **initial, disabled-by-default programme orchestration foundation** for PDM and Emyooga to TITech Community Capital. It reuses the existing Express route registry, authentication, tenant context, action permissions, Mongoose transaction pattern, audit service, React router, API client and theme tokens.
 
+
+## 12 December 2026 — programme discovery enhancement
+
+PDM and Emyooga are now always presented as separate programme choices in the authenticated workspace, independent of whether a programme record has already been configured. Use `/programmes?programme=PDM` for Parish Development Model and `/programmes?programme=EMYOOGA` for Emyooga. Selection is URL-backed through the existing React Router and supports refresh and browser-history restoration. The workspace still remains gated by the canonical frontend/backend feature flags and action permissions. This is a visibility and navigation increment; it does not complete the seven PDM pillar workflows, Emyooga association/SACCO financial operations, government integration or live funding.
+
 ## Current release truth
 
 - Source implementation: **present** for programme drafts, policy-source review, organisation records, beneficiary records, financing applications, independent review and funding-request references.

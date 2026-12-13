@@ -1,0 +1,193 @@
+{
+  "scope": "PDM and Emyooga discoverability, route selection, accessible UI, documentation, test coverage and execution evidence only",
+  "comparison_basis": "Exact uploaded ZIP file paths and contents; source ZIP SHA-256 is recorded in baseline.json",
+  "summary": {
+    "added_files": 30,
+    "modified_files": 11,
+    "removed_files": 0,
+    "database_migrations": 0
+  },
+  "added_files": [
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/BASELINE_ASSESSMENT.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/CHANGED_FILES.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/EMYOOGA_SCOPE_COMPLETENESS.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/FINAL_PROGRESS_AND_CHANGE_REPORT.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/MENU_VISIBILITY_MATRIX.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/PDM_SCOPE_COMPLETENESS.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/RELEASE_DECISION.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/REMOTE_GIT_AND_WORKTREE_STATUS.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/ROUTE_AND_API_INVENTORY.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/TEST_RESULTS.md",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/baseline.json",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/deployment-evidence.json",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/file-changes.json",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/known-blockers.json",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/financial-static-gate.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/government-programme-contract.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/government-programmes.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/i18n-validation.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/navigation-contracts.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/official-company-contact-gate.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/official-theme-audit.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/organization-profile-gate.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/rbac-security-gate.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/repository-syntax-gate.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/supported-runtime-gate.log",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/logs/zero-byte-regression-gate.json",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/release-gates.json",
+      "operation": "added"
+    },
+    {
+      "path": "docs/evidence/2026-12-12-pdm-emyooga-e2e/test-results.json",
+      "operation": "added"
+    },
+    {
+      "path": "reports/i18n-coverage-2026-12-12.json",
+      "operation": "added"
+    },
+    {
+      "path": "scripts/tests/government-programme-discovery-contract.test.mjs",
+      "operation": "added"
+    }
+  ],
+  "modified_files": [
+    {
+      "path": "README.md",
+      "operation": "modified"
+    },
+    {
+      "path": "TITECH_IMPLEMENTATION_INVENTORY.md",
+      "operation": "modified"
+    },
+    {
+      "path": "TITECH_PLATFORM_TRUTH.md",
+      "operation": "modified"
+    },
+    {
+      "path": "docs/government-programmes/README.md",
+      "operation": "modified"
+    },
+    {
+      "path": "frontend/src/navigation/navigationRegistry.js",
+      "operation": "modified"
+    },
+    {
+      "path": "frontend/src/pages/government-programmes/GovernmentProgrammesPage.css",
+      "operation": "modified"
+    },
+    {
+      "path": "frontend/src/pages/government-programmes/GovernmentProgrammesPage.jsx",
+      "operation": "modified"
+    },
+    {
+      "path": "package.json",
+      "operation": "modified"
+    },
+    {
+      "path": "reports/official-company-contact-gate.json",
+      "operation": "modified"
+    },
+    {
+      "path": "reports/official-theme-audit.json",
+      "operation": "modified"
+    },
+    {
+      "path": "reports/rbac-security-gate.json",
+      "operation": "modified"
+    }
+  ],
+  "not_changed": [
+    "authentication",
+    "JWT/HttpOnly refresh cookies",
+    "titech-auth BroadcastChannel",
+    "tenant authority",
+    "RBAC permission semantics",
+    "MongoDB schemas and migrations",
+    "Redis namespace",
+    "ledger",
+    "payment providers",
+    "reconciliation services",
+    "production feature flags",
+    "production approval"
+  ],
+  "preservation_note": "The original Unicode path frontend/public/images/independent Circular\u202fSeal.png is preserved exactly; no source/archive files were removed."
+}

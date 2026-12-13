@@ -1,0 +1,78 @@
+{
+  "productionApproved": false,
+  "release_classification": "SOURCE IMPLEMENTED — PROGRAMME DISCOVERY UPDATE ONLY",
+  "gates": [
+    {
+      "gate": "programme_navigation_source",
+      "status": "PASS"
+    },
+    {
+      "gate": "programme_deep_link_source",
+      "status": "PASS"
+    },
+    {
+      "gate": "programme_policy_unit_tests",
+      "status": "PASS"
+    },
+    {
+      "gate": "programme_security_source_contracts",
+      "status": "PASS"
+    },
+    {
+      "gate": "official_theme_contract",
+      "status": "PASS"
+    },
+    {
+      "gate": "company_identity_and_contacts",
+      "status": "PASS"
+    },
+    {
+      "gate": "supported_runtime",
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "clean_dependency_install",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "frontend_backend_build",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "authenticated_browser_e2e",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "mongodb_replica_set_integration",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "redis_recovery",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "live_provider_settlement",
+      "status": "NOT_AUTHORIZED_OR_NOT_AVAILABLE"
+    },
+    {
+      "gate": "government_external_authority",
+      "status": "PENDING"
+    },
+    {
+      "gate": "legal_regulatory_data_protection",
+      "status": "PENDING"
+    },
+    {
+      "gate": "institutional_pilot_acceptance",
+      "status": "PENDING"
+    },
+    {
+      "gate": "staging_deployment",
+      "status": "NOT_RUN"
+    },
+    {
+      "gate": "production_deployment",
+      "status": "NOT_RUN"
+    }
+  ]
+}
