@@ -1,3 +1,19 @@
+# 14 December 2026 — TITechChat JSX remediation and consolidated E2E status
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The supplied archive SHA-256 is `0cda0e5e68f6d5c451e3da1b43a5c23d76025c31e2d4733028ed84cb24c827a7`. Its ZIP comment (`0c82614832d22a955b452e9bb2b8f6a3a2a5ad10`) is not treated as a verified Git commit. There is no `.git` metadata. The remote `main` lookup failed because `github.com` could not be resolved; no branch HEAD, push, merge or deployment is claimed.
+
+**Applied:** moved the JSX-bearing Chat page from `frontend/src/pages/TITechChat.js` to `frontend/src/pages/TITechChat.jsx`; changed the canonical lazy import in `AppRoutes.jsx`; and added a positive/negative extension regression contract to the Chat production gate. The original component implementation and TITech architecture are preserved.
+
+**Executed source checks:** Chat readiness 3/3; transaction export 9/9; government-programme tests 23/23 and contract gate 20/20; theme audit 24/24 (88 CSS files, 17 dashboard contracts, zero hard-coded official palette occurrences); company contacts 9/9; organization profile 14 checks; financial static, RBAC, implementation and zero-byte gates PASS; syntax gate 2,700 files PASS. Exact logs are in `docs/evidence/2026-12-14-titechchat-jsx-remediation/`.
+
+**Not verified:** Vite build (Vite absent), backend build (`pino` absent), supported runtime (Node 22.16.0/npm 10.9.2 vs required Node >=24.15.0/npm >=11), MongoDB/Redis integration, multi-user browser E2E, remote GitHub SHA, Render/Vercel deployment and external approvals. The Chat production gate is **7 PASS / 2 BLOCKED**: Redis Socket.IO adapter and real two-user browser E2E. Group chat and private attachments remain fail-closed/disabled until their missing controls are implemented and proven.
+
+The existing official nine-colour palette, circular logo, semantic light/dark themes, contacts and tagline remain intact. `productionApproved=false`; overall release remains **NOT READY**. See the detailed evidence bundle linked above.
+
+---
+
 # 14 December 2026 — owner-directed programme discovery and transaction export remediation (archive-local)
 
 **Product:** TITech Community Capital · **Registered entity:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.

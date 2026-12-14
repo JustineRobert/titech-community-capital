@@ -35,6 +35,12 @@ export function evaluateChatReadiness(sources) {
     && Boolean(protectedWrapper && chatRouteIndex > protectedWrapper.index);
   add('protected-workspace-route', protectedWorkspaceRegistered, 'Protected React Router registration scan.', 'No authenticated member-to-member Chat workspace route is registered; /chat-with-titech resolves to the public guided-chat page.');
 
+  const chatPageUsesJsxExtension = sources.frontendPagePath === 'frontend/src/pages/TITechChat.jsx'
+    && /import\s*\(\s*['"]\.\.\/pages\/TITechChat\.jsx['"]\s*\)/.test(sources.frontendRoutes)
+    && typeof sources.frontendPage === 'string'
+    && /<\/?[A-Za-z][^>]*>/.test(sources.frontendPage);
+  add('vite-jsx-page-extension', chatPageUsesJsxExtension, 'The canonical lazy route imports the JSX page through an explicit .jsx extension.', 'The TITechChat page contains JSX and must use the .jsx extension consistently with the Vite/OXC parser configuration.');
+
   const chatHandlerAttached = /initChatSocket|registerChatSocket|attachChatHandlers|chat:message/.test(sources.socketService)
     || /initChatSocket|registerChatSocket|attachChatHandlers|chat:message/.test(sources.bootstrap);
   add('canonical-socket-integration', chatHandlerAttached, 'Canonical Socket.IO service and bootstrap scan.', 'The existing canonical Socket.IO server does not attach the Chat event handlers. An additional independent Socket.IO server must not be introduced.');
@@ -83,6 +89,12 @@ export function runChatGate() {
   const result = evaluateChatReadiness({
     routeRegistry: read('backend/routes/index.js'),
     frontendRoutes: read('frontend/src/routes/AppRoutes.jsx'),
+    frontendPagePath: fs.existsSync(path.join(ROOT, 'frontend/src/pages/TITechChat.jsx'))
+      ? 'frontend/src/pages/TITechChat.jsx'
+      : fs.existsSync(path.join(ROOT, 'frontend/src/pages/TITechChat.js'))
+        ? 'frontend/src/pages/TITechChat.js'
+        : null,
+    frontendPage: read('frontend/src/pages/TITechChat.jsx'),
     socketService: read('backend/services/socket.js'),
     bootstrap: read('backend/bootstrap/ApplicationBootstrap.js'),
     chatSocket: read('backend/sockets/chatSocket.js'),

@@ -1,0 +1,12 @@
+npm run test:chat:readiness	0	01-npm-run-test-chat-readiness.log
+npm run test:transaction-export	0	02-npm-run-test-transaction-export.log
+npm run test:government-programmes	0	03-npm-run-test-government-programmes.log
+npm run check:government-programmes	0	04-npm-run-check-government-programmes.log
+npm run audit:theme	0	05-npm-run-audit-theme.log
+npm run audit:contacts	0	06-npm-run-audit-contacts.log
+npm run audit:organization	0	07-npm-run-audit-organization.log
+npm run check:financial	0	08-npm-run-check-financial.log
+npm run rbac:gate	0	09-npm-run-rbac-gate.log
+npm run check:zero-byte	0	10-npm-run-check-zero-byte.log
+npm run titech:implementation-gate	0	11-npm-run-titech-implementation-gate.log
+npm run validate:syntax	0	12-npm-run-validate-syntax.log

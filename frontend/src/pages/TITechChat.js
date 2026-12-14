@@ -65,6 +65,7 @@ import PropTypes from 'prop-types';
 import {
   AlertCircle,
   Inbox,
+  MessageCircle,
   RefreshCw,
   Search,
   ChevronLeft,
@@ -83,6 +84,8 @@ import {
 } from '../store/chat';
 
 import logger from '../utils/logger';
+import { useI18n } from '../i18n/I18nProvider';
+import chatApi from '../services/chatApi';
 
 import './TITechChat.css';
 
@@ -435,6 +438,7 @@ function TITechChat({
   className =
     '',
 }) {
+  const { t, direction } = useI18n();
   const dispatch =
     useDispatch();
 
@@ -482,6 +486,9 @@ function TITechChat({
   ] = useState(
     '',
   );
+
+  const [chatDisabled, setChatDisabled] = useState(false);
+  const [chatAccessDenied, setChatAccessDenied] = useState(false);
 
   const [
     refreshing,
@@ -652,9 +659,15 @@ function TITechChat({
             );
           }
 
-          setRefreshError(
-            '',
-          );
+          setRefreshError('');
+          setChatDisabled(false);
+          setChatAccessDenied(false);
+
+          const capability = await chatApi.getStatus();
+          if (capability?.enabled !== true) {
+            setChatDisabled(true);
+            return;
+          }
 
           const action =
             dispatch(
@@ -671,6 +684,19 @@ function TITechChat({
         } catch (
           error
         ) {
+          const code = error?.code
+            || error?.response?.data?.error?.code
+            || null;
+          if (code === 'CHAT_DISABLED') {
+            setChatDisabled(true);
+            setRefreshError('');
+            return;
+          }
+          if (code === 'PERMISSION_DENIED' || error?.response?.status === 403) {
+            setChatAccessDenied(true);
+            setRefreshError('');
+            return;
+          }
           const message =
             error?.message ||
             'Unable to load conversations.';
@@ -1185,8 +1211,40 @@ function TITechChat({
    * Render
    * ======================================================================== */
 
+  if (chatDisabled || chatAccessDenied) {
+    return (
+      <main className="titech-chat-page" data-testid={testId} dir={direction}>
+        <header className="titech-chat__toolbar">
+          <div className="titech-chat__toolbar-title">
+            <span className="titech-chat__brand">TITechChat</span>
+            <h1>{title}</h1>
+          </div>
+        </header>
+        <section className="titech-chat__availability" role="status" aria-live="polite">
+          <span className="titech-chat__availability-icon" aria-hidden="true">
+            <MessageCircle size={28} />
+          </span>
+          <h2>{chatAccessDenied ? t('common.chat.status.accessDeniedHeading') : t('common.chat.status.disabledHeading')}</h2>
+          <p>
+            {chatAccessDenied
+              ? t('common.chat.status.accessDeniedBody')
+              : t('common.chat.status.disabledBody')}
+          </p>
+          <p className="titech-chat__availability-note">
+            {t('common.chat.status.note')}
+          </p>
+          <button type="button" className="titech-chat__button titech-chat__button--secondary" onClick={() => loadConversations()}>
+            <RefreshCw size={16} aria-hidden="true" />
+            {t('common.chat.status.retry')}
+          </button>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main
+      dir={direction}
       ref={
         pageRef
       }

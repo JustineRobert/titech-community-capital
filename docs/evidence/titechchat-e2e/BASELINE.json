@@ -1,0 +1,59 @@
+{
+  "assessmentDate": "2026-12-14",
+  "product": "TITech Community Capital",
+  "registeredOrganization": "TITECH CAPITAL - SMC LTD.",
+  "officialTagline": "Community Finance. Stronger Together.",
+  "operatingPrinciple": "FINANCIAL CORRECTNESS BEFORE CONVENIENCE.",
+  "inputArchive": {
+    "file": "titech-community-capital-main.zip",
+    "sha256": "0cda0e5e68f6d5c451e3da1b43a5c23d76025c31e2d4733028ed84cb24c827a7",
+    "zipComment": "0c82614832d22a955b452e9bb2b8f6a3a2a5ad10",
+    "zipCommentIsVerifiedGitSha": false
+  },
+  "repository": {
+    "gitMetadataPresent": false,
+    "branch": null,
+    "headSha": null,
+    "workingTreeStatus": "NOT_AVAILABLE_NO_GIT_METADATA",
+    "remoteMainSha": null,
+    "remoteLookup": "BLOCKED_NETWORK_DNS_TO_GITHUB",
+    "pushPerformed": false,
+    "deploymentPerformed": false
+  },
+  "runtime": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "requiredNode": ">=24.15.0",
+    "requiredNpm": ">=11",
+    "supportedRuntime": false,
+    "dependenciesInstalled": false
+  },
+  "services": {
+    "mongodbIntegrationExecuted": false,
+    "redisIntegrationExecuted": false,
+    "browserAutomationExecuted": false,
+    "multiTenantAdversarialExecuted": false,
+    "providerSandboxExecuted": false,
+    "productionDeploymentVerified": false
+  },
+  "chat": {
+    "initialSourceGate": "BLOCKED",
+    "initialPassingChecks": 6,
+    "initialTotalChecks": 8,
+    "blockingRequirements": [
+      "Socket.IO Redis adapter dependency and adapter setup",
+      "Authenticated multi-user browser E2E evidence"
+    ],
+    "operationalFeatureFlag": "TITECH_CHAT_ENABLED",
+    "productionApproved": false
+  },
+  "platformScope": {
+    "pdmEmyoogaFullLifecycleVerified": false,
+    "institutionalSaccoOnboardingE2EVerified": false,
+    "vslaChamaRoscaDistinctFinancialLifecycleVerified": false,
+    "goldenMoneyPathVerified": false,
+    "regulatoryOrPartnerApprovalVerified": false
+  },
+  "releaseDecision": "PARTIALLY_COMPLETED_BLOCKED",
+  "productionApproved": false
+}

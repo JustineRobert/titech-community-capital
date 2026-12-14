@@ -1,0 +1,44 @@
+{
+  "executionDate": "2026-12-14",
+  "sourceArchive": {
+    "path": "/mnt/data/titech-community-capital-main.zip",
+    "sha256": "0cda0e5e68f6d5c451e3da1b43a5c23d76025c31e2d4733028ed84cb24c827a7",
+    "zipComment": "0c82614832d22a955b452e9bb2b8f6a3a2a5ad10",
+    "zipEntries": 5356,
+    "extractedRegularFiles": 4644,
+    "gitMetadataPresent": false,
+    "note": "The ZIP comment is archive metadata; it is not accepted as a verified remote main commit."
+  },
+  "remote": {
+    "repository": "https://github.com/JustineRobert/titech-community-capital",
+    "requestedBranch": "main",
+    "remoteShaVerified": false,
+    "attempt": "git ls-remote origin refs/heads/main",
+    "result": "Failed: Could not resolve host: github.com",
+    "pushOrDeploymentPerformed": false
+  },
+  "runtime": {
+    "nodeObserved": "v22.16.0",
+    "npmObserved": "10.9.2",
+    "nodeRequired": ">=24.15.0",
+    "npmRequired": ">=11.0.0",
+    "runtimeGate": "BLOCKED"
+  },
+  "dependencies": {
+    "rootNodeModulesPresent": false,
+    "frontendNodeModulesPresent": false,
+    "backendNodeModulesPresent": false,
+    "viteAvailable": false,
+    "backendPinoAvailable": false
+  },
+  "zeroByteRegression": {
+    "status": "PASS",
+    "baselineEntries": 201,
+    "discoveredZeroByteFiles": 201,
+    "unreviewedNewZeroByteFiles": []
+  },
+  "release": {
+    "productionApproved": false,
+    "overall": "PARTIALLY_REMEDIATED_NOT_READY"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-14T19:56:38.439Z",
+  "status": "BLOCKED",
+  "module": "TITech Chat",
+  "productionApproval": "NO",
+  "productionApproved": false,
+  "checks": [
+    {
+      "id": "backend-api-mounted",
+      "status": "PASS",
+      "evidence": "Canonical backend route registry scan."
+    },
+    {
+      "id": "protected-workspace-route",
+      "status": "PASS",
+      "evidence": "Protected React Router registration scan."
+    },
+    {
+      "id": "vite-jsx-page-extension",
+      "status": "PASS",
+      "evidence": "The canonical lazy route imports the JSX page through an explicit .jsx extension."
+    },
+    {
+      "id": "canonical-socket-integration",
+      "status": "PASS",
+      "evidence": "Canonical Socket.IO service and bootstrap scan."
+    },
+    {
+      "id": "socket-room-authorization",
+      "status": "PASS",
+      "evidence": "Chat socket room-join implementation scan."
+    },
+    {
+      "id": "redis-socket-adapter",
+      "status": "BLOCKED",
+      "evidence": "Socket.IO Redis adapter configuration scan."
+    },
+    {
+      "id": "tenant-scoped-message-persistence",
+      "status": "PASS",
+      "evidence": "Canonical dual tenant-identifier and message-query source scan."
+    },
+    {
+      "id": "module-format-compatibility",
+      "status": "PASS",
+      "evidence": "Backend package module type and canonical message service scan."
+    },
+    {
+      "id": "multi-user-browser-e2e",
+      "status": "BLOCKED",
+      "evidence": "Committed Chat browser evidence record."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "redis-socket-adapter",
+      "reason": "No Redis Socket.IO adapter configuration was found in the canonical Socket.IO service/configuration."
+    },
+    {
+      "id": "multi-user-browser-e2e",
+      "reason": "No executed multi-user Playwright evidence is present for persistence, real-time delivery, receipts, reload/recovery and tenant-isolation scenarios."
+    }
+  ],
+  "architectureDecision": "The active Chat path reuses canonical ESM routes, authenticated tenant context, existing Conversation/Message/MessageAudit models and the single bootstrap-created Socket.IO server. Legacy CommonJS routes/handlers remain unmounted. Redis multi-instance delivery and authenticated multi-user browser proof remain mandatory release blockers.",
+  "note": "Static source checks are discovery evidence only. This gate does not substitute for running MongoDB, Redis, authenticated API tests or multi-browser Playwright tests."
+}

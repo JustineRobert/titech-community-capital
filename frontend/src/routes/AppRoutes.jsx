@@ -327,7 +327,7 @@ const GroupDetails = lazyWithRecovery(() => import('../pages/GroupDetails'), 'Gr
 const CreateGroup = lazyWithRecovery(() => import('../pages/CreateGroupV2'), 'CreateGroup');
 const TenantJoinPage = lazyWithRecovery(() => import('../pages/TenantJoinPage'), 'TenantJoinPage');
 const Meetings = lazyWithRecovery(() => import('../pages/meetings/Meetings'), 'Meetings');
-const TITechChatPage = lazyWithRecovery(() => import('../pages/TITechChat'), 'TITechChatPage');
+const TITechChatPage = lazyWithRecovery(() => import('../pages/TITechChat.jsx'), 'TITechChatPage');
 const InclusiveOnboardingPage = lazyWithRecovery(() => import('../pages/inclusive-onboarding/InclusiveOnboardingPage'), 'InclusiveOnboardingPage');
 const RetirementSupportPage = lazyWithRecovery(() => import('../pages/retirement-support/RetirementSupportPage'), 'RetirementSupportPage');
 const EducationSupportPage = lazyWithRecovery(() => import('../pages/education-support/EducationSupportPage'), 'EducationSupportPage');

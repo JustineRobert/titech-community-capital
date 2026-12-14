@@ -1,3 +1,23 @@
+# 14 December 2026 — TITechChat JSX remediation changed-file discovery
+
+Compared the updated worktree to a fresh extraction of the uploaded archive by per-file SHA-256. This is an archive-to-worktree delta, **not** a Git diff; the ZIP contains no `.git` directory.
+
+**Application source:**
+- `frontend/src/pages/TITechChat.js` → `frontend/src/pages/TITechChat.jsx` (rename; JSX component preserved and file-header comment corrected).
+- `frontend/src/routes/AppRoutes.jsx` (canonical lazy import now explicitly targets `../pages/TITechChat.jsx`).
+- `scripts/chat-production-gate.mjs` (new check requires the page and explicit `.jsx` import).
+- `scripts/chat-production-gate.test.mjs` (positive and negative `.jsx` extension regression tests).
+
+**Project truth and evidence:**
+- `README.md`, `TITECH_PLATFORM_TRUTH.md`, `TITECH_IMPLEMENTATION_INVENTORY.md`, and `TITech_EXECUTION_REPORT.md` (current status overlay added; historical entries retained).
+- `docs/evidence/2026-12-14-titechchat-jsx-remediation/` (baseline, execution report, step-by-step discovery, file manifest, logs and release decision evidence).
+
+**Archive-to-worktree delta:** 8 modified files, 35 added files (including evidence and gate-output files), and 1 deleted source path (the `.js` file renamed to `.jsx`). The detailed manifest compares the final tree with a clean archive extraction.
+
+**No financial, authentication, tenancy, payment, ledger, reconciliation, feature-flag or theme authority was changed.** No unrelated application file was removed. See `docs/evidence/2026-12-14-titechchat-jsx-remediation/CHANGED_FILES.md` for hashes and all added evidence paths.
+
+---
+
 # 14 December 2026 — archive-local changed-file discovery
 
 Compared the updated worktree to a fresh extraction of the user-supplied ZIP by per-file SHA-256. This is not a Git diff because the archive has no `.git` metadata.

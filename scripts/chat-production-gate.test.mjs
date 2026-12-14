@@ -4,7 +4,9 @@ import { evaluateChatReadiness } from './chat-production-gate.mjs';
 
 const source = {
   routeRegistry: "router.use('/api/v1/groups', groupRoutes);",
-  frontendRoutes: "<Route path={ROUTES.CHAT_WITH_TITECH} element={<GuidedChatPage />} />",
+  frontendRoutes: "const TITechChatPage = lazyWithRecovery(() => import('../pages/TITechChat.jsx'), 'TITechChatPage'); const ROUTES = { CHAT: '/chat' }; <Route path={ROUTES.CHAT} element={<TITechChatPage />} />",
+  frontendPagePath: 'frontend/src/pages/TITechChat.jsx',
+  frontendPage: 'function TITechChat() { return <main><h1>TITechChat</h1></main>; }',
   socketService: 'const io = new SocketIOServer(httpServer);',
   bootstrap: 'createSocketServer(server)',
   chatSocket: "socket.on('room:join', (id) => joinRoom(socket, id));",
@@ -28,7 +30,7 @@ test('a complete evidence profile may advance only to independent E2E review, ne
   const ready = evaluateChatReadiness({
     ...source,
     routeRegistry: "router.use('/api/v1/chat', authenticate, tenantAuthorization, chatRoutes);",
-    frontendRoutes: "const ROUTES = { CHAT: '/chat' }; <Route element={<ProtectedRoute />}><Route element={<ProtectedLayout />}><Route path={ROUTES.CHAT} element={import.meta.env.VITE_TITECH_CHAT_ENABLED ? <TITechChatPage /> : <Navigate />} /></Route></Route>;",
+    frontendRoutes: "const TITechChatPage = lazyWithRecovery(() => import('../pages/TITechChat.jsx'), 'TITechChatPage'); const ROUTES = { CHAT: '/chat' }; <Route element={<ProtectedRoute />}><Route element={<ProtectedLayout />}><Route path={ROUTES.CHAT} element={import.meta.env.VITE_TITECH_CHAT_ENABLED ? <TITechChatPage /> : <Navigate />} /></Route></Route>;",
     socketService: "initChatSocket(io);",
     chatSocket: 'authorizeConversation(socket.userId, socket.tenantId, conversationId); socket.join(room);',
     messageService: 'const identity = { tenantObjectId }; Message.create({ tenantId: identity.tenantId }); Conversation.find({ tenantId: identity.tenantObjectId });',
@@ -37,4 +39,15 @@ test('a complete evidence profile may advance only to independent E2E review, ne
   });
   assert.equal(ready.status, 'READY_FOR_INDEPENDENT_E2E_REVIEW');
   assert.equal(ready.productionApproved, false);
+});
+
+
+test('TITechChat JSX transform contract rejects a .js page/import for JSX source', () => {
+  const result = evaluateChatReadiness({
+    ...source,
+    frontendPagePath: 'frontend/src/pages/TITechChat.js',
+    frontendRoutes: source.frontendRoutes.replace('TITechChat.jsx', 'TITechChat'),
+  });
+  const check = result.checks.find((item) => item.id === 'vite-jsx-page-extension');
+  assert.equal(check?.status, 'BLOCKED');
 });

@@ -1,0 +1,192 @@
+[
+  {
+    "path": "backend/middleware/platformPermissions.js",
+    "status": "modified",
+    "change": "Chat action permission names and participant-role policy."
+  },
+  {
+    "path": "backend/modules/chat/chat.routes.js",
+    "status": "modified",
+    "change": "Authenticated status endpoint and route-level read/send authorization."
+  },
+  {
+    "path": "backend/sockets/chatSocket.js",
+    "status": "modified",
+    "change": "Canonical action permission checks for room joins and typing."
+  },
+  {
+    "path": "frontend/src/layouts/AdminLayout.jsx",
+    "status": "modified",
+    "change": "MessageCircle icon mapping for the canonical navigation item."
+  },
+  {
+    "path": "frontend/src/navigation/navigationRegistry.js",
+    "status": "modified",
+    "change": "Role-filtered Chat discovery and server-gated metadata; removed Vite feature flag."
+  },
+  {
+    "path": "frontend/src/pages/Dashboard.css",
+    "status": "modified",
+    "change": "Semantic-token styling for the Chat status/card."
+  },
+  {
+    "path": "frontend/src/pages/Dashboard.jsx",
+    "status": "modified",
+    "change": "Dashboard Chat shortcut sourced from the registry."
+  },
+  {
+    "path": "frontend/src/pages/TITechChat.css",
+    "status": "modified",
+    "change": "Server-disabled/permission-denied availability state styling."
+  },
+  {
+    "path": "frontend/src/pages/TITechChat.js",
+    "status": "modified",
+    "change": "Server status check, access state handling and RTL-aware localized UI."
+  },
+  {
+    "path": "frontend/src/pages/platform/PlatformHomePage.jsx",
+    "status": "modified",
+    "change": "Chat icon/status/service card and localized copy."
+  },
+  {
+    "path": "frontend/src/routes/AppRoutes.jsx",
+    "status": "modified",
+    "change": "Protected route renders Chat status workspace without frontend-flag redirect."
+  },
+  {
+    "path": "frontend/src/services/chatApi.js",
+    "status": "modified",
+    "change": "Shared-client status endpoint adapter."
+  },
+  {
+    "path": "frontend/src/store/chatSlice.js",
+    "status": "modified",
+    "change": "Stable API error code preserved by conversation-load thunk."
+  },
+  {
+    "path": "frontend/src/i18n/locales/en/common.json",
+    "status": "modified",
+    "change": "Chat dashboard/status translations."
+  },
+  {
+    "path": "frontend/src/i18n/locales/sw/common.json",
+    "status": "modified",
+    "change": "Chat dashboard/status translations."
+  },
+  {
+    "path": "frontend/src/i18n/locales/fr/common.json",
+    "status": "modified",
+    "change": "Chat dashboard/status translations."
+  },
+  {
+    "path": "frontend/src/i18n/locales/ar/common.json",
+    "status": "modified",
+    "change": "Chat dashboard/status translations."
+  },
+  {
+    "path": "package.json",
+    "status": "modified",
+    "change": "Chat readiness suite includes permission, locale and nav tests."
+  },
+  {
+    "path": "scripts/chat-production-gate.mjs",
+    "status": "modified",
+    "change": "Checks Chat action permissions and role-aware discovery/state surfaces."
+  },
+  {
+    "path": "scripts/chat-production-gate.test.mjs",
+    "status": "modified",
+    "change": "Expanded release-gate complete-profile fixture."
+  },
+  {
+    "path": "scripts/tests/chat-permissions.test.mjs",
+    "status": "added",
+    "change": "Native permission and middleware unit tests."
+  },
+  {
+    "path": "scripts/tests/chat-i18n-contract.test.mjs",
+    "status": "added",
+    "change": "Locale parity contract tests."
+  },
+  {
+    "path": "scripts/tests/navigation-registry-contract.test.mjs",
+    "status": "modified",
+    "change": "Chat menu role gating and server-flag discovery tests."
+  },
+  {
+    "path": "scripts/tests/platform-home-route-contract.test.mjs",
+    "status": "modified",
+    "change": "Chat server-gated card contract assertions."
+  },
+  {
+    "path": "docs/communication/TITECHCHAT_IMPLEMENTATION.md",
+    "status": "added",
+    "change": "Implementation/architecture status."
+  },
+  {
+    "path": "docs/communication/TITECHCHAT_SECURITY.md",
+    "status": "added",
+    "change": "Security and privacy controls."
+  },
+  {
+    "path": "docs/communication/TITECHCHAT_API.md",
+    "status": "added",
+    "change": "API reference."
+  },
+  {
+    "path": "docs/communication/TITECHCHAT_OPERATIONS.md",
+    "status": "added",
+    "change": "Operations/release runbook."
+  },
+  {
+    "path": "docs/evidence/titechchat-e2e/BASELINE.md",
+    "status": "added",
+    "change": "Archive provenance and runtime baseline."
+  },
+  {
+    "path": "docs/evidence/titechchat-e2e/BASELINE.json",
+    "status": "added",
+    "change": "Machine-readable baseline."
+  },
+  {
+    "path": "docs/evidence/titechchat-e2e/DISCOVERY_REPORT.md",
+    "status": "added",
+    "change": "Human-readable component discovery report."
+  },
+  {
+    "path": "docs/evidence/titechchat-e2e/EXECUTION_REPORT.md",
+    "status": "added",
+    "change": "Implementation report."
+  },
+  {
+    "path": "docs/evidence/titechchat-e2e/TEST_RESULTS.md",
+    "status": "added",
+    "change": "Commands and test outcomes."
+  },
+  {
+    "path": "docs/evidence/titechchat-e2e/CHANGED_FILES.md",
+    "status": "added",
+    "change": "Step-by-step change map."
+  },
+  {
+    "path": "docs/evidence/titechchat-e2e/CHANGED_FILES.json",
+    "status": "added",
+    "change": "Machine-readable file-change index."
+  },
+  {
+    "path": "docs/evidence/titechchat-e2e/RELEASE_DECISION.md",
+    "status": "added",
+    "change": "Eight-gate and platform release decision."
+  },
+  {
+    "path": "TITECH_PLATFORM_TRUTH.md",
+    "status": "modified",
+    "change": "Current 14 Dec Chat overlay; historical entries retained."
+  },
+  {
+    "path": "TITECH_IMPLEMENTATION_INVENTORY.md",
+    "status": "modified",
+    "change": "Current Chat implementation inventory overlay; history retained."
+  }
+]
