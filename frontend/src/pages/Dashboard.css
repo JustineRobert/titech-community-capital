@@ -343,6 +343,26 @@
   outline-offset: 3px;
 }
 
+.dashboard-chat-card__status {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.dashboard-chat-card__link:disabled {
+  border-color: var(--border);
+  color: var(--text-secondary);
+  background: var(--surface-muted, var(--surface));
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.dashboard-chat-card__link:disabled:hover {
+  border-color: var(--border);
+  background: var(--surface-muted, var(--surface));
+}
+
 .stat-card {
   position: relative;
 

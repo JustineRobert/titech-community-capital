@@ -9,6 +9,11 @@ const chatPath = (suffix = '') => `/api/v1/chat${suffix}`;
 const segment = (value) => encodeURIComponent(String(value));
 const resultData = (response) => response?.data?.data ?? null;
 
+export async function fetchChatAvailability(options = {}) {
+  const response = await api.get(chatPath('/status'), options);
+  return resultData(response);
+}
+
 export async function fetchConversations(options = {}) {
   const response = await api.get(chatPath('/conversations'), options);
   return Array.isArray(response?.data?.data) ? response.data.data : [];
@@ -91,6 +96,7 @@ export async function createSupportThread(payload) {
 }
 
 export default {
+  fetchChatAvailability,
   fetchConversations,
   fetchConversation,
   postMessage,

@@ -35,6 +35,7 @@ import {
   CreditCard,
   LogOut,
   Menu,
+  MessageCircle,
   PiggyBank,
   RefreshCw,
   ShieldCheck,
@@ -717,6 +718,15 @@ export default function Dashboard() {
     message: "Checking API readiness.",
   });
 
+  const [
+    chatAvailability,
+    setChatAvailability,
+  ] = useState({
+    status: "NOT_VERIFIED",
+    canUse: false,
+    message: "TITechChat availability has not been verified.",
+  });
+
   // ==========================================================================
   // Role
   // ==========================================================================
@@ -736,6 +746,61 @@ export default function Dashboard() {
   const pensionConnectItem = dashboardNavigation.find(
     (item) => item.id === "retirementSupport",
   );
+  const chatItem = dashboardNavigation.find(
+    (item) => item.id === "chat",
+  );
+  const isChatListed = Boolean(chatItem);
+
+  useEffect(() => {
+    if (!isChatListed) return undefined;
+    let active = true;
+
+    const loadChatStatus = async () => {
+      try {
+        const response = await api.get("/api/v1/chat/status", { timeout: 5000 });
+        if (!active) return;
+        const availability = response?.data?.data ?? response?.data;
+        const knownStatuses = ["AVAILABLE", "DEGRADED", "DISABLED", "DEPENDENCY_UNAVAILABLE"];
+        const resolved = availability && knownStatuses.includes(availability.status)
+          ? availability
+          : {
+            status: "NOT_VERIFIED",
+            canUse: false,
+            message: "The server returned an unrecognized Chat availability state.",
+          };
+
+        let unreadCount = null;
+        if (resolved.canUse) {
+          try {
+            const inboxResponse = await api.get("/api/v1/chat/conversations", { timeout: 5000 });
+            const conversations = Array.isArray(inboxResponse?.data?.data) ? inboxResponse.data.data : [];
+            unreadCount = conversations.reduce((total, conversation) => {
+              const count = Number(conversation?.unreadCount);
+              return Number.isSafeInteger(count) && count > 0 ? total + count : total;
+            }, 0);
+          } catch {
+            // Unread is left unavailable; no synthetic zero is displayed.
+          }
+        }
+
+        if (active) setChatAvailability({ ...resolved, unreadCount });
+      } catch {
+        if (!active) return;
+        setChatAvailability({
+          status: "NOT_VERIFIED",
+          canUse: false,
+          unreadCount: null,
+          message: "The Chat service status could not be verified. Its availability is not assumed.",
+        });
+      }
+    };
+
+    void loadChatStatus();
+
+    return () => {
+      active = false;
+    };
+  }, [isChatListed]);
 
   // ==========================================================================
   // Formatters
@@ -1613,6 +1678,55 @@ export default function Dashboard() {
               onClick={() => navigate(pensionConnectItem.to)}
             >
               Open workspace
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          </article>
+        </section>
+      )}
+
+      {chatItem && (
+        <section
+          className="dashboard-institutional-services"
+          aria-labelledby="dashboard-chat-heading"
+        >
+          <div className="dashboard-institutional-services__heading">
+            <span className="section-eyebrow">Communication and collaboration</span>
+            <h2 id="dashboard-chat-heading">TITechChat</h2>
+          </div>
+          <article className="dashboard-pensionconnect-card dashboard-chat-card" data-testid="dashboard-chat-card">
+            <div className="dashboard-pensionconnect-card__content">
+              <span className="dashboard-pensionconnect-card__icon" aria-hidden="true">
+                <MessageCircle size={24} />
+              </span>
+              <div className="dashboard-chat-card__copy">
+                <p className="dashboard-pensionconnect-card__eyebrow">Secure institutional messaging</p>
+                <p className="dashboard-pensionconnect-card__description">
+                  One-to-one conversations for authenticated users within their authorized tenant. Group conversations and private attachments remain disabled pending their separate controls.
+                </p>
+                <p className="dashboard-chat-card__status" role="status" aria-live="polite">
+                  {Number.isSafeInteger(chatAvailability.unreadCount)
+                    ? `Unread messages: ${chatAvailability.unreadCount}`
+                    : "Unread count unavailable"}
+                </p>
+                <p className="dashboard-chat-card__status" role="status" aria-live="polite">
+                  {chatAvailability.status === "CHECKING"
+                    ? "Checking server availability…"
+                    : chatAvailability.status === "AVAILABLE"
+                      ? "Available — required messaging dependencies are reporting ready."
+                      : chatAvailability.status === "DEGRADED"
+                        ? "Limited availability — distributed message delivery is not verified."
+                        : chatAvailability.message || "TITechChat is not currently available."}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="dashboard-pensionconnect-card__link dashboard-chat-card__link"
+              aria-label="Open TITechChat"
+              disabled={!chatAvailability.canUse}
+              onClick={() => navigate(chatItem.to)}
+            >
+              {chatAvailability.canUse ? "Open TITechChat" : "Unavailable"}
               <ChevronRight size={18} aria-hidden="true" />
             </button>
           </article>

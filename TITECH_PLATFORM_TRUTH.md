@@ -1,3 +1,21 @@
+# 15 December 2026 — TITechChat availability and platform discoverability increment
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+**Official records in the organization profile:** ERN `80049233029029` · email `titechcapital@gmail.com` · telephone `+256782397907` · WhatsApp `+256772123546` · P.O. Box `601200` (postal correspondence only; not represented as a registered office). The uploaded certificate and contact records are owner-supplied and not independently authenticated.
+
+The uploaded archive SHA-256 is `243964633d6f0a394c47ee6c8a040f63da0862113ceb09d4cc3e6a105ace7e1`. It has no `.git` metadata. The remote GitHub `main` lookup failed because `github.com` could not be resolved. No remote SHA, branch synchronization, commit, push, merge or deployment is claimed.
+
+**Applied:** introduced the server-owned TITechChat availability policy/status route; made the authenticated `/chat` workspace check backend availability before loading the inbox; added a role/feature-filtered Dashboard quick-access card with server-derived unread state; and added TITechChat to the existing canonical registry-derived Platform Home service directory. The single navigation registry, canonical authenticated API, tenant context, one Socket.IO server and existing Chat models/services are retained. Group messages and private attachments remain disabled.
+
+**Executed tests:** Chat readiness 7/7; group/government-programme/inclusive-onboarding policy suite 73/73; navigation/dashboard/service discovery 19/19; official theme audit PASS (88 CSS files, 17 dashboard contracts, zero hard-coded official palette literals); contact gate 9/9; organization profile 14/14; financial static gate PASS (12 canonical files); RBAC PASS; zero-byte regression PASS (201 baseline entries, no new unreviewed empty files); syntax gate PASS (2,705 JS/TS-family files).
+
+**Still blocked:** Chat gate 12 PASS / 2 BLOCKED (Redis Socket.IO adapter; actual multi-user Playwright E2E). Node 22.16.0/npm 10.9.2 do not meet Node >=24.15.0/npm >=11; dependencies were not installed. Full builds, MongoDB/Redis integration, browser E2E, two-tenant adversarial verification and live Vercel/Render deployment are not verified. The broader institution onboarding, distinct SACCO/VSLA/Chama/ROSCA/cooperative lifecycles, financial account mapping, settlement/ledger/reconciliation golden path and persisted pilot lifecycle remain incomplete or unproven.
+
+`productionApproved=false`; release remains **PARTIALLY COMPLETED — BLOCKED**. Detailed file-by-file and test evidence: [`docs/evidence/2026-12-15-enterprise-e2e-increment/`](docs/evidence/2026-12-15-enterprise-e2e-increment/).
+
+---
+
 # 14 December 2026 — TITechChat JSX remediation and consolidated E2E status
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.

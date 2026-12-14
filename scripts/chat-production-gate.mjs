@@ -70,6 +70,32 @@ export function evaluateChatReadiness(sources) {
   const browserEvidence = sources.e2eEvidence && sources.e2eEvidence.status === 'PASS' && Array.isArray(sources.e2eEvidence.testIds) && sources.e2eEvidence.testIds.length > 0;
   add('multi-user-browser-e2e', Boolean(browserEvidence), 'Committed Chat browser evidence record.', 'No executed multi-user Playwright evidence is present for persistence, real-time delivery, receipts, reload/recovery and tenant-isolation scenarios.');
 
+  const navigationDiscovery = /id:\s*['"]chat['"][^}]*platformDiscovery:\s*\{/.test(sources.navigationRegistry)
+    && /Communication and collaboration/.test(sources.navigationRegistry)
+    && /VITE_TITECH_CHAT_ENABLED/.test(sources.navigationRegistry);
+  add('canonical-navigation-discovery', navigationDiscovery, 'Canonical navigation registry metadata and frontend discovery flag scan.', 'TITechChat must be discoverable from the existing authenticated navigation registry with accurate communication metadata.');
+
+  const dashboardShortcut = /item\.id\s*===\s*['"]chat['"]/.test(sources.dashboard)
+    && /dashboard-chat-card/.test(sources.dashboard)
+    && /api\.get\(["']\/api\/v1\/chat\/status/.test(sources.dashboard)
+    && /disabled=\{!chatAvailability\.canUse\}/.test(sources.dashboard);
+  add('dashboard-chat-shortcut', dashboardShortcut, 'Dashboard shortcut, server availability lookup and disabled-state source scan.', 'The Dashboard must expose a role/feature-filtered TITechChat shortcut and must not present an unverified backend as operational.');
+
+  const platformDirectory = /MessageCircle/.test(sources.platformHome)
+    && /item\.platformDiscovery/.test(sources.platformHome)
+    && navigationDiscovery;
+  add('platform-home-discovery', platformDirectory, 'Platform Home canonical registry-derived service directory and icon scan.', 'TITechChat must be listed in the existing Platform Home directory without creating a second catalogue.');
+
+  const backendAvailability = /router\.get\(['"]\/status['"]/.test(sources.chatRoutes)
+    && /resolveChatAvailability/.test(sources.chatRoutes)
+    && /distributedDeliveryReady/.test(sources.chatAvailability);
+  add('server-authoritative-availability', backendAvailability, 'Authenticated Chat status endpoint and pure fail-closed availability policy scan.', 'Chat availability must come from a server-owned endpoint and distinguish disabled, dependency-unavailable, degraded and available states.');
+
+  const frontendAvailability = /fetchChatAvailability/.test(sources.chatPage)
+    && /chatAvailability\.canUse/.test(sources.chatPage)
+    && /TITechChat is not available/.test(sources.chatPage);
+  add('frontend-availability-enforcement', frontendAvailability, 'Protected workspace server-status check and unavailable-state rendering scan.', 'The protected Chat workspace must check server availability before loading messages and must not simulate an operational state.');
+
   return {
     generatedAt: new Date().toISOString(),
     status: failures.length ? 'BLOCKED' : 'READY_FOR_INDEPENDENT_E2E_REVIEW',
@@ -103,6 +129,12 @@ export function runChatGate() {
     messageQueries: read('backend/modules/chat/chat.service.js'),
     backendPackage: read('backend/package.json'),
     e2eEvidence,
+    navigationRegistry: read('frontend/src/navigation/navigationRegistry.js'),
+    dashboard: read('frontend/src/pages/Dashboard.jsx'),
+    platformHome: read('frontend/src/pages/platform/PlatformHomePage.jsx'),
+    chatRoutes: read('backend/modules/chat/chat.routes.js'),
+    chatAvailability: read('backend/modules/chat/chatAvailability.js'),
+    chatPage: read('frontend/src/pages/TITechChat.jsx'),
   });
   fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
   fs.writeFileSync(REPORT_PATH, `${JSON.stringify(result, null, 2)}\n`);

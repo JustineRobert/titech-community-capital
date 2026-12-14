@@ -1700,6 +1700,60 @@
  * Responsive — Large Desktop
  * ========================================================================== */
 
+
+.titech-chat__availability {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100% - 28px, 620px);
+  margin: clamp(24px, 8vh, 72px) auto;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  background: var(--surface);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.titech-chat__availability > svg {
+  color: var(--titech-state-warning);
+}
+
+.titech-chat__availability h1,
+.titech-chat__availability p {
+  margin: 0;
+}
+
+.titech-chat__availability p {
+  max-width: 48ch;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.titech-chat__availability-code {
+  font-size: 0.75rem;
+}
+
+.titech-chat__availability-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border: 1px solid var(--titech-state-warning);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  background: var(--surface-muted, var(--surface));
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.titech-chat__availability-warning > svg {
+  flex: 0 0 auto;
+  color: var(--titech-state-warning);
+}
+
 @media (min-width: 1440px) {
   .titech-chat {
     min-height: calc(100dvh - 32px);

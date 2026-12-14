@@ -1,0 +1,208 @@
+{
+  "reportDate": "2026-12-15",
+  "product": "TITech Community Capital",
+  "organization": "TITECH CAPITAL - SMC LTD.",
+  "releaseDecision": "PARTIALLY_COMPLETED_BLOCKED",
+  "productionApproved": false,
+  "items": [
+    {
+      "id": "CHAT-AVAIL-001",
+      "priority": "P0",
+      "area": "TITechChat capability status",
+      "status": "SOURCE_IMPLEMENTED_UNIT_TESTED",
+      "result": "Added canonical authenticated status endpoint and pure server-side capability-state resolver.",
+      "evidence": [
+        "backend/modules/chat/chat.routes.js",
+        "backend/modules/chat/chatAvailability.js",
+        "backend/modules/chat/chatAvailability.test.js",
+        "docs/evidence/2026-12-15-enterprise-e2e-increment/logs/chat-readiness.log"
+      ],
+      "remaining": "HTTP integration against a live authenticated backend and live dependency-failure testing.",
+      "nextAction": "Run under supported Node/npm with MongoDB replica-set and Redis test services."
+    },
+    {
+      "id": "CHAT-DISC-002",
+      "priority": "P0",
+      "area": "Chat dashboard and service discovery",
+      "status": "SOURCE_IMPLEMENTED_CONTRACT_TESTED",
+      "result": "Added Dashboard shortcut and canonical Platform Home discovery; existing Navbar and Dashboard navigation continue to use one registry.",
+      "evidence": [
+        "frontend/src/navigation/navigationRegistry.js",
+        "frontend/src/pages/Dashboard.jsx",
+        "frontend/src/pages/Dashboard.css",
+        "frontend/src/pages/platform/PlatformHomePage.jsx",
+        "docs/evidence/2026-12-15-enterprise-e2e-increment/logs/navigation-tests.log"
+      ],
+      "remaining": "Actual authenticated browser verification on desktop and mobile.",
+      "nextAction": "Run Playwright sessions at desktop and mobile widths with feature enabled/disabled and authorized/unauthorized users."
+    },
+    {
+      "id": "CHAT-REDIS-003",
+      "priority": "P0",
+      "area": "Socket.IO Redis distribution",
+      "status": "BLOCKED",
+      "result": "Existing canonical single Socket.IO server remains; no Redis Socket.IO adapter is integrated.",
+      "evidence": [
+        "backend/services/socket.js",
+        "backend/sockets/chatSocket.js",
+        "reports/i18n-human-review/chat-2026-12-15/chat-production-gate.json"
+      ],
+      "remaining": "Adapter dependency, canonical adapter wiring, multi-instance pub/sub and reconnect tests.",
+      "nextAction": "Implement a supported adapter on the existing server and verify message delivery between two backend instances."
+    },
+    {
+      "id": "CHAT-E2E-004",
+      "priority": "P0",
+      "area": "Authenticated two-user browser E2E",
+      "status": "BLOCKED",
+      "result": "No real multi-user browser run was available in this environment.",
+      "evidence": [
+        "reports/i18n-human-review/chat-2026-12-15/chat-production-gate.json"
+      ],
+      "remaining": "Two separate authenticated contexts, real persistence, socket delivery, reply/read state, reload/reconnect and tenant adversarial assertions.",
+      "nextAction": "Execute Playwright with real MongoDB and Redis and preserve trace/screenshots/database assertions."
+    },
+    {
+      "id": "ENV-RUNTIME-005",
+      "priority": "P0",
+      "area": "Supported runtime and reproducible builds",
+      "status": "BLOCKED",
+      "result": "Observed Node 22.16.0/npm 10.9.2; repository requires Node >=24.15.0/npm >=11. No node_modules.",
+      "evidence": [
+        "docs/evidence/2026-12-15-enterprise-e2e-increment/logs/runtime-gate.log",
+        "docs/evidence/2026-12-15-enterprise-e2e-increment/logs/syntax-gate.log"
+      ],
+      "remaining": "Supported runtime, dependency installation, full frontend/backend build and complete CI.",
+      "nextAction": "Run clean installation and full checks under the exact declared runtime."
+    },
+    {
+      "id": "SACCO-ONBOARD-006",
+      "priority": "P0",
+      "area": "Institutional SACCO registration and tenant provisioning",
+      "status": "INCOMPLETE",
+      "result": "Existing source indicates the legacy registration UI/API is not mounted as a complete canonical onboarding workflow.",
+      "evidence": [
+        "TITECH_PLATFORM_TRUTH.md",
+        "TITECH_IMPLEMENTATION_INVENTORY.md"
+      ],
+      "remaining": "Persisted application, secure document handling, reviewer due diligence, segregated approval, idempotent tenant provisioning and admin activation.",
+      "nextAction": "Complete against canonical institution/tenant/RBAC/consent/document contracts and prove one isolated database-backed browser journey."
+    },
+    {
+      "id": "GROUP-LIFECYCLES-007",
+      "priority": "P1",
+      "area": "Distinct SACCO, VSLA, Chama, ROSCA and cooperative lifecycles",
+      "status": "INCOMPLETE_NOT_E2E_VERIFIED",
+      "result": "Existing generic group and policy foundations retained; 73 relevant policy/contract tests pass, but tests do not establish each distinct financial lifecycle.",
+      "evidence": [
+        "docs/evidence/2026-12-15-enterprise-e2e-increment/logs/community-domain-tests.log"
+      ],
+      "remaining": "SACCO share/savings, VSLA share-out, Chama cycle and ROSCA rotation/payout domain records and controlled execution; cooperative policy requirements.",
+      "nextAction": "Implement the distinct lifecycle rules on canonical membership/account/operation/ledger authorities and add DB-backed tests for each."
+    },
+    {
+      "id": "ACCOUNT-MAP-008",
+      "priority": "P0",
+      "area": "Canonical group financial-account mapping",
+      "status": "BLOCKED_FAIL_CLOSED",
+      "result": "Missing account mapping must continue returning the canonical fail-closed error; no fake zero balance.",
+      "evidence": [
+        "TITECH_PLATFORM_TRUTH.md",
+        "TITECH_IMPLEMENTATION_INVENTORY.md"
+      ],
+      "remaining": "Verified institution-tenant-group-account ownership, uniqueness, currency/status validation, maker-checker and history.",
+      "nextAction": "Implement/reuse canonical mapping authority and test cross-tenant, closed-account and concurrent remap cases."
+    },
+    {
+      "id": "MONEY-PATH-009",
+      "priority": "P0",
+      "area": "Contribution-to-settlement-to-ledger-to-reconciliation golden path",
+      "status": "NOT_INTEGRATION_VERIFIED",
+      "result": "No real provider/sandbox financial journey was executed in this environment.",
+      "evidence": [
+        "TITECH_PLATFORM_TRUTH.md",
+        "docs/evidence/2026-12-15-enterprise-e2e-increment/logs/financial-gate.log"
+      ],
+      "remaining": "Provider outcome verification, settlement evidence, FinancialTransaction, balanced journals, receipts and reconciliation assertions.",
+      "nextAction": "Use controlled simulator/authorized sandbox and actual replica-set database; prove idempotency and balanced postings."
+    },
+    {
+      "id": "PILOT-010",
+      "priority": "P1",
+      "area": "Persisted pilot lifecycle",
+      "status": "INCOMPLETE",
+      "result": "Readiness helpers are not treated as a persisted pilot-management product.",
+      "evidence": [
+        "TITECH_IMPLEMENTATION_INVENTORY.md"
+      ],
+      "remaining": "Persisted scope, approval, training, activation gates, monitoring, pause/resume and closure evidence.",
+      "nextAction": "Build on existing pilot records/services and prove activation prerequisites and closure controls."
+    },
+    {
+      "id": "BRAND-011",
+      "priority": "P1",
+      "area": "Official brand and dashboard themes",
+      "status": "STATIC_AUDIT_PASS",
+      "result": "Nine-color palette, circular logo references, semantic light/dark system and 17 dashboard theme contracts retained; 88 non-brand CSS files contain no hard-coded official palette literals.",
+      "evidence": [
+        "reports/official-theme-audit.json",
+        "docs/evidence/2026-12-15-enterprise-e2e-increment/logs/theme-audit.log"
+      ],
+      "remaining": "Live visual/browser review at target breakpoints, theme contrast and accessibility confirmation.",
+      "nextAction": "Run responsive browser screenshots and keyboard/contrast checks after supported runtime build."
+    },
+    {
+      "id": "IDENTITY-012",
+      "priority": "P1",
+      "area": "Official company identity and contact channels",
+      "status": "PROFILE_SOURCE_GATE_PASS",
+      "result": "Official name, ERN, email, phone, WhatsApp and postal correspondence data use shared source profile; active tagline is Community Finance. Stronger Together.",
+      "evidence": [
+        "branding/TITECH_ORGANIZATION_PROFILE.json",
+        "reports/official-company-contact-gate.json",
+        "reports/official-theme-audit.json"
+      ],
+      "remaining": "Independent verification of certificate/current registry standing and supplied contact ownership remains outside source-gate capability.",
+      "nextAction": "Obtain independent official registry and contact verification; do not represent P.O. Box as registered office."
+    },
+    {
+      "id": "INCLUSION-013",
+      "priority": "P1",
+      "area": "Refugee/host-community and insurer partner operations",
+      "status": "CODE_FOUNDATION_TESTED_EXTERNAL_AUTHORITY_UNVERIFIED",
+      "result": "Existing inclusive onboarding, partner, KYC/consent and insurer policy foundations were preserved; relevant policy suites are included in the 73/73 batch.",
+      "evidence": [
+        "backend/tests/unit/inclusive-onboarding/",
+        "docs/evidence/2026-12-15-enterprise-e2e-increment/logs/community-domain-tests.log"
+      ],
+      "remaining": "Legitimate institutional partner agreements, insurer authorization/appointment, privacy/data-sharing arrangements, applicable legal approvals and production operational proof.",
+      "nextAction": "Use only verified institutional partners and authorized insurers; maintain server-side flags and approval register."
+    },
+    {
+      "id": "PROGRAMMES-014",
+      "priority": "P1",
+      "area": "PDM and Emyooga external integration",
+      "status": "PARTIAL_EXTERNAL_DEPENDENCY",
+      "result": "Existing discovery and preliminary review controls preserved; no disbursement or official integration claim made.",
+      "evidence": [
+        "TITECH_PLATFORM_TRUTH.md",
+        "TITECH_IMPLEMENTATION_INVENTORY.md"
+      ],
+      "remaining": "Current official programme rules, authorized institutional roles, partner/data connectivity and external disbursement approvals.",
+      "nextAction": "Verify official policy and partner integration evidence before implementing program-specific funding or beneficiary actions."
+    },
+    {
+      "id": "RELEASE-015",
+      "priority": "P0",
+      "area": "Platform production release authorization",
+      "status": "BLOCKED",
+      "result": "Production approval remains false.",
+      "evidence": [
+        "branding/TITECH_ORGANIZATION_PROFILE.json",
+        "docs/evidence/2026-12-15-enterprise-e2e-increment/RELEASE_DECISION.md"
+      ],
+      "remaining": "Supported runtime, complete tests, deployment, DB/Redis/browser E2E, security, recovery, legal, regulatory, partner and provider gates.",
+      "nextAction": "Keep productionApproved=false until each applicable gate is independently evidenced and authorized."
+    }
+  ]
+}

@@ -15,6 +15,12 @@ const source = {
   messageQueries: 'Message.find({ conversationId })',
   backendPackage: '{"type":"module","dependencies":{"@socket.io/redis-adapter":"^8.3.0"}}',
   e2eEvidence: { status: 'NOT_RUN', testIds: [] },
+  navigationRegistry: "{ id: 'chat', featureFlag: 'VITE_TITECH_CHAT_ENABLED', platformDiscovery: { category: 'Communication and collaboration' } }",
+  dashboard: "const chatItem = dashboardNavigation.find((item) => item.id === 'chat'); <article data-testid=\"dashboard-chat-card\"/> api.get('/api/v1/chat/status'); disabled={!chatAvailability.canUse}",
+  platformHome: 'MessageCircle; item.platformDiscovery',
+  chatRoutes: "router.get('/status', handler); import { resolveChatAvailability } from './chatAvailability.js';",
+  chatAvailability: 'distributedDeliveryReady',
+  chatPage: 'fetchChatAvailability; chatAvailability.canUse; TITechChat is not available',
 };
 
 test('current source profile remains blocked until API, protected workspace and socket integration are proven', () => {

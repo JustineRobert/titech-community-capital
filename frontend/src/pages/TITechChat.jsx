@@ -73,6 +73,7 @@ import {
 } from 'lucide-react';
 
 import Spinner from '../components/ui/Spinner';
+import { fetchChatAvailability } from '../services/chatService';
 
 import {
   fetchConversations,
@@ -490,6 +491,46 @@ function TITechChat({
     false,
   );
 
+  const [
+    chatAvailability,
+    setChatAvailability,
+  ] = useState({
+    status: 'CHECKING',
+    canUse: false,
+    message: 'Checking server-authoritative Chat availability.',
+  });
+
+  const checkChatAvailability = useCallback(async () => {
+    setChatAvailability({
+      status: 'CHECKING',
+      canUse: false,
+      message: 'Checking server-authoritative Chat availability.',
+    });
+    try {
+      const availability = await fetchChatAvailability({ timeout: 5000 });
+      const allowedStatuses = ['AVAILABLE', 'DEGRADED', 'DISABLED', 'DEPENDENCY_UNAVAILABLE'];
+      setChatAvailability(
+        availability && allowedStatuses.includes(availability.status)
+          ? availability
+          : {
+            status: 'NOT_VERIFIED',
+            canUse: false,
+            message: 'The server returned an unrecognized Chat availability state.',
+          },
+      );
+    } catch {
+      setChatAvailability({
+        status: 'NOT_VERIFIED',
+        canUse: false,
+        message: 'TITechChat availability could not be verified. Check the session and service status, then retry.',
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    void checkChatAvailability();
+  }, [checkChatAvailability]);
+
 
   /* ==========================================================================
    * Refs
@@ -708,9 +749,12 @@ function TITechChat({
 
   useEffect(
     () => {
-      loadConversations();
+      if (chatAvailability.canUse) {
+        loadConversations();
+      }
     },
     [
+      chatAvailability.canUse,
       loadConversations,
     ],
   );
@@ -1185,6 +1229,31 @@ function TITechChat({
    * Render
    * ======================================================================== */
 
+  if (chatAvailability.status === 'CHECKING') {
+    return (
+      <main className={cn('titech-chat', className)} aria-label={title} data-testid={testId}>
+        <ChatLoadingFallback label="Checking TITechChat availability…" />
+      </main>
+    );
+  }
+
+  if (!chatAvailability.canUse) {
+    return (
+      <main className={cn('titech-chat', className)} aria-label={title} data-testid={testId}>
+        <section className="titech-chat__availability" role="status" aria-live="polite">
+          <AlertCircle size={28} aria-hidden="true" />
+          <h1>TITechChat is not available</h1>
+          <p>{chatAvailability.message || 'The server has not confirmed that messaging is available.'}</p>
+          <p className="titech-chat__availability-code">Status: {chatAvailability.status}</p>
+          <button type="button" className="titech-chat__button titech-chat__button--primary" onClick={() => void checkChatAvailability()}>
+            <RefreshCw size={16} aria-hidden="true" />
+            Retry availability check
+          </button>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main
       ref={
@@ -1210,6 +1279,13 @@ function TITechChat({
           : 'false'
       }
     >
+
+      {chatAvailability.status === 'DEGRADED' ? (
+        <div className="titech-chat__availability-warning" role="status" aria-live="polite">
+          <AlertCircle size={17} aria-hidden="true" />
+          <span>{chatAvailability.message || 'Limited service: distributed delivery is not verified.'}</span>
+        </div>
+      ) : null}
 
       {/* ======================================================================
           Page toolbar

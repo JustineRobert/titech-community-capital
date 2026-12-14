@@ -1,5 +1,8 @@
 /** Canonical authenticated TITechChat HTTP routes. */
 import express from 'express';
+import mongoose from 'mongoose';
+import redis from '../../services/redis.js';
+import { resolveChatAvailability } from './chatAvailability.js';
 import {
   listConversations,
   getConversation,
@@ -14,6 +17,30 @@ import {
 import { chatConversationRoom } from '../../sockets/chatSocket.js';
 
 const router = express.Router();
+
+// Safe, authenticated capability discovery. The parent API registry applies
+// canonical authentication and tenant authorization before this router.
+// Availability is not authorization, and no infrastructure details are exposed.
+router.get('/status', (req, res) => {
+  const io = req.app?.locals?.io ?? req.app?.locals?.socketServer;
+  const availability = resolveChatAvailability({
+    enabled: process.env.TITECH_CHAT_ENABLED === 'true',
+    persistenceReady: mongoose.connection.readyState === 1,
+    socketReady: Boolean(io),
+    redisReady: typeof redis.isReady === 'function' && redis.isReady(),
+    distributedDeliveryReady: io?.titechChatRedisAdapterReady === true,
+  });
+
+  return res.json({
+    success: true,
+    data: {
+      ...availability,
+      checkedAt: new Date().toISOString(),
+    },
+    requestId: req.requestId ?? null,
+    correlationId: req.correlationId ?? req.requestId ?? null,
+  });
+});
 
 // Fail-closed release flag. Chat is unavailable until the complete Chat
 // security, Redis and multi-user E2E release gates are independently verified.
