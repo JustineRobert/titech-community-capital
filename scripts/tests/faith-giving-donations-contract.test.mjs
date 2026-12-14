@@ -12,7 +12,7 @@ test('donations page offers scholastic, computer, furniture and construction sup
   assert.ok(page.includes('TITECH_BRAND.tagline')); assert.ok(page.includes('pledgeIdempotencyRef.current.key'));
 });
 test('public-reference pledge submission is authenticated, action-authorized and tenant-scoped', () => {
-  assert.ok(routes.includes("router.post('/public/:publicReference/pledges', enabled, requirePermission('faith-giving:pledge:create'), requireIdempotencyKey, createPublicPledge)"));
+  assert.ok(routes.includes("router.post('/public/:publicReference/pledges', requirePermission('faith-giving:pledge:create'), enabled, requireIdempotencyKey, createPublicPledge)"));
   assert.ok(service.includes('tenantId: ctx.tenantId') && service.includes('publicReference: reference'));
   for (const role of ['MEMBER:','PARTICIPANT:','GROUP_MEMBER:']) { const line = permissions.split('\n').find((entry) => entry.trim().startsWith(role)); assert.ok(line?.includes("'faith-giving:pledge:create'")); }
 });

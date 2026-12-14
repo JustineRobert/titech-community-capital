@@ -1,0 +1,77 @@
+{
+  "assessmentDate": "2026-12-15",
+  "product": "TITech Community Capital",
+  "registeredOrganization": "TITECH CAPITAL - SMC LTD",
+  "tagline": "Community Finance. Stronger Together.",
+  "operatingPrinciple": "FINANCIAL CORRECTNESS BEFORE CONVENIENCE.",
+  "inputArchiveSha256": "187466d721119c4a09da7c735fec707fc27c6fcc101e5449882149cca7635d34",
+  "productionApproved": false,
+  "overallStatus": "PARTIALLY_COMPLETED_BLOCKED",
+  "findings": [
+    {
+      "id": "FG-503-CAPABILITY-GATE",
+      "priority": "P0",
+      "originalState": "Protected Faith Giving router is guarded by TITECH_FAITH_GIVING_ENABLED; unset/false returns CAPABILITY_DISABLED 503.",
+      "remediation": "Confirmed exact source path and response contract; reordered action authorization before the feature gate.",
+      "finalState": "SOURCE_VERIFIED_AND_AUTHORIZATION_ORDER_CORRECTED",
+      "evidence": "BASELINE_AND_ROOT_CAUSE.md; logs/faith-giving-tests.log",
+      "externalVerification": "DEPLOYED_ENVIRONMENT_FLAG_NOT_VERIFIED"
+    },
+    {
+      "id": "FG-PUBLIC-READS",
+      "priority": "P1",
+      "originalState": "Public GETs mounted independently of the protected capability.",
+      "remediation": "Preserved separate router and allow-listed published/date-active DTO behavior.",
+      "finalState": "SOURCE_VERIFIED",
+      "evidence": "BASELINE_AND_ROOT_CAUSE.md; logs/faith-giving-contract-gate.log"
+    },
+    {
+      "id": "FG-PERMISSION-ORDER",
+      "priority": "P0",
+      "originalState": "Feature gate ran before action permission and could mask an authorization denial.",
+      "remediation": "All 15 protected route declarations now authorize action before capability check; regression contracts updated.",
+      "finalState": "SOURCE_CHANGED_AND_26_NATIVE_TESTS_PASS",
+      "evidence": "CHANGED_FILES.md; logs/faith-giving-tests.log"
+    },
+    {
+      "id": "FG-SETTLEMENT-LEDGER",
+      "priority": "P0",
+      "originalState": "Faith Giving does not contain a complete actual collection, settlement, receipt, ledger and reconciliation lifecycle.",
+      "remediation": "No fake payment functionality introduced; gap explicitly documented.",
+      "finalState": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
+      "evidence": "IMPLEMENTATION_REPORT.md"
+    },
+    {
+      "id": "CHAT-REDIS-ADAPTER",
+      "priority": "P0",
+      "originalState": "Canonical Socket.IO Redis adapter absent.",
+      "remediation": "No unverified dependency or adapter implementation added; retain distributed capability blocked.",
+      "finalState": "BLOCKED",
+      "evidence": "logs/chat-production-gate-blocked.log"
+    },
+    {
+      "id": "CHAT-TWO-USER-E2E",
+      "priority": "P0",
+      "originalState": "No actual authenticated two-user Playwright E2E evidence.",
+      "remediation": "No fabricated browser evidence.",
+      "finalState": "BLOCKED",
+      "evidence": "logs/chat-production-gate-blocked.log"
+    },
+    {
+      "id": "PLATFORM-RUNTIME",
+      "priority": "P0",
+      "originalState": "Local Node/npm below supported project engine.",
+      "remediation": "Retained project runtime requirement; did not downgrade it.",
+      "finalState": "BLOCKED_NODE_22_16_NPM_10_9",
+      "evidence": "logs/supported-runtime-gate-blocked.log"
+    },
+    {
+      "id": "PLATFORM-FINANCIAL-GOLDEN-PATH",
+      "priority": "P0",
+      "originalState": "Canonical account mapping, provider settlement, canonical transaction, balanced journal and reconciliation not verified end to end.",
+      "remediation": "Retained canonical authorities and fail-closed guards; no mock postings or balances.",
+      "finalState": "NOT_VERIFIED",
+      "evidence": "RELEASE_DECISION.md"
+    }
+  ]
+}

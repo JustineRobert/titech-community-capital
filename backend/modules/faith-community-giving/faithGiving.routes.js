@@ -31,23 +31,23 @@ function requireIdempotencyKey(req, res, next) {
 }
 
 // Records a tenant-owned pledge only; it does not collect money or accept goods.
-router.post('/public/:publicReference/pledges', enabled, requirePermission('faith-giving:pledge:create'), requireIdempotencyKey, createPublicPledge);
+router.post('/public/:publicReference/pledges', requirePermission('faith-giving:pledge:create'), enabled, requireIdempotencyKey, createPublicPledge);
 
-router.get('/', enabled, requirePermission('faith-giving:campaign:read'), listCampaigns);
-router.post('/', enabled, requirePermission('faith-giving:campaign:create'), createCampaign);
-router.patch('/:campaignId', enabled, requirePermission('faith-giving:campaign:create'), updateCampaign);
-router.post('/:campaignId/submit', enabled, requirePermission('faith-giving:campaign:submit'), submitCampaign);
-router.post('/:campaignId/review', enabled, requirePermission('faith-giving:campaign:review'), reviewCampaign);
-router.post('/:campaignId/publish', enabled, requirePermission('faith-giving:campaign:publish'), publishCampaign);
-router.post('/:campaignId/pause', enabled, requirePermission('faith-giving:campaign:manage'), pauseCampaign);
-router.post('/:campaignId/close', enabled, requirePermission('faith-giving:campaign:manage'), closeCampaign);
+router.get('/', requirePermission('faith-giving:campaign:read'), enabled, listCampaigns);
+router.post('/', requirePermission('faith-giving:campaign:create'), enabled, createCampaign);
+router.patch('/:campaignId', requirePermission('faith-giving:campaign:create'), enabled, updateCampaign);
+router.post('/:campaignId/submit', requirePermission('faith-giving:campaign:submit'), enabled, submitCampaign);
+router.post('/:campaignId/review', requirePermission('faith-giving:campaign:review'), enabled, reviewCampaign);
+router.post('/:campaignId/publish', requirePermission('faith-giving:campaign:publish'), enabled, publishCampaign);
+router.post('/:campaignId/pause', requirePermission('faith-giving:campaign:manage'), enabled, pauseCampaign);
+router.post('/:campaignId/close', requirePermission('faith-giving:campaign:manage'), enabled, closeCampaign);
 
-router.get('/:campaignId/pledges', enabled, requirePermission('faith-giving:pledge:read'), listPledges);
-router.post('/:campaignId/pledges', enabled, requirePermission('faith-giving:pledge:create'), requireIdempotencyKey, createPledge);
-router.post('/:campaignId/pledges/:pledgeId/cancel', enabled, requirePermission('faith-giving:pledge:create'), cancelPledge);
+router.get('/:campaignId/pledges', requirePermission('faith-giving:pledge:read'), enabled, listPledges);
+router.post('/:campaignId/pledges', requirePermission('faith-giving:pledge:create'), enabled, requireIdempotencyKey, createPledge);
+router.post('/:campaignId/pledges/:pledgeId/cancel', requirePermission('faith-giving:pledge:create'), enabled, cancelPledge);
 
-router.get('/:campaignId/expenses', enabled, requirePermission('faith-giving:expense:read'), listExpenseRequests);
-router.post('/:campaignId/expenses', enabled, requirePermission('faith-giving:expense:create'), createExpenseRequest);
-router.post('/:campaignId/expenses/:expenseId/review', enabled, requirePermission('faith-giving:expense:review'), reviewExpenseRequest);
+router.get('/:campaignId/expenses', requirePermission('faith-giving:expense:read'), enabled, listExpenseRequests);
+router.post('/:campaignId/expenses', requirePermission('faith-giving:expense:create'), enabled, createExpenseRequest);
+router.post('/:campaignId/expenses/:expenseId/review', requirePermission('faith-giving:expense:review'), enabled, reviewExpenseRequest);
 
 export default router;

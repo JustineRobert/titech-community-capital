@@ -1,3 +1,21 @@
+# 15 December 2026 — Faith Giving 503 authorization-order remediation and platform assurance update
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD · **ERN:** 80049233029029  
+**Official tagline:** Community Finance. Stronger Together.  
+**Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+This archive-local increment identifies the protected Faith Giving 503 source path and corrects authorization middleware order across its 15 protected routes. A permission check now runs before the feature-availability gate; the feature remains fail-closed and was not activated. Faith Giving campaign/pledge/expense contracts pass 26/26 native tests. The 503 body size from the supplied log (334 bytes) matches the `CAPABILITY_DISABLED` response when the request and correlation IDs are standard UUIDs. The deployment's actual `TITECH_FAITH_GIVING_ENABLED` value was not available, so production configuration is not independently verified. Public campaign reads are a separate allow-listed route; pledges remain non-settled pledges and the module does not contain an end-to-end payment settlement, receipt, ledger or reconciliation engine.
+
+TITechChat remains **12 PASS / 2 BLOCKED** at its source gate (Redis Socket.IO adapter and actual two-user browser E2E). The 9-colour official theme/light-dark theme audit passes across 88 CSS files and 17 Dashboard contracts. Organization profile (14 checks), official contact (9 checks), financial static (12 canonical files), RBAC, zero-byte regression and syntax (2,705 JS/TS files) gates pass. Group/programme/inclusive-onboarding tests pass 73/73 and navigation/Dashboard source contracts pass 35/35.
+
+The supplied ZIP has no `.git` metadata; its SHA-256 in this execution is `187466d721119c4a09da7c735fec707fc27c6fcc101e5449882149cca7635d34`. No Git commit, remote push, merge, live deployment, browser E2E or production verification is claimed. The local runtime remains Node 22.16.0/npm 10.9.2, below the repository's Node >=24.15.0/npm >=11 requirements. Dependencies were not installed and MongoDB/Redis-backed tests were not executed.
+
+Broader institutional onboarding, distinct SACCO/VSLA/Chama/ROSCA/cooperative financial lifecycles, canonical group-account mapping, the verified contribution-to-settlement-to-ledger-to-reconciliation path and persisted pilot lifecycle remain incomplete or unverified. Refugee/host-community and insurer source foundations do not establish partner contracts, licences, insurer appointments or regulatory permissions. Preserve `productionApproved=false`; overall decision is **PARTIALLY COMPLETED — BLOCKED**.
+
+Detailed evidence: [`docs/evidence/2026-12-15-faith-giving-chat-enterprise-update/`](docs/evidence/2026-12-15-faith-giving-chat-enterprise-update/).
+
+---
+
 # 15 December 2026 — TITechChat availability and platform discoverability increment
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
