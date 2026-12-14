@@ -1,0 +1,26 @@
+{
+  "assessmentDate": "2026-12-14",
+  "sourceType": "owner-supplied ZIP snapshot; not a Git checkout",
+  "repository": "https://github.com/JustineRobert/titech-community-capital",
+  "requestedBranch": "main (not verifiable from this archive)",
+  "sourceArchive": "titech-community-capital-main.zip",
+  "sourceArchiveSha256": "09cc0bfab9f69aa8f457c11a421953ceb60a46b608aae6e772b8079d197ff55e",
+  "archiveComment": "69bf89dbff047d9484d2aed9b0206250cd49b442",
+  "archiveCommentIsGitSha": false,
+  "archiveEntries": 5325,
+  "regularFiles": 4591,
+  "zeroByteFilesAtBaseline": 201,
+  "gitMetadataPresent": false,
+  "localHeadSha": null,
+  "remoteMainSha": null,
+  "gitRemoteAccess": "BLOCKED: archive has no .git directory or configured origin; network DNS resolution is unavailable",
+  "runtime": {
+    "nodeObserved": "v22.16.0",
+    "npmObserved": "10.9.2",
+    "nodeRequired": ">=24.15.0",
+    "npmRequired": ">=11.0.0"
+  },
+  "dependencyInstallation": "NOT RUN: observed runtime does not satisfy repository engine contract; node_modules are absent",
+  "environment": "Linux container",
+  "productionApproved": false
+}

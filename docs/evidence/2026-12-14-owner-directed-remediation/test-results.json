@@ -1,0 +1,115 @@
+{
+  "assessmentDate": "2026-12-14",
+  "localSourceTests": {
+    "command": "node --test backend/tests/unit/utils/csvExport.test.mjs scripts/tests/transaction-export-contract.test.mjs scripts/tests/government-programme-discovery-contract.test.mjs",
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  "governmentProgrammeContractGate": {
+    "command": "node scripts/government-programme-contract-gate.mjs",
+    "passed": 20,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "officialThemeAudit": {
+    "command": "node scripts/official-theme-audit.mjs",
+    "passed": 24,
+    "failed": 0,
+    "cssFilesScanned": 88,
+    "dashboardThemeContracts": 17,
+    "hardcodedOfficialPaletteOccurrences": 0,
+    "exitCode": 0
+  },
+  "officialCompanyContactGate": {
+    "command": "node scripts/official-company-contact-gate.mjs",
+    "passed": 9,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "organizationProfileGate": {
+    "command": "node scripts/organization-profile-gate.mjs",
+    "passed": 14,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "zeroByteRegressionGate": {
+    "command": "node scripts/zero-byte-regression-gate.mjs",
+    "status": "PASS",
+    "baselineZeroBytePaths": 201,
+    "observedZeroBytePaths": 201,
+    "newUnreviewedZeroBytePaths": 0,
+    "exitCode": 0
+  },
+  "renderDeployContractGate": {
+    "command": "node scripts/render-deploy-contract-gate.mjs",
+    "passed": 31,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "financialStaticGate": {
+    "command": "node scripts/financial-static-gate.mjs",
+    "status": "PASS",
+    "canonicalFilesChecked": 12,
+    "exitCode": 0
+  },
+  "rbacSecurityGate": {
+    "command": "node scripts/rbac-security-gate.mjs",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  "securityStaticGate": {
+    "command": "node scripts/security-static-gate.mjs",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  "hostingGate": {
+    "command": "node scripts/titech-hosting-gate.mjs",
+    "passed": 7,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "implementationGate": {
+    "command": "node scripts/titech-implementation-gate.mjs",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  "runtimeGate": {
+    "command": "node scripts/titech-supported-runtime-gate.mjs",
+    "status": "BLOCKED",
+    "observedNode": "v22.16.0",
+    "observedNpm": "10.9.2",
+    "requiredNode": ">=24.15.0",
+    "requiredNpm": ">=11.0.0",
+    "exitCode": 1
+  },
+  "productionBuild": {
+    "command": "npm run build",
+    "status": "FAIL_BLOCKED_BY_MISSING_DEPENDENCY",
+    "failingStage": "backend check:esm",
+    "missingDependency": "pino",
+    "exitCode": 1
+  },
+  "changedFileSyntax": {
+    "command": "node --check on 4 changed backend source files",
+    "passed": 4,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "notRun": [
+    "clean npm ci under supported runtime",
+    "frontend Vite build",
+    "backend dependency-complete build",
+    "Jest suites",
+    "MongoDB integration/replica-set transaction tests",
+    "Redis integration tests",
+    "browser E2E/accessibility scans",
+    "authenticated HTTP integration tests",
+    "two-tenant adversarial tests",
+    "payment sandbox or settlement tests",
+    "backup/restore drill",
+    "Render dashboard deployment and remote health/readiness"
+  ],
+  "note": "Static/source/contract gates are not database-backed, browser-based, external-provider or production tests."
+}

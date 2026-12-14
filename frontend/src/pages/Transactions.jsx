@@ -76,6 +76,8 @@ const TRANSACTION_STATUSES = Object.freeze([
   'processing',
   'completed',
   'failed',
+  'cancelled',
+  'expired',
   'reversed',
 ]);
 
@@ -226,11 +228,17 @@ function normalizeTransaction(transaction, index) {
         source.category,
     ) || 'unknown';
 
-  const status =
+  const rawStatus =
     normalizeValue(
       source.status ??
         source.transactionStatus,
     ) || 'unknown';
+  // The canonical transaction authority records SUCCESS and SETTLED as
+  // distinct terminal states. This dashboard groups both under its existing
+  // user-facing Completed filter without changing the stored state.
+  const status = ['success', 'settled'].includes(rawStatus)
+    ? 'completed'
+    : rawStatus;
 
   const amount = toSafeNumber(
     source.amount ??
@@ -892,8 +900,12 @@ export default function Transactions() {
           await api.get(
             '/api/transactions/export',
             {
-              responseType:
-                'blob',
+              responseType: 'blob',
+              params: {
+                search: search.trim() || undefined,
+                type: typeFilter === 'all' ? undefined : typeFilter,
+                status: statusFilter === 'all' ? undefined : statusFilter,
+              },
             },
           );
 
@@ -993,7 +1005,7 @@ export default function Transactions() {
         exportingRef.current =
           false;
       }
-    }, []);
+    }, [search, statusFilter, typeFilter]);
 
   // ==========================================================================
   // Navigation

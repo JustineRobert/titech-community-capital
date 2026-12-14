@@ -1,4 +1,5 @@
 import * as service from './governmentProgramme.service.js';
+import { capabilityEnabled } from '../../middleware/capabilityFeatureFlag.js';
 import { resolveCanonicalTenantObjectId } from '../../security/tenantObjectIdContext.js';
 
 function context(req) {
@@ -38,6 +39,11 @@ function endpoint(operation, status = 200) {
   };
 }
 
+export const capabilities = endpoint(() => ({
+  discoveryEnabled: true,
+  operationsEnabled: capabilityEnabled('TITECH_GOVERNMENT_PROGRAMMES_ENABLED'),
+  externalApprovalsVerified: capabilityEnabled('TITECH_GOVERNMENT_PROGRAMMES_EXTERNAL_APPROVALS_VERIFIED'),
+}));
 export const catalogue = endpoint(() => service.getProgrammeCatalogue());
 export const summary = endpoint((_req, ctx) => service.getProgrammeSummary(ctx));
 export const listProgrammes = endpoint((_req, ctx) => service.listProgrammes(ctx));

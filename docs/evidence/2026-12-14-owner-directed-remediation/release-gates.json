@@ -1,0 +1,47 @@
+{
+  "assessmentDate": "2026-12-14",
+  "decision": "NOT_READY",
+  "productionApproved": false,
+  "gates": [
+    {
+      "id": "P0_RUNTIME_INSTALL",
+      "status": "BLOCKED",
+      "evidence": "Node 22.16.0/npm 10.9.2 do not meet required Node >=24.15.0/npm >=11; dependency install not run."
+    },
+    {
+      "id": "P0_BOOTSTRAP_HEALTH",
+      "status": "PARTIAL_STATIC_ONLY",
+      "evidence": "Render contract gate passes 31/31; runtime build and live health/readiness not verified."
+    },
+    {
+      "id": "P0_DATABASE_REDIS",
+      "status": "NOT_VERIFIED",
+      "evidence": "No MongoDB or Redis service connected."
+    },
+    {
+      "id": "P1_AUTH_RBAC_TENANCY",
+      "status": "STATIC_GATES_PASS_INTEGRATION_NOT_VERIFIED",
+      "evidence": "RBAC source gate passes; adversarial tenant/browser tests not run."
+    },
+    {
+      "id": "P1_FINANCIAL_GOLDEN_PATH",
+      "status": "STATIC_GATES_PASS_RUNTIME_NOT_VERIFIED",
+      "evidence": "12-file financial static gate passes; no database ledger replay, payment or settlement test."
+    },
+    {
+      "id": "P1_CORE_WORKFLOWS",
+      "status": "PARTIAL",
+      "evidence": "Programme discovery read paths and CSV export source contracts remediated; full onboarding and group lifecycle not proven."
+    },
+    {
+      "id": "P1_EXTERNAL_INTEGRATIONS",
+      "status": "GATED",
+      "evidence": "MTN/Airtel, bank direct connectivity, pension partners, government integration and insurer approvals not externally verified."
+    },
+    {
+      "id": "P0_DEPLOYMENT_SECURITY_RECOVERY",
+      "status": "NOT_VERIFIED",
+      "evidence": "Render dashboard/logs/deployed SHA and browser E2E unavailable; backup/restore and independent security review not executed."
+    }
+  ]
+}

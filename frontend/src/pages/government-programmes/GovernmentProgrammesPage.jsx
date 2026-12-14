@@ -89,14 +89,31 @@ export default function GovernmentProgrammesPage() {
   const occupationalCategories = catalogue?.emyoogaOccupationalCategories || [];
 
   const loadOverview = useCallback(async () => {
-    const [catalogueResponse, summaryResponse, programmeResponse] = await Promise.all([
-      get(`${API}/catalogue`), get(`${API}/summary`), get(API),
+    // Keep the immutable/reference catalogue usable even when tenant data
+    // services are temporarily unavailable. Database failures must not turn
+    // read-only programme discovery into a capability-disabled screen.
+    const [catalogueResponse, capabilityResponse] = await Promise.all([
+      get(`${API}/catalogue`), get(`${API}/capabilities`),
     ]);
+    const capabilities = dataOf(capabilityResponse);
     setCatalogue(dataOf(catalogueResponse));
-    setSummary(dataOf(summaryResponse));
-    const rows = listOf(programmeResponse);
-    setProgrammes(rows);
-    setCapabilityDisabled(false);
+    setCapabilityDisabled(capabilities?.operationsEnabled !== true);
+
+    const [summaryResult, programmesResult] = await Promise.allSettled([
+      get(`${API}/summary`), get(API),
+    ]);
+    if (summaryResult.status === 'fulfilled') {
+      setSummary(dataOf(summaryResult.value));
+    } else {
+      setSummary(null);
+    }
+    if (programmesResult.status === 'fulfilled') {
+      setProgrammes(listOf(programmesResult.value));
+    } else {
+      setProgrammes([]);
+    }
+    const failedRead = [summaryResult, programmesResult].find((result) => result.status === 'rejected');
+    if (failedRead) setError(errorText(failedRead.reason));
   }, []);
 
   const loadDetail = useCallback(async (programmeCode) => {
@@ -311,13 +328,56 @@ export default function GovernmentProgrammesPage() {
       {notice ? <div className="titech-programme-alert titech-programme-alert--success" role="status" aria-live="polite">{notice}</div> : null}
 
       {capabilityDisabled ? (
-        <section className="titech-programme-panel titech-programme-disabled">
-          <span className="titech-programme-kicker">Capability gate</span>
-          <h2>Programme operations are disabled</h2>
-          <p>The backend feature flag <code>TITECH_GOVERNMENT_PROGRAMMES_ENABLED</code> is not enabled. This workspace does not create sample programme records or display synthetic metrics.</p>
-          <p>Activation also requires current official programme policy review and separately recorded external authority evidence. The application does not impersonate PDMIS/PBMIS, government authorities or the Microfinance Support Centre.</p>
-          <button type="button" className="titech-programme-button titech-programme-button--secondary" onClick={() => void refresh()} disabled={loading}>Check capability again</button>
-        </section>
+        <>
+          <section className="titech-programme-panel titech-programme-disabled">
+            <span className="titech-programme-kicker">Read-only discovery</span>
+            <h2>Programme discovery is available; programme operations are disabled</h2>
+            <p>The backend feature flag <code>TITECH_GOVERNMENT_PROGRAMMES_ENABLED</code> is not enabled. Authorized users can inspect the programme reference catalogue and tenant-scoped records, but cannot create, submit, review or activate programme operations.</p>
+            <p>Activation also requires current official programme policy review and separately recorded external authority evidence. This workspace does not impersonate PDMIS/PBMIS, government authorities or the Microfinance Support Centre, and it does not initiate funding or post to a ledger.</p>
+            <button type="button" className="titech-programme-button titech-programme-button--secondary" onClick={() => void refresh()} disabled={loading}>Check capability again</button>
+          </section>
+          {summary ? (
+            <section className="titech-programme-metrics" aria-label="Read-only tenant programme summary">
+              <Metric label="Configured programmes" value={summary.programmeCount} detail="Persisted in this institution" />
+              <Metric label="Active programmes" value={summary.activeProgrammes} detail="Only after policy and authority gates" />
+              <Metric label="Institutions & groups" value={summary.organisationCount} detail="Tenant-scoped records" />
+              <Metric label="Beneficiary records" value={summary.beneficiaryCount} detail="Consent-linked records" />
+            </section>
+          ) : null}
+          <section className="titech-programme-panel">
+            <div className="titech-programme-section-heading"><div><span className="titech-programme-kicker">Persisted tenant records</span><h2>Configured programme workspaces</h2></div></div>
+            {programmes.length ? (
+              <div className="titech-programme-list">
+                {programmes.map((programme) => (
+                  <article key={programme.id} className={`titech-programme-card${selectedCode === programme.programmeCode ? ' is-selected' : ''}`}>
+                    <div className="titech-programme-card__select">
+                      <span className="titech-programme-card__code">{programme.programmeCode}</span>
+                      <span className="titech-programme-card__body"><strong>{programme.name}</strong><small>{programme.sponsoringInstitution} · Policy {programme.policy?.version || 'not recorded'}</small></span>
+                      <Status value={programme.status} />
+                    </div>
+                    <div className="titech-programme-card__meta"><span>Policy review: <Status value={programme.policy?.reviewStatus} /></span><span>Version {programme.version}</span></div>
+                  </article>
+                ))}
+              </div>
+            ) : <p className="titech-programme-muted">No programme records have been configured for this tenant. The reference catalogue below remains available for discovery.</p>}
+          </section>
+          <section className="titech-programme-panel">
+            <span className="titech-programme-kicker">Reference catalogue</span>
+            <h2>PDM and Emyooga reference areas</h2>
+            <p className="titech-programme-muted">These are configurable discovery references, not a current statement of official eligibility, funding amounts, application windows or government approval. Verify applicable policy with the responsible authority before any operational use.</p>
+            <div className="titech-programme-data-grid">
+              <article className="titech-programme-data-card">
+                <h3>Parish Development Model pillars</h3>
+                {catalogue?.pdmPillars?.length ? <ul>{catalogue.pdmPillars.map((item) => <li key={item.code}>{item.label}</li>)}</ul> : <p className="titech-programme-muted">Reference list unavailable.</p>}
+              </article>
+              <article className="titech-programme-data-card">
+                <h3>Emyooga occupational categories</h3>
+                {catalogue?.emyoogaOccupationalCategories?.length ? <ul>{catalogue.emyoogaOccupationalCategories.map((item) => <li key={item}>{String(item).replaceAll('_', ' ')}</li>)}</ul> : <p className="titech-programme-muted">Reference list unavailable.</p>}
+              </article>
+            </div>
+            <p className="titech-programme-note">{catalogue?.policyNotice || 'Current official programme policy must be reviewed and recorded before activation.'}</p>
+          </section>
+        </>
       ) : (
         <>
           <section className="titech-programme-metrics" aria-label="Programme portfolio summary">

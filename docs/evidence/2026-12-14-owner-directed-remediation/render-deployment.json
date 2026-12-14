@@ -1,0 +1,27 @@
+{
+  "serviceId": "srv-dc29fsetlv9c73cnja6g",
+  "serviceName": "titech-community-capital",
+  "provider": "Render",
+  "userSuppliedBranch": "main",
+  "userSuppliedUrl": "https://titech-community-capital.onrender.com/",
+  "repositoryContract": {
+    "rootDirectory": "repository root (documented; dashboard not inspected)",
+    "buildCommand": "TITECH_HOSTED_BUILD=1 npm run install:all && npm run build (repository documentation; not dashboard-verified)",
+    "startCommand": "npm start (repository contract points to canonical backend production start)",
+    "healthCheckPath": "/api/v1/health (repository contract; live check unavailable)",
+    "frontendHosting": "Vercel static frontend / separate service; Render Node service is backend API. Vercel config and same-origin API bridge are statically gated."
+  },
+  "contractGate": "PASS (31/31 static checks)",
+  "dashboardSettings": "NOT VERIFIED",
+  "originalBuildLog": "NOT AVAILABLE",
+  "deployedCommitSha": null,
+  "deploymentStatus": "NOT VERIFIED",
+  "liveProbe": {
+    "health": "BLOCKED_DNS",
+    "ready": "BLOCKED_DNS",
+    "root": "BLOCKED_DNS",
+    "curlExitCode": 6,
+    "detail": "curl could not resolve titech-community-capital.onrender.com in this execution environment"
+  },
+  "noDeploymentOrProductionApprovalClaimed": true
+}

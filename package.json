@@ -224,7 +224,8 @@
     "test:safe-install-policy": "node --test scripts/tests/safe-install-policy.test.mjs",
     "test:deployment-contract": "node --test scripts/tests/deployment-contract.test.mjs",
     "check:render-deploy-contract": "node scripts/render-deploy-contract-gate.mjs",
-    "test:render-deploy-contract": "node --test scripts/tests/render-deploy-contract-gate.test.mjs"
+    "test:render-deploy-contract": "node --test scripts/tests/render-deploy-contract-gate.test.mjs",
+    "test:transaction-export": "node --test backend/tests/unit/utils/csvExport.test.mjs scripts/tests/transaction-export-contract.test.mjs"
   },
   "devDependencies": {
     "ts-node": "^10.9.2",

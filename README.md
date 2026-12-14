@@ -1,3 +1,15 @@
+# 14 December 2026 — owner-directed programme discovery and transaction export remediation (archive-local)
+
+**Product:** TITech Community Capital · **Registered entity:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The uploaded archive SHA-256 is `09cc0bfab9f69aa8f457c11a421953ceb60a46b608aae6e772b8079d197ff55e`; it contains 5325 ZIP entries, 4591 regular files and 201 historical empty paths. It has no `.git` metadata, so this update is an archive-local source increment, not a verified Git commit, push or Render deployment.
+
+This increment separates read-only PDM/Emyooga discovery from disabled administrative operations and adds the missing tenant-scoped `GET /api/transactions/export` endpoint with authorization, filter validation, a 5,000-record cap and safe CSV serialization. Focused source tests pass 19/19; the programme contract gate passes 20/20. Official theme (24 checks), contacts (9), organization profile (14), Render static deployment contract (31), financial static, RBAC static, security static, hosting (7), implementation and zero-byte gates pass. The 201-path empty-file baseline is unchanged.
+
+The supported-runtime gate is blocked by Node 22.16.0/npm 10.9.2 versus the required Node >=24.15.0/npm >=11. `npm run build` stops at missing backend dependency `pino`; frontend Vite build, browser E2E and MongoDB/Redis integration were not run. The Render hostname did not resolve in this execution environment; dashboard settings, original exit-127 log, deployed SHA and live health/readiness remain unverified. Institutional onboarding and full financial golden path remain incomplete. `productionApproved=false`; release remains NOT READY. Detailed evidence: [`docs/evidence/2026-12-14-owner-directed-remediation/`](docs/evidence/2026-12-14-owner-directed-remediation/).
+
+---
+
 # 12 December 2026 — PDM and Emyooga programme discovery update
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Official tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.

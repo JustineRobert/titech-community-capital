@@ -8,12 +8,14 @@ import mongoose from 'mongoose';
 import Savings from '../models/Savings.js';
 import Member from '../models/Member.js';
 import Transaction, { TRANSACTION_TYPE } from '../models/Transaction.js';
+import { serializeCsv } from '../utils/csvExport.js';
 import authModule from '../middleware/auth.js';
 
 const router = express.Router();
 const requirePermission = authModule.requirePermission;
 const SAVINGS_PERMISSION = 'SAVINGS_VIEW';
 const SAVINGS_TRANSACTION_TYPES = new Set(TRANSACTION_TYPE);
+const EXPORT_MAX_ROWS = 5000;
 
 function getTenantObjectId(req) {
   // The canonical tenant middleware attaches the Tenant document as req.tenant
@@ -291,7 +293,7 @@ async function listSavingsTransactions(req, res) {
         ...matchingAccounts.map((account) => account._id),
         ...memberAccountMatches.map((account) => account._id),
       ];
-      const searchConditions = ['transactionReference', 'providerReferenceId', 'provider', 'source', 'status']
+      const searchConditions = ['transactionReference', 'providerReferenceId', 'transactionType', 'provider', 'source', 'status']
         .map((field) => ({ [field]: regex }));
       if (matchedAccountIds.length) searchConditions.push({ savingsId: { $in: matchedAccountIds } });
       filter.$or = searchConditions;
@@ -321,6 +323,161 @@ async function listSavingsTransactions(req, res) {
     return res.status(503).json({ success: false, error: { code: 'SAVINGS_DATA_UNAVAILABLE', message: 'Savings activity is temporarily unavailable.' }, requestId: req.requestId });
   }
 }
+
+const EXPORT_COLUMNS = Object.freeze([
+  { key: 'transactionId', label: 'Transaction ID' },
+  { key: 'reference', label: 'Reference' },
+  { key: 'transactionType', label: 'Transaction Type' },
+  { key: 'amount', label: 'Recorded Amount', formulaSafe: false },
+  { key: 'currency', label: 'Currency' },
+  { key: 'status', label: 'Status' },
+  { key: 'memberName', label: 'Member' },
+  { key: 'memberId', label: 'Member ID' },
+  { key: 'savingsNumber', label: 'Savings Account' },
+  { key: 'channel', label: 'Channel' },
+  { key: 'createdAt', label: 'Created At (UTC)' },
+]);
+
+const EXPORT_STATUS_FILTERS = Object.freeze({
+  pending: ['PENDING'],
+  processing: ['PROCESSING'],
+  completed: ['SUCCESS', 'SETTLED'],
+  failed: ['FAILED'],
+  cancelled: ['CANCELLED'],
+  expired: ['EXPIRED'],
+  reversed: ['REVERSED'],
+});
+
+async function exportTransactionFilter(req, tenantId, res) {
+  const memberId = getMemberFilter(req.query.memberId, res, req.requestId);
+  if (memberId === null) return null;
+  const accountId = getAccountFilter(req.query.accountId, res, req.requestId);
+  if (accountId === null) return null;
+
+  const requestedType = String(req.query.type ?? '').trim().toUpperCase();
+  const supportedExportTypes = new Set([...SAVINGS_TRANSACTION_TYPES, 'FEE', 'ADJUSTMENT']);
+  if (requestedType && requestedType !== 'ALL' && !supportedExportTypes.has(requestedType)) {
+    res.status(400).json({ success: false, error: { code: 'SAVINGS_TRANSACTION_TYPE_INVALID', message: 'The requested transaction type is not supported.' }, requestId: req.requestId });
+    return null;
+  }
+
+  const requestedStatus = String(req.query.status ?? '').trim().toLowerCase();
+  if (requestedStatus && requestedStatus !== 'all' && !Object.hasOwn(EXPORT_STATUS_FILTERS, requestedStatus)) {
+    res.status(400).json({ success: false, error: { code: 'SAVINGS_TRANSACTION_STATUS_INVALID', message: 'The requested transaction status is not supported.' }, requestId: req.requestId });
+    return null;
+  }
+
+  const accountConstraints = {
+    tenantId,
+    ...(memberId ? { member: memberId } : {}),
+    ...(accountId ? { _id: accountId } : {}),
+  };
+  const hasAccountScope = Boolean(memberId || accountId);
+  let scopedAccountIds = null;
+  if (hasAccountScope) {
+    const scopedAccounts = await Savings.find(accountConstraints).select('_id').lean();
+    scopedAccountIds = scopedAccounts.map((account) => account._id);
+    if (scopedAccountIds.length === 0) return { tenantId, savingsId: { $in: [] } };
+  }
+
+  const filter = {
+    tenantId,
+    savingsId: scopedAccountIds
+      ? { $in: scopedAccountIds }
+      : { $exists: true, $ne: null },
+  };
+  if (requestedType && requestedType !== 'ALL') filter.transactionType = requestedType;
+  if (requestedStatus && requestedStatus !== 'all') {
+    const statuses = EXPORT_STATUS_FILTERS[requestedStatus];
+    filter.status = statuses.length === 1 ? statuses[0] : { $in: statuses };
+  }
+
+  const search = String(req.query.search ?? '').trim().slice(0, 100);
+  if (search) {
+    const regex = escapeRegex(search);
+    const [matchingMembers, matchingAccounts] = await Promise.all([
+      Member.find({
+        tenantId,
+        deletedAt: null,
+        ...(memberId ? { _id: memberId } : {}),
+        $or: ['memberNumber', 'firstName', 'otherNames', 'lastName', 'phoneNumber'].map((field) => ({ [field]: regex })),
+      }).select('_id').lean(),
+      Savings.find({
+        ...accountConstraints,
+        $or: [{ savingsNumber: regex }, { savingsName: regex }],
+      }).select('_id').lean(),
+    ]);
+    const matchedMemberIds = matchingMembers.map((member) => member._id);
+    const memberAccounts = matchedMemberIds.length
+      ? await Savings.find({
+          ...accountConstraints,
+          ...(memberId ? { member: memberId } : { member: { $in: matchedMemberIds } }),
+        }).select('_id').lean()
+      : [];
+    const matchedAccountIds = [...matchingAccounts, ...memberAccounts].map((account) => account._id);
+    const searchConditions = ['transactionReference', 'providerReferenceId', 'transactionType', 'provider', 'source', 'status']
+      .map((field) => ({ [field]: regex }));
+    if (matchedAccountIds.length) searchConditions.push({ savingsId: { $in: matchedAccountIds } });
+    filter.$or = searchConditions;
+  }
+  return filter;
+}
+
+router.get('/export', requirePermission(SAVINGS_PERMISSION), async (req, res) => {
+  const tenantId = getTenantObjectId(req);
+  if (!tenantId) return res.status(403).json({ success: false, error: { code: 'TENANT_CONTEXT_INVALID', message: 'A valid tenant context is required.' }, requestId: req.requestId });
+
+  try {
+    const filter = await exportTransactionFilter(req, tenantId, res);
+    if (!filter) return undefined;
+    const total = await Transaction.countDocuments(filter);
+    if (total > EXPORT_MAX_ROWS) {
+      return res.status(413).json({
+        success: false,
+        error: { code: 'TRANSACTION_EXPORT_LIMIT_EXCEEDED', message: `The selected export contains more than ${EXPORT_MAX_ROWS} records. Narrow the filters and try again.` },
+        requestId: req.requestId,
+      });
+    }
+
+    const transactions = await Transaction.find(filter)
+      .select('_id tenantId savingsId transactionReference providerReferenceId transactionType amount currency status provider source createdAt updatedAt')
+      .populate({ path: 'savingsId', select: 'tenantId savingsNumber member', match: { tenantId }, populate: { path: 'member', select: 'memberNumber firstName otherNames lastName', match: { tenantId, deletedAt: null } } })
+      .sort({ createdAt: -1, _id: -1 })
+      .limit(EXPORT_MAX_ROWS + 1);
+
+    // Re-check the cap after retrieval in case records were added between the
+    // count and find operations. Never silently return a truncated export.
+    if (transactions.length > EXPORT_MAX_ROWS) {
+      return res.status(413).json({
+        success: false,
+        error: { code: 'TRANSACTION_EXPORT_LIMIT_EXCEEDED', message: `The selected export exceeds ${EXPORT_MAX_ROWS} records. Narrow the filters and try again.` },
+        requestId: req.requestId,
+      });
+    }
+
+    const rows = transactions.map((transaction) => {
+      const dto = savingsTransactionDto(transaction);
+      const createdAt = dto.createdAt ? new Date(dto.createdAt) : null;
+      return {
+        ...dto,
+        amount: typeof dto.amount === 'number' && Number.isFinite(dto.amount) ? dto.amount : '',
+        transactionType: dto.transactionType || dto.type.toUpperCase(),
+        createdAt: createdAt && Number.isFinite(createdAt.getTime()) ? createdAt.toISOString() : '',
+      };
+    });
+    const csv = serializeCsv(rows, EXPORT_COLUMNS);
+    const fileDate = new Date().toISOString().slice(0, 10);
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="titech-transactions-${fileDate}.csv"`);
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    return res.status(200).send(csv);
+  } catch (error) {
+    req.log?.error?.('Savings transaction export failed.', { code: error?.code || 'SAVINGS_TRANSACTION_EXPORT_FAILED', requestId: req.requestId, correlationId: req.correlationId });
+    return res.status(503).json({ success: false, error: { code: 'SAVINGS_TRANSACTION_EXPORT_UNAVAILABLE', message: 'Transaction export is temporarily unavailable.' }, requestId: req.requestId });
+  }
+});
 
 router.get('/', requirePermission(SAVINGS_PERMISSION), listSavingsTransactions);
 router.get('/transactions', requirePermission(SAVINGS_PERMISSION), listSavingsTransactions);

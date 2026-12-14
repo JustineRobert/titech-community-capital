@@ -45,8 +45,29 @@ test('authorized users can discover programmes while operational APIs remain bac
   assert.doesNotMatch(routes, /VITE_GOVERNMENT_PROGRAMMES_ENABLED/);
   assert.match(backendRoutes, /requirePermission\('programmes:read'\)/);
   assert.match(backendRoutes, /requireCapabilityFlag\('TITECH_GOVERNMENT_PROGRAMMES_ENABLED'\)/);
-  assert.match(page, /Programme operations are disabled/);
+  assert.match(page, /programme operations are disabled/);
   assert.match(page, /CAPABILITY_DISABLED/);
+});
+
+
+test('read-only programme discovery remains available while operational mutations stay gated', () => {
+  assert.match(backendRoutes, /router\.get\('\/capabilities', requirePermission\('programmes:read'\), controller\.capabilities\)/);
+  assert.match(backendRoutes, /router\.get\('\/catalogue', requirePermission\('programmes:read'\), controller\.catalogue\)/);
+  assert.match(backendRoutes, /router\.get\('\/summary', requirePermission\('programmes:read'\), controller\.summary\)/);
+  assert.match(backendRoutes, /router\.get\('\/', requirePermission\('programmes:read'\), controller\.listProgrammes\)/);
+  assert.doesNotMatch(backendRoutes, /router\.get\('\/(?:capabilities|catalogue|summary)', enabled/);
+  assert.match(backendRoutes, /router\.post\('\/', enabled, requirePermission\('programmes:manage'\)/);
+  assert.match(backendRoutes, /router\.post\('\/:programmeCode\/activate', enabled, externalApprovalGate/);
+});
+
+test('disabled operations view still renders read-only reference content and truthful caveats', () => {
+  assert.match(page, /get\(`\$\{API\}\/capabilities`\)/);
+  assert.match(page, /capabilities\?\.operationsEnabled !== true/);
+  assert.match(page, /PDM and Emyooga reference areas/);
+  assert.match(page, /Promise\.allSettled\(\[/);
+  assert.match(page, /Persisted tenant records/);
+  assert.match(page, /Current official programme policy must be reviewed/);
+  assert.match(page, /does not initiate funding or post to a ledger/);
 });
 
 test('the canonical dashboard directory exposes programmes only to its approved role set', () => {

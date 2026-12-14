@@ -1,3 +1,21 @@
+# 14 December 2026 — owner-directed programme discovery and transaction export remediation
+
+**Product:** TITech Community Capital · **Registered entity:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The uploaded source archive SHA-256 is `09cc0bfab9f69aa8f457c11a421953ceb60a46b608aae6e772b8079d197ff55e`. This is archive-local work; no `.git` metadata, branch HEAD or remote SHA is present. Twelve existing files were modified (eight application/build-contract files and four project documents), 42 files were added (nine outside the evidence folder and 33 in the dated evidence bundle), and no files were deleted, and the 201-path zero-byte inventory remains unchanged.
+
+**Completed in this increment:** government-programme read-only capability/catalogue/summary/list routes no longer depend on the operational feature flag, while authenticated tenant scoping and `programmes:read` are preserved and all write/activation gates remain; a missing tenant-scoped savings transaction CSV export route was added behind `SAVINGS_VIEW`, with query filters, strict 5,000-record limit and formula-safe serialization.
+
+**Verification:** 19/19 focused tests; 20/20 government-programme gate; theme 24/24 (88 CSS files, 17 dashboards, zero official palette literals); company/contact 9/9; organization profile 14/14; Render deployment static contract 31/31; financial static gate (12 canonical files), RBAC, security, hosting and implementation gates pass; zero-byte gate passes.
+
+**Still blocked/unverified:** supported runtime gate (observed Node 22.16.0/npm 10.9.2, required Node >=24.15/npm >=11); dependency-complete build (`pino` missing); Vite build; GitHub remote SHA/push; Render dashboard/logs/deployed SHA/live health/readiness; MongoDB/Redis, browser E2E, tenant-adversarial tests, ledger/provider settlement, backup/restore and external approvals. Do not interpret the local source gate results as production E2E proof.
+
+**Institutional onboarding remains incomplete** pending canonical tenant, consent, document, review, provisioning, administrator invitation, RBAC and financial-account mapping. PDM/Emyooga discovery remains read-only unless the separately gated operational capabilities and relevant external authorization have been verified.
+
+`productionApproved=false`. Release decision: NOT READY. Full changed-file map and evidence: `docs/evidence/2026-12-14-owner-directed-remediation/`.
+
+---
+
 # 13 December 2026 — master E2E execution reassessment and frontend runtime-audit correction
 
 **Product:** TITech Community Capital · **Registered entity:** TITECH CAPITAL - SMC LTD · **ERN:** 80049233029029 · **Tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.

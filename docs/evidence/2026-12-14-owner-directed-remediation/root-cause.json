@@ -1,0 +1,18 @@
+{
+  "assessmentDate": "2026-12-14",
+  "governmentProgrammeDiscovery": {
+    "sourceFinding": "Confirmed source-level cause: GET /capabilities, /catalogue, /summary and / were protected by the same TITECH_GOVERNMENT_PROGRAMMES_ENABLED middleware as operational capabilities. When the flag is false, the read requests are rejected before the read controller runs.",
+    "remediation": "Read-only catalogue/capabilities/tenant list/summary now require programmes:read on the existing authenticated and tenant-scoped router. Mutations retain the default-off operations flag; activation retains a separate external-approval gate.",
+    "liveIncidentConfirmation": "NOT VERIFIED: the supplied historical 503 body and Render environment were not accessible; this is a source-confirmed proximate cause when the operations flag is off, not proof of the actual live service flag value."
+  },
+  "transactionExport": {
+    "sourceFinding": "Confirmed source-level route gap: frontend requested GET /api/transactions/export but the canonical savings read router had no export handler.",
+    "remediation": "Added GET /export to the existing authenticated, tenant-scoped savings read router, guarded by SAVINGS_VIEW, bounded to 5,000 rows, filter-aware, no-store, CSV/formula injection mitigated and read-only.",
+    "liveIncidentConfirmation": "NOT VERIFIED: no authenticated live request/response was captured."
+  },
+  "renderExit127": {
+    "sourceFinding": "NOT CONFIRMED. The archive does not contain the original Render build log, Render dashboard settings, or deployed service runtime.",
+    "evidence": "Repository deployment contract passes static checks; local npm run build exits 1 at backend ESM import validation because pino is absent in this dependency-free archive environment. This does not establish the historical Render status-127 command or cause.",
+    "requiredNextEvidence": "Render full build log including the first failing command, build/root/start commands, deployed commit SHA and effective runtime."
+  }
+}

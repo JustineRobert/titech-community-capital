@@ -1,3 +1,32 @@
+# 14 December 2026 — archive-local changed-file discovery
+
+Compared the updated worktree to a fresh extraction of the user-supplied ZIP by per-file SHA-256. This is not a Git diff because the archive has no `.git` metadata.
+
+**Modified existing application/build-contract files (8):**
+- `backend/modules/government-programmes/governmentProgramme.routes.js` — read-only discovery routes separated from operational mutations.
+- `backend/modules/government-programmes/governmentProgramme.controller.js` — server-owned discovery/operations capability state.
+- `backend/routes/savings-read.routes.js` — tenant-scoped, permissioned transaction CSV export.
+- `frontend/src/pages/Transactions.jsx` — sends active export filters.
+- `frontend/src/pages/government-programmes/GovernmentProgrammesPage.jsx` — authentic read-only discovery remains visible while operations are disabled.
+- `package.json` — focused transaction-export test script.
+- `scripts/government-programme-contract-gate.mjs` — discovery/operations separation checks.
+- `scripts/tests/government-programme-discovery-contract.test.mjs` — regression coverage.
+
+**Modified root project documents (4):** `README.md`, `TITECH_PLATFORM_TRUTH.md`, `TITech_EXECUTION_REPORT.md`, `TITech_EXECUTION_CHANGED_FILES.md`.
+
+**Added application/test files (3):**
+- `backend/utils/csvExport.js` — bounded CSV serialization and spreadsheet formula-prefix neutralization.
+- `backend/tests/unit/utils/csvExport.test.mjs` — serializer regression tests.
+- `scripts/tests/transaction-export-contract.test.mjs` — route and frontend export contract tests.
+
+**Added generated gate reports (6):** `reports/official-company-contact-gate.json`, `reports/official-theme-audit.json`, `reports/rbac-security-gate.json`, `reports/security-static-gate.json`, `reports/titech-hosting-gate.json`, `reports/titech-implementation-gate-2026-10-02.json`.
+
+**Added dated evidence bundle:** 33 files under `docs/evidence/2026-12-14-owner-directed-remediation/`.
+
+**Deleted:** none. The 201 zero-byte baseline paths are unchanged. Final counts: 12 modified existing files, 42 added files (9 outside evidence + 33 evidence), 0 removed. The detailed hash-derived inventory and machine-readable manifest are in `docs/evidence/2026-12-14-owner-directed-remediation/CHANGED_FILES.md` and `changed-files.json`.
+
+---
+
 
 
 # 10 December 2026 — archive-local verification refresh

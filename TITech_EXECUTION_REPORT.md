@@ -1,3 +1,17 @@
+# 14 December 2026 — archive-local remediation execution report
+
+**Outcome:** Two source-level defects remediated; focused/source gates pass; full production verification blocked.
+
+- Government programme discovery GET routes are decoupled from the operational write flag and retain the canonical authenticated tenant router plus `programmes:read` permission. Write and activation operations remain feature/external-approval gated.
+- Implemented the missing savings transaction CSV export route using the canonical authenticated tenant read router and `SAVINGS_VIEW`. The route honors supported filters, rejects more than 5,000 rows, uses defensive CSV serialization and is read-only.
+- Focused suite: 19/19; programme contract gate: 20/20; theme 24/24; company/contact 9/9; organization profile 14/14; Render static contract 31/31; finance static, RBAC, security, hosting, implementation and zero-byte gates pass.
+- Build is blocked by the absent `pino` dependency; runtime is below the declared Node/npm contract. Browser/database/live provider tests not run. Render dashboard/live status and deployed SHA not verified.
+- GitHub push/deploy not claimed; source archive has no `.git` metadata.
+
+**Release decision: NOT READY.** `productionApproved=false`. Full evidence: `docs/evidence/2026-12-14-owner-directed-remediation/`.
+
+---
+
 
 
 ---

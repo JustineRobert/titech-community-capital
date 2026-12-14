@@ -1,7 +1,7 @@
 import express from 'express';
 import crypto from 'node:crypto';
 import { requirePermission } from '../../middleware/platformPermissions.js';
-import { requireCapabilityFlag } from '../../middleware/capabilityFeatureFlag.js';
+import { capabilityEnabled, requireCapabilityFlag } from '../../middleware/capabilityFeatureFlag.js';
 import * as controller from './governmentProgramme.controller.js';
 
 const router = express.Router({ caseSensitive: false, strict: false });
@@ -18,9 +18,13 @@ router.use((req, res, next) => {
   return next();
 });
 
-router.get('/catalogue', enabled, requirePermission('programmes:read'), controller.catalogue);
-router.get('/summary', enabled, requirePermission('programmes:read'), controller.summary);
-router.get('/', enabled, requirePermission('programmes:read'), controller.listProgrammes);
+// Discovery is deliberately read-only and independent of the operational
+// feature flag. Authentication, tenant resolution and the granular read
+// permission are still enforced by the canonical route mount and here.
+router.get('/capabilities', requirePermission('programmes:read'), controller.capabilities);
+router.get('/catalogue', requirePermission('programmes:read'), controller.catalogue);
+router.get('/summary', requirePermission('programmes:read'), controller.summary);
+router.get('/', requirePermission('programmes:read'), controller.listProgrammes);
 router.post('/', enabled, requirePermission('programmes:manage'), controller.createProgramme);
 
 router.post('/:programmeCode/policy-review', enabled, requirePermission('programmes:policy:review'), controller.reviewProgrammePolicy);
