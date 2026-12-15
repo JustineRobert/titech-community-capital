@@ -34,6 +34,7 @@ import agricultureRoutes from '../modules/agriculture/routes/agriculture.routes.
 import governmentProgrammeRoutes from '../modules/government-programmes/governmentProgramme.routes.js';
 import notificationsRoutes from './notifications.js';
 import platformDashboardRoutes from './platformDashboard.js';
+import reportsDashboardRoutes from './reportsDashboard.routes.js';
 import express from 'express';
 import crypto from 'node:crypto';
 import { param, validationResult } from 'express-validator';
@@ -1890,6 +1891,12 @@ function registerRoutes(
     // Legacy /api/members remains for backward compatibility. The current
     // product directory/profile use the tenant-scoped Member domain routes.
     app.use('/api/members', platformDashboardRoutes);
+    // The tenant-scoped reporting API must precede the legacy platform
+    // dashboard router, whose global middleware is platform-admin-only.
+    app.use('/api/reports', authenticate, tenantAuthorization, reportsDashboardRoutes);
+    // Legacy export and administrative reporting routes remain available
+    // behind the existing platform-admin guard until their own scoped APIs are
+    // migrated deliberately.
     app.use('/api/reports', platformDashboardRoutes);
 
     // Canonical read-only member, loan and savings boundaries. Authentication

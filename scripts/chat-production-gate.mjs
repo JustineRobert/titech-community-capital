@@ -80,7 +80,8 @@ export function evaluateChatReadiness(sources) {
 
   const dashboardShortcut = /item\.id\s*===\s*['"]chat['"]/.test(sources.dashboard)
     && /dashboard-chat-card/.test(sources.dashboard)
-    && /api\.get\(["']\/api\/v1\/chat\/status/.test(sources.dashboard)
+    && /fetchChatAvailability/.test(sources.dashboard)
+    && /api\.get\(chatPath\(["']\/status["']\)/.test(sources.chatService)
     && /disabled=\{!chatAvailability\.canUse\}/.test(sources.dashboard);
   add('dashboard-chat-shortcut', dashboardShortcut, 'Dashboard shortcut, server availability lookup and disabled-state source scan.', 'The Dashboard must expose a role/feature-filtered TITechChat shortcut and must not present an unverified backend as operational.');
 
@@ -157,6 +158,7 @@ export function runChatGate() {
     e2eEvidence,
     navigationRegistry: read('frontend/src/navigation/navigationRegistry.js'),
     dashboard: read('frontend/src/pages/Dashboard.jsx'),
+    chatService: read('frontend/src/services/chatService.js'),
     platformHome: read('frontend/src/pages/platform/PlatformHomePage.jsx'),
     chatRoutes: read('backend/modules/chat/chat.routes.js'),
     chatAvailability: read('backend/modules/chat/chatAvailability.js'),

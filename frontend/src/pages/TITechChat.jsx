@@ -516,6 +516,7 @@ function TITechChat({
             status: 'NOT_VERIFIED',
             canUse: false,
             message: 'The server returned an unrecognized Chat availability state.',
+            retryable: true,
           },
       );
     } catch {
@@ -523,6 +524,7 @@ function TITechChat({
         status: 'NOT_VERIFIED',
         canUse: false,
         message: 'TITechChat availability could not be verified. Check the session and service status, then retry.',
+        retryable: true,
       });
     }
   }, []);
@@ -1244,10 +1246,16 @@ function TITechChat({
           <h1>TITechChat is not available</h1>
           <p>{chatAvailability.message || 'The server has not confirmed that messaging is available.'}</p>
           <p className="titech-chat__availability-code">Status: {chatAvailability.status}</p>
-          <button type="button" className="titech-chat__button titech-chat__button--primary" onClick={() => void checkChatAvailability()}>
-            <RefreshCw size={16} aria-hidden="true" />
-            Retry availability check
-          </button>
+          {chatAvailability.retryable === false ? (
+            <p className="titech-chat__availability-guidance">
+              This is a server-controlled release setting. Contact your institution administrator; repeated retries will not change the availability state.
+            </p>
+          ) : (
+            <button type="button" className="titech-chat__button titech-chat__button--primary" onClick={() => void checkChatAvailability()}>
+              <RefreshCw size={16} aria-hidden="true" />
+              Retry availability check
+            </button>
+          )}
         </section>
       </main>
     );

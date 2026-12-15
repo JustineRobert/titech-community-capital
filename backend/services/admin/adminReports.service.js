@@ -43,29 +43,24 @@
  *
  * Current project model notes
  * ----------------------------------------------------------------------------
- * - Transaction.tenantId  => ObjectId
- * - Contribution.tenantId => ObjectId
- * - Member.tenantId       => String
- * - Savings.tenantId      => String
- * - Loan.tenantId         => String
- * - FraudLog.tenantId     => String
- * - ComplianceLog.tenantId=> String
+ * - ObjectId tenant ownership: Transaction, Contribution, Member, Savings,
+ *   AuditLog.
+ * - String tenant ownership: Loan, FraudLog, ComplianceLog.
+ * - The trusted Tenant document supplies both the ObjectId and stable tenant key.
  *
  * ============================================================================
  */
 
-const mongoose = require('mongoose');
-
-const logger = require('../../utils/logger');
-
-const Transaction = require('../../models/Transaction');
-const Contribution = require('../../models/Contribution');
-const Member = require('../../models/Member');
-const Savings = require('../../models/Savings');
-const Loan = require('../../models/Loan');
-const FraudLog = require('../../models/FraudLog');
-const ComplianceLog = require('../../models/ComplianceLog');
-const AuditLog = require('../../models/AuditLog');
+import mongoose from 'mongoose';
+import logger from '../../utils/logger.js';
+import Transaction from '../../models/Transaction.js';
+import Contribution from '../../models/Contribution.js';
+import Member from '../../models/Member.js';
+import Savings from '../../models/Savings.js';
+import Loan from '../../models/Loan.js';
+import FraudLog from '../../models/FraudLog.js';
+import ComplianceLog from '../../models/ComplianceLog.js';
+import AuditLog from '../../models/AuditLog.js';
 
 /**
  * ============================================================================
@@ -356,9 +351,34 @@ function toObjectId(
 function normalizeTenant(
   tenantId,
 ) {
-  return normalizeString(
-    tenantId,
-  );
+  if (tenantId && typeof tenantId === 'object') {
+    return normalizeString(
+      tenantId.tenantKey ?? tenantId.tenantId ?? tenantId.key ?? tenantId.tenantObjectId ?? tenantId.objectId,
+    );
+  }
+
+  return normalizeString(tenantId);
+}
+
+function normalizeTenantScope(value) {
+  if (value && typeof value === 'object') {
+    const tenantObjectId = normalizeString(
+      value.tenantObjectId ?? value.objectId ?? value._id ?? value.tenantId,
+    );
+    const tenantKey = normalizeString(
+      value.tenantKey ?? value.key ?? value.tenantId ?? value.tenantObjectId ?? value.objectId ?? value._id,
+    );
+
+    if (!tenantObjectId || !tenantKey || !mongoose.Types.ObjectId.isValid(tenantObjectId)) {
+      return null;
+    }
+
+    return Object.freeze({ tenantObjectId, tenantKey });
+  }
+
+  const normalized = normalizeString(value);
+  if (!normalized || !mongoose.Types.ObjectId.isValid(normalized)) return null;
+  return Object.freeze({ tenantObjectId: normalized, tenantKey: normalized });
 }
 
 function parseDate(
@@ -804,23 +824,24 @@ class AdminReportsService {
   objectTenant(
     tenantId,
   ) {
+    const objectId = tenantId && typeof tenantId === 'object'
+      ? tenantId.tenantObjectId ?? tenantId.objectId ?? tenantId._id ?? tenantId.tenantId
+      : tenantId;
+
     return {
-      tenantId:
-        toObjectId(
-          tenantId,
-          'tenantId',
-        ),
+      tenantId: toObjectId(objectId, 'tenantId'),
     };
   }
 
   stringTenant(
     tenantId,
   ) {
+    const tenantKey = tenantId && typeof tenantId === 'object'
+      ? tenantId.tenantKey ?? tenantId.key ?? tenantId.tenantId ?? tenantId.tenantObjectId ?? tenantId.objectId ?? tenantId._id
+      : tenantId;
+
     return {
-      tenantId:
-        normalizeTenant(
-          tenantId,
-        ),
+      tenantId: normalizeTenant(tenantKey),
     };
   }
 
@@ -1033,17 +1054,13 @@ class AdminReportsService {
       );
     }
 
-    const normalizedTenantId =
-      normalizeTenant(
-        tenantId,
-      );
+    const tenantScope = normalizeTenantScope(tenantId);
 
-    if (!normalizedTenantId) {
+    if (!tenantScope) {
       throw new AdminReportsError(
-        'tenantId is required.',
+        'A valid trusted tenant ObjectId and tenant key are required.',
         {
-          code:
-            'TENANT_ID_REQUIRED',
+          code: 'TENANT_ID_REQUIRED',
           statusCode: 400,
         },
       );
@@ -1055,11 +1072,10 @@ class AdminReportsService {
       );
 
     const context = {
-      tenantId:
-        normalizedTenantId,
-
+      tenantId: tenantScope,
+      tenantObjectId: tenantScope.tenantObjectId,
+      tenantKey: tenantScope.tenantKey,
       range,
-
       options,
     };
 
@@ -1161,8 +1177,9 @@ class AdminReportsService {
           reportType:
             normalizedType,
 
-          tenantId:
-            normalizedTenantId,
+          tenantId: tenantScope.tenantKey,
+
+          tenantObjectId: tenantScope.tenantObjectId,
 
           from:
             range.from,
@@ -1191,8 +1208,8 @@ class AdminReportsService {
           reportType:
             normalizedType,
 
-          tenantId:
-            normalizedTenantId,
+          tenantId: tenantScope.tenantKey,
+          tenantObjectId: tenantScope.tenantObjectId,
         },
       );
 
@@ -1340,7 +1357,7 @@ class AdminReportsService {
       await this.models.Member.aggregate([
         {
           $match:
-            this.stringTenant(
+            this.objectTenant(
               tenantId,
             ),
         },
@@ -1832,7 +1849,7 @@ class AdminReportsService {
       await this.models.Savings.aggregate([
         {
           $match:
-            this.stringTenant(
+            this.objectTenant(
               tenantId,
             ),
         },
@@ -2208,6 +2225,104 @@ class AdminReportsService {
           result.defaultedOutstanding,
           result.outstandingBalance,
         ),
+    };
+  }
+
+  /**
+   * ==========================================================================
+   * FRAUD SUMMARY
+   * ==========================================================================
+   * This is deliberately a small aggregate over the existing immutable fraud
+   * evidence model. It does not infer fraud events from transactions or
+   * manufacture a zero when the underlying aggregation fails. MongoDB's empty
+   * aggregation result is a genuine empty set and is normalized to zero.
+   */
+  async aggregateFraudSummary(tenantId, range) {
+    const rows = await this.models.FraudLog.aggregate([
+      {
+        $match: {
+          ...this.stringTenant(tenantId),
+          createdAt: { $gte: range.from, $lte: range.to },
+          archived: { $ne: true },
+        },
+      },
+      {
+        $group: {
+          _id: null,
+          alertCount: { $sum: 1 },
+          blockedCount: { $sum: { $cond: [{ $eq: ['$decision', 'BLOCK'] }, 1, 0] } },
+          stepUpCount: { $sum: { $cond: [{ $eq: ['$decision', 'STEP_UP'] }, 1, 0] } },
+          allowedCount: { $sum: { $cond: [{ $eq: ['$decision', 'ALLOW'] }, 1, 0] } },
+          averageScore: { $avg: '$fraudScore' },
+        },
+      },
+    ]);
+
+    const result = first(rows) || {};
+    return {
+      alertCount: numberValue(result.alertCount),
+      blockedCount: numberValue(result.blockedCount),
+      stepUpCount: numberValue(result.stepUpCount),
+      allowedCount: numberValue(result.allowedCount),
+      averageScore: round(result.averageScore, 4),
+    };
+  }
+
+  /**
+   * ==========================================================================
+   * COMPLIANCE SUMMARY
+   * ==========================================================================
+   * ComplianceLog retains its established string tenant key while Member is
+   * ObjectId-tenant-backed. Resolve each collection using its actual schema.
+   */
+  async aggregateComplianceSummary(tenantId, range) {
+    const [memberRows, logRows] = await Promise.all([
+      this.models.Member.aggregate([
+        { $match: this.objectTenant(tenantId) },
+        {
+          $group: {
+            _id: null,
+            totalMembers: { $sum: 1 },
+            kycVerified: { $sum: { $cond: [{ $eq: ['$kycVerified', true] }, 1, 0] } },
+            amlChecked: { $sum: { $cond: [{ $eq: ['$amlChecked', true] }, 1, 0] } },
+            sanctionsScreened: { $sum: { $cond: [{ $eq: ['$sanctionsScreened', true] }, 1, 0] } },
+          },
+        },
+      ]),
+      this.models.ComplianceLog.aggregate([
+        {
+          $match: {
+            ...this.stringTenant(tenantId),
+            createdAt: { $gte: range.from, $lte: range.to },
+            archived: { $ne: true },
+          },
+        },
+        {
+          $group: {
+            _id: null,
+            total: { $sum: 1 },
+            flagCount: { $sum: { $cond: [{ $eq: ['$flagged', true] }, 1, 0] } },
+            unresolved: { $sum: { $cond: [{ $and: [{ $eq: ['$flagged', true] }, { $eq: ['$resolved', false] }] }, 1, 0] } },
+            resolved: { $sum: { $cond: [{ $eq: ['$resolved', true] }, 1, 0] } },
+          },
+        },
+      ]),
+    ]);
+
+    const members = first(memberRows) || {};
+    const logs = first(logRows) || {};
+    return {
+      totalMembers: numberValue(members.totalMembers),
+      kycVerified: numberValue(members.kycVerified),
+      amlChecked: numberValue(members.amlChecked),
+      sanctionsScreened: numberValue(members.sanctionsScreened),
+      total: numberValue(logs.total),
+      flagCount: numberValue(logs.flagCount),
+      unresolved: numberValue(logs.unresolved),
+      resolved: numberValue(logs.resolved),
+      kycCompletionRate: percent(members.kycVerified, members.totalMembers),
+      amlCompletionRate: percent(members.amlChecked, members.totalMembers),
+      sanctionsScreeningRate: percent(members.sanctionsScreened, members.totalMembers),
     };
   }
 
@@ -2770,7 +2885,7 @@ class AdminReportsService {
       );
 
     const filter = {
-      ...this.stringTenant(
+      ...this.objectTenant(
         tenantId,
       ),
 
@@ -3771,7 +3886,7 @@ class AdminReportsService {
       );
 
     const filter = {
-      ...this.stringTenant(
+      ...this.objectTenant(
         tenantId,
       ),
     };
@@ -3868,7 +3983,7 @@ class AdminReportsService {
         .lean();
 
     const joinedFilter = {
-      ...this.stringTenant(
+      ...this.objectTenant(
         tenantId,
       ),
 
@@ -4065,7 +4180,7 @@ class AdminReportsService {
       this.models.Member.aggregate([
         {
           $match:
-            this.stringTenant(
+            this.objectTenant(
               tenantId,
             ),
         },
@@ -4716,7 +4831,7 @@ class AdminReportsService {
       this.models.Member.aggregate([
         {
           $match:
-            this.stringTenant(
+            this.objectTenant(
               tenantId,
             ),
         },
@@ -5025,11 +5140,7 @@ class AdminReportsService {
       );
 
     const filter = {
-      tenantId:
-        toObjectId(
-          tenantId,
-          'tenantId',
-        ),
+      ...this.objectTenant(tenantId),
 
       createdAt: {
         $gte:
@@ -5605,20 +5716,13 @@ const adminReportsService =
  * ============================================================================
  */
 
-module.exports =
-  adminReportsService;
+export {
+  AdminReportsService,
+  AdminReportsError,
+  REPORT_TYPES,
+  SERVICE_NAME,
+  SERVICE_VERSION,
+  adminReportsService,
+};
 
-module.exports.AdminReportsService =
-  AdminReportsService;
-
-module.exports.AdminReportsError =
-  AdminReportsError;
-
-module.exports.REPORT_TYPES =
-  REPORT_TYPES;
-
-module.exports.SERVICE_NAME =
-  SERVICE_NAME;
-
-module.exports.SERVICE_VERSION =
-  SERVICE_VERSION;
+export default adminReportsService;

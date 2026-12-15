@@ -9,9 +9,27 @@ const chatPath = (suffix = '') => `/api/v1/chat${suffix}`;
 const segment = (value) => encodeURIComponent(String(value));
 const resultData = (response) => response?.data?.data ?? null;
 
-export async function fetchChatAvailability(options = {}) {
-  const response = await api.get(chatPath('/status'), options);
-  return resultData(response);
+// Collapse simultaneous availability checks from Dashboard and the Chat page
+// into one authenticated request. Do not retain a result across requests: a
+// user/tenant switch or a release-policy change must be observed on the next
+// check. Caller-controlled AbortSignals are not shared between components.
+let availabilityRequest = null;
+
+export function fetchChatAvailability(options = {}) {
+  if (options?.signal) {
+    return api.get(chatPath('/status'), options).then(resultData);
+  }
+
+  if (!availabilityRequest) {
+    availabilityRequest = api
+      .get(chatPath('/status'), options)
+      .then(resultData)
+      .finally(() => {
+        availabilityRequest = null;
+      });
+  }
+
+  return availabilityRequest;
 }
 
 export async function fetchConversations(options = {}) {

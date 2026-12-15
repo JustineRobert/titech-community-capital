@@ -36,10 +36,7 @@ import {
   ChevronDown,
   CreditCard,
   Download,
-  FileBarChart2,
   FileCheck2,
-  FileSpreadsheet,
-  FileText,
   Filter,
   Loader2,
   PieChart as PieChartIcon,
@@ -88,16 +85,24 @@ const REPORT_TYPES = [
     label: "Portfolio",
   },
   {
-    value: "financial",
-    label: "Financial",
-  },
-  {
     value: "members",
     label: "Members",
   },
   {
     value: "transactions",
     label: "Transactions",
+  },
+  {
+    value: "contributions",
+    label: "Contributions",
+  },
+  {
+    value: "risk",
+    label: "Risk",
+  },
+  {
+    value: "fraud",
+    label: "Fraud",
   },
   {
     value: "loans",
@@ -119,19 +124,9 @@ const REPORT_TYPES = [
 
 const EXPORT_FORMATS = [
   {
-    value: "pdf",
-    label: "PDF",
-    icon: FileText,
-  },
-  {
-    value: "excel",
-    label: "Excel",
-    icon: FileSpreadsheet,
-  },
-  {
     value: "csv",
     label: "CSV",
-    icon: FileBarChart2,
+    icon: Download,
   },
 ];
 
@@ -147,30 +142,29 @@ const CHART_COLORS = [
 ];
 
 const DEFAULT_REPORT_DATA = {
+  // null means the selected report does not provide this metric. It must not
+  // be rendered as a synthetic zero.
   summary: {
-    members: 0,
-    activeMembers: 0,
-    savings: 0,
-    loans: 0,
-    transactions: 0,
-    portfolioValue: 0,
-    overdueLoans: 0,
-    pendingCompliance: 0,
+    members: null,
+    activeMembers: null,
+    savings: null,
+    loans: null,
+    transactions: null,
+    portfolioValue: null,
+    overdueLoans: null,
+    pendingCompliance: null,
   },
-
   trends: {
-    members: 0,
-    savings: 0,
-    loans: 0,
-    transactions: 0,
-    portfolio: 0,
+    members: null,
+    savings: null,
+    loans: null,
+    transactions: null,
+    portfolio: null,
   },
-
   loans: [],
   savings: [],
   portfolio: [],
   transactions: [],
-
   updatedAt: null,
 };
 
@@ -194,25 +188,15 @@ function firstDefined(...values) {
   );
 }
 
-function toNumber(value, fallback = 0) {
-  if (
-    typeof value === "number" &&
-    Number.isFinite(value)
-  ) {
-    return value;
+
+function toOptionalNumber(value) {
+  if (value === null || value === undefined || value === "") return null;
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim()) {
+    const parsed = Number(value.replace(/,/g, ""));
+    return Number.isFinite(parsed) ? parsed : null;
   }
-
-  if (typeof value === "string") {
-    const parsed = Number(
-      value.replace(/,/g, "")
-    );
-
-    if (Number.isFinite(parsed)) {
-      return parsed;
-    }
-  }
-
-  return fallback;
+  return null;
 }
 
 function toArray(value) {
@@ -220,14 +204,15 @@ function toArray(value) {
 }
 
 function clampPercentage(value) {
-  return Math.max(
-    -999,
-    Math.min(999, toNumber(value))
-  );
+  const parsed = toOptionalNumber(value);
+  if (parsed === null) return null;
+  return Math.max(-999, Math.min(999, parsed));
 }
 
 function formatCurrency(value) {
-  const amount = toNumber(value);
+  const parsed = toOptionalNumber(value);
+  if (parsed === null) return "—";
+  const amount = parsed;
 
   try {
     return new Intl.NumberFormat("en-UG", {
@@ -243,13 +228,14 @@ function formatCurrency(value) {
 }
 
 function formatNumber(value) {
-  return toNumber(value).toLocaleString(
-    "en-UG"
-  );
+  const parsed = toOptionalNumber(value);
+  return parsed === null ? "—" : parsed.toLocaleString("en-UG");
 }
 
 function formatCompactCurrency(value) {
-  const amount = toNumber(value);
+  const parsed = toOptionalNumber(value);
+  if (parsed === null) return "—";
+  const amount = parsed;
 
   try {
     return new Intl.NumberFormat("en-UG", {
@@ -467,222 +453,65 @@ function triggerBrowserDownload(
 // DATA NORMALIZATION
 // ============================================================================
 
-function normalizeChartData(
-  items,
-  fallbackLabel = "Item"
-) {
+function normalizeChartData(items, fallbackLabel = "Item") {
   return toArray(items)
     .map((item, index) => {
-      if (
-        typeof item === "number" ||
-        typeof item === "string"
-      ) {
-        return {
-          name: `${fallbackLabel} ${index + 1}`,
-          value: toNumber(item),
-        };
+      if (typeof item === "number" || typeof item === "string") {
+        const value = toOptionalNumber(item);
+        return value === null ? null : { name: `${fallbackLabel} ${index + 1}`, value };
       }
+      if (!isObject(item)) return null;
 
-      if (!isObject(item)) {
-        return null;
-      }
+      const value = toOptionalNumber(firstDefined(item.value, item.amount, item.total, item.balance));
+      if (value === null) return null;
 
       return {
-        name: String(
-          firstDefined(
-            item.name,
-            item.label,
-            item.category,
-            item.type,
-            `${fallbackLabel} ${index + 1}`
-          )
-        ),
-        value: toNumber(
-          firstDefined(
-            item.value,
-            item.amount,
-            item.total,
-            item.balance
-          )
-        ),
-        count: toNumber(
-          firstDefined(
-            item.count,
-            item.quantity,
-            item.totalCount,
-            0
-          )
-        ),
+        name: String(firstDefined(item.name, item.label, item.category, item.type, `${fallbackLabel} ${index + 1}`)),
+        value,
+        count: toOptionalNumber(firstDefined(item.count, item.quantity, item.totalCount)),
       };
     })
     .filter(Boolean);
 }
 
 function normalizeReportData(payload) {
-  const source = isObject(payload)
-    ? payload
-    : {};
+  const source = isObject(payload) ? payload : {};
+  const rawSummary = isObject(source.summary) ? source.summary : {};
+  const rawTrends = isObject(source.trends) ? source.trends : {};
+  const kpis = isObject(source.kpis) ? source.kpis : {};
+  const memberSummary = isObject(rawSummary.members) ? rawSummary.members : {};
+  const savingsSummary = isObject(rawSummary.savings) ? rawSummary.savings : {};
+  const transactionSummary = isObject(rawSummary.transactions) ? rawSummary.transactions : {};
+  const loanSummary = isObject(rawSummary.loans) ? rawSummary.loans : {};
+  const complianceSummary = isObject(rawSummary.compliance) ? rawSummary.compliance : {};
+  const memberCompliance = isObject(source.memberCompliance) ? source.memberCompliance : {};
+  const activity = isObject(source.activity) ? source.activity : {};
 
-  const rawSummary = isObject(
-    source.summary
-  )
-    ? source.summary
-    : {};
-
-  const rawTrends = isObject(
-    source.trends
-  )
-    ? source.trends
-    : {};
+  const metric = (...values) => toOptionalNumber(firstDefined(...values));
 
   return {
     summary: {
-      members: toNumber(
-        firstDefined(
-          rawSummary.members,
-          rawSummary.totalMembers,
-          rawSummary.users
-        )
-      ),
-
-      activeMembers: toNumber(
-        firstDefined(
-          rawSummary.activeMembers,
-          rawSummary.activeUsers
-        )
-      ),
-
-      savings: toNumber(
-        firstDefined(
-          rawSummary.savings,
-          rawSummary.totalSavings,
-          rawSummary.savingsBalance
-        )
-      ),
-
-      loans: toNumber(
-        firstDefined(
-          rawSummary.loans,
-          rawSummary.totalLoans,
-          rawSummary.loanValue
-        )
-      ),
-
-      transactions: toNumber(
-        firstDefined(
-          rawSummary.transactions,
-          rawSummary.totalTransactions
-        )
-      ),
-
-      portfolioValue: toNumber(
-        firstDefined(
-          rawSummary.portfolioValue,
-          rawSummary.portfolio,
-          rawSummary.loanPortfolio
-        )
-      ),
-
-      overdueLoans: toNumber(
-        firstDefined(
-          rawSummary.overdueLoans,
-          rawSummary.overdue,
-          rawSummary.delinquentLoans
-        )
-      ),
-
-      pendingCompliance: toNumber(
-        firstDefined(
-          rawSummary.pendingCompliance,
-          rawSummary.pendingKyc,
-          rawSummary.pendingKYC
-        )
-      ),
+      members: metric(kpis.totalMembers, memberSummary.totalMembers, memberCompliance.totalMembers, rawSummary.totalMembers, rawSummary.members, rawSummary.users),
+      activeMembers: metric(kpis.activeMembers, memberSummary.activeMembers, rawSummary.activeMembers, rawSummary.activeUsers),
+      savings: metric(kpis.totalSavingsBalance, savingsSummary.totalBalance, savingsSummary.totalSavings, rawSummary.totalSavings, rawSummary.savings),
+      loans: metric(kpis.loanOutstanding, loanSummary.outstandingBalance, loanSummary.outstanding, rawSummary.loanValue, rawSummary.loans),
+      transactions: metric(kpis.transactionCount, transactionSummary.totalCount, rawSummary.totalTransactions, rawSummary.transactions),
+      portfolioValue: metric(kpis.loanOutstanding, loanSummary.outstandingBalance, loanSummary.outstanding, rawSummary.portfolioValue, rawSummary.portfolio),
+      overdueLoans: metric(loanSummary.overdueCount, loanSummary.overdueLoans, rawSummary.overdueLoans, rawSummary.overdue),
+      pendingCompliance: metric(activity.unresolved, complianceSummary.unresolved, rawSummary.pendingCompliance, rawSummary.pendingKyc, rawSummary.pendingKYC),
     },
-
     trends: {
-      members: clampPercentage(
-        firstDefined(
-          rawTrends.members,
-          rawTrends.memberGrowth,
-          0
-        )
-      ),
-
-      savings: clampPercentage(
-        firstDefined(
-          rawTrends.savings,
-          rawTrends.savingsGrowth,
-          0
-        )
-      ),
-
-      loans: clampPercentage(
-        firstDefined(
-          rawTrends.loans,
-          rawTrends.loanGrowth,
-          0
-        )
-      ),
-
-      transactions: clampPercentage(
-        firstDefined(
-          rawTrends.transactions,
-          rawTrends.transactionGrowth,
-          0
-        )
-      ),
-
-      portfolio: clampPercentage(
-        firstDefined(
-          rawTrends.portfolio,
-          rawTrends.portfolioGrowth,
-          0
-        )
-      ),
+      members: clampPercentage(firstDefined(rawTrends.members, rawTrends.memberGrowth)),
+      savings: clampPercentage(firstDefined(rawTrends.savings, rawTrends.savingsGrowth)),
+      loans: clampPercentage(firstDefined(rawTrends.loans, rawTrends.loanGrowth)),
+      transactions: clampPercentage(firstDefined(rawTrends.transactions, rawTrends.transactionGrowth)),
+      portfolio: clampPercentage(firstDefined(rawTrends.portfolio, rawTrends.portfolioGrowth)),
     },
-
-    loans: normalizeChartData(
-      firstDefined(
-        source.loans,
-        source.loanPortfolio,
-        []
-      ),
-      "Loan"
-    ),
-
-    savings: normalizeChartData(
-      firstDefined(
-        source.savings,
-        source.savingsDistribution,
-        []
-      ),
-      "Savings"
-    ),
-
-    portfolio: normalizeChartData(
-      firstDefined(
-        source.portfolio,
-        source.portfolioBreakdown,
-        []
-      ),
-      "Portfolio"
-    ),
-
-    transactions: toArray(
-      firstDefined(
-        source.transactions,
-        source.recentTransactions,
-        []
-      )
-    ),
-
-    updatedAt: firstDefined(
-      source.updatedAt,
-      source.generatedAt,
-      source.timestamp,
-      null
-    ),
+    loans: normalizeChartData(firstDefined(source.loans, source.loanPortfolio, source.byStatus), "Loan"),
+    savings: normalizeChartData(firstDefined(source.savings, source.savingsDistribution), "Savings"),
+    portfolio: normalizeChartData(firstDefined(source.portfolio, source.portfolioBreakdown), "Portfolio"),
+    transactions: toArray(firstDefined(source.transactions, source.recentTransactions, source.records)),
+    updatedAt: firstDefined(source.updatedAt, source.generatedAt, source.timestamp, source.metadata?.generatedAt, null),
   };
 }
 
@@ -691,11 +520,12 @@ function normalizeReportData(payload) {
 // ============================================================================
 
 function TrendIndicator({ value }) {
-  const percentage =
-    clampPercentage(value);
+  const percentage = clampPercentage(value);
+  if (percentage === null) {
+    return <span className="report-trend report-trend-unavailable">—</span>;
+  }
 
-  const isPositive =
-    percentage >= 0;
+  const isPositive = percentage >= 0;
 
   return (
     <span
@@ -753,7 +583,7 @@ function StatCard({
       </strong>
 
       <div className="report-stat-footer">
-        {trend !== undefined && (
+        {trend !== undefined && trend !== null && (
           <TrendIndicator value={trend} />
         )}
 
@@ -863,6 +693,9 @@ export default function Reports() {
   const requestRef =
     useRef(null);
 
+  const requestSequenceRef =
+    useRef(0);
+
   const refreshIntervalRef =
     useRef(null);
 
@@ -931,6 +764,7 @@ export default function Reports() {
         }
       }
 
+      const requestId = ++requestSequenceRef.current;
       let controller = null;
 
       if (typeof AbortController !== "undefined") {
@@ -973,7 +807,7 @@ export default function Reports() {
             }
           );
 
-        if (!mountedRef.current) {
+        if (!mountedRef.current || requestId !== requestSequenceRef.current) {
           return;
         }
 
@@ -1002,7 +836,8 @@ export default function Reports() {
 
         if (
           cancelled ||
-          !mountedRef.current
+          !mountedRef.current ||
+          requestId !== requestSequenceRef.current
         ) {
           return;
         }
@@ -1012,7 +847,8 @@ export default function Reports() {
         );
       } finally {
         if (
-          mountedRef.current
+          mountedRef.current &&
+          requestId === requestSequenceRef.current
         ) {
           setLoading(false);
           setRefreshing(false);
@@ -1109,8 +945,6 @@ export default function Reports() {
 
         try {
           const fallbackExtensions = {
-            pdf: "pdf",
-            excel: "xlsx",
             csv: "csv",
           };
 
@@ -1246,8 +1080,10 @@ export default function Reports() {
     0;
 
   const complianceAttention =
-    summary.pendingCompliance >
-    0;
+    summary.pendingCompliance !== null && summary.pendingCompliance > 0;
+
+  const complianceAvailable =
+    summary.pendingCompliance !== null;
 
   // ==========================================================================
   // Render loading
@@ -1577,9 +1413,9 @@ export default function Reports() {
             trend={
               trends.members
             }
-            caption={`${formatNumber(
-              summary.activeMembers
-            )} active`}
+            caption={summary.activeMembers === null
+              ? "Active member count unavailable"
+              : `${formatNumber(summary.activeMembers)} active`}
             icon={Users}
             tone="blue"
           />
@@ -1605,9 +1441,9 @@ export default function Reports() {
             trend={
               trends.loans
             }
-            caption={`${formatNumber(
-              summary.overdueLoans
-            )} overdue`}
+            caption={summary.overdueLoans === null
+              ? "Overdue loan count unavailable"
+              : `${formatNumber(summary.overdueLoans)} overdue`}
             icon={CreditCard}
             tone="purple"
           />
@@ -1644,9 +1480,11 @@ export default function Reports() {
               summary.pendingCompliance
             )}
             caption={
-              complianceAttention
-                ? "Items require review"
-                : "No pending items"
+              !complianceAvailable
+                ? "Not available in this report"
+                : complianceAttention
+                  ? "Items require review"
+                  : "No pending items"
             }
             icon={ShieldCheck}
             tone={
@@ -2069,7 +1907,7 @@ export default function Reports() {
 
             <div className="report-card-footer">
               <span>
-                Pending review
+                {complianceAvailable ? "Pending review" : "Compliance data unavailable"}
               </span>
 
               <strong

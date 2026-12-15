@@ -59,6 +59,7 @@ import {
 import { toast } from "react-toastify";
 
 import api from "../services/api";
+import { fetchChatAvailability } from "../services/chatService";
 import { useAuth } from "../context/AuthContext";
 import { hasTitechRole, TITECH_ROLES } from "../security/rbacPolicy";
 import { getNavigationItems } from "../navigation/navigationRegistry.js";
@@ -757,9 +758,8 @@ export default function Dashboard() {
 
     const loadChatStatus = async () => {
       try {
-        const response = await api.get("/api/v1/chat/status", { timeout: 5000 });
+        const availability = await fetchChatAvailability({ timeout: 5000 });
         if (!active) return;
-        const availability = response?.data?.data ?? response?.data;
         const knownStatuses = ["AVAILABLE", "DEGRADED", "DISABLED", "DEPENDENCY_UNAVAILABLE"];
         const resolved = availability && knownStatuses.includes(availability.status)
           ? availability
