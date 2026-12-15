@@ -866,8 +866,7 @@
    Dark Mode
    ============================================================================ */
 
-@media (prefers-color-scheme: dark) {
-  .mobile-money-payment {
+:root[data-titech-brand="official"][data-theme="dark"] .mobile-money-payment {
     --titech-payment-text: var(--titech-color-background);
     --titech-payment-text-secondary: var(--titech-color-border-strong);
     --titech-payment-text-muted: var(--titech-color-text-subtle);
@@ -889,20 +888,20 @@
       0 20px 50px rgba(0, 0, 0, 0.36);
   }
 
-  .payment-step {
+:root[data-titech-brand="official"][data-theme="dark"] .payment-step {
     background: var(--titech-payment-surface);
   }
 
-  .provider-card {
+:root[data-titech-brand="official"][data-theme="dark"] .provider-card {
     background: var(--titech-payment-surface);
   }
 
-  .provider-card:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .provider-card:hover {
     background: var(--titech-payment-surface-soft);
     border-color: var(--titech-color-text-muted);
   }
 
-  .provider-card.selected {
+:root[data-titech-brand="official"][data-theme="dark"] .provider-card.selected {
     background:
       linear-gradient(
         135deg,
@@ -911,16 +910,16 @@
       );
   }
 
-  .form-input {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input {
     background: #0b1220;
     border-color: var(--titech-payment-border-strong);
   }
 
-  .form-input:disabled {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input:disabled {
     background: var(--titech-payment-surface-muted);
   }
 
-  .amount-display {
+:root[data-titech-brand="official"][data-theme="dark"] .amount-display {
     background:
       linear-gradient(
         135deg,
@@ -929,22 +928,21 @@
       );
   }
 
-  .transaction-info {
+:root[data-titech-brand="official"][data-theme="dark"] .transaction-info {
     background: #111c2f;
   }
 
-  .btn-secondary {
+:root[data-titech-brand="official"][data-theme="dark"] .btn-secondary {
     color: var(--titech-color-background);
     background: var(--titech-brand-navy);
     border-color: var(--titech-color-text-muted);
   }
 
-  .btn-secondary:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .btn-secondary:hover:not(:disabled) {
     color: var(--titech-brand-white);
     background: var(--titech-brand-navy);
     border-color: var(--titech-color-text-subtle);
   }
-}
 
 /* ============================================================================
    Reduced Motion

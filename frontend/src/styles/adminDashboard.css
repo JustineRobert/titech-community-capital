@@ -480,9 +480,7 @@
    DARK MODE
    ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-
-  :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
     --background: var(--titech-brand-navy);
     --surface: var(--titech-brand-navy);
     --text-primary: var(--titech-color-background);
@@ -490,14 +488,13 @@
     --border: #334155;
   }
 
-  .admin-table thead {
+:root[data-titech-brand="official"][data-theme="dark"] .admin-table thead {
     background: var(--titech-brand-navy);
   }
 
-  .admin-table tbody tr:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .admin-table tbody tr:hover {
     background: #273449;
   }
-}
 
 /* ==========================================================================
    ACCESSIBILITY

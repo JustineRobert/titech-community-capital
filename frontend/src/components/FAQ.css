@@ -1492,8 +1492,7 @@
  * DARK MODE
  * ============================================================================= */
 
-@media (prefers-color-scheme: dark) {
-  .faq-container {
+:root[data-titech-brand="official"][data-theme="dark"] .faq-container {
     --titech-faq-bg: #0b1120;
     --titech-faq-surface: var(--titech-brand-navy);
     --titech-faq-surface-muted: var(--titech-brand-navy);
@@ -1525,35 +1524,34 @@
       0 16px 40px rgba(0, 0, 0, 0.35);
   }
 
-  .faq-category-btn.active,
-  .faq-no-results-btn {
+:root[data-titech-brand="official"][data-theme="dark"] .faq-category-btn.active,
+:root[data-titech-brand="official"][data-theme="dark"] .faq-no-results-btn {
     color:
       #062e2b;
   }
 
-  .faq-category-btn.active:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .faq-category-btn.active:hover {
     color:
       #042f2e;
   }
 
-  .faq-toggle-icon {
+:root[data-titech-brand="official"][data-theme="dark"] .faq-toggle-icon {
     color:
       var(--titech-faq-primary);
   }
 
-  .faq-item.open {
+:root[data-titech-brand="official"][data-theme="dark"] .faq-item.open {
     border-color:
       rgba(45, 212, 191, 0.35);
   }
 
-  .faq-error-content {
+:root[data-titech-brand="official"][data-theme="dark"] .faq-error-content {
     border-color:
       #7f1d1d;
 
     background:
       #1f1317;
   }
-}
 
 
 /* =============================================================================

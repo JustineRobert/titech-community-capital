@@ -2581,8 +2581,7 @@ var(--titech-chat-space-4);
 39. DARK MODE
 ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-:root {
+:root[data-titech-brand="official"][data-theme="dark"] {
 --titech-chat-background: #0b1220;
 --titech-chat-surface: var(--titech-brand-navy);
 --titech-chat-surface-raised: var(--titech-brand-navy);
@@ -2629,8 +2628,8 @@ var(--titech-chat-space-4);
 
 }
 
-.titech-chat-home__header,
-.chat-home__header {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-home__header,
+:root[data-titech-brand="official"][data-theme="dark"] .chat-home__header {
 background:
 linear-gradient(
 135deg,
@@ -2639,8 +2638,8 @@ var(--titech-chat-surface)
 );
 }
 
-.titech-chat-home__skeleton::after,
-.chat-home__skeleton::after {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-home__skeleton::after,
+:root[data-titech-brand="official"][data-theme="dark"] .chat-home__skeleton::after {
 background:
 linear-gradient(
 90deg,
@@ -2648,7 +2647,6 @@ transparent,
 rgba(255, 255, 255, 0.06),
 transparent
 );
-}
 }
 
 /* ============================================================================

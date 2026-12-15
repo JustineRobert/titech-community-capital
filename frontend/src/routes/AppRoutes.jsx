@@ -813,7 +813,7 @@ function ApplicationRouteTree() {
           <Route path={ROUTES.MEETINGS} element={<Meetings />} />
           <Route
             path={ROUTES.CHAT}
-            element={import.meta.env?.VITE_TITECH_CHAT_ENABLED === 'true'
+            element={import.meta.env?.VITE_TITECH_CHAT_ENABLED !== 'false'
               ? <TITechChatPage />
               : <Navigate to={ROUTES.DASHBOARD} replace />}
           />

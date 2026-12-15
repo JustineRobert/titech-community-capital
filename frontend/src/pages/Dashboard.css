@@ -1304,8 +1304,7 @@ line {
    Dark Mode
    ============================================================================ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
     --dashboard-bg: #020617;
     --surface: var(--titech-brand-navy);
     --surface-muted: var(--titech-brand-navy);
@@ -1320,7 +1319,7 @@ line {
     --text-disabled: var(--titech-color-text-subtle);
   }
 
-  .dashboard-container {
+:root[data-titech-brand="official"][data-theme="dark"] .dashboard-container {
     background:
       linear-gradient(
         180deg,
@@ -1329,77 +1328,77 @@ line {
       );
   }
 
-  .dashboard-header,
-  .stat-card,
-  .chart-card,
-  .group-card,
-  .group-card-skeleton {
+:root[data-titech-brand="official"][data-theme="dark"] .dashboard-header,
+:root[data-titech-brand="official"][data-theme="dark"] .stat-card,
+:root[data-titech-brand="official"][data-theme="dark"] .chart-card,
+:root[data-titech-brand="official"][data-theme="dark"] .group-card,
+:root[data-titech-brand="official"][data-theme="dark"] .group-card-skeleton {
     background: var(--surface);
     border-color: var(--border);
   }
 
-  .dashboard-actions button {
+:root[data-titech-brand="official"][data-theme="dark"] .dashboard-actions button {
     color: var(--text-secondary);
     background: var(--surface);
     border-color: var(--border);
   }
 
-  .dashboard-actions button:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .dashboard-actions button:hover {
     background: #00153f;
     border-color: var(--titech-brand-deep-blue);
   }
 
-  .dashboard-actions button span {
+:root[data-titech-brand="official"][data-theme="dark"] .dashboard-actions button span {
     border-color: var(--surface);
   }
 
-  .stat-card:hover,
-  .group-card:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .stat-card:hover,
+:root[data-titech-brand="official"][data-theme="dark"] .group-card:hover {
     background: #111c31;
     border-color: var(--titech-brand-deep-blue);
   }
 
-  .error-box {
+:root[data-titech-brand="official"][data-theme="dark"] .error-box {
     color: #fecaca;
     background: #450a0a;
     border-color: #7f1d1d;
   }
 
-  .error-box button {
+:root[data-titech-brand="official"][data-theme="dark"] .error-box button {
     color: #fecaca;
     background: #450a0a;
     border-color: #7f1d1d;
   }
 
-  .error-box button:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .error-box button:hover {
     color: var(--titech-brand-white);
     background: #7f1d1d;
   }
 
-  .chart-card
+:root[data-titech-brand="official"][data-theme="dark"] .chart-card
   .recharts-default-tooltip {
     background: var(--titech-brand-navy) !important;
     border-color: #334155 !important;
   }
 
-  .chart-card
+:root[data-titech-brand="official"][data-theme="dark"] .chart-card
   .recharts-cartesian-axis-tick-value {
     fill: var(--titech-color-text-subtle);
   }
 
-  .chart-card
+:root[data-titech-brand="official"][data-theme="dark"] .chart-card
   .recharts-cartesian-grid-horizontal
   line {
     stroke: var(--titech-brand-navy);
   }
 
-  .skeleton-title,
-  .skeleton-line {
+:root[data-titech-brand="official"][data-theme="dark"] .skeleton-title,
+:root[data-titech-brand="official"][data-theme="dark"] .skeleton-line {
     background: var(--titech-brand-navy);
   }
 
-  .skeleton-title::after,
-  .skeleton-line::after {
+:root[data-titech-brand="official"][data-theme="dark"] .skeleton-title::after,
+:root[data-titech-brand="official"][data-theme="dark"] .skeleton-line::after {
     background:
       linear-gradient(
         90deg,
@@ -1414,17 +1413,16 @@ line {
       );
   }
 
-  .logout-btn {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-btn {
     color: #fca5a5;
     background: var(--surface);
     border-color: #7f1d1d;
   }
 
-  .logout-btn:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-btn:hover {
     color: var(--titech-brand-white);
     background: var(--titech-danger);
   }
-}
 
 /* ============================================================================
    Print

@@ -1824,8 +1824,7 @@
  * DARK MODE
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  .loan-threads {
+:root[data-titech-brand="official"][data-theme="dark"] .loan-threads {
     --loan-color-text: #edf2f7;
     --loan-color-text-secondary: #b7c1d2;
     --loan-color-text-muted: #8e9aaf;
@@ -1862,7 +1861,7 @@
       0 14px 36px rgba(0, 0, 0, 0.38);
   }
 
-  .loan-thread.is-unread {
+:root[data-titech-brand="official"][data-theme="dark"] .loan-thread.is-unread {
     background:
       linear-gradient(
         90deg,
@@ -1871,18 +1870,17 @@
       );
   }
 
-  .loan-threads__error-message {
+:root[data-titech-brand="official"][data-theme="dark"] .loan-threads__error-message {
     color: #f1a5a5;
   }
 
-  .loan-thread__author-avatar {
+:root[data-titech-brand="official"][data-theme="dark"] .loan-thread__author-avatar {
     background: var(--loan-color-primary-soft);
   }
 
-  .loan-thread__empty-icon {
+:root[data-titech-brand="official"][data-theme="dark"] .loan-thread__empty-icon {
     background: var(--loan-color-primary-soft);
   }
-}
 
 /* ============================================================================
  * ACCESSIBILITY — REDUCED MOTION

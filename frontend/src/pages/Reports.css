@@ -1840,8 +1840,7 @@
    DARK MODE
    ============================================================================ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
     --titech-report-text: var(--titech-color-background);
     --titech-report-text-secondary: var(--titech-color-border-strong);
     --titech-report-text-muted: var(--titech-color-text-subtle);
@@ -1869,7 +1868,7 @@
     color-scheme: dark;
   }
 
-  .reports-page {
+:root[data-titech-brand="official"][data-theme="dark"] .reports-page {
     background:
       radial-gradient(
         circle at top left,
@@ -1884,20 +1883,20 @@
       var(--titech-report-background);
   }
 
-  .reports-last-updated,
-  .reports-filter-panel,
-  .report-stat-card,
-  .reports-export-panel,
-  .chart-card,
-  .report-card {
+:root[data-titech-brand="official"][data-theme="dark"] .reports-last-updated,
+:root[data-titech-brand="official"][data-theme="dark"] .reports-filter-panel,
+:root[data-titech-brand="official"][data-theme="dark"] .report-stat-card,
+:root[data-titech-brand="official"][data-theme="dark"] .reports-export-panel,
+:root[data-titech-brand="official"][data-theme="dark"] .chart-card,
+:root[data-titech-brand="official"][data-theme="dark"] .report-card {
     border-color: var(--titech-report-border-soft);
 
     box-shadow:
       0 10px 26px rgb(0 0 0 / 0.16);
   }
 
-  .report-refresh-button,
-  .report-export-actions button {
+:root[data-titech-brand="official"][data-theme="dark"] .report-refresh-button,
+:root[data-titech-brand="official"][data-theme="dark"] .report-export-actions button {
     border-color: var(--titech-report-border);
 
     background: var(--titech-report-surface);
@@ -1905,15 +1904,15 @@
     color: var(--titech-report-text);
   }
 
-  .report-refresh-button:hover:not(:disabled),
-  .report-export-actions button:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .report-refresh-button:hover:not(:disabled),
+:root[data-titech-brand="official"][data-theme="dark"] .report-export-actions button:hover:not(:disabled) {
     background: var(--titech-report-primary-soft);
 
     color: #81c4ff;
   }
 
-  .report-select-wrapper select,
-  .report-date-wrapper input {
+:root[data-titech-brand="official"][data-theme="dark"] .report-select-wrapper select,
+:root[data-titech-brand="official"][data-theme="dark"] .report-date-wrapper input {
     border-color: var(--titech-report-border);
 
     background: var(--titech-report-surface);
@@ -1921,28 +1920,28 @@
     color: var(--titech-report-text);
   }
 
-  .report-select-wrapper select:hover,
-  .report-date-wrapper input:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .report-select-wrapper select:hover,
+:root[data-titech-brand="official"][data-theme="dark"] .report-date-wrapper input:hover {
     border-color: var(--titech-color-text-muted);
   }
 
-  .reports-filter-current {
+:root[data-titech-brand="official"][data-theme="dark"] .reports-filter-current {
     background: var(--titech-report-primary-soft);
 
     color: #81c4ff;
   }
 
-  .reports-error {
+:root[data-titech-brand="official"][data-theme="dark"] .reports-error {
     border-color: rgb(248 113 113 / 0.18);
 
     background: rgb(127 29 29 / 0.12);
   }
 
-  .reports-error-icon {
+:root[data-titech-brand="official"][data-theme="dark"] .reports-error-icon {
     background: rgb(248 113 113 / 0.11);
   }
 
-  .reports-error > button {
+:root[data-titech-brand="official"][data-theme="dark"] .reports-error > button {
     border-color: rgb(248 113 113 / 0.22);
 
     background: var(--titech-report-surface);
@@ -1950,22 +1949,22 @@
     color: #fca5a5;
   }
 
-  .report-empty-chart {
+:root[data-titech-brand="official"][data-theme="dark"] .report-empty-chart {
     border-color: var(--titech-report-border);
 
     background: var(--titech-report-surface-muted);
   }
 
-  .chart-container .recharts-cartesian-grid-horizontal line,
-  .chart-container .recharts-cartesian-grid-vertical line {
+:root[data-titech-brand="official"][data-theme="dark"] .chart-container .recharts-cartesian-grid-horizontal line,
+:root[data-titech-brand="official"][data-theme="dark"] .chart-container .recharts-cartesian-grid-vertical line {
     stroke: #273449;
   }
 
-  .chart-container .recharts-cartesian-axis-tick-value {
+:root[data-titech-brand="official"][data-theme="dark"] .chart-container .recharts-cartesian-axis-tick-value {
     fill: var(--titech-color-text-subtle);
   }
 
-  .chart-container .recharts-default-tooltip {
+:root[data-titech-brand="official"][data-theme="dark"] .chart-container .recharts-default-tooltip {
     border-color: var(--titech-report-border) !important;
 
     background: var(--titech-brand-navy) !important;
@@ -1974,15 +1973,15 @@
       0 12px 30px rgb(0 0 0 / 0.28) !important;
   }
 
-  .reports-skeleton-block,
-  .reports-skeleton-line,
-  .reports-skeleton-card {
+:root[data-titech-brand="official"][data-theme="dark"] .reports-skeleton-block,
+:root[data-titech-brand="official"][data-theme="dark"] .reports-skeleton-line,
+:root[data-titech-brand="official"][data-theme="dark"] .reports-skeleton-card {
     background: #1f2937;
   }
 
-  .reports-skeleton-block::after,
-  .reports-skeleton-line::after,
-  .reports-skeleton-card::after {
+:root[data-titech-brand="official"][data-theme="dark"] .reports-skeleton-block::after,
+:root[data-titech-brand="official"][data-theme="dark"] .reports-skeleton-line::after,
+:root[data-titech-brand="official"][data-theme="dark"] .reports-skeleton-card::after {
     background:
       linear-gradient(
         90deg,
@@ -1991,7 +1990,6 @@
         transparent
       );
   }
-}
 
 /* ============================================================================
    ACCESSIBILITY — REDUCED MOTION

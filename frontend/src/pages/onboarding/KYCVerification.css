@@ -492,9 +492,7 @@ textarea.form-control {
    Dark Mode
    ========================================================== */
 
-@media (prefers-color-scheme: dark) {
-
-    :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
 
         --background:var(--titech-brand-navy);
         --card:var(--titech-brand-navy);
@@ -508,16 +506,14 @@ textarea.form-control {
         --border-light:#334155;
     }
 
-    .upload-area {
+:root[data-titech-brand="official"][data-theme="dark"] .upload-area {
         background:#162033;
     }
 
-    .btn-secondary {
+:root[data-titech-brand="official"][data-theme="dark"] .btn-secondary {
         background:#334155;
         color:white;
     }
-
-}
 
 /* ==========================================================
    Print

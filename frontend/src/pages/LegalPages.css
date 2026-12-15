@@ -1999,9 +1999,8 @@
  *   2. Application-level .dark / .dark-mode class
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  .legal-page,
-  .legal-pages {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-page,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-pages {
     --legal-page-bg: #020617;
     --legal-surface: var(--titech-brand-navy);
     --legal-surface-raised: var(--titech-brand-navy);
@@ -2032,7 +2031,6 @@
         var(--titech-brand-navy)
       );
   }
-}
 
 .legal-page.dark,
 .legal-page.dark-mode,
@@ -2073,18 +2071,16 @@
     );
 }
 
-@media (prefers-color-scheme: dark) {
-  .legal-sidebar,
-  .legal-article,
-  .legal-page.dark .legal-sidebar,
-  .legal-page.dark-mode .legal-sidebar,
-  .legal-pages.dark .legal-sidebar,
-  .legal-pages.dark-mode .legal-sidebar {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-sidebar,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-article,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-page.dark .legal-sidebar,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-page.dark-mode .legal-sidebar,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-pages.dark .legal-sidebar,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-pages.dark-mode .legal-sidebar {
     box-shadow:
       0 12px 30px
       rgba(0, 0, 0, 0.25);
   }
-}
 
 .legal-page.dark .legal-sidebar,
 .legal-page.dark .legal-article,
@@ -2108,8 +2104,7 @@
  * 26. DARK-MODE COMPONENT OVERRIDES
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  .legal-header {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-header {
     background:
       radial-gradient(
         circle at top right,
@@ -2124,7 +2119,7 @@
       );
   }
 
-  .legal-header-icon {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-header-icon {
     color: #99f6e4;
 
     border-color:
@@ -2134,17 +2129,17 @@
       rgba(20, 184, 166, 0.08);
   }
 
-  .legal-eyebrow {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-eyebrow {
     color: #99f6e4;
   }
 
-  .legal-document-meta {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-document-meta {
     background:
       rgba(15, 23, 42, 0.75);
   }
 
-  .nav-link.active,
-  .nav-link.is-active {
+:root[data-titech-brand="official"][data-theme="dark"] .nav-link.active,
+:root[data-titech-brand="official"][data-theme="dark"] .nav-link.is-active {
     color: #5eead4;
 
     background:
@@ -2154,20 +2149,20 @@
       rgba(45, 212, 191, 0.18);
   }
 
-  .nav-link[aria-current="location"]::before {
+:root[data-titech-brand="official"][data-theme="dark"] .nav-link[aria-current="location"]::before {
     background:
       #2dd4bf;
   }
 
-  .nav-action-link:hover,
-  .legal-link:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .nav-action-link:hover,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-link:hover {
     color: #5eead4;
 
     background:
       rgba(20, 184, 166, 0.14);
   }
 
-  .highlight {
+:root[data-titech-brand="official"][data-theme="dark"] .highlight {
     color: #ccfbf1;
 
     border-color:
@@ -2181,43 +2176,42 @@
       );
   }
 
-  .highlight strong {
+:root[data-titech-brand="official"][data-theme="dark"] .highlight strong {
     color: #99f6e4;
   }
 
-  .legal-disclaimer,
-  .contact-info,
-  .contact-box {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-disclaimer,
+:root[data-titech-brand="official"][data-theme="dark"] .contact-info,
+:root[data-titech-brand="official"][data-theme="dark"] .contact-box {
     background:
       rgba(15, 23, 42, 0.72);
   }
 
-  .contact-info a,
-  .contact-box a,
-  .legal-section a {
+:root[data-titech-brand="official"][data-theme="dark"] .contact-info a,
+:root[data-titech-brand="official"][data-theme="dark"] .contact-box a,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-section a {
     color:
       #5eead4;
   }
 
-  .contact-info a:hover,
-  .contact-box a:hover,
-  .legal-section a:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .contact-info a:hover,
+:root[data-titech-brand="official"][data-theme="dark"] .contact-box a:hover,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-section a:hover {
     color:
       #99f6e4;
   }
 
-  .legal-section th {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-section th {
     background:
       var(--titech-brand-navy);
   }
 
-  .scroll-to-top,
-  .scroll-top-btn {
+:root[data-titech-brand="official"][data-theme="dark"] .scroll-to-top,
+:root[data-titech-brand="official"][data-theme="dark"] .scroll-top-btn {
     box-shadow:
       0 12px 28px
       rgba(0, 0, 0, 0.35);
   }
-}
 
 .legal-page.dark .legal-header,
 .legal-page.dark-mode .legal-header,
@@ -2832,8 +2826,7 @@
  * 34. DARK-MODE STATUS BADGES
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  .legal-status--success {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-status--success {
     color: #86efac;
 
     border-color:
@@ -2843,7 +2836,7 @@
       rgba(34, 197, 94, 0.10);
   }
 
-  .legal-status--warning {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-status--warning {
     color: #fcd34d;
 
     border-color:
@@ -2853,7 +2846,7 @@
       rgba(245, 158, 11, 0.10);
   }
 
-  .legal-status--danger {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-status--danger {
     color: #fca5a5;
 
     border-color:
@@ -2863,7 +2856,7 @@
       rgba(239, 68, 68, 0.10);
   }
 
-  .legal-status--info {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-status--info {
     color: #81c4ff;
 
     border-color:
@@ -2872,7 +2865,6 @@
     background:
       rgba(59, 130, 246, 0.10);
   }
-}
 
 .legal-page.dark .legal-status--success,
 .legal-page.dark-mode .legal-status--success,

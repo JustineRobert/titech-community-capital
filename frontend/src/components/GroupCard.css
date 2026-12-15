@@ -923,8 +923,7 @@
  * Dark Mode
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
     --titech-group-card-bg: var(--titech-brand-navy);
     --titech-group-card-surface: #111c2f;
     --titech-group-card-surface-hover: #17243a;
@@ -962,11 +961,11 @@
       0 14px 32px rgba(0, 0, 0, 0.36);
   }
 
-  .group-card-progress-track {
+:root[data-titech-brand="official"][data-theme="dark"] .group-card-progress-track {
     background: #243247;
   }
 
-  .group-card-skeleton-media {
+:root[data-titech-brand="official"][data-theme="dark"] .group-card-skeleton-media {
     background:
       linear-gradient(
         90deg,
@@ -978,11 +977,10 @@
     background-size: 200% 100%;
   }
 
-  .group-card-skeleton-line,
-  .group-card-skeleton-metrics > div {
+:root[data-titech-brand="official"][data-theme="dark"] .group-card-skeleton-line,
+:root[data-titech-brand="official"][data-theme="dark"] .group-card-skeleton-metrics > div {
     background: #243247;
   }
-}
 
 /* ============================================================================
  * End of File

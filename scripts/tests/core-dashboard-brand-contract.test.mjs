@@ -143,3 +143,45 @@ test('inclusive participant and insurer workspace follows the official light/dar
   assert.doesNotMatch(inclusiveStyles, /#[0-9a-f]{3,8}\b/i, 'inclusive workspace must not pin fixed light-mode colours');
 });
 
+
+
+test('all frontend dark-mode CSS follows the explicit TITech theme preference', () => {
+  const sourceRoot = path.join(root, 'frontend/src');
+  const cssFiles = [];
+  const walk = (directory) => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const fullPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) walk(fullPath);
+      else if (entry.isFile() && entry.name.endsWith('.css')) cssFiles.push(fullPath);
+    }
+  };
+  walk(sourceRoot);
+  assert.ok(cssFiles.length >= 80, 'expected the current broad stylesheet coverage to be inspected');
+  for (const file of cssFiles) {
+    const content = fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(content, /@media\s*\([^)]*prefers-color-scheme\s*:\s*dark/i, `${path.relative(root, file)} must not override the user's explicit TITech theme`);
+  }
+  const chatCss = read('frontend/src/pages/TITechChat.css');
+  assert.match(chatCss, /:root\[data-titech-brand="official"\]\[data-theme="dark"\]\s+\.titech-chat-page/);
+  assert.match(chatCss, /var\(--titech-(?:color-background|state-success|state-warning|state-danger)/);
+});
+
+test('TITechChat composer semantic color roles resolve through official theme tokens', () => {
+  const composer = read('frontend/src/components/chat/composer.css');
+  for (const [token, target] of [
+    ['--titech-chat-primary', '--titech-official-electric-blue'],
+    ['--titech-chat-primary-active', '--titech-official-deep-blue'],
+    ['--titech-chat-success', '--titech-state-success'],
+    ['--titech-chat-warning', '--titech-state-warning'],
+    ['--titech-chat-danger', '--titech-state-danger'],
+    ['--titech-chat-info', '--titech-state-info'],
+    ['--titech-chat-border', '--titech-color-border'],
+    ['--titech-chat-surface', '--titech-color-background'],
+    ['--titech-chat-text', '--titech-color-text'],
+  ]) {
+    assert.match(composer, new RegExp(`${token}:\\s*var\\(${target}\\)`), `${token} must resolve through ${target}`);
+  }
+  assert.doesNotMatch(composer, /#[0-9a-f]{3,8}\b/i, 'Chat composer must not maintain a parallel fixed colour palette');
+  assert.match(composer, /:root\[data-titech-brand="official"\]\[data-theme="dark"\][\s\S]*?--titech-chat-text:\s*var\(--titech-color-text\)/, 'explicit dark mode must use the dark theme text token');
+  assert.match(composer, /:root\[data-titech-brand="official"\]\[data-theme="dark"\][\s\S]*?--titech-chat-surface:\s*var\(--titech-color-surface\)/, 'explicit dark mode must use the dark theme surface token');
+});

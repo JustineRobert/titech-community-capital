@@ -1142,8 +1142,7 @@
  * System dark mode fallback
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .error-state {
+:root[data-titech-brand="official"][data-theme="dark"]:not([data-theme="light"]) .error-state {
     --titech-error-bg: var(
       --color-surface,
       var(--titech-brand-navy)
@@ -1189,7 +1188,6 @@
       rgba(100, 116, 139, 0.14)
     );
   }
-}
 
 
 /* ============================================================================

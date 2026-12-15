@@ -33,18 +33,18 @@
 .titech-chat-page {
   --chat-primary: var(--titech-brand-electric-blue);
   --chat-primary-hover: var(--titech-brand-deep-blue);
-  --chat-primary-active: #002780;
-  --chat-primary-soft: #edf7ff;
-  --chat-primary-border: #b7ddff;
+  --chat-primary-active: var(--titech-official-deep-blue);
+  --chat-primary-soft: var(--titech-color-surface-muted);
+  --chat-primary-border: var(--titech-color-border-strong);
 
-  --chat-success: #15803d;
-  --chat-success-soft: #f0fdf4;
+  --chat-success: var(--titech-state-success);
+  --chat-success-soft: var(--titech-success-surface);
 
-  --chat-warning: #b45309;
-  --chat-warning-soft: #fffbeb;
+  --chat-warning: var(--titech-state-warning);
+  --chat-warning-soft: var(--titech-warning-surface);
 
-  --chat-danger: #b91c1c;
-  --chat-danger-soft: #fef2f2;
+  --chat-danger: var(--titech-state-danger);
+  --chat-danger-soft: var(--titech-danger-surface);
 
   --chat-text: var(--titech-brand-navy);
   --chat-text-secondary: var(--titech-color-text-muted);
@@ -106,7 +106,7 @@
   background:
     radial-gradient(
       circle at top left,
-      rgb(37 99 235 / 0.04),
+      color-mix(in srgb, var(--titech-official-electric-blue) 4%, transparent),
       transparent 26%
     ),
     var(--chat-surface-soft);
@@ -203,7 +203,7 @@
     linear-gradient(
       180deg,
       var(--titech-brand-white) 0%,
-      #fbfdff 100%
+      var(--titech-color-background) 100%
     );
 }
 
@@ -224,7 +224,7 @@
 
   border-bottom: 1px solid var(--chat-border);
 
-  background: rgb(255 255 255 / 0.96);
+  background: var(--chat-surface);
 }
 
 .titech-chat-sidebar-title {
@@ -525,8 +525,8 @@
   background:
     linear-gradient(
       135deg,
-      #d8eeff,
-      #e0f2fe
+      var(--titech-color-surface-muted),
+      var(--titech-color-background)
     );
 
   color: var(--titech-brand-deep-blue);
@@ -559,7 +559,7 @@
 
   border-radius: 50%;
 
-  background: #22c55e;
+  background: var(--titech-state-success);
 }
 
 /* ============================================================================
@@ -768,7 +768,7 @@
 
   border-bottom: 1px solid var(--chat-border);
 
-  background: rgb(255 255 255 / 0.96);
+  background: var(--chat-surface);
 
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -852,7 +852,7 @@
   background:
     linear-gradient(
       180deg,
-      #fbfdff 0%,
+      var(--titech-color-surface) 0%,
       var(--titech-color-background) 100%
     );
 
@@ -957,7 +957,7 @@
 
   background: var(--titech-color-border);
 
-  color: #334155;
+  color: var(--titech-color-text-muted);
 
   font-size: 0.68rem;
   font-weight: 800;
@@ -1537,7 +1537,7 @@
 
   padding: 10px 12px;
 
-  border: 1px solid #fecaca;
+  border: 1px solid var(--titech-danger-border);
   border-radius: 10px;
 
   background: var(--chat-danger-soft);
@@ -1583,7 +1583,7 @@
   background:
     radial-gradient(
       circle at center,
-      rgb(37 99 235 / 0.04),
+      color-mix(in srgb, var(--titech-official-electric-blue) 4%, transparent),
       transparent 36%
     ),
     var(--chat-surface-soft);
@@ -2053,8 +2053,7 @@
  * Dark Mode
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  .titech-chat-page {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-page {
     --chat-text: var(--titech-color-background);
     --chat-text-secondary: var(--titech-color-border-strong);
     --chat-text-muted: var(--titech-color-text-subtle);
@@ -2065,15 +2064,15 @@
     --chat-surface-muted: var(--titech-brand-navy);
     --chat-surface-hover: var(--titech-brand-navy);
 
-    --chat-border: #263548;
-    --chat-border-strong: #334155;
+    --chat-border: var(--titech-color-border);
+    --chat-border-strong: var(--titech-color-border-strong);
 
-    --chat-primary-soft: #00153f;
+    --chat-primary-soft: var(--titech-primary-soft);
     --chat-primary-border: var(--titech-brand-deep-blue);
 
-    --chat-success-soft: #052e16;
-    --chat-warning-soft: #2b2110;
-    --chat-danger-soft: #2a1111;
+    --chat-success-soft: var(--titech-success-surface);
+    --chat-warning-soft: var(--titech-warning-surface);
+    --chat-danger-soft: var(--titech-danger-surface);
 
     --chat-message-other: var(--titech-brand-navy);
     --chat-message-other-text: var(--titech-color-background);
@@ -2081,14 +2080,14 @@
     background:
       radial-gradient(
         circle at top left,
-        rgb(37 99 235 / 0.09),
+        color-mix(in srgb, var(--titech-official-electric-blue) 9%, transparent),
         transparent 26%
       ),
-      #020617;
+      var(--titech-color-background);
   }
 
-  .titech-chat {
-    border-color: #1f2937;
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat {
+    border-color: var(--chat-border);
 
     background: var(--chat-surface);
 
@@ -2096,11 +2095,11 @@
       0 18px 60px rgb(0 0 0 / 0.28);
   }
 
-  .titech-chat-sidebar,
-  .titech-chat-main,
-  .titech-chat-sidebar-header,
-  .titech-chat-main-header,
-  .titech-chat-composer {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-sidebar,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-main,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-sidebar-header,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-main-header,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-composer {
     background:
       linear-gradient(
         180deg,
@@ -2109,64 +2108,63 @@
       );
   }
 
-  .titech-chat-messages {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-messages {
     background:
       linear-gradient(
         180deg,
-        #0b1220 0%,
+        var(--titech-color-background) 0%,
         var(--titech-brand-navy) 100%
       );
   }
 
-  .titech-chat-search input,
-  .titech-chat-composer-input,
-  .titech-chat-attachment,
-  .titech-chat-main-empty-inner {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-search input,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-composer-input,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-attachment,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-main-empty-inner {
     background: var(--titech-brand-navy);
   }
 
-  .titech-chat-search input:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-search input:hover {
     border-color: var(--titech-color-text-muted);
   }
 
-  .titech-chat-conversation-item:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-conversation-item:hover {
     background: var(--titech-brand-navy);
   }
 
-  .titech-chat-conversation-item.active,
-  .titech-chat-conversation-item[aria-current="true"] {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-conversation-item.active,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-conversation-item[aria-current="true"] {
     background:
       linear-gradient(
         90deg,
-        #00153f,
+        var(--titech-primary-soft),
         var(--titech-brand-navy)
       );
   }
 
-  .titech-chat-message-row--other .titech-chat-message-bubble {
-    border-color: #334155;
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-message-row--other .titech-chat-message-bubble {
+    border-color: var(--chat-border-strong);
   }
 
-  .titech-chat-system-message {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-system-message {
     background: var(--titech-brand-navy);
-    border-color: #334155;
+    border-color: var(--chat-border-strong);
   }
 
-  .titech-chat-new-message-indicator {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-new-message-indicator {
     background: var(--titech-brand-navy);
     border-color: var(--titech-brand-deep-blue);
   }
 
-  .titech-chat-modal {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-modal {
     background: var(--titech-brand-navy);
-    border-color: #263548;
+    border-color: var(--chat-border);
   }
 
-  .titech-chat-inline-error {
-    border-color: #7f1d1d;
-    background: #2a1111;
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat-inline-error {
+    border-color: var(--titech-danger-border);
+    background: var(--titech-danger-surface);
   }
-}
 
 /* ============================================================================
  * Print

@@ -2381,8 +2381,7 @@ select:focus-visible {
 47. SYSTEM DARK MODE
 ============================================================================ */
 
-@media (prefers-color-scheme: dark) {
-  .legal-page {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-page {
     --legal-primary: #4baaf5;
     --legal-primary-hover: #81c4ff;
     --legal-primary-active: #b7ddff;
@@ -2447,7 +2446,7 @@ select:focus-visible {
     color-scheme: dark;
   }
 
-  .legal-page {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-page {
     background:
       linear-gradient(
         180deg,
@@ -2456,7 +2455,7 @@ select:focus-visible {
       );
   }
 
-  .legal-header {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-header {
     background:
       linear-gradient(
         135deg,
@@ -2465,11 +2464,11 @@ select:focus-visible {
       );
   }
 
-  .legal-meta-item {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-meta-item {
     background: rgba(17, 24, 39, 0.75);
   }
 
-  .contact-box {
+:root[data-titech-brand="official"][data-theme="dark"] .contact-box {
     background:
       linear-gradient(
         180deg,
@@ -2478,23 +2477,22 @@ select:focus-visible {
       );
   }
 
-  .legal-nav-actions {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-nav-actions {
     background: var(--legal-surface-muted);
   }
 
-  .nav-action-link:hover,
-  .nav-link:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .nav-action-link:hover,
+:root[data-titech-brand="official"][data-theme="dark"] .nav-link:hover {
     background: var(--legal-primary-soft);
   }
 
-  .legal-table tbody tr:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-table tbody tr:hover {
     background: var(--legal-surface-muted);
   }
 
-  .legal-acceptance {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-acceptance {
     background: var(--legal-primary-soft);
   }
-}
 
 /* ============================================================================
 48. APPLICATION-LEVEL DARK THEME

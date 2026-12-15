@@ -559,8 +559,7 @@
    DARK MODE
    ============================================================================ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
     --titech-text: #f3f4f6;
     --titech-text-secondary: var(--titech-color-border);
     --titech-text-muted: #9ca3af;
@@ -589,22 +588,21 @@
       0 12px 30px rgba(0, 0, 0, 0.35);
   }
 
-  .risk-dashboard .refresh-btn {
+:root[data-titech-brand="official"][data-theme="dark"] .risk-dashboard .refresh-btn {
     background: var(--titech-surface);
     color: var(--titech-text);
   }
 
-  .risk-dashboard .refresh-btn:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .risk-dashboard .refresh-btn:hover:not(:disabled) {
     background: var(--titech-primary-soft);
     color: #81c4ff;
   }
 
-  .risk-error {
+:root[data-titech-brand="official"][data-theme="dark"] .risk-error {
     border-color: #7f1d1d;
     background: var(--titech-danger-soft);
     color: #fca5a5;
   }
-}
 
 /* ============================================================================
    TABLET

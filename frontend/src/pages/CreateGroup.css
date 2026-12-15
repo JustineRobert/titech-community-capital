@@ -1069,8 +1069,7 @@
    DARK MODE
 ============================================================================ */
 
-@media (prefers-color-scheme: dark) {
-  .create-group-page {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page {
     --cg-text: #f3f4f6;
     --cg-text-secondary: var(--titech-color-border);
     --cg-text-muted: #9ca3af;
@@ -1091,80 +1090,79 @@
     --cg-warning-soft: rgba(217, 119, 6, 0.14);
   }
 
-  .create-group-page .card {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .card {
     box-shadow:
       0 8px 24px rgba(0, 0, 0, 0.22);
   }
 
-  .create-group-page .input-field,
-  .create-group-page input[type="text"],
-  .create-group-page input[type="email"],
-  .create-group-page input[type="file"],
-  .create-group-page select {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .input-field,
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page input[type="text"],
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page input[type="email"],
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page input[type="file"],
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page select {
     color: var(--cg-text);
     background: var(--cg-surface);
     border-color: var(--cg-border);
   }
 
-  .create-group-page input[type="file"] {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page input[type="file"] {
     background: var(--cg-surface-secondary);
   }
 
-  .create-group-page input[type="file"]::file-selector-button {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page input[type="file"]::file-selector-button {
     color: #b7ddff;
     background: rgba(37, 99, 235, 0.16);
     border-color: rgba(96, 165, 250, 0.25);
   }
 
-  .create-group-page .btn-secondary {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .btn-secondary {
     color: var(--cg-text-secondary);
     background: var(--cg-surface);
     border-color: var(--cg-border);
   }
 
-  .create-group-page .btn-secondary:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .btn-secondary:hover:not(:disabled) {
     background: var(--cg-surface-secondary);
     border-color: var(--titech-color-text-muted);
   }
 
-  .create-group-page .btn-ghost:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .btn-ghost:hover:not(:disabled) {
     color: var(--cg-text);
     background: var(--cg-surface-tertiary);
   }
 
-  .create-group-page .step {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .step {
     color: var(--cg-text-muted);
     background: var(--cg-surface-secondary);
     border-color: var(--cg-border);
   }
 
-  .create-group-page .step.active {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .step.active {
     color: #b7ddff;
     background: var(--cg-primary-soft);
     border-color: rgba(96, 165, 250, 0.25);
   }
 
-  .create-group-page .step + .step::before {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .step + .step::before {
     background: var(--cg-border);
   }
 
-  .create-group-page .bg-gray-50,
-  .create-group-page .bg-white {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .bg-gray-50,
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .bg-white {
     background: var(--cg-surface-secondary);
   }
 
-  .create-group-page .overflow-auto.bg-white {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .overflow-auto.bg-white {
     background: var(--cg-surface);
   }
 
-  .create-group-page .bg-gray-200 {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page .bg-gray-200 {
     background: var(--cg-surface-tertiary);
   }
 
-  .create-group-page ul.text-sm li:nth-child(odd) {
+:root[data-titech-brand="official"][data-theme="dark"] .create-group-page ul.text-sm li:nth-child(odd) {
     background: var(--cg-surface-secondary);
   }
-}
 
 /* ============================================================================
    REDUCED MOTION

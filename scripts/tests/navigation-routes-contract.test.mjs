@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NAVIGATION_REGISTRY } from '../../frontend/src/navigation/navigationRegistry.js';
+import { NAVIGATION_REGISTRY, getNavigationItems, isNavigationFeatureEnabled } from '../../frontend/src/navigation/navigationRegistry.js';
 
 const routeSource = await readFile(new URL('../../frontend/src/routes/AppRoutes.jsx', import.meta.url), 'utf8');
 
@@ -84,4 +84,37 @@ test('every lazy route import target exists in the frontend source tree', () => 
     ];
     assert.ok(candidates.some((candidate) => existsSync(candidate)), `missing lazy route import target: ${specifier}`);
   }
+});
+
+
+test('TITechChat is discoverable by default only within authenticated navigation and can be explicitly hidden', () => {
+  const chat = NAVIGATION_REGISTRY.find((item) => item.id === 'chat');
+  assert.ok(chat, 'canonical Chat item exists');
+  assert.equal(chat.access, 'authenticated');
+  assert.equal(chat.to, '/chat');
+  assert.equal(chat.featureFlagDefault, true);
+  assert.equal(isNavigationFeatureEnabled(chat, {}), true, 'unset public flag keeps the service discoverable');
+  assert.equal(isNavigationFeatureEnabled(chat, { VITE_TITECH_CHAT_ENABLED: 'true' }), true);
+  assert.equal(isNavigationFeatureEnabled(chat, { VITE_TITECH_CHAT_ENABLED: 'false' }), false, 'explicit false hides the entry');
+  assert.ok(getNavigationItems(true).some((item) => item.id === 'chat'), 'authenticated users receive the canonical entry by default');
+  assert.ok(!getNavigationItems(false).some((item) => item.id === 'chat'), 'anonymous users never receive authenticated Chat navigation');
+  assert.match(routeSource, /VITE_TITECH_CHAT_ENABLED\s*!==\s*['"]false['"]/);
+  assert.match(routeSource, /ProtectedRoute[\s\S]*ProtectedLayout[\s\S]*path=\{ROUTES\.CHAT\}/);
+});
+
+
+test('TITechChat lazy-loaded inbox and conversation detail resolve to explicit canonical JSX components', async () => {
+  const chatPage = await readFile(new URL('../../frontend/src/pages/TITechChat.jsx', import.meta.url), 'utf8');
+  const chatComponents = [
+    ['../components/chat/ConversationList.jsx', '../../frontend/src/components/chat/ConversationList.jsx'],
+    ['../components/chat/ConversationDetail.jsx', '../../frontend/src/components/chat/ConversationDetail.jsx'],
+  ];
+  for (const [specifier, file] of chatComponents) {
+    assert.ok(chatPage.includes(specifier), `expected explicit lazy import ${specifier}`);
+    assert.ok(existsSync(new URL(file, import.meta.url)), `missing active component ${file}`);
+  }
+  assert.match(chatPage, /from ['"]\.\.\/store\/chatSlice\.js['"]/);
+  assert.match(chatPage, /setActiveConversationId/);
+  assert.match(chatPage, /selectConversations/);
+  assert.doesNotMatch(chatPage, /from ['"]\.\.\/store\/chat['"]/);
 });

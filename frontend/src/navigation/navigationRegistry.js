@@ -21,7 +21,7 @@ export const NAVIGATION_REGISTRY = Object.freeze([
   { id: 'groups', label: 'Groups', to: '/groups', icon: 'Users', access: 'authenticated', discovery: { discoveryType: 'service', category: 'Community finance', description: 'Manage institution-scoped groups and membership. Financial actions remain subject to tenant permissions and the canonical ledger.', accessLabel: 'Authenticated workspace', requiresAuthentication: true } },
   { id: 'createGroup', label: 'Create Group', to: '/create-group', icon: 'UserPlus', access: 'authenticated', roles: [TITECH_ROLES.PLATFORM_ADMIN, TITECH_ROLES.TENANT_ADMIN] },
   { id: 'meetings', label: 'Meetings', to: '/meetings', icon: 'CalendarDays', access: 'authenticated' },
-  { id: 'chat', label: 'TITechChat', to: '/chat', icon: 'MessageCircle', access: 'authenticated', featureFlag: 'VITE_TITECH_CHAT_ENABLED', platformDiscovery: { category: 'Communication and collaboration', description: 'Secure authenticated one-to-one messaging within the verified tenant. Server-authoritative availability and conversation membership are checked; group conversations and private attachments remain disabled until their separate governance and security gates pass.', accessLabel: 'Authenticated · tenant and conversation membership required' } },
+  { id: 'chat', label: 'TITechChat', to: '/chat', icon: 'MessageCircle', access: 'authenticated', featureFlag: 'VITE_TITECH_CHAT_ENABLED', featureFlagDefault: true, platformDiscovery: { category: 'Communication and collaboration', description: 'Secure authenticated one-to-one messaging within the verified tenant. Server-authoritative availability and conversation membership are checked; group conversations and private attachments remain disabled until their separate governance and security gates pass.', accessLabel: 'Authenticated · tenant and conversation membership required' } },
   { id: 'inclusiveOnboarding', label: 'Inclusive onboarding', to: '/inclusive-onboarding', icon: 'ShieldCheck', access: 'authenticated', discovery: { discoveryType: 'service', category: 'Inclusion, insurance and protection', description: 'Institution-led onboarding for refugee and host-community participants through legitimate partners. Authorized insurers and approved intermediaries can use institution-scoped licence review, explicit participant consent, enrolment, premium-evidence and claims-reference workflows; underwriting and coverage decisions remain with the authorized insurer.', accessLabel: 'Authenticated · partner-governed · insurer approval required', requiresAuthentication: true } },
   { id: 'mindCare', label: 'MindCare', to: '/mindcare', icon: 'HeartPulse', access: 'public', discovery: { discoveryType: 'service', category: 'Community mental wellness', description: 'Discover TITech MindCare’s planned adult wellness and partner-led support pathways for refugee and host communities. This is informational only; clinical care, appointments, crisis response and telehealth are not yet enabled.', accessLabel: 'Public information · services not yet operational', requiresAuthentication: false } },
   { id: 'retirementSupport', label: 'TITech PensionConnect', to: '/retirement-support', icon: 'ShieldCheck', access: 'authenticated', discovery: { discoveryType: 'service', category: 'Institutional services', description: 'Retirement-support case coordination and contribution review. Scheme determinations, insurance, regulated lending and benefit decisions remain with authorized providers.', accessLabel: 'Authenticated · partner-dependent', requiresAuthentication: true } },
@@ -47,11 +47,25 @@ export const PUBLIC_PRODUCT_DISCOVERY = Object.freeze(
 );
 
 
+/**
+ * Resolve a presentation/discovery flag without granting server authority.
+ * An explicit `false` hides an entry; otherwise each item uses its declared
+ * safe default. Items without a default remain disabled when unset,
+ * preserving the existing fail-closed behavior for other feature flags.
+ */
+export function isNavigationFeatureEnabled(item, environment = import.meta.env ?? {}) {
+  if (!item?.featureFlag) return true;
+  const configured = environment?.[item.featureFlag];
+  if (configured === 'true') return true;
+  if (configured === 'false') return false;
+  return item.featureFlagDefault === true;
+}
+
 export function getNavigationItems(isAuthenticated = false, roles = []) {
   return NAVIGATION_REGISTRY.filter((item) => {
     const accessAllowed = item.access === 'public' || (item.access === 'authenticated' && isAuthenticated);
     const roleAllowed = !item.roles || hasTitechRole(roles, item.roles);
-    const featureAllowed = !item.featureFlag || import.meta.env?.[item.featureFlag] === 'true';
+    const featureAllowed = isNavigationFeatureEnabled(item);
     return accessAllowed && roleAllowed && featureAllowed;
   });
 }

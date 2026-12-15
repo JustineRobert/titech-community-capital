@@ -992,8 +992,7 @@
    Dark Mode
    ============================================================================ */
 
-@media (prefers-color-scheme: dark) {
-  .legal-documents {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-documents {
     --legal-primary: #818cf8;
     --legal-primary-hover: #a5b4fc;
     --legal-primary-active: #6366f1;
@@ -1036,7 +1035,7 @@
       0 0 0 3px rgba(129, 140, 248, 0.28);
   }
 
-  .legal-acceptance-prompt {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-acceptance-prompt {
     background:
       radial-gradient(
         circle at top right,
@@ -1051,7 +1050,7 @@
       );
   }
 
-  .legal-modal-header {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-modal-header {
     background:
       linear-gradient(
         180deg,
@@ -1060,55 +1059,54 @@
       );
   }
 
-  .legal-document-text th {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-document-text th {
     background: #1f2937;
   }
 
-  .legal-document-text tr:hover td {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-document-text tr:hover td {
     background: var(--titech-brand-navy);
   }
 
-  .legal-document-text pre,
-  .legal-document-text code {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-document-text pre,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-document-text code {
     background: #1f2937;
     border-color: #374151;
   }
 
-  .legal-btn-secondary {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-btn-secondary {
     background: #1f2937;
   }
 
-  .legal-btn-secondary:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-btn-secondary:hover:not(:disabled) {
     background: #273449;
     border-color: var(--titech-color-text-subtle);
   }
 
-  .legal-btn-primary:disabled,
-  .legal-btn-primary[aria-disabled="true"] {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-btn-primary:disabled,
+:root[data-titech-brand="official"][data-theme="dark"] .legal-btn-primary[aria-disabled="true"] {
     color: var(--titech-color-text-subtle);
     background: #334155;
     border-color: #334155;
   }
 
-  .legal-modal-content {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-modal-content {
     scrollbar-color:
       var(--titech-color-text-muted)
       #1f2937;
   }
 
-  .legal-modal-content::-webkit-scrollbar-track {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-modal-content::-webkit-scrollbar-track {
     background: #1f2937;
   }
 
-  .legal-modal-content::-webkit-scrollbar-thumb {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-modal-content::-webkit-scrollbar-thumb {
     background: var(--titech-color-text-muted);
     border-color: #1f2937;
   }
 
-  .legal-modal-content::-webkit-scrollbar-thumb:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .legal-modal-content::-webkit-scrollbar-thumb:hover {
     background: var(--titech-color-text-subtle);
   }
-}
 
 /* ============================================================================
    Tablet

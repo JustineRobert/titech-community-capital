@@ -1753,8 +1753,7 @@
  * Dark Scheme
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  .transactions-page {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-page {
     --tx-text: var(--titech-color-background);
     --tx-text-secondary: var(--titech-color-border-strong);
     --tx-text-muted: var(--titech-color-text-subtle);
@@ -1781,7 +1780,7 @@
     --tx-danger-border: #7f1d1d;
   }
 
-  .transactions-page {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-page {
     background:
       radial-gradient(
         circle at top left,
@@ -1791,23 +1790,23 @@
       var(--tx-background);
   }
 
-  .transactions-title-block h1,
-  .transaction-stat-content strong,
-  .transactions-table-header h2,
-  .transaction-reference strong,
-  .transaction-member strong,
-  .transaction-amount {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-title-block h1,
+:root[data-titech-brand="official"][data-theme="dark"] .transaction-stat-content strong,
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-table-header h2,
+:root[data-titech-brand="official"][data-theme="dark"] .transaction-reference strong,
+:root[data-titech-brand="official"][data-theme="dark"] .transaction-member strong,
+:root[data-titech-brand="official"][data-theme="dark"] .transaction-amount {
     color: var(--tx-text);
   }
 
-  .transactions-table-section,
-  .transaction-stat-card,
-  .transactions-filter-panel {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-table-section,
+:root[data-titech-brand="official"][data-theme="dark"] .transaction-stat-card,
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-filter-panel {
     box-shadow:
       0 18px 40px rgba(0, 0, 0, 0.18);
   }
 
-  .transactions-table-header {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-table-header {
     background:
       linear-gradient(
         to bottom,
@@ -1816,57 +1815,57 @@
       );
   }
 
-  .transactions-table thead th {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-table thead th {
     background: var(--titech-brand-navy);
   }
 
-  .transactions-table tbody tr:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-table tbody tr:hover {
     background: #111b2b;
   }
 
-  .transactions-table tbody td {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-table tbody td {
     border-bottom-color: #1d2938;
   }
 
-  .transaction-member-avatar {
+:root[data-titech-brand="official"][data-theme="dark"] .transaction-member-avatar {
     background: #102144;
   }
 
-  .secondary-btn,
-  .transactions-search-box,
-  .transactions-select-field select,
-  .table-action-button,
-  .pagination button {
+:root[data-titech-brand="official"][data-theme="dark"] .secondary-btn,
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-search-box,
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-select-field select,
+:root[data-titech-brand="official"][data-theme="dark"] .table-action-button,
+:root[data-titech-brand="official"][data-theme="dark"] .pagination button {
     background: var(--titech-brand-navy);
   }
 
-  .secondary-btn:hover:not(:disabled),
-  .table-action-button:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .secondary-btn:hover:not(:disabled),
+:root[data-titech-brand="official"][data-theme="dark"] .table-action-button:hover {
     background: #111f33;
   }
 
-  .transactions-search-box:focus-within,
-  .transactions-select-field select:focus {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-search-box:focus-within,
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-select-field select:focus {
     border-color: #4baaf5;
   }
 
-  .transactions-sync-status {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-sync-status {
     color: var(--titech-color-text-subtle);
   }
 
-  .error-box button {
+:root[data-titech-brand="official"][data-theme="dark"] .error-box button {
     border-color: #7f1d1d;
     background: var(--titech-brand-navy);
   }
 
-  .transactions-empty-state > svg {
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-empty-state > svg {
     color: var(--titech-color-text-subtle);
   }
 
-  .transaction-skeleton,
-  .transactions-loading-title,
-  .transactions-loading-button,
-  .transactions-loading-stat {
+:root[data-titech-brand="official"][data-theme="dark"] .transaction-skeleton,
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-loading-title,
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-loading-button,
+:root[data-titech-brand="official"][data-theme="dark"] .transactions-loading-stat {
     background:
       linear-gradient(
         90deg,
@@ -1878,10 +1877,9 @@
     background-size: 400% 100%;
   }
 
-  .transaction-skeleton span {
+:root[data-titech-brand="official"][data-theme="dark"] .transaction-skeleton span {
     background: #253247;
   }
-}
 
 /* ============================================================================
  * Print

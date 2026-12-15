@@ -1,0 +1,127 @@
+/* Shared, accessible empty/loading/error state for TITechChat. */
+:root[data-titech-brand="official"] .titech-empty-state {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 12rem;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  color: var(--titech-color-text);
+  text-align: center;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state--full-height {
+  min-height: 100%;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__content {
+  display: flex;
+  width: min(100%, 28rem);
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__brand {
+  color: var(--titech-official-electric-blue);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__illustration {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 1.125rem;
+  color: var(--titech-official-electric-blue);
+  background: var(--titech-color-surface-muted);
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__title {
+  margin: 0;
+  color: var(--titech-color-text);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__description {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--titech-color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__actions button,
+:root[data-titech-brand="official"] .titech-empty-state__button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--titech-color-border-strong);
+  border-radius: 0.625rem;
+  color: var(--titech-color-text);
+  background: var(--titech-color-surface);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__actions button:hover,
+:root[data-titech-brand="official"] .titech-empty-state__button:hover {
+  border-color: var(--titech-official-electric-blue);
+  background: var(--titech-color-surface-muted);
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__actions button:focus-visible,
+:root[data-titech-brand="official"] .titech-empty-state__button:focus-visible {
+  outline: 2px solid var(--titech-focus-color);
+  outline-offset: 2px;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__loading {
+  color: var(--titech-color-text-muted);
+}
+
+:root[data-titech-brand="official"] .titech-empty-state__loading-spinner {
+  border-color: var(--titech-color-border);
+  border-top-color: var(--titech-official-electric-blue);
+}
+
+:root[data-titech-brand="official"] .titech-empty-state--error .titech-empty-state__illustration {
+  color: var(--titech-state-danger);
+  background: var(--titech-danger-surface);
+}
+
+:root[data-titech-brand="official"] .titech-empty-state--permission .titech-empty-state__illustration {
+  color: var(--titech-state-warning);
+  background: var(--titech-warning-surface);
+}
+
+:root[data-titech-brand="official"] .titech-empty-state--compact {
+  min-height: 8rem;
+  padding: 1rem;
+}
+
+:root[data-titech-brand="official"] .titech-empty-state--compact .titech-empty-state__illustration {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+}

@@ -1778,8 +1778,7 @@
  * Dark Mode
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  .help-center {
+:root[data-titech-brand="official"][data-theme="dark"] .help-center {
     --titech-help-bg:
       var(
         --color-background-dark,
@@ -1847,27 +1846,26 @@
       rgb(0 0 0 / 0.4);
   }
 
-  .help-center-search {
+:root[data-titech-brand="official"][data-theme="dark"] .help-center-search {
     border-color:
       var(--titech-help-border);
   }
 
-  .help-center-category-button:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .help-center-category-button:hover {
     background:
       var(--titech-help-surface);
   }
 
-  .help-center-support-button--secondary {
+:root[data-titech-brand="official"][data-theme="dark"] .help-center-support-button--secondary {
     background:
       var(--titech-help-surface);
   }
 
-  .help-center-empty-button,
-  .help-center-support-button--primary {
+:root[data-titech-brand="official"][data-theme="dark"] .help-center-empty-button,
+:root[data-titech-brand="official"][data-theme="dark"] .help-center-support-button--primary {
     color:
       var(--titech-brand-white);
   }
-}
 
 /* ============================================================================
  * Print

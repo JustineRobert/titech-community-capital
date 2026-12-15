@@ -56,13 +56,13 @@
     sans-serif;
 
   --titech-chat-bg:
-    var(--titech-brand-white);
+    var(--titech-color-surface);
 
   --titech-chat-surface:
     var(--titech-color-background);
 
   --titech-chat-surface-elevated:
-    var(--titech-brand-white);
+    var(--titech-color-surface);
 
   --titech-chat-border:
     var(--titech-color-border);
@@ -71,7 +71,7 @@
     var(--titech-color-border-strong);
 
   --titech-chat-text:
-    var(--titech-brand-navy);
+    var(--titech-color-text);
 
   --titech-chat-text-secondary:
     var(--titech-color-text-muted);
@@ -83,55 +83,55 @@
     var(--titech-color-text-subtle);
 
   --titech-chat-primary:
-    var(--titech-brand-electric-blue);
+    var(--titech-official-electric-blue);
 
   --titech-chat-primary-hover:
-    var(--titech-brand-deep-blue);
+    var(--titech-official-deep-blue);
 
   --titech-chat-primary-active:
-    #002780;
+    var(--titech-official-deep-blue);
 
   --titech-chat-primary-soft:
-    #edf7ff;
+    var(--titech-color-surface-muted);
 
   --titech-chat-success:
-    #16a34a;
+    var(--titech-state-success);
 
   --titech-chat-success-soft:
-    #f0fdf4;
+    var(--titech-success-surface);
 
   --titech-chat-warning:
-    #d97706;
+    var(--titech-state-warning);
 
   --titech-chat-warning-soft:
-    #fffbeb;
+    var(--titech-warning-surface);
 
   --titech-chat-danger:
-    #dc2626;
+    var(--titech-state-danger);
 
   --titech-chat-danger-hover:
-    #b91c1c;
+    var(--titech-state-danger);
 
   --titech-chat-danger-soft:
-    #fef2f2;
+    var(--titech-danger-surface);
 
   --titech-chat-info:
-    #0284c7;
+    var(--titech-state-info);
 
   --titech-chat-info-soft:
-    #f0f9ff;
+    var(--titech-color-surface-muted);
 
   --titech-chat-focus:
-    rgba(37, 99, 235, 0.22);
+    rgb(0 88 216 / 0.24);
 
   --titech-chat-shadow-sm:
-    0 1px 2px rgba(15, 23, 42, 0.06);
+    0 1px 2px rgb(8 43 103 / 0.06);
 
   --titech-chat-shadow-md:
-    0 4px 12px rgba(15, 23, 42, 0.08);
+    0 4px 12px rgb(8 43 103 / 0.08);
 
   --titech-chat-shadow-lg:
-    0 10px 30px rgba(15, 23, 42, 0.12);
+    0 10px 30px rgb(8 43 103 / 0.12);
 
   --titech-chat-radius-xs:
     4px;
@@ -660,7 +660,7 @@
     var(--titech-chat-radius-md);
 
   color:
-    var(--titech-brand-white);
+    var(--titech-official-white);
 
   background:
     var(--titech-chat-primary);
@@ -747,12 +747,7 @@
     var(--titech-chat-danger-soft);
 
   border-color:
-    rgba(
-      220,
-      38,
-      38,
-      0.15
-    );
+    var(--titech-danger-border);
 }
 
 
@@ -1155,15 +1150,10 @@
     center;
 
   color:
-    var(--titech-brand-white);
+    var(--titech-official-white);
 
   background:
-    rgba(
-      15,
-      23,
-      42,
-      0.48
-    );
+    rgb(8 43 103 / 0.48);
 
   backdrop-filter:
     blur(2px);
@@ -1195,12 +1185,7 @@
 
 .titech-attachment-preview--error {
   border-color:
-    rgba(
-      220,
-      38,
-      38,
-      0.35
-    );
+    var(--titech-danger-border);
 
   background:
     var(--titech-chat-danger-soft);
@@ -1262,12 +1247,7 @@
 
   border:
     1px solid
-    rgba(
-      220,
-      38,
-      38,
-      0.25
-    );
+    var(--titech-danger-border);
 
   border-radius:
     var(--titech-chat-radius-sm);
@@ -1276,7 +1256,7 @@
     var(--titech-chat-danger);
 
   background:
-    var(--titech-brand-white);
+    var(--titech-color-surface);
 
   font-family:
     inherit;
@@ -1303,12 +1283,7 @@
     var(--titech-chat-danger-soft);
 
   border-color:
-    rgba(
-      220,
-      38,
-      38,
-      0.4
-    );
+    var(--titech-danger-border);
 }
 
 
@@ -1391,12 +1366,7 @@
     var(--titech-chat-danger-soft);
 
   border-color:
-    rgba(
-      220,
-      38,
-      38,
-      0.12
-    );
+    var(--titech-danger-border);
 }
 
 
@@ -1860,28 +1830,27 @@
  * 27. Dark Mode
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
     --titech-chat-bg:
-      var(--titech-brand-navy);
-
-    --titech-chat-surface:
-      var(--titech-brand-navy);
-
-    --titech-chat-surface-elevated:
-      var(--titech-brand-navy);
-
-    --titech-chat-border:
-      #293548;
-
-    --titech-chat-border-strong:
-      #3b4a60;
-
-    --titech-chat-text:
       var(--titech-color-background);
 
-    --titech-chat-text-secondary:
+    --titech-chat-surface:
+      var(--titech-color-surface);
+
+    --titech-chat-surface-elevated:
+      var(--titech-color-surface);
+
+    --titech-chat-border:
+      var(--titech-color-border);
+
+    --titech-chat-border-strong:
       var(--titech-color-border-strong);
+
+    --titech-chat-text:
+      var(--titech-color-text);
+
+    --titech-chat-text-secondary:
+      var(--titech-color-text-muted);
 
     --titech-chat-text-muted:
       var(--titech-color-text-subtle);
@@ -1890,44 +1859,19 @@
       var(--titech-color-text-subtle);
 
     --titech-chat-primary-soft:
-      rgba(
-        37,
-        99,
-        235,
-        0.14
-      );
+      var(--titech-color-surface-muted);
 
     --titech-chat-success-soft:
-      rgba(
-        22,
-        163,
-        74,
-        0.12
-      );
+      var(--titech-success-surface);
 
     --titech-chat-warning-soft:
-      rgba(
-        217,
-        119,
-        6,
-        0.12
-      );
+      var(--titech-warning-surface);
 
     --titech-chat-danger-soft:
-      rgba(
-        220,
-        38,
-        38,
-        0.12
-      );
+      var(--titech-danger-surface);
 
     --titech-chat-info-soft:
-      rgba(
-        2,
-        132,
-        199,
-        0.12
-      );
+      var(--titech-color-surface-muted);
 
     --titech-chat-shadow-sm:
       0 1px 2px
@@ -1957,9 +1901,9 @@
       );
   }
 
-  .titech-attachment-preview__extension {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-attachment-preview__extension {
     color:
-      var(--titech-brand-navy);
+      var(--titech-color-text);
 
     background:
       rgba(
@@ -1970,11 +1914,10 @@
       );
   }
 
-  .titech-attachment-preview__retry {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-attachment-preview__retry {
     background:
       var(--titech-chat-surface-elevated);
   }
-}
 
 
 /**
@@ -1989,25 +1932,25 @@
 [data-theme="dark"]
 .titech-chat-composer {
   --titech-chat-bg:
-    var(--titech-brand-navy);
-
-  --titech-chat-surface:
-    var(--titech-brand-navy);
-
-  --titech-chat-surface-elevated:
-    var(--titech-brand-navy);
-
-  --titech-chat-border:
-    #293548;
-
-  --titech-chat-border-strong:
-    #3b4a60;
-
-  --titech-chat-text:
     var(--titech-color-background);
 
-  --titech-chat-text-secondary:
+  --titech-chat-surface:
+    var(--titech-color-surface);
+
+  --titech-chat-surface-elevated:
+    var(--titech-color-surface);
+
+  --titech-chat-border:
+    var(--titech-color-border);
+
+  --titech-chat-border-strong:
     var(--titech-color-border-strong);
+
+  --titech-chat-text:
+    var(--titech-color-text);
+
+  --titech-chat-text-secondary:
+    var(--titech-color-text-muted);
 
   --titech-chat-text-muted:
     var(--titech-color-text-subtle);

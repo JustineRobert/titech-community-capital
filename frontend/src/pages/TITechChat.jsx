@@ -77,11 +77,11 @@ import { fetchChatAvailability } from '../services/chatService';
 
 import {
   fetchConversations,
-  setActiveConversation,
+  setActiveConversationId,
   selectActiveConversationId,
   selectConversationsLoading,
-  selectConversationsSummary,
-} from '../store/chat';
+  selectConversations,
+} from '../store/chatSlice.js';
 
 import logger from '../utils/logger';
 
@@ -95,14 +95,14 @@ import './TITechChat.css';
 const ConversationList = lazy(
   () =>
     import(
-      '../components/chat/ConversationList'
+      '../components/chat/ConversationList.jsx'
     ),
 );
 
 const ConversationDetail = lazy(
   () =>
     import(
-      '../components/chat/ConversationDetail'
+      '../components/chat/ConversationDetail.jsx'
     ),
 );
 
@@ -451,7 +451,7 @@ function TITechChat({
 
   const conversationsSummary =
     useSelector(
-      selectConversationsSummary,
+      selectConversations,
     );
 
 
@@ -801,7 +801,7 @@ function TITechChat({
         requestedId
       ) {
         dispatch(
-          setActiveConversation(
+          setActiveConversationId(
             requestedId,
           ),
         );
@@ -860,7 +860,7 @@ function TITechChat({
         firstId
       ) {
         dispatch(
-          setActiveConversation(
+          setActiveConversationId(
             firstId,
           ),
         );
@@ -883,9 +883,8 @@ function TITechChat({
     useCallback(
       conversationId => {
         const normalizedId =
-          normalizeId(
-            conversationId,
-          );
+          getConversationId(conversationId) ||
+          normalizeId(conversationId);
 
         if (
           !normalizedId
@@ -894,7 +893,7 @@ function TITechChat({
         }
 
         dispatch(
-          setActiveConversation(
+          setActiveConversationId(
             normalizedId,
           ),
         );

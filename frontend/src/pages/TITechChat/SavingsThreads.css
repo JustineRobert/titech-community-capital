@@ -1483,8 +1483,7 @@
  * supplied a stronger theme at a higher level.
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
     --titech-savings-color-text:
       var(--titech-color-border);
 
@@ -1528,7 +1527,7 @@
       #082f49;
   }
 
-  .titech-savings-threads {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-savings-threads {
     background:
       linear-gradient(
         180deg,
@@ -1537,7 +1536,7 @@
       );
   }
 
-  .titech-savings-thread--pinned {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-savings-thread--pinned {
     background:
       linear-gradient(
         180deg,
@@ -1546,7 +1545,7 @@
       );
   }
 
-  .titech-savings-skeleton::after {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-savings-skeleton::after {
     background:
       linear-gradient(
         90deg,
@@ -1556,15 +1555,14 @@
       );
   }
 
-  .titech-savings-threads__button--secondary {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-savings-threads__button--secondary {
     background: var(--titech-savings-color-surface);
     color: var(--titech-savings-color-text);
   }
 
-  .titech-savings-threads__button--secondary:hover {
+:root[data-titech-brand="official"][data-theme="dark"] .titech-savings-threads__button--secondary:hover {
     background: var(--titech-savings-color-surface-subtle);
   }
-}
 
 /* ============================================================================
  * END OF FILE

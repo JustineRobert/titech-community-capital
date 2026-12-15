@@ -1,3 +1,15 @@
+# 15 December 2026 — TITechChat, theme and platform assurance refresh
+
+**TITech Community Capital** · **TITECH CAPITAL - SMC LTD.** · **Community Finance. Stronger Together.**
+
+The archive-local remediation makes the authenticated `/chat` entry discoverable by default (frontend discovery only), fixes the active Chat page's canonical Redux/message-panel wiring, adds its missing component stylesheets, and binds older dashboard CSS dark-mode behavior to TITech's explicit user-selected theme. The backend Chat gate remains off until Redis-backed multi-instance delivery and real two-user browser E2E pass. The current official theme audit passes 25/25 checks, covers all 17 dashboard theme contracts and scans 96 non-brand CSS files with zero hard-coded official palette literals. All 99 frontend CSS files parse, and the reachable Chat import graph has 23 local modules with no missing local imports.
+
+The 33 focused Chat/navigation/theme tests and 33 inclusive-onboarding tests pass. Overall release readiness remains blocked: the local runtime is below the repository's pinned Node/npm versions, dependencies and live MongoDB/Redis infrastructure are unavailable, browser E2E and live deployment are unverified, and broader institutional/community-finance lifecycle work remains incomplete. Refugee/host-community and insurer workflows remain partner/authorization-dependent and disabled for live operations. `productionApproved=false`.
+
+See [`docs/evidence/2026-12-15-titech-chat-discoverability-and-theme-assurance/`](docs/evidence/2026-12-15-titech-chat-discoverability-and-theme-assurance/) for exact logs, changed-file manifest and limitations.
+
+---
+
 # 15 December 2026 — Latest archive-local remediation status
 
 **TITech Community Capital** · **TITECH CAPITAL - SMC LTD** · **Community Finance. Stronger Together.**

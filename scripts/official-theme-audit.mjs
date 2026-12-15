@@ -338,7 +338,28 @@ function auditFrontendThemeCoverage() {
   };
 }
 
+
 const frontendThemeCoverage = auditFrontendThemeCoverage();
+
+// Component-level dark styles must honor the explicit user-selected TITech theme.
+// OS/browser preference must never override the platform's persisted theme choice.
+const darkPreferenceStylesheets = [];
+const explicitDarkThemeStylesheets = [];
+for (const file of walkFiles(FRONTEND_SOURCE_ROOT).filter((file) => /\.css$/i.test(file))) {
+  const source = fs.readFileSync(file, 'utf8');
+  const withoutComments = source.replace(/\/\*[\s\S]*?\*\//g, '');
+  if (/@media\s*\([^)]*prefers-color-scheme\s*:\s*dark/i.test(withoutComments)) {
+    darkPreferenceStylesheets.push(path.relative(ROOT, file).replaceAll(path.sep, '/'));
+  }
+  if (/:root\[data-titech-brand=[\"']official[\"']\]\[data-theme=[\"']dark[\"']\]/.test(withoutComments)) {
+    explicitDarkThemeStylesheets.push(path.relative(ROOT, file).replaceAll(path.sep, '/'));
+  }
+}
+if (darkPreferenceStylesheets.length) {
+  fail('explicit-user-theme-css-coverage', `Operating-system dark preference still overrides explicit TITech theme in: ${darkPreferenceStylesheets.join(', ')}`);
+} else {
+  pass('explicit-user-theme-css-coverage', `All frontend CSS dark-mode overrides use the explicit TITech root theme contract; ${explicitDarkThemeStylesheets.length} stylesheets define explicit dark-theme selectors.`);
+}
 
 // Operational billing and BankConnect workspaces are dashboard surfaces and
 // must participate in the exact same root/panel/focus theme contract.

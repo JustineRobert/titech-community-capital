@@ -1358,8 +1358,7 @@
    DARK MODE
    ============================================================================ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
     --titech-text: var(--titech-color-background, #f8fafc);
     --titech-text-secondary: var(--titech-color-border-strong, #cbd5e1);
     --titech-text-muted: var(--titech-color-text-subtle, #94a3b8);
@@ -1379,7 +1378,7 @@
     color-scheme: dark;
   }
 
-  .register-page {
+:root[data-titech-brand="official"][data-theme="dark"] .register-page {
     background:
       radial-gradient(
         circle at top left,
@@ -1396,75 +1395,75 @@
     color: var(--titech-text);
   }
 
-  .register-page::before {
+:root[data-titech-brand="official"][data-theme="dark"] .register-page::before {
     opacity: 0.08;
   }
 
-  .register-wrapper {
+:root[data-titech-brand="official"][data-theme="dark"] .register-wrapper {
     border-color: #1f2937;
 
     box-shadow:
       0 30px 80px rgb(0 0 0 / 0.38);
   }
 
-  .register-container {
+:root[data-titech-brand="official"][data-theme="dark"] .register-container {
     background: var(--titech-surface);
   }
 
-  .form-input {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input {
     background: var(--titech-brand-navy, #0b1f44);
     border-color: #374151;
   }
 
-  .form-input:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input:hover:not(:disabled) {
     border-color: var(--titech-text-muted);
   }
 
-  .form-input:focus {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input:focus {
     border-color: #4baaf5;
 
     box-shadow:
       0 0 0 3px rgb(96 165 250 / 0.14);
   }
 
-  .form-input[aria-invalid="true"],
-  .form-input.form-input--error,
-  .form-input.error {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input[aria-invalid="true"],
+:root[data-titech-brand="official"][data-theme="dark"] .form-input.form-input--error,
+:root[data-titech-brand="official"][data-theme="dark"] .form-input.error {
     background: rgb(127 29 29 / 0.16);
     border-color: #f87171;
   }
 
-  .form-input[aria-invalid="true"]:focus,
-  .form-input.form-input--error:focus,
-  .form-input.error:focus {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input[aria-invalid="true"]:focus,
+:root[data-titech-brand="official"][data-theme="dark"] .form-input.form-input--error:focus,
+:root[data-titech-brand="official"][data-theme="dark"] .form-input.error:focus {
     border-color: #f87171;
 
     box-shadow:
       0 0 0 3px rgb(248 113 113 / 0.16);
   }
 
-  .form-input::placeholder {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input::placeholder {
     color: #94a3b8;
   }
 
-  .form-help {
+:root[data-titech-brand="official"][data-theme="dark"] .form-help {
     color: #94a3b8;
   }
 
-  .registration-alert {
+:root[data-titech-brand="official"][data-theme="dark"] .registration-alert {
     border-color: rgb(248 113 113 / 0.32);
     background: rgb(127 29 29 / 0.16);
     color: #fecaca;
   }
 
-  .registration-status {
+:root[data-titech-brand="official"][data-theme="dark"] .registration-status {
     color: #cbd5e1;
   }
 
-  .form-input:-webkit-autofill,
-  .form-input:-webkit-autofill:hover,
-  .form-input:-webkit-autofill:focus,
-  .form-input:-webkit-autofill:active {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input:-webkit-autofill,
+:root[data-titech-brand="official"][data-theme="dark"] .form-input:-webkit-autofill:hover,
+:root[data-titech-brand="official"][data-theme="dark"] .form-input:-webkit-autofill:focus,
+:root[data-titech-brand="official"][data-theme="dark"] .form-input:-webkit-autofill:active {
     -webkit-text-fill-color: #f8fafc;
     caret-color: #f8fafc;
 
@@ -1472,48 +1471,47 @@
       0 0 0 1000px var(--titech-brand-navy, #0b1f44) inset;
   }
 
-  .password-toggle:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .password-toggle:hover:not(:disabled) {
     background: #1f2937;
   }
 
-  .password-requirements {
+:root[data-titech-brand="official"][data-theme="dark"] .password-requirements {
     background: var(--titech-brand-navy, #0b1f44);
     border-color: #334155;
     color: #94a3b8;
   }
 
-  .strength-meter {
+:root[data-titech-brand="official"][data-theme="dark"] .strength-meter {
     background: #374151;
   }
 
-  .strength-label--weak {
+:root[data-titech-brand="official"][data-theme="dark"] .strength-label--weak {
     color: #fca5a5;
   }
 
-  .strength-label--fair {
+:root[data-titech-brand="official"][data-theme="dark"] .strength-label--fair {
     color: #fdba74;
   }
 
-  .strength-label--good {
+:root[data-titech-brand="official"][data-theme="dark"] .strength-label--good {
     color: #fde68a;
   }
 
-  .strength-label--strong {
+:root[data-titech-brand="official"][data-theme="dark"] .strength-label--strong {
     color: #86efac;
   }
 
-  .strength-label--very-strong {
+:root[data-titech-brand="official"][data-theme="dark"] .strength-label--very-strong {
     color: #5eead4;
   }
 
-  .strength-label--excellent {
+:root[data-titech-brand="official"][data-theme="dark"] .strength-label--excellent {
     color: #7dd3fc;
   }
 
-  .login-link {
+:root[data-titech-brand="official"][data-theme="dark"] .login-link {
     color: #94a3b8;
   }
-}
 
 /* ============================================================================
    ACCESSIBILITY — REDUCED MOTION

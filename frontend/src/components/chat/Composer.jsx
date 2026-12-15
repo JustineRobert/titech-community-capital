@@ -73,7 +73,7 @@ import React, {
 
 import PropTypes from 'prop-types';
 
-import AttachmentPreview from './AttachmentPreview';
+import AttachmentPreview from './AttachmentPreview.jsx';
 
 import './composer.css';
 

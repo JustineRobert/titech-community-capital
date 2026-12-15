@@ -1,0 +1,107 @@
+/* TITechChat message workspace — uses the canonical official theme tokens. */
+:root[data-titech-brand="official"] .titech-message-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  color: var(--titech-color-text);
+  background: var(--titech-color-surface);
+  font-family: var(--titech-chat-font-family, inherit);
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__header {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--titech-color-border);
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__messages {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--titech-color-background);
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__error {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+  color: var(--titech-state-danger);
+  background: var(--titech-danger-surface);
+  border-bottom: 1px solid var(--titech-danger-border);
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__composer {
+  flex: 0 0 auto;
+  padding: 0.875rem 1rem;
+  border-top: 1px solid var(--titech-color-border);
+  background: var(--titech-color-surface);
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__composer-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.5rem 1rem 0;
+  padding: 0.625rem 0.75rem;
+  color: var(--titech-color-text-muted);
+  background: var(--titech-color-surface-muted);
+  border: 1px solid var(--titech-color-border);
+  border-radius: 0.75rem;
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__context-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__context-label {
+  color: var(--titech-color-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__context-text {
+  overflow-wrap: anywhere;
+  color: var(--titech-color-text-muted);
+  font-size: 0.8125rem;
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__context-close {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  color: var(--titech-color-text-muted);
+}
+
+:root[data-titech-brand="official"] .titech-message-panel__context-close:hover {
+  color: var(--titech-color-text);
+  background: var(--titech-color-border);
+}
+
+:root[data-titech-brand="official"] .titech-message-panel--disabled {
+  cursor: not-allowed;
+}
+
+:root[data-titech-brand="official"] .titech-message-panel--disabled .titech-message-panel__composer {
+  opacity: 0.72;
+}
+
+:root[data-titech-brand="official"] .titech-message-panel--compact .titech-message-panel__composer {
+  padding: 0.625rem;
+}
+
+@media (max-width: 640px) {
+  :root[data-titech-brand="official"] .titech-message-panel__composer {
+    padding: 0.625rem;
+  }
+}

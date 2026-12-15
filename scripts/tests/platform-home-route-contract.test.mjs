@@ -53,3 +53,16 @@ test('Platform Home uses the official TITech identity and tagline', () => {
   assert.match(pageSource, /whatsapp\.replace\(\/\\D\/g, ''\)/);
   assert.match(pageSource, /TITECH_BRAND\.assets\.icon192/);
 });
+
+
+test('inclusive onboarding discovery remains partner-governed and does not claim insurer underwriting authority', async () => {
+  const registry = await readFile(new URL('../../frontend/src/navigation/navigationRegistry.js', import.meta.url), 'utf8');
+  const backendEnvironment = await readFile(new URL('../../backend/.env.production.example', import.meta.url), 'utf8');
+  const item = NAVIGATION_REGISTRY.find((entry) => entry.id === 'inclusiveOnboarding');
+  assert.ok(item?.discovery, 'inclusive onboarding is part of the canonical discovery catalogue');
+  assert.match(item.discovery.description, /refugee and host-community participants through legitimate partners/i);
+  assert.match(item.discovery.description, /underwriting and coverage decisions remain with the authorized insurer/i);
+  assert.match(registry, /id: 'inclusiveOnboarding'[\s\S]*?underwriting and coverage decisions remain with the authorized insurer/);
+  assert.match(backendEnvironment, /TITECH_REFUGEE_ONBOARDING_ENABLED=false/);
+  assert.match(backendEnvironment, /TITECH_INSURANCE_ONBOARDING_ENABLED=false/);
+});

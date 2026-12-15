@@ -1069,8 +1069,7 @@
  * Accessibility — Dark Color Scheme
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  .logout-page {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-page {
     --logout-text: var(--titech-color-background);
     --logout-text-secondary: var(--titech-color-border-strong);
     --logout-text-muted: var(--titech-color-text-subtle);
@@ -1104,7 +1103,7 @@
       var(--logout-background);
   }
 
-  .logout-card {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-card {
     border-color: #263548;
 
     background:
@@ -1118,7 +1117,7 @@
       0 24px 70px rgba(0, 0, 0, 0.38);
   }
 
-  .logout-icon {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-icon {
     border-color: #334155;
 
     background:
@@ -1135,7 +1134,7 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
 
-  .logout-icon--loading {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-icon--loading {
     border-color: rgba(94, 234, 212, 0.2);
 
     background:
@@ -1148,11 +1147,11 @@
     color: #5eead4;
   }
 
-  .logout-brand {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-brand {
     color: #5eead4;
   }
 
-  .logout-progress {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-progress {
     border-color: rgba(94, 234, 212, 0.16);
 
     background:
@@ -1165,13 +1164,13 @@
     color: #99f6e4;
   }
 
-  .logout-spinner {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-spinner {
     border-color: rgba(94, 234, 212, 0.2);
 
     border-top-color: #5eead4;
   }
 
-  .logout-error {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-error {
     border-color: #7f1d1d;
 
     background: var(--logout-danger-bg);
@@ -1179,7 +1178,7 @@
     color: #fca5a5;
   }
 
-  .logout-button--secondary {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-button--secondary {
     border-color: var(--titech-color-text-muted);
 
     background: var(--titech-brand-navy);
@@ -1187,7 +1186,7 @@
     color: var(--titech-color-border-strong);
   }
 
-  .logout-button--secondary:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-button--secondary:hover:not(:disabled) {
     border-color: var(--titech-color-text-subtle);
 
     background: var(--titech-brand-navy);
@@ -1195,10 +1194,9 @@
     color: var(--titech-color-background);
   }
 
-  .logout-footer {
+:root[data-titech-brand="official"][data-theme="dark"] .logout-footer {
     color: var(--titech-color-text-subtle);
   }
-}
 
 /* ============================================================================
  * Print

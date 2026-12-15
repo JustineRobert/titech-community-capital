@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const RUN_ID = process.env.TITECH_I18N_RUN_ID || '2026-11-21-1146Z';
+const RUN_ID = process.env.TITECH_I18N_RUN_ID || `${new Date().toISOString().slice(0, 10)}-chat`;
 if (!/^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$/.test(RUN_ID)) throw new Error('TITECH_I18N_RUN_ID must be 3-64 letters, digits, hyphens or underscores.');
 const REPORT_PATH = path.join(ROOT, 'reports/i18n-human-review', RUN_ID, 'chat-production-gate.json');
 
@@ -33,7 +33,10 @@ export function evaluateChatReadiness(sources) {
     && /TITechChatPage/.test(sources.frontendRoutes)
     && /VITE_TITECH_CHAT_ENABLED/.test(sources.frontendRoutes)
     && Boolean(protectedWrapper && chatRouteIndex > protectedWrapper.index);
-  add('protected-workspace-route', protectedWorkspaceRegistered, 'Protected React Router registration scan.', 'No authenticated member-to-member Chat workspace route is registered; /chat-with-titech resolves to the public guided-chat page.');
+  add('protected-workspace-route', protectedWorkspaceRegistered, 'Protected React Router registration scan with an explicit-false discovery hide condition.', 'No authenticated member-to-member Chat workspace route is registered; /chat-with-titech resolves to the public guided-chat page.');
+
+  const routeDefaultsToDiscoverable = /VITE_TITECH_CHAT_ENABLED\s*!==\s*['\"]false['\"]/.test(sources.frontendRoutes);
+  add('authenticated-chat-discovery-default', routeDefaultsToDiscoverable, 'The protected /chat route remains reachable when the public discovery flag is unset and is hidden only when explicitly false.', 'The route redirects when the public Vite flag is unset, preventing users from reaching the server-authoritative unavailable/ready state.');
 
   const chatPageUsesJsxExtension = sources.frontendPagePath === 'frontend/src/pages/TITechChat.jsx'
     && /import\s*\(\s*['"]\.\.\/pages\/TITechChat\.jsx['"]\s*\)/.test(sources.frontendRoutes)
@@ -73,7 +76,7 @@ export function evaluateChatReadiness(sources) {
   const navigationDiscovery = /id:\s*['"]chat['"][^}]*platformDiscovery:\s*\{/.test(sources.navigationRegistry)
     && /Communication and collaboration/.test(sources.navigationRegistry)
     && /VITE_TITECH_CHAT_ENABLED/.test(sources.navigationRegistry);
-  add('canonical-navigation-discovery', navigationDiscovery, 'Canonical navigation registry metadata and frontend discovery flag scan.', 'TITechChat must be discoverable from the existing authenticated navigation registry with accurate communication metadata.');
+  add('canonical-navigation-discovery', navigationDiscovery, 'Canonical navigation registry metadata with a safe discoverable-by-default flag scan.', 'TITechChat must be discoverable from the existing authenticated navigation registry with accurate communication metadata.');
 
   const dashboardShortcut = /item\.id\s*===\s*['"]chat['"]/.test(sources.dashboard)
     && /dashboard-chat-card/.test(sources.dashboard)
@@ -95,6 +98,29 @@ export function evaluateChatReadiness(sources) {
     && /chatAvailability\.canUse/.test(sources.chatPage)
     && /TITechChat is not available/.test(sources.chatPage);
   add('frontend-availability-enforcement', frontendAvailability, 'Protected workspace server-status check and unavailable-state rendering scan.', 'The protected Chat workspace must check server availability before loading messages and must not simulate an operational state.');
+
+  const chatComponentImports = /import\([\s\S]*?ConversationList\.jsx['"]\s*\)/.test(sources.chatPage)
+    && /import\([\s\S]*?ConversationDetail\.jsx['"]\s*\)/.test(sources.chatPage)
+    && sources.chatComponentsExist === true;
+  add('canonical-chat-component-imports', chatComponentImports, 'Both lazily loaded Chat presentation components resolve to existing explicit JSX files.', 'TITechChat imports a missing or ambiguous conversation component; a lazy route that resolves only at runtime is not complete.');
+
+  const chatDetailIntegration = typeof sources.chatDetail === 'string'
+    && /MessagePanel/.test(sources.chatDetail)
+    && /fetchMessages/.test(sources.chatDetail)
+    && /markConversationRead/.test(sources.chatDetail)
+    && /sendMessage/.test(sources.chatDetail)
+    && /composerAllowAttachments=\{false\}/.test(sources.chatDetail)
+    && /currentUserId=/.test(sources.chatDetail)
+    && /store\/chatSlice\.js/.test(sources.chatDetail);
+  add('canonical-message-panel-integration', chatDetailIntegration, 'Conversation detail binds the existing MessagePanel to canonical authenticated Redux fetch/read/send operations; private attachments remain disabled.', 'The active TITechChat route has no resolvable conversation detail backed by canonical message persistence and server-authoritative operations.');
+
+  const chatStoreWiring = /from ['"]\.\.\/store\/chatSlice\.js['"]/.test(sources.chatPage)
+    && /setActiveConversationId/.test(sources.chatPage)
+    && /\bselectConversations\b/.test(sources.chatPage)
+    && !/from ['"]\.\.\/store\/chat['"]/.test(sources.chatPage);
+  add('canonical-chat-redux-wiring', chatStoreWiring, 'TITechChat uses the registered chatSlice reducer, selectors and ID-specific active-conversation action.', 'TITechChat imports a missing parallel store module or dispatches the object-based active-conversation action with a bare ID.');
+
+  add('chat-component-styles-present', sources.chatStylesComplete === true, 'Every CSS side-effect import in the active TITechChat workspace and its canonical components resolves to a real stylesheet.', 'At least one active Chat component imports a missing stylesheet; Vite cannot build the active workspace until every imported asset resolves.');
 
   return {
     generatedAt: new Date().toISOString(),
@@ -135,6 +161,31 @@ export function runChatGate() {
     chatRoutes: read('backend/modules/chat/chat.routes.js'),
     chatAvailability: read('backend/modules/chat/chatAvailability.js'),
     chatPage: read('frontend/src/pages/TITechChat.jsx'),
+    chatDetail: read('frontend/src/components/chat/ConversationDetail.jsx'),
+    chatComponentsExist: fs.existsSync(path.join(ROOT, 'frontend/src/components/chat/ConversationList.jsx'))
+      && fs.existsSync(path.join(ROOT, 'frontend/src/components/chat/ConversationDetail.jsx')),
+    chatStylesComplete: (() => {
+      const entries = [
+        'frontend/src/pages/TITechChat.jsx',
+        'frontend/src/components/chat/ConversationDetail.jsx',
+        'frontend/src/components/chat/MessagePanel.jsx',
+        'frontend/src/components/chat/ConversationList.jsx',
+        'frontend/src/components/chat/ConversationItem.jsx',
+        'frontend/src/components/chat/ConversationHeader.jsx',
+        'frontend/src/components/chat/MessageList.jsx',
+        'frontend/src/components/chat/MessageBubble.jsx',
+        'frontend/src/components/chat/EmptyState.jsx',
+        'frontend/src/components/chat/TypingIndicator.jsx',
+        'frontend/src/components/chat/Composer.jsx',
+      ];
+      return entries.every((relativePath) => {
+        const source = read(relativePath);
+        if (!source) return false;
+        const importer = path.dirname(path.join(ROOT, relativePath));
+        const imports = [...source.matchAll(/import\s+['"]([^'"]+\.css)['"]/g)];
+        return imports.every((match) => fs.existsSync(path.resolve(importer, match[1])));
+      });
+    })(),
   });
   fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
   fs.writeFileSync(REPORT_PATH, `${JSON.stringify(result, null, 2)}\n`);

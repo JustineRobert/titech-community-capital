@@ -1560,8 +1560,7 @@
  * Dark Mode
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-titech-brand="official"][data-theme="dark"] {
     --titech-forum-text: var(--titech-color-background);
     --titech-forum-text-secondary: var(--titech-color-border-strong);
     --titech-forum-text-muted: var(--titech-color-text-subtle);
@@ -1600,23 +1599,23 @@
       0 12px 32px rgb(0 0 0 / 0.28);
   }
 
-  .forum-form-input,
-  .forum-form-select,
-  .forum-form-textarea,
-  .forum-field input,
-  .forum-field select,
-  .forum-field textarea,
-  .forum-search-input {
+:root[data-titech-brand="official"][data-theme="dark"] .forum-form-input,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-form-select,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-form-textarea,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-field input,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-field select,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-field textarea,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-search-input {
     color: var(--titech-forum-text);
     background: var(--titech-brand-navy);
   }
 
-  .forum-skeleton-line {
+:root[data-titech-brand="official"][data-theme="dark"] .forum-skeleton-line {
     background: #273449;
   }
 
-  .forum-loading-card::after,
-  .forum-skeleton::after {
+:root[data-titech-brand="official"][data-theme="dark"] .forum-loading-card::after,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-skeleton::after {
     background:
       linear-gradient(
         90deg,
@@ -1626,22 +1625,21 @@
       );
   }
 
-  .forum-post-content :not(pre) > code,
-  .forum-thread-content :not(pre) > code,
-  .forum-discussion-content :not(pre) > code {
+:root[data-titech-brand="official"][data-theme="dark"] .forum-post-content :not(pre) > code,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-thread-content :not(pre) > code,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-discussion-content :not(pre) > code {
     color: #f9a8d4;
     background: #500724;
   }
 
-  .forum-error,
-  .forum-error-state {
+:root[data-titech-brand="official"][data-theme="dark"] .forum-error,
+:root[data-titech-brand="official"][data-theme="dark"] .forum-error-state {
     color: #fecaca;
   }
 
-  .forum-error-message {
+:root[data-titech-brand="official"][data-theme="dark"] .forum-error-message {
     color: #fecaca;
   }
-}
 
 /* ============================================================================
  * Explicit Dark Theme Support

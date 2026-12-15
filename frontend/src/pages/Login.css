@@ -1192,8 +1192,7 @@
  * Dark mode
  * ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  .login-page {
+:root[data-titech-brand="official"][data-theme="dark"] .login-page {
     --login-text: var(--titech-color-background, #f8fafc);
     --login-text-secondary: var(--titech-color-border-strong, #94a3b8);
     --login-text-muted: var(--titech-color-text-subtle, #94a3b8);
@@ -1224,65 +1223,64 @@
       var(--login-background);
   }
 
-  .login-container,
-  .login-card {
+:root[data-titech-brand="official"][data-theme="dark"] .login-container,
+:root[data-titech-brand="official"][data-theme="dark"] .login-card {
     background: var(--login-surface);
   }
 
-  .login-card {
+:root[data-titech-brand="official"][data-theme="dark"] .login-card {
     border-color: #263548;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   }
 
-  .form-input {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input {
     border-color: var(--login-border-strong);
     background: #111c2e;
     color: var(--login-text);
   }
 
-  .form-input::placeholder {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input::placeholder {
     color: var(--login-text-subtle);
   }
 
-  .form-input:hover:not(:disabled):not(.has-error) {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input:hover:not(:disabled):not(.has-error) {
     border-color: var(--login-text-muted);
   }
 
-  .form-input:disabled {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input:disabled {
     background: #111c2e;
   }
 
-  .password-toggle:hover:not(:disabled) {
+:root[data-titech-brand="official"][data-theme="dark"] .password-toggle:hover:not(:disabled) {
     background: #182235;
   }
 
-  .form-input.has-error {
+:root[data-titech-brand="official"][data-theme="dark"] .form-input.has-error {
     background: #180d0d;
   }
 
-  .lockout-warning {
+:root[data-titech-brand="official"][data-theme="dark"] .lockout-warning {
     border-color: #7f1d1d;
     background: var(--login-danger-bg);
   }
 
-  .attempt-warning {
+:root[data-titech-brand="official"][data-theme="dark"] .attempt-warning {
     border-color: #78350f;
     background: var(--login-warning-bg);
   }
 
-  .signup-link,
-  .login-footer,
-  .login-security-note {
+:root[data-titech-brand="official"][data-theme="dark"] .signup-link,
+:root[data-titech-brand="official"][data-theme="dark"] .login-footer,
+:root[data-titech-brand="official"][data-theme="dark"] .login-security-note {
     color: var(--login-text-muted);
   }
 
-  .login-page input:-webkit-autofill,
-  .login-page input:-webkit-autofill:hover,
-  .login-page input:-webkit-autofill:focus {
+:root[data-titech-brand="official"][data-theme="dark"] .login-page input:-webkit-autofill,
+:root[data-titech-brand="official"][data-theme="dark"] .login-page input:-webkit-autofill:hover,
+:root[data-titech-brand="official"][data-theme="dark"] .login-page input:-webkit-autofill:focus {
     -webkit-text-fill-color: var(--login-text);
     -webkit-box-shadow: 0 0 0 1000px var(--login-surface) inset;
   }
-}
 
 /* ============================================================================
  * Forced colors / Windows High Contrast
