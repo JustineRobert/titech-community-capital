@@ -93,6 +93,7 @@
  */
 
 import crypto from 'node:crypto';
+import { inspectOfflinePayloadPrivacy } from '../../../../shared/offline/sensitivePayloadPolicy.js';
 
 // =============================================================================
 // Constants
@@ -938,6 +939,20 @@ class OfflineSyncService {
         'OFFLINE_SYNC_EVENT_INVALID',
         400,
         { eventId, supportedEventVersion: 1 },
+      );
+    }
+
+    const privacyCheck = inspectOfflinePayloadPrivacy(event.payload);
+    if (!privacyCheck.allowed) {
+      throw createServiceError(
+        privacyCheck.code === 'OFFLINE_SENSITIVE_FIELD_NOT_ALLOWED'
+          ? 'Offline event contains a field that is not permitted by the local-data policy.'
+          : 'Offline event payload must be a JSON object.',
+        privacyCheck.code === 'OFFLINE_SENSITIVE_FIELD_NOT_ALLOWED'
+          ? 'OFFLINE_SYNC_SENSITIVE_FIELD_NOT_ALLOWED'
+          : 'OFFLINE_SYNC_EVENT_INVALID',
+        privacyCheck.code === 'OFFLINE_SENSITIVE_FIELD_NOT_ALLOWED' ? 422 : 400,
+        { eventId, fieldPath: privacyCheck.fieldPath },
       );
     }
 

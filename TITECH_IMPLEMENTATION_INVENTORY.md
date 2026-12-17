@@ -1,3 +1,9 @@
+# 17 December 2026 — USSD/offline privacy-hardening increment
+
+A targeted offline payload privacy guard is now applied to the existing browser outbox and independently to the backend offline-sync event validator. `shared/offline/sensitivePayloadPolicy.js` rejects known high-risk field names and reports only a safe field path; it is a defense-in-depth schema rule, not encryption, free-text inspection or a substitute for device trust and server authorization. Regression coverage is included in the existing offline outbox and inclusive-onboarding offline contract test files. Focused USSD/offline tests: 27/27 PASS. See `docs/evidence/2026-12-17-ussd-offline-e2e/` for source identity, command results, capabilities, blockers and rollback notes. The source ZIP has no Git metadata; supported runtime, full build, MongoDB/Redis, browser E2E, provider UAT and deployed SHA remain unverified. Existing USSD/offline feature flags remain disabled and `productionApproved=false`.
+
+---
+
 # 15 December 2026 — TITechChat wiring, theme consistency and inclusive-onboarding assurance increment
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.

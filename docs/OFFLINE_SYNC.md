@@ -22,3 +22,13 @@ The event payload is copied and restricted to bounded, finite JSON-compatible va
 This is **client-side outbox hardening**, not completion of the server sync protocol. The backend readiness check remains `NOT_READY` while per-event device signature verification, durable idempotency reservation, atomic event/receipt/financial persistence and canonical financial/reconciliation adapters are unavailable. Keep `TITECH_OFFLINE_SYNC_ENABLED=false` and `TITECH_OFFLINE_RECONCILIATION_ENABLED=false`; the server must continue to reject sync until the full readiness contract passes.
 
 IndexedDB is browser-local persistence and is not made at-rest encrypted by this change. Do not place national identity numbers, refugee/asylum credential numbers or scans, medical/claims evidence, insurer documents, secrets, or other restricted identity/financial data in the offline queue unless an independently reviewed device-encryption, key-management, consent, retention and remote-wipe design has been approved. Prefer opaque references to protected server-side documents.
+
+---
+
+## 2026-12-17 — local-data field policy hardening
+
+The shared `shared/offline/sensitivePayloadPolicy.js` policy is now applied by the browser outbox and the canonical server synchronization validator. It rejects known high-risk credential, identity-document, refugee/asylum, biometric, medical/claims, card-security, contact and raw-document field names before local persistence and again before server acceptance. A rejected value is not copied into the policy error; only a safe field path and error code are returned.
+
+**Important:** this is a field-name deny-list, not encryption, content inspection or a guarantee that arbitrary free text is safe. IndexedDB remains unencrypted at rest under this implementation. Do not put sensitive identifiers, documents, medical/claims evidence, credentials, private contact details or confidential financial data into offline payloads. Use opaque references and minimum operational data. See [`docs/security/OFFLINE_LOCAL_DATA_BOUNDARY.md`](security/OFFLINE_LOCAL_DATA_BOUNDARY.md).
+
+No release flag was enabled. The offline server remains `NOT_READY` until its injected device, durable idempotency, transaction, financial processor, receipt and reconciliation dependencies pass database-backed integration and browser E2E tests. Local capture is never proof of server acceptance, payment, settlement, ledger posting or reconciliation.

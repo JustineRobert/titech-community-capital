@@ -1,5 +1,7 @@
 'use strict';
 
+import { assertOfflinePayloadPrivacy } from '../../../shared/offline/sensitivePayloadPolicy.js';
+
 const DATABASE_NAME = 'titech-offline-outbox';
 const DATABASE_VERSION = 3;
 const STORE_NAME = 'operations';
@@ -363,6 +365,7 @@ async function validateQueuedEvent(event) {
     error.code = 'OFFLINE_EVENT_INVALID';
     throw error;
   }
+  assertOfflinePayloadPrivacy(event.payload);
   if (!Number.isFinite(Date.parse(event.occurredAt || ''))) {
     const error = new Error('Offline event occurrence time is invalid.');
     error.code = 'OFFLINE_EVENT_INVALID';
@@ -415,6 +418,7 @@ export async function createOfflineEvent({
     throw error;
   }
   const safePayload = cloneJsonObject(payload);
+  assertOfflinePayloadPrivacy(safePayload);
   if (aggregateType !== null && aggregateType !== undefined
     && (typeof aggregateType !== 'string' || aggregateType.length > 120)) {
     const error = new Error('Offline event aggregate type is invalid.');

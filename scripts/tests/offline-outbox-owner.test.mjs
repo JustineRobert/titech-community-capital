@@ -140,3 +140,49 @@ test('local queue updates cannot rewrite event identity or falsely mark server a
     error => error?.code === 'OFFLINE_EVENT_UPDATE_INVALID'
   );
 });
+
+test('offline outbox rejects credential, government-identity and sensitive-document field names', async () => {
+  const prohibitedPayloads = [
+    { profile: { nationalIdNumber: 'REDACTED' } },
+    { credentials: { refreshToken: 'REDACTED' } },
+    { documents: [{ passportScan: 'REDACTED' }] },
+    { health: { medicalRecord: 'REDACTED' } },
+    { payment: { cardNumber: 'REDACTED' } },
+    { contact: { phoneNumber: '+256700000000' } },
+    { contact: { email: 'member@example.invalid' } },
+    { location: { address: 'REDACTED' } },
+    { identity: { passport: 'REDACTED' } },
+    { memberName: 'REDACTED' },
+  ];
+
+  for (let index = 0; index < prohibitedPayloads.length; index += 1) {
+    await assert.rejects(
+      createOfflineEvent({
+        eventType: 'MEETING_UPDATED',
+        payload: prohibitedPayloads[index],
+        ...owner,
+        idempotencyKey: `idem-private-${index}`,
+      }),
+      error => error?.code === 'OFFLINE_SENSITIVE_FIELD_NOT_ALLOWED'
+        && typeof error.fieldPath === 'string'
+        && !error.message.includes('REDACTED'),
+    );
+  }
+});
+
+test('offline outbox continues to accept minimal operational references and state', async () => {
+  const event = await createOfflineEvent({
+    eventType: 'MEETING_UPDATED',
+    payload: {
+      operation: 'MINUTES_DRAFTED',
+      meetingId: 'meeting-1',
+      expectedRevision: 4,
+    },
+    ...owner,
+    idempotencyKey: 'idem-safe-operational-reference',
+  });
+
+  assert.equal(event.payload.meetingId, 'meeting-1');
+  assert.equal(await verifyOfflineEventIntegrity(event), true);
+});
+

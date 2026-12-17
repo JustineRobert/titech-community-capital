@@ -97,6 +97,32 @@ test('browser/server offline event hash conformance excludes only outbox deliver
   );
 });
 
+test('server rejects sensitive field names even when a client bypasses the browser outbox', async () => {
+  const event = await createOfflineEvent({
+    eventType: 'MEETING_UPDATED',
+    payload: { operation: 'MINUTES_DRAFTED', meetingId: 'meeting-1' },
+    tenantId: 'tenant-a',
+    deviceId: 'device-a',
+    userId: 'user-a',
+    aggregateType: 'MEETING',
+    aggregateId: 'meeting-1',
+    idempotencyKey: 'event-idempotency-privacy',
+  });
+  const service = new OfflineSyncService();
+  const tampered = {
+    ...event,
+    payload: { record: { passportScan: 'REDACTED' } },
+  };
+
+  assert.throws(
+    () => service.validateEvent(tampered, { tenantId: 'tenant-a', deviceId: 'device-a' }),
+    error => error?.code === 'OFFLINE_SYNC_SENSITIVE_FIELD_NOT_ALLOWED'
+      && error.statusCode === 422
+      && error.details?.fieldPath === 'payload.record.passportScan'
+      && !error.message.includes('REDACTED'),
+  );
+});
+
 test('an unconfigured offline service reports NOT_READY and financial events fail closed', async () => {
   const service = new OfflineSyncService();
   assert.equal(await service.ready(), false);
