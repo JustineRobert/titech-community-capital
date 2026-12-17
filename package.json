@@ -199,7 +199,7 @@
     "chat:production-gate": "node scripts/chat-production-gate.mjs",
     "i18n:human-review:baseline": "node scripts/i18n-human-review.mjs baseline",
     "i18n:human-review:gate": "node scripts/i18n-human-review.mjs gate",
-    "test:chat:readiness": "node --test scripts/chat-production-gate.test.mjs backend/modules/chat/chatAvailability.test.js",
+    "test:chat:readiness": "node --test scripts/chat-production-gate.test.mjs backend/modules/chat/chatAvailability.test.js scripts/tests/chat-active-page-theme-contract.test.mjs",
     "test:i18n:human-review": "node --test scripts/i18n-human-review.test.mjs",
     "test:admin-dashboard-contract": "node --test scripts/admin-dashboard-contract.test.mjs",
     "test:bankconnect": "node --test backend/modules/bankconnect/tests/*.test.mjs scripts/tests/bankconnect-exception-queue-contract.test.mjs",

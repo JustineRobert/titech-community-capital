@@ -138,20 +138,16 @@
 
 .titech-chat {
   width: min(100%, 1600px);
-  min-height: calc(100dvh - 24px);
-
+  min-height: min(820px, calc(100dvh - 24px));
+  height: min(900px, calc(100dvh - 24px));
+  min-width: 0;
   margin: 12px auto;
-
-  display: grid;
-  grid-template-columns: var(--chat-list-width) minmax(0, 1fr);
-
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-
   border: 1px solid var(--chat-border);
   border-radius: var(--chat-radius-xl);
-
   background: var(--chat-surface);
-
   box-shadow: var(--chat-shadow-lg);
 }
 
@@ -2243,5 +2239,348 @@
   .titech-chat-message-time,
   .titech-chat-message-author {
     color: #333333;
+  }
+}
+
+/* ============================================================================
+ * Active TITechChat page contract
+ *
+ * The routed TITechChat.jsx page uses the BEM selectors below. Keep this layer
+ * alongside the legacy child-component rules so ConversationList and
+ * ConversationDetail retain their canonical component styling while the
+ * active master/detail shell receives the official theme tokens above.
+ * ========================================================================== */
+
+.titech-chat-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: clamp(8px, 1.5vw, 20px);
+  background: var(--chat-surface-soft);
+  color: var(--chat-text);
+}
+
+.titech-chat__toolbar,
+.titech-chat__sidebar-header,
+.titech-chat__detail-header,
+.titech-chat__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.titech-chat__toolbar {
+  flex: 0 0 auto;
+  min-height: var(--chat-header-height);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--chat-border);
+  background: var(--chat-surface);
+}
+
+.titech-chat__toolbar-title,
+.titech-chat__toolbar-actions,
+.titech-chat__brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.titech-chat__toolbar-title {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.titech-chat__toolbar-title h1 {
+  margin: 0;
+  color: var(--chat-text);
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  line-height: 1.3;
+  font-weight: 750;
+}
+
+.titech-chat__brand {
+  color: var(--chat-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.titech-chat__toolbar-count {
+  color: var(--chat-text-muted);
+  font-size: 0.78rem;
+}
+
+.titech-chat__toolbar-actions {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.titech-chat__button,
+.titech-chat__icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--chat-radius-md);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  transition: color var(--chat-transition), background-color var(--chat-transition),
+    border-color var(--chat-transition), box-shadow var(--chat-transition),
+    transform var(--chat-transition);
+}
+
+.titech-chat__button { padding: 8px 13px; }
+.titech-chat__button--primary {
+  border-color: var(--chat-primary);
+  background: var(--chat-primary);
+  color: var(--chat-message-own-text);
+}
+.titech-chat__button--primary:hover:not(:disabled) {
+  background: var(--chat-primary-hover);
+  border-color: var(--chat-primary-hover);
+}
+.titech-chat__button--secondary,
+.titech-chat__icon-button {
+  border-color: var(--chat-border);
+  background: var(--chat-surface);
+  color: var(--chat-text);
+}
+.titech-chat__button--secondary:hover:not(:disabled),
+.titech-chat__icon-button:hover:not(:disabled) {
+  border-color: var(--chat-primary-border);
+  background: var(--chat-primary-soft);
+}
+.titech-chat__button:disabled,
+.titech-chat__icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.titech-chat__icon-button { width: 40px; min-width: 40px; padding: 0; }
+
+.titech-chat__availability,
+.titech-chat__empty,
+.titech-chat__list-empty,
+.titech-chat__loading,
+.titech-chat__section-error {
+  color: var(--chat-text);
+}
+
+.titech-chat__availability {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  width: min(100%, 600px);
+  min-height: 320px;
+  margin: auto;
+  padding: 28px;
+  text-align: center;
+  border: 1px solid var(--chat-border);
+  border-radius: var(--chat-radius-lg);
+  background: var(--chat-surface);
+  box-shadow: var(--chat-shadow-md);
+}
+.titech-chat__availability h1,
+.titech-chat__availability p { margin: 0; }
+.titech-chat__availability-code { color: var(--chat-text-muted); font-size: 0.8rem; }
+.titech-chat__availability-guidance { max-width: 48ch; color: var(--chat-text-secondary); }
+.titech-chat__availability-warning,
+.titech-chat__refresh-error,
+.titech-chat__section-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--chat-warning);
+  background: var(--chat-warning-soft);
+  color: var(--chat-text);
+  font-size: 0.86rem;
+}
+.titech-chat__refresh-error {
+  justify-content: space-between;
+  border-bottom-color: var(--chat-danger);
+  background: var(--chat-danger-soft);
+}
+.titech-chat__refresh-error button {
+  border: 0;
+  background: transparent;
+  color: var(--chat-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.titech-chat__workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, var(--chat-list-width)) minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--chat-surface);
+}
+.titech-chat__sidebar,
+.titech-chat__detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--chat-surface);
+}
+.titech-chat__sidebar { border-right: 1px solid var(--chat-border); }
+.titech-chat__sidebar-header,
+.titech-chat__detail-header {
+  flex: 0 0 auto;
+  min-height: 68px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--chat-border);
+  background: var(--chat-surface);
+}
+.titech-chat__sidebar-header h2,
+.titech-chat__detail-heading h2 {
+  margin: 0;
+  color: var(--chat-text);
+  font-size: 0.96rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.titech-chat__sidebar-header p,
+.titech-chat__detail-heading p {
+  margin: 4px 0 0;
+  color: var(--chat-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.titech-chat__sidebar-content,
+.titech-chat__detail-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.titech-chat__sidebar-content { padding: 8px; }
+.titech-chat__detail-content { display: flex; flex-direction: column; }
+.titech-chat__detail-heading { min-width: 0; overflow-wrap: anywhere; }
+.titech-chat__list-empty,
+.titech-chat__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 240px;
+  padding: 24px;
+  text-align: center;
+}
+.titech-chat__list-empty h3,
+.titech-chat__empty h2,
+.titech-chat__empty p,
+.titech-chat__list-empty p { margin: 0; }
+.titech-chat__list-empty p,
+.titech-chat__empty p { max-width: 44ch; color: var(--chat-text-muted); font-size: 0.88rem; }
+.titech-chat__empty-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--chat-primary-soft);
+  color: var(--chat-primary);
+}
+.titech-chat__footer {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--chat-border);
+  background: var(--chat-surface-soft);
+  color: var(--chat-text-muted);
+  font-size: 0.72rem;
+}
+.titech-chat__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 140px;
+  padding: 24px;
+}
+.titech-chat__loading-text { color: var(--chat-text-muted); font-size: 0.88rem; }
+.titech-chat__spin { animation: titech-chat-spin 900ms linear infinite; }
+@keyframes titech-chat-spin { to { transform: rotate(360deg); } }
+
+.titech-chat-page :is(button, input, textarea, select, a):focus-visible {
+  outline: none;
+  box-shadow: var(--chat-focus-ring);
+}
+
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat__toolbar,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat__sidebar,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat__detail,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat__sidebar-header,
+:root[data-titech-brand="official"][data-theme="dark"] .titech-chat__detail-header {
+  background: var(--chat-surface);
+}
+
+@media (max-width: 900px) {
+  .titech-chat-page { padding: 8px; }
+  .titech-chat { min-height: calc(100dvh - 16px); height: calc(100dvh - 16px); margin: 0 auto; }
+  .titech-chat__workspace { grid-template-columns: minmax(240px, 42%) minmax(0, 1fr); }
+}
+
+@media (max-width: 680px) {
+  .titech-chat-page { padding: 0; min-height: 100dvh; }
+  .titech-chat {
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .titech-chat__toolbar { min-height: 60px; padding: 10px 12px; }
+  .titech-chat__toolbar-title { gap: 4px 8px; }
+  .titech-chat__toolbar-count { flex-basis: 100%; }
+  .titech-chat__toolbar-actions { gap: 6px; }
+  .titech-chat__button { min-height: 38px; padding: 7px 9px; font-size: 0.8rem; }
+  .titech-chat__workspace { display: block; position: relative; }
+  .titech-chat__sidebar,
+  .titech-chat__detail { width: 100%; height: 100%; min-height: 0; }
+  .titech-chat__sidebar--hidden,
+  .titech-chat__detail--hidden { display: none !important; }
+  .titech-chat__sidebar--visible,
+  .titech-chat__detail--visible { display: flex; }
+  .titech-chat__sidebar { border-right: 0; }
+  .titech-chat__footer { justify-content: center; gap: 4px 12px; padding: 8px; font-size: 0.67rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titech-chat-page *,
+  .titech-chat-page *::before,
+  .titech-chat-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .titech-chat__button,
+  .titech-chat__icon-button,
+  .titech-chat__sidebar,
+  .titech-chat__detail,
+  .titech-chat__toolbar {
+    border: 1px solid CanvasText;
   }
 }

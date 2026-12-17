@@ -1,0 +1,92 @@
+
+> titech-community-capital@1.0.0 test:chat:readiness
+> node --test scripts/chat-production-gate.test.mjs backend/modules/chat/chatAvailability.test.js scripts/tests/chat-active-page-theme-contract.test.mjs
+
+TAP version 13
+# Subtest: Chat availability remains disabled when the server release flag is off
+ok 1 - Chat availability remains disabled when the server release flag is off
+  ---
+  duration_ms: 0.708375
+  type: 'test'
+  ...
+# Subtest: Chat availability fails closed when Mongo persistence or the canonical socket is unavailable
+ok 2 - Chat availability fails closed when Mongo persistence or the canonical socket is unavailable
+  ---
+  duration_ms: 0.125819
+  type: 'test'
+  ...
+# Subtest: Chat may report limited single-instance capability without claiming distributed delivery
+ok 3 - Chat may report limited single-instance capability without claiming distributed delivery
+  ---
+  duration_ms: 1.087184
+  type: 'test'
+  ...
+# Subtest: Chat reports full availability only when Redis distribution is actually attached and ready
+ok 4 - Chat reports full availability only when Redis distribution is actually attached and ready
+  ---
+  duration_ms: 0.13275
+  type: 'test'
+  ...
+# Subtest: current source profile remains blocked until API, protected workspace and socket integration are proven
+ok 5 - current source profile remains blocked until API, protected workspace and socket integration are proven
+  ---
+  duration_ms: 2.332827
+  type: 'test'
+  ...
+# Subtest: a complete evidence profile may advance only to independent E2E review, never production approval
+ok 6 - a complete evidence profile may advance only to independent E2E review, never production approval
+  ---
+  duration_ms: 0.683097
+  type: 'test'
+  ...
+# Subtest: TITechChat JSX transform contract rejects a .js page/import for JSX source
+ok 7 - TITechChat JSX transform contract rejects a .js page/import for JSX source
+  ---
+  duration_ms: 0.282766
+  type: 'test'
+  ...
+# Subtest: Chat readiness gate detects a missing lazy-loaded conversation detail
+ok 8 - Chat readiness gate detects a missing lazy-loaded conversation detail
+  ---
+  duration_ms: 0.241774
+  type: 'test'
+  ...
+# Subtest: Chat readiness gate requires the active conversation detail to use canonical message persistence
+ok 9 - Chat readiness gate requires the active conversation detail to use canonical message persistence
+  ---
+  duration_ms: 0.255965
+  type: 'test'
+  ...
+# Subtest: Chat readiness gate blocks unresolved CSS side-effect imports
+ok 10 - Chat readiness gate blocks unresolved CSS side-effect imports
+  ---
+  duration_ms: 0.220701
+  type: 'test'
+  ...
+# Subtest: all active TITechChat render states enter the official theme token scope
+ok 11 - all active TITechChat render states enter the official theme token scope
+  ---
+  duration_ms: 1.210661
+  type: 'test'
+  ...
+# Subtest: active master/detail selectors are styled and use semantic theme variables
+ok 12 - active master/detail selectors are styled and use semantic theme variables
+  ---
+  duration_ms: 1.458182
+  type: 'test'
+  ...
+# Subtest: the active chat shell collapses to a single-pane mobile workspace
+ok 13 - the active chat shell collapses to a single-pane mobile workspace
+  ---
+  duration_ms: 0.301073
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 224.51472

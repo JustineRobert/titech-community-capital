@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: production start selects the canonical backend process, not the dev orchestrator
+ok 1 - production start selects the canonical backend process, not the dev orchestrator
+  ---
+  duration_ms: 1.00415
+  type: 'test'
+  ...
+# Subtest: root build validates backend then builds the production frontend
+ok 2 - root build validates backend then builds the production frontend
+  ---
+  duration_ms: 0.391027
+  type: 'test'
+  ...
+# Subtest: Render and local Node version pins remain aligned
+ok 3 - Render and local Node version pins remain aligned
+  ---
+  duration_ms: 0.261063
+  type: 'test'
+  ...
+# Subtest: runtime gate rejects drift between deployment and local Node pins
+ok 4 - runtime gate rejects drift between deployment and local Node pins
+  ---
+  duration_ms: 1.23083
+  type: 'test'
+  ...
+# Subtest: current repository satisfies the Render deployment contract
+ok 5 - current repository satisfies the Render deployment contract
+  ---
+  duration_ms: 35.748579
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects a missing or development-only root start command
+ok 6 - deployment contract rejects a missing or development-only root start command
+  ---
+  duration_ms: 19.241195
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects a no-op backend build
+ok 7 - deployment contract rejects a no-op backend build
+  ---
+  duration_ms: 32.447688
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects Render builds that omit the explicit hosted installer opt-in
+ok 8 - deployment contract rejects Render builds that omit the explicit hosted installer opt-in
+  ---
+  duration_ms: 27.082272
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects broken runtime pins and lockfile drift
+ok 9 - deployment contract rejects broken runtime pins and lockfile drift
+  ---
+  duration_ms: 17.67443
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects loss of dynamic port and readiness routing
+ok 10 - deployment contract rejects loss of dynamic port and readiness routing
+  ---
+  duration_ms: 14.116942
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 264.163047

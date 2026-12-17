@@ -1,0 +1,38 @@
+
+> titech-community-capital@1.0.0 build
+> npm run build:backend && npm run build:frontend
+
+
+> titech-community-capital@1.0.0 build:backend
+> npm --prefix backend run build
+
+
+> titech-community-capital-backend@1.0.0 build
+> npm run check:bootstrap
+
+
+> titech-community-capital-backend@1.0.0 check:bootstrap
+> npm run check:syntax && npm run check:esm
+
+
+> titech-community-capital-backend@1.0.0 check:syntax
+> node --check server.js && node --check bootstrap/ApplicationBootstrap.js && node --check bootstrap/routes.js && node --check bootstrap/observability.js && node --check bootstrap/resilience.js
+
+
+> titech-community-capital-backend@1.0.0 check:esm
+> node --enable-source-maps --input-type=module -e "Promise.all([import('./bootstrap/observability.js'), import('./bootstrap/resilience.js')]).then(() => console.log('TITech ESM bootstrap modules loaded successfully.')).catch(error => { console.error('TITech ESM bootstrap module validation failed.'); console.error(error); console.error(error?.cause ?? 'No nested cause supplied.'); process.exitCode = 1; })"
+
+TITech ESM bootstrap module validation failed.
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'pino' imported from /mnt/data/work/titech-community-capital-main/backend/bootstrap/logger.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+    at packageResolve (node:internal/modules/esm/resolve:768:81)
+    at moduleResolve (node:internal/modules/esm/resolve:854:18)
+    at defaultResolve (node:internal/modules/esm/resolve:984:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+No nested cause supplied.

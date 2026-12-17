@@ -1232,7 +1232,7 @@ function TITechChat({
 
   if (chatAvailability.status === 'CHECKING') {
     return (
-      <main className={cn('titech-chat', className)} aria-label={title} data-testid={testId}>
+      <main className={cn('titech-chat-page', 'titech-chat', className)} aria-label={title} data-testid={testId}>
         <ChatLoadingFallback label="Checking TITechChat availability…" />
       </main>
     );
@@ -1240,7 +1240,7 @@ function TITechChat({
 
   if (!chatAvailability.canUse) {
     return (
-      <main className={cn('titech-chat', className)} aria-label={title} data-testid={testId}>
+      <main className={cn('titech-chat-page', 'titech-chat', className)} aria-label={title} data-testid={testId}>
         <section className="titech-chat__availability" role="status" aria-live="polite">
           <AlertCircle size={28} aria-hidden="true" />
           <h1>TITechChat is not available</h1>
@@ -1267,6 +1267,7 @@ function TITechChat({
         pageRef
       }
       className={cn(
+        'titech-chat-page',
         'titech-chat',
         className,
       )}

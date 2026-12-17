@@ -1,0 +1,3781 @@
+
+> titech-community-capital@1.0.0 test:ci
+> npm run test:safe-install-policy && npm run test:deployment-contract && npm run test:render-deploy-contract && npm run test:pilot-readiness && npm run test:dashboard-brand && npm run test:profile-avatar && npm run test:admin-dashboard-contract && npm run test:navigation-menu-placement && npm run test:platform-home && npm run test:agriculture-dashboard-contract && npm run test:mongoose-version-key && npm run test:critical-gates && npm run test:offline-outbox-owner && npm run test:remediation:unit && npm run test:zero-byte && npm run test:bootstrap:contract && npm run test:commercial:core && npm run test:commercial:transaction-revenue:native && npm run test:billing-read && npm run test:faith-giving && npm run test:faith-giving-donations && npm run test:bankconnect && npm run test:group-presentation && npm run test:navigation-groups && npm run test:ussd && npm run test:government-programmes && npm run test:organization && npm run test:company-contacts && npm run test:institutional-leads && npm run test:i18n:native && npm run test:document-malware-scan && npm run test:ubuntu-float && npm run test:inclusive-onboarding && npm run test:education-campaigns && npm run test:edufinance && npm run test:performance-contract && npm run test:retirement-support && npm run test:mindcare && npm run test:groups:policies && npm run test:backend:ci && npm run test:frontend:ci && npm run test:chat:readiness && npm run test:i18n:human-review
+
+
+> titech-community-capital@1.0.0 test:safe-install-policy
+> node --test scripts/tests/safe-install-policy.test.mjs
+
+TAP version 13
+# Subtest: local installs retain the process guard by default
+ok 1 - local installs retain the process guard by default
+  ---
+  duration_ms: 0.950318
+  type: 'test'
+  ...
+# Subtest: hosted-build bypass requires the explicit flag and a hosted runner marker
+ok 2 - hosted-build bypass requires the explicit flag and a hosted runner marker
+  ---
+  duration_ms: 0.167362
+  type: 'test'
+  ...
+# Subtest: generic and self-hosted CI markers never disable local process inspection
+ok 3 - generic and self-hosted CI markers never disable local process inspection
+  ---
+  duration_ms: 0.137096
+  type: 'test'
+  ...
+# Subtest: non-explicit and malformed opt-in values never disable local process inspection
+ok 4 - non-explicit and malformed opt-in values never disable local process inspection
+  ---
+  duration_ms: 1.360816
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.832854
+
+> titech-community-capital@1.0.0 test:deployment-contract
+> node --test scripts/tests/deployment-contract.test.mjs
+
+TAP version 13
+# Subtest: production start selects the canonical backend process, not the dev orchestrator
+ok 1 - production start selects the canonical backend process, not the dev orchestrator
+  ---
+  duration_ms: 1.019602
+  type: 'test'
+  ...
+# Subtest: root build validates backend then builds the production frontend
+ok 2 - root build validates backend then builds the production frontend
+  ---
+  duration_ms: 0.222535
+  type: 'test'
+  ...
+# Subtest: Render and local Node version pins remain aligned
+ok 3 - Render and local Node version pins remain aligned
+  ---
+  duration_ms: 0.290497
+  type: 'test'
+  ...
+# Subtest: runtime gate rejects drift between deployment and local Node pins
+ok 4 - runtime gate rejects drift between deployment and local Node pins
+  ---
+  duration_ms: 1.180754
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.176541
+
+> titech-community-capital@1.0.0 test:render-deploy-contract
+> node --test scripts/tests/render-deploy-contract-gate.test.mjs
+
+TAP version 13
+# Subtest: current repository satisfies the Render deployment contract
+ok 1 - current repository satisfies the Render deployment contract
+  ---
+  duration_ms: 38.626176
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects a missing or development-only root start command
+ok 2 - deployment contract rejects a missing or development-only root start command
+  ---
+  duration_ms: 25.193693
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects a no-op backend build
+ok 3 - deployment contract rejects a no-op backend build
+  ---
+  duration_ms: 27.651688
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects Render builds that omit the explicit hosted installer opt-in
+ok 4 - deployment contract rejects Render builds that omit the explicit hosted installer opt-in
+  ---
+  duration_ms: 22.197158
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects broken runtime pins and lockfile drift
+ok 5 - deployment contract rejects broken runtime pins and lockfile drift
+  ---
+  duration_ms: 18.490766
+  type: 'test'
+  ...
+# Subtest: deployment contract rejects loss of dynamic port and readiness routing
+ok 6 - deployment contract rejects loss of dynamic port and readiness routing
+  ---
+  duration_ms: 14.054668
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 215.440334
+
+> titech-community-capital@1.0.0 test:pilot-readiness
+> node --test backend/tests/unit/platform/titech90dayContracts.node.test.js
+
+TAP version 13
+# Subtest: MTN production contract blocks incomplete production configuration without calling provider
+ok 1 - MTN production contract blocks incomplete production configuration without calling provider
+  ---
+  duration_ms: 1.002326
+  type: 'test'
+  ...
+# Subtest: SACCO pilot contract requires every technical evidence item and external approvals
+ok 2 - SACCO pilot contract requires every technical evidence item and external approvals
+  ---
+  duration_ms: 0.914555
+  type: 'test'
+  ...
+# Subtest: pilot does not become operational until external approvals and activation evidence are recorded
+ok 3 - pilot does not become operational until external approvals and activation evidence are recorded
+  ---
+  duration_ms: 0.251117
+  type: 'test'
+  ...
+# Subtest: stale operational status cannot bypass missing evidence, and suspended or closed pilots stay held
+ok 4 - stale operational status cannot bypass missing evidence, and suspended or closed pilots stay held
+  ---
+  duration_ms: 0.13998
+  type: 'test'
+  ...
+# Subtest: regulated activity and live-provider requirements add explicit approval gates
+ok 5 - regulated activity and live-provider requirements add explicit approval gates
+  ---
+  duration_ms: 0.240681
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.800924
+
+> titech-community-capital@1.0.0 test:dashboard-brand
+> node --test scripts/tests/core-dashboard-brand-contract.test.mjs
+
+TAP version 13
+# Subtest: core dashboard headers render the canonical organization, product and tagline
+ok 1 - core dashboard headers render the canonical organization, product and tagline
+  ---
+  duration_ms: 3.23921
+  type: 'test'
+  ...
+# Subtest: core dashboard brand eyebrows wrap safely on narrow screens
+ok 2 - core dashboard brand eyebrows wrap safely on narrow screens
+  ---
+  duration_ms: 1.360786
+  type: 'test'
+  ...
+# Subtest: the onboarding dashboard uses the centralized responsive light/dark dashboard theme
+ok 3 - the onboarding dashboard uses the centralized responsive light/dark dashboard theme
+  ---
+  duration_ms: 0.401613
+  type: 'test'
+  ...
+# Subtest: brand identity remains centralized in the official platform contract
+ok 4 - brand identity remains centralized in the official platform contract
+  ---
+  duration_ms: 0.580102
+  type: 'test'
+  ...
+# Subtest: inclusive participant and insurer workspace follows the official light/dark theme
+ok 5 - inclusive participant and insurer workspace follows the official light/dark theme
+  ---
+  duration_ms: 0.268974
+  type: 'test'
+  ...
+# Subtest: all frontend dark-mode CSS follows the explicit TITech theme preference
+ok 6 - all frontend dark-mode CSS follows the explicit TITech theme preference
+  ---
+  duration_ms: 11.951096
+  type: 'test'
+  ...
+# Subtest: TITechChat composer semantic color roles resolve through official theme tokens
+ok 7 - TITechChat composer semantic color roles resolve through official theme tokens
+  ---
+  duration_ms: 0.418539
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113.567371
+
+> titech-community-capital@1.0.0 test:profile-avatar
+> node --test scripts/tests/profile-avatar-contract.test.mjs
+
+TAP version 13
+# Subtest: profile avatar resolution prefers an existing authenticated profile image
+ok 1 - profile avatar resolution prefers an existing authenticated profile image
+  ---
+  duration_ms: 1.607948
+  type: 'test'
+  ...
+# Subtest: profile avatar resolution rejects unsafe, malformed and credential-bearing URLs
+ok 2 - profile avatar resolution rejects unsafe, malformed and credential-bearing URLs
+  ---
+  duration_ms: 0.257808
+  type: 'test'
+  ...
+# Subtest: profile display name resolves common API profile fields without changing session data
+ok 3 - profile display name resolves common API profile fields without changing session data
+  ---
+  duration_ms: 0.195254
+  type: 'test'
+  ...
+# Subtest: avatar initials remain deterministic for names, email aliases and missing profiles
+ok 4 - avatar initials remain deterministic for names, email aliases and missing profiles
+  ---
+  duration_ms: 0.323416
+  type: 'test'
+  ...
+# Subtest: authenticated navigation and settings surfaces use the shared avatar component
+ok 5 - authenticated navigation and settings surfaces use the shared avatar component
+  ---
+  duration_ms: 0.99116
+  type: 'test'
+  ...
+# Subtest: dashboard header stylesheet exists, uses official semantic tokens and supports mobile layouts
+ok 6 - dashboard header stylesheet exists, uses official semantic tokens and supports mobile layouts
+  ---
+  duration_ms: 0.314042
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.782622
+
+> titech-community-capital@1.0.0 test:admin-dashboard-contract
+> node --test scripts/admin-dashboard-contract.test.mjs
+
+TAP version 13
+# Subtest: platform dashboard stats preserve real zero and mark absent metrics unavailable
+ok 1 - platform dashboard stats preserve real zero and mark absent metrics unavailable
+  ---
+  duration_ms: 1.31084
+  type: 'test'
+  ...
+# Subtest: dashboard stats normalizer remains compatible with the previous stats envelope
+ok 2 - dashboard stats normalizer remains compatible with the previous stats envelope
+  ---
+  duration_ms: 0.175464
+  type: 'test'
+  ...
+# Subtest: response unwrapping reads the stable data envelope
+ok 3 - response unwrapping reads the stable data envelope
+  ---
+  duration_ms: 0.123776
+  type: 'test'
+  ...
+# Subtest: audit activity DTO contains safe scalar fields and no raw metadata object
+ok 4 - audit activity DTO contains safe scalar fields and no raw metadata object
+  ---
+  duration_ms: 0.575686
+  type: 'test'
+  ...
+# Subtest: unknown or malformed activity values do not render as JavaScript object strings
+ok 5 - unknown or malformed activity values do not render as JavaScript object strings
+  ---
+  duration_ms: 0.383066
+  type: 'test'
+  ...
+# Subtest: audit action names are humanized without exposing arbitrary objects
+ok 6 - audit action names are humanized without exposing arbitrary objects
+  ---
+  duration_ms: 0.110857
+  type: 'test'
+  ...
+# Subtest: structured API errors are converted to display-safe strings
+ok 7 - structured API errors are converted to display-safe strings
+  ---
+  duration_ms: 0.227411
+  type: 'test'
+  ...
+# Subtest: administrative activity endpoint is protected and reads the canonical append-only audit source
+ok 8 - administrative activity endpoint is protected and reads the canonical append-only audit source
+  ---
+  duration_ms: 0.331498
+  type: 'test'
+  ...
+# Subtest: admin statistics never turn unavailable ledger or approval metrics into fabricated zeroes
+ok 9 - admin statistics never turn unavailable ledger or approval metrics into fabricated zeroes
+  ---
+  duration_ms: 0.435234
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.41936
+
+> titech-community-capital@1.0.0 test:navigation-menu-placement
+> node --test scripts/tests/navigation-menu-placement.test.mjs
+
+TAP version 13
+# Subtest: placement helper constrains panel geometry in a narrow viewport near the left edge
+ok 1 - placement helper constrains panel geometry in a narrow viewport near the left edge
+  ---
+  duration_ms: 0.699392
+  type: 'test'
+  ...
+# Subtest: discovery menu shifts left when the trigger is near the right viewport edge
+ok 2 - discovery menu shifts left when the trigger is near the right viewport edge
+  ---
+  duration_ms: 0.118238
+  type: 'test'
+  ...
+# Subtest: discovery menu flips above its trigger when below-space is insufficient
+ok 3 - discovery menu flips above its trigger when below-space is insufficient
+  ---
+  duration_ms: 0.101693
+  type: 'test'
+  ...
+# Subtest: discovery menu handles incomplete geometry without throwing
+ok 4 - discovery menu handles incomplete geometry without throwing
+  ---
+  duration_ms: 0.941855
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.032836
+
+> titech-community-capital@1.0.0 test:platform-home
+> node --test scripts/tests/platform-home-route-contract.test.mjs scripts/tests/navigation-routes-contract.test.mjs
+
+TAP version 13
+# Subtest: the actual mounted router registers every navigation destination
+ok 1 - the actual mounted router registers every navigation destination
+  ---
+  duration_ms: 1.564492
+  type: 'test'
+  ...
+# Subtest: billing routes remain protected by role-specific route guards
+ok 2 - billing routes remain protected by role-specific route guards
+  ---
+  duration_ms: 0.300031
+  type: 'test'
+  ...
+# Subtest: public landing and product information pages are public and wrapped in the public site layout
+ok 3 - public landing and product information pages are public and wrapped in the public site layout
+  ---
+  duration_ms: 0.329155
+  type: 'test'
+  ...
+# Subtest: route lazy-load failures reach the router-aware error boundary
+ok 4 - route lazy-load failures reach the router-aware error boundary
+  ---
+  duration_ms: 0.193171
+  type: 'test'
+  ...
+# Subtest: every lazy route import target exists in the frontend source tree
+ok 5 - every lazy route import target exists in the frontend source tree
+  ---
+  duration_ms: 4.093173
+  type: 'test'
+  ...
+# Subtest: TITechChat is discoverable by default only within authenticated navigation and can be explicitly hidden
+ok 6 - TITechChat is discoverable by default only within authenticated navigation and can be explicitly hidden
+  ---
+  duration_ms: 0.586181
+  type: 'test'
+  ...
+# Subtest: TITechChat lazy-loaded inbox and conversation detail resolve to explicit canonical JSX components
+ok 7 - TITechChat lazy-loaded inbox and conversation detail resolve to explicit canonical JSX components
+  ---
+  duration_ms: 4.318001
+  type: 'test'
+  ...
+# Subtest: the canonical authenticated router registers /platform and keeps /platform/billing separate
+ok 8 - the canonical authenticated router registers /platform and keeps /platform/billing separate
+  ---
+  duration_ms: 0.836027
+  type: 'test'
+  ...
+# Subtest: Platform Home uses the canonical role-filtered navigation registry
+ok 9 - Platform Home uses the canonical role-filtered navigation registry
+  ---
+  duration_ms: 0.169875
+  type: 'test'
+  ...
+# Subtest: billing and administration discovery remain role-filtered
+ok 10 - billing and administration discovery remain role-filtered
+  ---
+  duration_ms: 0.417357
+  type: 'test'
+  ...
+# Subtest: Platform Home uses the official TITech identity and tagline
+ok 11 - Platform Home uses the official TITech identity and tagline
+  ---
+  duration_ms: 0.173761
+  type: 'test'
+  ...
+# Subtest: inclusive onboarding discovery remains partner-governed and does not claim insurer underwriting authority
+ok 12 - inclusive onboarding discovery remains partner-governed and does not claim insurer underwriting authority
+  ---
+  duration_ms: 5.812127
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111.999685
+
+> titech-community-capital@1.0.0 test:agriculture-dashboard-contract
+> node --test scripts/tests/agriculture-dashboard-contract.test.mjs backend/tests/unit/agriculture/agriculture.domain.test.js
+
+TAP version 13
+# Subtest: agriculture domain keeps money exact to cents
+ok 1 - agriculture domain keeps money exact to cents
+  ---
+  duration_ms: 1.125863
+  type: 'test'
+  ...
+# Subtest: explicit allocation must balance exactly
+ok 2 - explicit allocation must balance exactly
+  ---
+  duration_ms: 0.603147
+  type: 'test'
+  ...
+# Subtest: equal allocation is deterministic and cent-balanced
+ok 3 - equal allocation is deterministic and cent-balanced
+  ---
+  duration_ms: 7.258151
+  type: 'test'
+  ...
+# Subtest: weighted allocation is deterministic and cent-balanced
+ok 4 - weighted allocation is deterministic and cent-balanced
+  ---
+  duration_ms: 0.322514
+  type: 'test'
+  ...
+# Subtest: currency validation fails closed
+ok 5 - currency validation fails closed
+  ---
+  duration_ms: 0.674183
+  type: 'test'
+  ...
+# Subtest: agriculture quantities use a separate six-decimal exact representation
+ok 6 - agriculture quantities use a separate six-decimal exact representation
+  ---
+  duration_ms: 0.391478
+  type: 'test'
+  ...
+# Subtest: quantity precision rejects excessive fractional digits
+ok 7 - quantity precision rejects excessive fractional digits
+  ---
+  duration_ms: 0.255705
+  type: 'test'
+  ...
+# Subtest: weighted allocation keeps deterministic ordering for very large exact weights
+ok 8 - weighted allocation keeps deterministic ordering for very large exact weights
+  ---
+  duration_ms: 0.612701
+  type: 'test'
+  ...
+# Subtest: weighted allocation rejects zero and negative exact weights
+ok 9 - weighted allocation rejects zero and negative exact weights
+  ---
+  duration_ms: 0.518028
+  type: 'test'
+  ...
+# Subtest: Agriculture KPI totals are separate from bounded list projections
+ok 10 - Agriculture KPI totals are separate from bounded list projections
+  ---
+  duration_ms: 0.657068
+  type: 'test'
+  ...
+# Subtest: Agriculture dashboard never converts missing totals into zero
+ok 11 - Agriculture dashboard never converts missing totals into zero
+  ---
+  duration_ms: 0.175745
+  type: 'test'
+  ...
+# Subtest: Agriculture connectivity status is based on actual API resource responses
+ok 12 - Agriculture connectivity status is based on actual API resource responses
+  ---
+  duration_ms: 0.187992
+  type: 'test'
+  ...
+# Subtest: Agriculture dashboard avoids unsupported end-to-end verification claims
+ok 13 - Agriculture dashboard avoids unsupported end-to-end verification claims
+  ---
+  duration_ms: 0.100891
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.9301
+
+> titech-community-capital@1.0.0 test:mongoose-version-key
+> npm run check:mongoose-version-key
+
+
+> titech-community-capital@1.0.0 check:mongoose-version-key
+> node --test backend/tests/unit/platform/mongoose-version-key-contract.test.mjs
+
+TAP version 13
+# Subtest: Mongoose schema versionKey declarations never use boolean true
+ok 1 - Mongoose schema versionKey declarations never use boolean true
+  ---
+  duration_ms: 436.033774
+  type: 'test'
+  ...
+# Subtest: schemas that intentionally enabled versioning retain the standard __v version key
+ok 2 - schemas that intentionally enabled versioning retain the standard __v version key
+  ---
+  duration_ms: 1.614467
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 488.731554
+
+> titech-community-capital@1.0.0 test:critical-gates
+> node --test scripts/titech-critical-gates.test.mjs
+
+TAP version 13
+# Subtest: critical-gate contract preserves exact evidence ladder, P0/P1 ordering and money path
+ok 1 - critical-gate contract preserves exact evidence ladder, P0/P1 ordering and money path
+  ---
+  duration_ms: 2.004113
+  type: 'test'
+  ...
+# Subtest: source contract remains not production-approved while blockers are open
+ok 2 - source contract remains not production-approved while blockers are open
+  ---
+  duration_ms: 1.462268
+  type: 'test'
+  ...
+# Subtest: version helpers compare semantic versions numerically
+ok 3 - version helpers compare semantic versions numerically
+  ---
+  duration_ms: 1.382539
+  type: 'test'
+  ...
+# Subtest: runtime gate accepts the stated supported baseline and rejects pre-baseline runtimes
+ok 4 - runtime gate accepts the stated supported baseline and rejects pre-baseline runtimes
+  ---
+  duration_ms: 0.806963
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.466521
+
+> titech-community-capital@1.0.0 test:offline-outbox-owner
+> node --test scripts/tests/offline-outbox-owner.test.mjs
+
+TAP version 13
+# Subtest: offline queue owner requires tenant, user and device context
+ok 1 - offline queue owner requires tenant, user and device context
+  ---
+  duration_ms: 2.127804
+  type: 'test'
+  ...
+# Subtest: offline queue owner is normalized and bounded
+ok 2 - offline queue owner is normalized and bounded
+  ---
+  duration_ms: 0.618129
+  type: 'test'
+  ...
+# Subtest: offline events match only the exact tenant, user and device owner
+ok 3 - offline events match only the exact tenant, user and device owner
+  ---
+  duration_ms: 0.294032
+  type: 'test'
+  ...
+# Subtest: new offline events carry immutable ownership metadata and an integrity hash
+ok 4 - new offline events carry immutable ownership metadata and an integrity hash
+  ---
+  duration_ms: 7.893315
+  type: 'test'
+  ...
+# Subtest: offline event creation rejects missing ownership and non-object payloads
+ok 5 - offline event creation rejects missing ownership and non-object payloads
+  ---
+  duration_ms: 0.403407
+  type: 'test'
+  ...
+# Subtest: offline event payload is copied as bounded JSON and cannot be changed after hashing
+ok 6 - offline event payload is copied as bounded JSON and cannot be changed after hashing
+  ---
+  duration_ms: 1.658503
+  type: 'test'
+  ...
+# Subtest: offline event payload rejects non-JSON, circular and non-finite values
+ok 7 - offline event payload rejects non-JSON, circular and non-finite values
+  ---
+  duration_ms: 0.641334
+  type: 'test'
+  ...
+# Subtest: local queue updates cannot rewrite event identity or falsely mark server acknowledgement
+ok 8 - local queue updates cannot rewrite event identity or falsely mark server acknowledgement
+  ---
+  duration_ms: 0.35913
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.225327
+
+> titech-community-capital@1.0.0 test:remediation:unit
+> node --test scripts/lib/syntax-parser.test.mjs scripts/lib/production-contract.test.mjs scripts/lib/security-audit.test.mjs backend/tests/unit/platform/migration-and-index-tooling.test.mjs scripts/tests/sacco-registration-privacy-contract.test.mjs
+
+TAP version 13
+# Subtest: legacy CommonJS migration source loads without changing its .js identity
+ok 1 - legacy CommonJS migration source loads without changing its .js identity
+  ---
+  duration_ms: 6.808396
+  type: 'test'
+  ...
+# Subtest: native ESM migration source loads through the ESM loader
+ok 2 - native ESM migration source loads through the ESM loader
+  ---
+  duration_ms: 4.208987
+  type: 'test'
+  ...
+# Subtest: empty migration source is rejected
+ok 3 - empty migration source is rejected
+  ---
+  duration_ms: 1.98901
+  type: 'test'
+  ...
+# Subtest: index definitions reject empty keys and unsupported directions
+ok 4 - index definitions reject empty keys and unsupported directions
+  ---
+  duration_ms: 0.308694
+  type: 'test'
+  ...
+# Subtest: index creation succeeds idempotently when MongoDB accepts the same definition
+ok 5 - index creation succeeds idempotently when MongoDB accepts the same definition
+  ---
+  duration_ms: 0.241854
+  type: 'test'
+  ...
+# Subtest: index creation propagates incompatible-index failures with the original cause
+ok 6 - index creation propagates incompatible-index failures with the original cause
+  ---
+  duration_ms: 0.260712
+  type: 'test'
+  ...
+# Subtest: migration and index entry points remain native ESM and do not use CommonJS globals
+ok 7 - migration and index entry points remain native ESM and do not use CommonJS globals
+  ---
+  duration_ms: 5.044103
+  type: 'test'
+  ...
+# Subtest: migration runner is wired to lease, checksum and controlled document lifecycle operations
+ok 8 - migration runner is wired to lease, checksum and controlled document lifecycle operations
+  ---
+  duration_ms: 1.035216
+  type: 'test'
+  ...
+# Subtest: migration state transitions persist checksum and duration atomically
+ok 9 - migration state transitions persist checksum and duration atomically
+  ---
+  duration_ms: 1.151281
+  type: 'test'
+  ...
+# Subtest: missing backend dependencies produce a direct install instruction and preserve the cause
+ok 10 - missing backend dependencies produce a direct install instruction and preserve the cause
+  ---
+  duration_ms: 0.575796
+  type: 'test'
+  ...
+# Subtest: non-module-resolution failures are not disguised as installation errors
+ok 11 - non-module-resolution failures are not disguised as installation errors
+  ---
+  duration_ms: 0.246581
+  type: 'test'
+  ...
+# Subtest: missing application source files are not misdiagnosed as missing npm dependencies
+ok 12 - missing application source files are not misdiagnosed as missing npm dependencies
+  ---
+  duration_ms: 0.225649
+  type: 'test'
+  ...
+# Subtest: production origin requires HTTPS and rejects credentials, paths and query strings
+ok 13 - production origin requires HTTPS and rejects credentials, paths and query strings
+  ---
+  duration_ms: 1.046773
+  type: 'test'
+  ...
+# Subtest: transport verifier passes only when health, readiness and auth routes return JSON
+ok 14 - transport verifier passes only when health, readiness and auth routes return JSON
+  ---
+  duration_ms: 24.055732
+  type: 'test'
+  ...
+# Subtest: transport verifier rejects an HTML SPA fallback for API paths
+ok 15 - transport verifier rejects an HTML SPA fallback for API paths
+  ---
+  duration_ms: 0.503037
+  type: 'test'
+  ...
+# Subtest: transport verifier distinguishes a missing API route
+ok 16 - transport verifier distinguishes a missing API route
+  ---
+  duration_ms: 0.467833
+  type: 'test'
+  ...
+# Subtest: transport verifier rejects a backend that is not ready
+ok 17 - transport verifier rejects a backend that is not ready
+  ---
+  duration_ms: 0.619331
+  type: 'test'
+  ...
+# Subtest: transport verifier rejects HTTP 200 when health payload is unhealthy
+ok 18 - transport verifier rejects HTTP 200 when health payload is unhealthy
+  ---
+  duration_ms: 0.361183
+  type: 'test'
+  ...
+# Subtest: transport verifier rejects HTTP 200 when readiness payload is not ready
+ok 19 - transport verifier rejects HTTP 200 when readiness payload is not ready
+  ---
+  duration_ms: 1.350119
+  type: 'test'
+  ...
+# Subtest: valid clean npm audit metadata is recognized as PASS
+ok 20 - valid clean npm audit metadata is recognized as PASS
+  ---
+  duration_ms: 1.142819
+  type: 'test'
+  ...
+# Subtest: valid npm audit findings with exit code one are retained as FINDINGS
+ok 21 - valid npm audit findings with exit code one are retained as FINDINGS
+  ---
+  duration_ms: 0.145058
+  type: 'test'
+  ...
+# Subtest: error-shaped npm JSON without vulnerability metadata is BLOCKED, never PASS
+ok 22 - error-shaped npm JSON without vulnerability metadata is BLOCKED, never PASS
+  ---
+  duration_ms: 1.101637
+  type: 'test'
+  ...
+# Subtest: malformed or empty audit output is BLOCKED
+ok 23 - malformed or empty audit output is BLOCKED
+  ---
+  duration_ms: 0.203486
+  type: 'test'
+  ...
+# Subtest: production critical/high findings block release while moderate findings remain visible
+ok 24 - production critical/high findings block release while moderate findings remain visible
+  ---
+  duration_ms: 0.13997
+  type: 'test'
+  ...
+# Subtest: syntax parser selects correct TypeScript script kind for every supported extension
+ok 25 - syntax parser selects correct TypeScript script kind for every supported extension
+  ---
+  duration_ms: 0.82497
+  type: 'test'
+  ...
+# Subtest: syntax parser uses stable ScriptKind numbers when the enum namespace is absent
+ok 26 - syntax parser uses stable ScriptKind numbers when the enum namespace is absent
+  ---
+  duration_ms: 0.118818
+  type: 'test'
+  ...
+# Subtest: syntax parser invokes createSourceFile with the mapped language kind
+ok 27 - syntax parser invokes createSourceFile with the mapped language kind
+  ---
+  duration_ms: 1.114235
+  type: 'test'
+  ...
+# Subtest: unsupported file extensions fail instead of being silently skipped
+ok 28 - unsupported file extensions fail instead of being silently skipped
+  ---
+  duration_ms: 0.426451
+  type: 'test'
+  ...
+# Subtest: missing compiler parser API fails explicitly
+ok 29 - missing compiler parser API fails explicitly
+  ---
+  duration_ms: 0.128333
+  type: 'test'
+  ...
+# Subtest: legacy SACCO registration does not persist institution or identity drafts in browser storage
+ok 30 - legacy SACCO registration does not persist institution or identity drafts in browser storage
+  ---
+  duration_ms: 4.149758
+  type: 'test'
+  ...
+# Subtest: legacy SACCO registration remains unmounted until a governed onboarding workflow is approved
+ok 31 - legacy SACCO registration remains unmounted until a governed onboarding workflow is approved
+  ---
+  duration_ms: 1.917132
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 301.904172
+
+> titech-community-capital@1.0.0 test:zero-byte
+> node --test scripts/zero-byte-regression-gate.test.mjs
+
+TAP version 13
+# Subtest: zero-byte gate accepts only exact documented baseline exceptions
+ok 1 - zero-byte gate accepts only exact documented baseline exceptions
+  ---
+  duration_ms: 2.359106
+  type: 'test'
+  ...
+# Subtest: zero-byte gate rejects newly introduced empty authored files
+ok 2 - zero-byte gate rejects newly introduced empty authored files
+  ---
+  duration_ms: 0.901645
+  type: 'test'
+  ...
+# Subtest: zero-byte gate rejects an exception whose file changed or disappeared
+ok 3 - zero-byte gate rejects an exception whose file changed or disappeared
+  ---
+  duration_ms: 1.17067
+  type: 'test'
+  ...
+# Subtest: zero-byte gate rejects path traversal and incomplete exception metadata
+ok 4 - zero-byte gate rejects path traversal and incomplete exception metadata
+  ---
+  duration_ms: 0.890028
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.54757
+
+> titech-community-capital@1.0.0 test:bootstrap:contract
+> node --test scripts/tests/startup-failure-contract.test.mjs
+
+TAP version 13
+# Subtest: ordinary direct-start rejection preserves the original safe error and uses a non-zero exit code without process.exit
+ok 1 - ordinary direct-start rejection preserves the original safe error and uses a non-zero exit code without process.exit
+  ---
+  duration_ms: 0.862236
+  type: 'test'
+  ...
+# Subtest: server startup diagnostics do not assume readiness when bootstrap readiness is absent
+ok 2 - server startup diagnostics do not assume readiness when bootstrap readiness is absent
+  ---
+  duration_ms: 0.273271
+  type: 'test'
+  ...
+# Subtest: graceful signal handling cannot overwrite an existing non-zero startup failure status
+ok 3 - graceful signal handling cannot overwrite an existing non-zero startup failure status
+  ---
+  duration_ms: 0.268103
+  type: 'test'
+  ...
+# Subtest: backend logging identity has one canonical application and service default
+ok 4 - backend logging identity has one canonical application and service default
+  ---
+  duration_ms: 0.143005
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53.019492
+
+> titech-community-capital@1.0.0 test:commercial:core
+> node scripts/run-commercial-core-tests.mjs
+
+Running 10 commercial billing test files.
+TAP version 13
+# Subtest: legacy billing boundary has no default tariffs and fails closed when unconfigured
+ok 1 - legacy billing boundary has no default tariffs and fails closed when unconfigured
+  ---
+  duration_ms: 1.172011
+  type: 'test'
+  ...
+# Subtest: legacy billing boundary delegates quotes and tax only to injected authorities
+ok 2 - legacy billing boundary delegates quotes and tax only to injected authorities
+  ---
+  duration_ms: 0.793693
+  type: 'test'
+  ...
+# Subtest: caller-supplied custom prices are rejected rather than treated as approved tariffs
+ok 3 - caller-supplied custom prices are rejected rather than treated as approved tariffs
+  ---
+  duration_ms: 0.236336
+  type: 'test'
+  ...
+# Subtest: mobile-money usage requires verified event context and delegates to central metering exactly once
+ok 4 - mobile-money usage requires verified event context and delegates to central metering exactly once
+  ---
+  duration_ms: 0.21324
+  type: 'test'
+  ...
+# Subtest: raw caller pricing and diagnostics never imply production readiness
+ok 5 - raw caller pricing and diagnostics never imply production readiness
+  ---
+  duration_ms: 0.24617
+  type: 'test'
+  ...
+# Subtest: normalizeDecimal canonicalizes integer and fractional values
+ok 6 - normalizeDecimal canonicalizes integer and fractional values
+  ---
+  duration_ms: 2.280538
+  type: 'test'
+  ...
+# Subtest: compare handles positive and negative decimals without floating point
+ok 7 - compare handles positive and negative decimals without floating point
+  ---
+  duration_ms: 0.368775
+  type: 'test'
+  ...
+# Subtest: zero normalization remains sign-stable
+ok 8 - zero normalization remains sign-stable
+  ---
+  duration_ms: 0.284838
+  type: 'test'
+  ...
+# Subtest: persists an immutable pricing snapshot and fee assessment
+ok 9 - persists an immutable pricing snapshot and fee assessment
+  ---
+  duration_ms: 2.868583
+  type: 'test'
+  ...
+# Subtest: repeated source event returns the existing assessment without a second record
+ok 10 - repeated source event returns the existing assessment without a second record
+  ---
+  duration_ms: 0.494504
+  type: 'test'
+  ...
+# Subtest: same tenant idempotency key cannot be reused for different billable inputs
+ok 11 - same tenant idempotency key cannot be reused for different billable inputs
+  ---
+  duration_ms: 0.634884
+  type: 'test'
+  ...
+# Subtest: requires a complete, auditable billable event
+ok 12 - requires a complete, auditable billable event
+  ---
+  duration_ms: 0.308424
+  type: 'test'
+  ...
+# Subtest: fixed fee uses integer UGX minor units and returns a reproducible pricing reference
+ok 13 - fixed fee uses integer UGX minor units and returns a reproducible pricing reference
+  ---
+  duration_ms: 1.284692
+  type: 'test'
+  ...
+# Subtest: percentage fee uses basis points and HALF_UP integer rounding
+ok 14 - percentage fee uses basis points and HALF_UP integer rounding
+  ---
+  duration_ms: 0.328414
+  type: 'test'
+  ...
+# Subtest: fixed plus percentage fee applies approved minimum and maximum caps
+ok 15 - fixed plus percentage fee applies approved minimum and maximum caps
+  ---
+  duration_ms: 0.162615
+  type: 'test'
+  ...
+# Subtest: progressive tiered pricing computes each band and rounds once
+ok 16 - progressive tiered pricing computes each band and rounds once
+  ---
+  duration_ms: 0.394463
+  type: 'test'
+  ...
+# Subtest: progressive tier fixed components apply only to tiers actually used
+ok 17 - progressive tier fixed components apply only to tiers actually used
+  ---
+  duration_ms: 0.192449
+  type: 'test'
+  ...
+# Subtest: whole-volume tiered pricing selects the first matching published tier
+ok 18 - whole-volume tiered pricing selects the first matching published tier
+  ---
+  duration_ms: 0.309485
+  type: 'test'
+  ...
+# Subtest: unapproved, future, expired and cross-currency rules fail closed
+ok 19 - unapproved, future, expired and cross-currency rules fail closed
+  ---
+  duration_ms: 0.460201
+  type: 'test'
+  ...
+# Subtest: missing or unsupported pricing never silently becomes a zero fee
+ok 20 - missing or unsupported pricing never silently becomes a zero fee
+  ---
+  duration_ms: 0.163596
+  type: 'test'
+  ...
+# Subtest: monetary inputs reject fractional or unsafe floating-point values
+ok 21 - monetary inputs reject fractional or unsafe floating-point values
+  ---
+  duration_ms: 0.317197
+  type: 'test'
+  ...
+# Subtest: resolves an exact contract rule ahead of a generic tenant rule
+ok 22 - resolves an exact contract rule ahead of a generic tenant rule
+  ---
+  duration_ms: 1.096969
+  type: 'test'
+  ...
+# Subtest: rejects absent, pending and expired rules rather than defaulting to free
+ok 23 - rejects absent, pending and expired rules rather than defaulting to free
+  ---
+  duration_ms: 0.836067
+  type: 'test'
+  ...
+# Subtest: rejects cross-tenant candidates returned by a defective repository
+ok 24 - rejects cross-tenant candidates returned by a defective repository
+  ---
+  duration_ms: 0.157607
+  type: 'test'
+  ...
+# Subtest: rejects equal-precedence overlapping rules as ambiguous
+ok 25 - rejects equal-precedence overlapping rules as ambiguous
+  ---
+  duration_ms: 0.190356
+  type: 'test'
+  ...
+# Subtest: approval requires RBAC, a distinct checker and an atomic draft transition
+ok 26 - approval requires RBAC, a distinct checker and an atomic draft transition
+  ---
+  duration_ms: 0.704389
+  type: 'test'
+  ...
+# Subtest: rule approval fails closed when RBAC has not been wired
+ok 27 - rule approval fails closed when RBAC has not been wired
+  ---
+  duration_ms: 0.183846
+  type: 'test'
+  ...
+# Subtest: adapter delegates posting to the injected canonical financial core and requires an ID
+ok 28 - adapter delegates posting to the injected canonical financial core and requires an ID
+  ---
+  duration_ms: 0.829768
+  type: 'test'
+  ...
+# Subtest: adapter fails closed without canonical posting injection or Mongo session
+ok 29 - adapter fails closed without canonical posting injection or Mongo session
+  ---
+  duration_ms: 0.478619
+  type: 'test'
+  ...
+# Subtest: adapter rejects tenant mismatch and missing financial transaction IDs
+ok 30 - adapter rejects tenant mismatch and missing financial transaction IDs
+  ---
+  duration_ms: 0.243586
+  type: 'test'
+  ...
+# Subtest: records an assessed commercial fee as an auditable non-ledger revenue entry
+ok 31 - records an assessed commercial fee as an auditable non-ledger revenue entry
+  ---
+  duration_ms: 1.565263
+  type: 'test'
+  ...
+# Subtest: replays return the existing tenant-scoped entry without duplicate writes or audits
+ok 32 - replays return the existing tenant-scoped entry without duplicate writes or audits
+  ---
+  duration_ms: 0.297086
+  type: 'test'
+  ...
+# Subtest: requires an active MongoDB transaction before changing commercial records
+ok 33 - requires an active MongoDB transaction before changing commercial records
+  ---
+  duration_ms: 0.511489
+  type: 'test'
+  ...
+# Subtest: rejects malformed minor-unit amounts and missing required assessment evidence
+ok 34 - rejects malformed minor-unit amounts and missing required assessment evidence
+  ---
+  duration_ms: 0.245329
+  type: 'test'
+  ...
+# Subtest: a unique-key race resolves to the already-persisted assessment entry
+ok 35 - a unique-key race resolves to the already-persisted assessment entry
+  ---
+  duration_ms: 0.580262
+  type: 'test'
+  ...
+# Subtest: delegates a commercial reversal to the canonical financial core and records its reference
+ok 36 - delegates a commercial reversal to the canonical financial core and records its reference
+  ---
+  duration_ms: 1.229348
+  type: 'test'
+  ...
+# Subtest: fails closed without canonical financial-core reversal configuration
+ok 37 - fails closed without canonical financial-core reversal configuration
+  ---
+  duration_ms: 0.635805
+  type: 'test'
+  ...
+# Subtest: does not allow a tenant to reverse another tenant revenue entry
+ok 38 - does not allow a tenant to reverse another tenant revenue entry
+  ---
+  duration_ms: 0.190887
+  type: 'test'
+  ...
+# Subtest: rejects an already reversed entry before calling the financial core
+ok 39 - rejects an already reversed entry before calling the financial core
+  ---
+  duration_ms: 0.174763
+  type: 'test'
+  ...
+# Subtest: rejects invalid or zero reversal amounts and requires a transaction session
+ok 40 - rejects invalid or zero reversal amounts and requires a transaction session
+  ---
+  duration_ms: 0.337147
+  type: 'test'
+  ...
+# Subtest: reports a concurrent state change after financial posting for reconciliation
+ok 41 - reports a concurrent state change after financial posting for reconciliation
+  ---
+  duration_ms: 0.254472
+  type: 'test'
+  ...
+# Subtest: rejects a canonical core response without a financial transaction reference
+ok 42 - rejects a canonical core response without a financial transaction reference
+  ---
+  duration_ms: 0.31955
+  type: 'test'
+  ...
+# Subtest: persists independently verified settlement evidence without posting to the ledger
+ok 43 - persists independently verified settlement evidence without posting to the ledger
+  ---
+  duration_ms: 1.81625
+  type: 'test'
+  ...
+# Subtest: idempotent settlement replay returns the existing record without re-verification or mutation
+ok 44 - idempotent settlement replay returns the existing record without re-verification or mutation
+  ---
+  duration_ms: 0.19941
+  type: 'test'
+  ...
+# Subtest: requires an active database transaction before settlement evidence is mutated
+ok 45 - requires an active database transaction before settlement evidence is mutated
+  ---
+  duration_ms: 0.503076
+  type: 'test'
+  ...
+# Subtest: rejects evidence that is not independently verified or has an invalid digest
+ok 46 - rejects evidence that is not independently verified or has an invalid digest
+  ---
+  duration_ms: 0.314583
+  type: 'test'
+  ...
+# Subtest: rejects missing evidence verifier and currency mismatch before claiming a settlement amount
+ok 47 - rejects missing evidence verifier and currency mismatch before claiming a settlement amount
+  ---
+  duration_ms: 0.349876
+  type: 'test'
+  ...
+# Subtest: fails closed when the atomic settlement ceiling is unavailable or exceeded
+ok 48 - fails closed when the atomic settlement ceiling is unavailable or exceeded
+  ---
+  duration_ms: 0.375054
+  type: 'test'
+  ...
+# Subtest: rejects zero and non-integer monetary evidence
+ok 49 - rejects zero and non-integer monetary evidence
+  ---
+  duration_ms: 0.298849
+  type: 'test'
+  ...
+# Subtest: rejects evidence when the authenticated tenant cannot resolve the revenue entry
+ok 50 - rejects evidence when the authenticated tenant cannot resolve the revenue entry
+  ---
+  duration_ms: 0.235063
+  type: 'test'
+  ...
+# Subtest: successful billable usage produces one assessment linked to a durable usage record
+ok 51 - successful billable usage produces one assessment linked to a durable usage record
+  ---
+  duration_ms: 2.069781
+  type: 'test'
+  ...
+# Subtest: included and non-billable services are explicitly recorded without a fee assessment
+ok 52 - included and non-billable services are explicitly recorded without a fee assessment
+  ---
+  duration_ms: 0.341764
+  type: 'test'
+  ...
+# Subtest: unpriced and pending approval services are retained as blocked, never silently free
+ok 53 - unpriced and pending approval services are retained as blocked, never silently free
+  ---
+  duration_ms: 0.258519
+  type: 'test'
+  ...
+# Subtest: an unauthorised module cannot publish usage for assessment
+ok 54 - an unauthorised module cannot publish usage for assessment
+  ---
+  duration_ms: 0.466831
+  type: 'test'
+  ...
+# Subtest: replayed usage event does not create a duplicate assessment
+ok 55 - replayed usage event does not create a duplicate assessment
+  ---
+  duration_ms: 0.314262
+  type: 'test'
+  ...
+# Subtest: failed events are not charged unless the resolved contract explicitly permits them
+ok 56 - failed events are not charged unless the resolved contract explicitly permits them
+  ---
+  duration_ms: 0.962277
+  type: 'test'
+  ...
+# Subtest: a replay recovers a usage record left in RECORDED after an interrupted worker
+ok 57 - a replay recovers a usage record left in RECORDED after an interrupted worker
+  ---
+  duration_ms: 0.650939
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 521.934306
+
+> titech-community-capital@1.0.0 test:commercial:transaction-revenue:native
+> node --test backend/tests/unit/commercial/transactionRevenue/*.test.mjs
+
+TAP version 13
+# Subtest: persists an immutable pricing snapshot and fee assessment
+ok 1 - persists an immutable pricing snapshot and fee assessment
+  ---
+  duration_ms: 2.391776
+  type: 'test'
+  ...
+# Subtest: repeated source event returns the existing assessment without a second record
+ok 2 - repeated source event returns the existing assessment without a second record
+  ---
+  duration_ms: 0.775836
+  type: 'test'
+  ...
+# Subtest: same tenant idempotency key cannot be reused for different billable inputs
+ok 3 - same tenant idempotency key cannot be reused for different billable inputs
+  ---
+  duration_ms: 0.603487
+  type: 'test'
+  ...
+# Subtest: requires a complete, auditable billable event
+ok 4 - requires a complete, auditable billable event
+  ---
+  duration_ms: 0.393872
+  type: 'test'
+  ...
+# Subtest: fixed fee uses integer UGX minor units and returns a reproducible pricing reference
+ok 5 - fixed fee uses integer UGX minor units and returns a reproducible pricing reference
+  ---
+  duration_ms: 1.308517
+  type: 'test'
+  ...
+# Subtest: percentage fee uses basis points and HALF_UP integer rounding
+ok 6 - percentage fee uses basis points and HALF_UP integer rounding
+  ---
+  duration_ms: 0.293251
+  type: 'test'
+  ...
+# Subtest: fixed plus percentage fee applies approved minimum and maximum caps
+ok 7 - fixed plus percentage fee applies approved minimum and maximum caps
+  ---
+  duration_ms: 0.260642
+  type: 'test'
+  ...
+# Subtest: progressive tiered pricing computes each band and rounds once
+ok 8 - progressive tiered pricing computes each band and rounds once
+  ---
+  duration_ms: 0.344227
+  type: 'test'
+  ...
+# Subtest: progressive tier fixed components apply only to tiers actually used
+ok 9 - progressive tier fixed components apply only to tiers actually used
+  ---
+  duration_ms: 0.190997
+  type: 'test'
+  ...
+# Subtest: whole-volume tiered pricing selects the first matching published tier
+ok 10 - whole-volume tiered pricing selects the first matching published tier
+  ---
+  duration_ms: 0.321183
+  type: 'test'
+  ...
+# Subtest: unapproved, future, expired and cross-currency rules fail closed
+ok 11 - unapproved, future, expired and cross-currency rules fail closed
+  ---
+  duration_ms: 0.431158
+  type: 'test'
+  ...
+# Subtest: missing or unsupported pricing never silently becomes a zero fee
+ok 12 - missing or unsupported pricing never silently becomes a zero fee
+  ---
+  duration_ms: 0.170456
+  type: 'test'
+  ...
+# Subtest: monetary inputs reject fractional or unsafe floating-point values
+ok 13 - monetary inputs reject fractional or unsafe floating-point values
+  ---
+  duration_ms: 0.358388
+  type: 'test'
+  ...
+# Subtest: resolves an exact contract rule ahead of a generic tenant rule
+ok 14 - resolves an exact contract rule ahead of a generic tenant rule
+  ---
+  duration_ms: 0.998671
+  type: 'test'
+  ...
+# Subtest: rejects absent, pending and expired rules rather than defaulting to free
+ok 15 - rejects absent, pending and expired rules rather than defaulting to free
+  ---
+  duration_ms: 0.642476
+  type: 'test'
+  ...
+# Subtest: rejects cross-tenant candidates returned by a defective repository
+ok 16 - rejects cross-tenant candidates returned by a defective repository
+  ---
+  duration_ms: 0.161783
+  type: 'test'
+  ...
+# Subtest: rejects equal-precedence overlapping rules as ambiguous
+ok 17 - rejects equal-precedence overlapping rules as ambiguous
+  ---
+  duration_ms: 0.193902
+  type: 'test'
+  ...
+# Subtest: approval requires RBAC, a distinct checker and an atomic draft transition
+ok 18 - approval requires RBAC, a distinct checker and an atomic draft transition
+  ---
+  duration_ms: 0.650518
+  type: 'test'
+  ...
+# Subtest: rule approval fails closed when RBAC has not been wired
+ok 19 - rule approval fails closed when RBAC has not been wired
+  ---
+  duration_ms: 0.181923
+  type: 'test'
+  ...
+# Subtest: adapter delegates posting to the injected canonical financial core and requires an ID
+ok 20 - adapter delegates posting to the injected canonical financial core and requires an ID
+  ---
+  duration_ms: 1.145522
+  type: 'test'
+  ...
+# Subtest: adapter fails closed without canonical posting injection or Mongo session
+ok 21 - adapter fails closed without canonical posting injection or Mongo session
+  ---
+  duration_ms: 0.616847
+  type: 'test'
+  ...
+# Subtest: adapter rejects tenant mismatch and missing financial transaction IDs
+ok 22 - adapter rejects tenant mismatch and missing financial transaction IDs
+  ---
+  duration_ms: 0.318529
+  type: 'test'
+  ...
+# Subtest: records an assessed commercial fee as an auditable non-ledger revenue entry
+ok 23 - records an assessed commercial fee as an auditable non-ledger revenue entry
+  ---
+  duration_ms: 4.009798
+  type: 'test'
+  ...
+# Subtest: replays return the existing tenant-scoped entry without duplicate writes or audits
+ok 24 - replays return the existing tenant-scoped entry without duplicate writes or audits
+  ---
+  duration_ms: 0.302755
+  type: 'test'
+  ...
+# Subtest: requires an active MongoDB transaction before changing commercial records
+ok 25 - requires an active MongoDB transaction before changing commercial records
+  ---
+  duration_ms: 0.515746
+  type: 'test'
+  ...
+# Subtest: rejects malformed minor-unit amounts and missing required assessment evidence
+ok 26 - rejects malformed minor-unit amounts and missing required assessment evidence
+  ---
+  duration_ms: 0.252209
+  type: 'test'
+  ...
+# Subtest: a unique-key race resolves to the already-persisted assessment entry
+ok 27 - a unique-key race resolves to the already-persisted assessment entry
+  ---
+  duration_ms: 0.328574
+  type: 'test'
+  ...
+# Subtest: delegates a commercial reversal to the canonical financial core and records its reference
+ok 28 - delegates a commercial reversal to the canonical financial core and records its reference
+  ---
+  duration_ms: 1.168767
+  type: 'test'
+  ...
+# Subtest: fails closed without canonical financial-core reversal configuration
+ok 29 - fails closed without canonical financial-core reversal configuration
+  ---
+  duration_ms: 0.832752
+  type: 'test'
+  ...
+# Subtest: does not allow a tenant to reverse another tenant revenue entry
+ok 30 - does not allow a tenant to reverse another tenant revenue entry
+  ---
+  duration_ms: 0.323826
+  type: 'test'
+  ...
+# Subtest: rejects an already reversed entry before calling the financial core
+ok 31 - rejects an already reversed entry before calling the financial core
+  ---
+  duration_ms: 0.278789
+  type: 'test'
+  ...
+# Subtest: rejects invalid or zero reversal amounts and requires a transaction session
+ok 32 - rejects invalid or zero reversal amounts and requires a transaction session
+  ---
+  duration_ms: 0.556526
+  type: 'test'
+  ...
+# Subtest: reports a concurrent state change after financial posting for reconciliation
+ok 33 - reports a concurrent state change after financial posting for reconciliation
+  ---
+  duration_ms: 0.315104
+  type: 'test'
+  ...
+# Subtest: rejects a canonical core response without a financial transaction reference
+ok 34 - rejects a canonical core response without a financial transaction reference
+  ---
+  duration_ms: 0.706362
+  type: 'test'
+  ...
+# Subtest: persists independently verified settlement evidence without posting to the ledger
+ok 35 - persists independently verified settlement evidence without posting to the ledger
+  ---
+  duration_ms: 3.234413
+  type: 'test'
+  ...
+# Subtest: idempotent settlement replay returns the existing record without re-verification or mutation
+ok 36 - idempotent settlement replay returns the existing record without re-verification or mutation
+  ---
+  duration_ms: 0.462665
+  type: 'test'
+  ...
+# Subtest: requires an active database transaction before settlement evidence is mutated
+ok 37 - requires an active database transaction before settlement evidence is mutated
+  ---
+  duration_ms: 0.690528
+  type: 'test'
+  ...
+# Subtest: rejects evidence that is not independently verified or has an invalid digest
+ok 38 - rejects evidence that is not independently verified or has an invalid digest
+  ---
+  duration_ms: 0.544909
+  type: 'test'
+  ...
+# Subtest: rejects missing evidence verifier and currency mismatch before claiming a settlement amount
+ok 39 - rejects missing evidence verifier and currency mismatch before claiming a settlement amount
+  ---
+  duration_ms: 0.542055
+  type: 'test'
+  ...
+# Subtest: fails closed when the atomic settlement ceiling is unavailable or exceeded
+ok 40 - fails closed when the atomic settlement ceiling is unavailable or exceeded
+  ---
+  duration_ms: 0.641535
+  type: 'test'
+  ...
+# Subtest: rejects zero and non-integer monetary evidence
+ok 41 - rejects zero and non-integer monetary evidence
+  ---
+  duration_ms: 0.599331
+  type: 'test'
+  ...
+# Subtest: rejects evidence when the authenticated tenant cannot resolve the revenue entry
+ok 42 - rejects evidence when the authenticated tenant cannot resolve the revenue entry
+  ---
+  duration_ms: 0.349786
+  type: 'test'
+  ...
+# Subtest: successful billable usage produces one assessment linked to a durable usage record
+ok 43 - successful billable usage produces one assessment linked to a durable usage record
+  ---
+  duration_ms: 2.843815
+  type: 'test'
+  ...
+# Subtest: included and non-billable services are explicitly recorded without a fee assessment
+ok 44 - included and non-billable services are explicitly recorded without a fee assessment
+  ---
+  duration_ms: 0.564168
+  type: 'test'
+  ...
+# Subtest: unpriced and pending approval services are retained as blocked, never silently free
+ok 45 - unpriced and pending approval services are retained as blocked, never silently free
+  ---
+  duration_ms: 0.455665
+  type: 'test'
+  ...
+# Subtest: an unauthorised module cannot publish usage for assessment
+ok 46 - an unauthorised module cannot publish usage for assessment
+  ---
+  duration_ms: 0.642726
+  type: 'test'
+  ...
+# Subtest: replayed usage event does not create a duplicate assessment
+ok 47 - replayed usage event does not create a duplicate assessment
+  ---
+  duration_ms: 0.540472
+  type: 'test'
+  ...
+# Subtest: failed events are not charged unless the resolved contract explicitly permits them
+ok 48 - failed events are not charged unless the resolved contract explicitly permits them
+  ---
+  duration_ms: 1.323891
+  type: 'test'
+  ...
+# Subtest: a replay recovers a usage record left in RECORDED after an interrupted worker
+ok 49 - a replay recovers a usage record left in RECORDED after an interrupted worker
+  ---
+  duration_ms: 0.853133
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 516.283643
+
+> titech-community-capital@1.0.0 test:billing-read
+> node --test backend/tests/unit/commercial/billing/*.test.mjs scripts/billing-dashboard-contract.test.mjs
+
+TAP version 13
+# Subtest: billing read pagination is bounded and defaults safely
+ok 1 - billing read pagination is bounded and defaults safely
+  ---
+  duration_ms: 2.022791
+  type: 'test'
+  ...
+# Subtest: tenant scope is mandatory and covers canonical string/ObjectId representations
+ok 2 - tenant scope is mandatory and covers canonical string/ObjectId representations
+  ---
+  duration_ms: 0.75833
+  type: 'test'
+  ...
+# Subtest: decimal aggregation helper uses exact integer arithmetic, not binary floats
+ok 3 - decimal aggregation helper uses exact integer arithmetic, not binary floats
+  ---
+  duration_ms: 0.417849
+  type: 'test'
+  ...
+# Subtest: read projections exclude provider payloads and internal metadata
+ok 4 - read projections exclude provider payloads and internal metadata
+  ---
+  duration_ms: 0.110576
+  type: 'test'
+  ...
+# Subtest: invoice list is tenant-scoped, paginated, and escapes user search input
+ok 5 - invoice list is tenant-scoped, paginated, and escapes user search input
+  ---
+  duration_ms: 0.877579
+  type: 'test'
+  ...
+# Subtest: read service fails closed when the existing Mongo connection is not ready
+ok 6 - read service fails closed when the existing Mongo connection is not ready
+  ---
+  duration_ms: 0.252229
+  type: 'test'
+  ...
+# Subtest: all three billing workspaces call their canonical read-only API routes
+ok 7 - all three billing workspaces call their canonical read-only API routes
+  ---
+  duration_ms: 0.763647
+  type: 'test'
+  ...
+# Subtest: three role-protected billing pages are registered and discoverable
+ok 8 - three role-protected billing pages are registered and discoverable
+  ---
+  duration_ms: 0.303116
+  type: 'test'
+  ...
+# Subtest: dashboard clearly avoids presenting incomplete revenue as a verified metric
+ok 9 - dashboard clearly avoids presenting incomplete revenue as a verified metric
+  ---
+  duration_ms: 0.253671
+  type: 'test'
+  ...
+# Subtest: dashboard styling consumes the official light/dark-compatible tokens
+ok 10 - dashboard styling consumes the official light/dark-compatible tokens
+  ---
+  duration_ms: 0.120411
+  type: 'test'
+  ...
+# Subtest: platform billing provides a safe return path without adding write actions
+ok 11 - platform billing provides a safe return path without adding write actions
+  ---
+  duration_ms: 0.296846
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.296918
+
+> titech-community-capital@1.0.0 test:faith-giving
+> node --test backend/modules/faith-community-giving/faithGiving.policy.test.js
+
+TAP version 13
+# Subtest: accepts valid UGX community campaign input with integer minor units
+ok 1 - accepts valid UGX community campaign input with integer minor units
+  ---
+  duration_ms: 1.594117
+  type: 'test'
+  ...
+# Subtest: rejects unknown categories, organisation types, scopes and currencies
+ok 2 - rejects unknown categories, organisation types, scopes and currencies
+  ---
+  duration_ms: 0.895125
+  type: 'test'
+  ...
+# Subtest: rejects unsafe, fractional, zero and negative money amounts
+ok 3 - rejects unsafe, fractional, zero and negative money amounts
+  ---
+  duration_ms: 0.262165
+  type: 'test'
+  ...
+# Subtest: rejects budgets that exceed target or contain unsafe totals
+ok 4 - rejects budgets that exceed target or contain unsafe totals
+  ---
+  duration_ms: 0.260201
+  type: 'test'
+  ...
+# Subtest: rejects unsafe public descriptions containing direct contacts or URLs
+ok 5 - rejects unsafe public descriptions containing direct contacts or URLs
+  ---
+  duration_ms: 0.316266
+  type: 'test'
+  ...
+# Subtest: rejects invalid date ranges, missing budget lines and invalid visibility
+ok 6 - rejects invalid date ranges, missing budget lines and invalid visibility
+  ---
+  duration_ms: 0.195033
+  type: 'test'
+  ...
+# Subtest: requires an explicitly configured campaign currency match for pledges
+ok 7 - requires an explicitly configured campaign currency match for pledges
+  ---
+  duration_ms: 0.571739
+  type: 'test'
+  ...
+# Subtest: accepts controlled school-support campaign categories and budget lines
+ok 8 - accepts controlled school-support campaign categories and budget lines
+  ---
+  duration_ms: 0.225769
+  type: 'test'
+  ...
+# Subtest: validates in-kind scholastic and equipment offers without monetary values
+ok 9 - validates in-kind scholastic and equipment offers without monetary values
+  ---
+  duration_ms: 0.429736
+  type: 'test'
+  ...
+# Subtest: anonymous pledges do not retain contributor labels
+ok 10 - anonymous pledges do not retain contributor labels
+  ---
+  duration_ms: 0.33227
+  type: 'test'
+  ...
+# Subtest: validates an expense against the campaign currency and category contract
+ok 11 - validates an expense against the campaign currency and category contract
+  ---
+  duration_ms: 0.228874
+  type: 'test'
+  ...
+# Subtest: campaign lifecycle rejects unsupported shortcuts and allows governed steps
+ok 12 - campaign lifecycle rejects unsupported shortcuts and allows governed steps
+  ---
+  duration_ms: 0.138769
+  type: 'test'
+  ...
+# Subtest: campaign approval requires all independent review attestations
+ok 13 - campaign approval requires all independent review attestations
+  ---
+  duration_ms: 0.9179
+  type: 'test'
+  ...
+# Subtest: refugee and host-community campaigns require partner authorization and safeguarding review
+ok 14 - refugee and host-community campaigns require partner authorization and safeguarding review
+  ---
+  duration_ms: 0.150466
+  type: 'test'
+  ...
+# Subtest: rejected campaigns require a reason
+ok 15 - rejected campaigns require a reason
+  ---
+  duration_ms: 0.088844
+  type: 'test'
+  ...
+# Subtest: public DTO excludes tenant identifiers and private receiving or partner references
+ok 16 - public DTO excludes tenant identifiers and private receiving or partner references
+  ---
+  duration_ms: 0.149925
+  type: 'test'
+  ...
+# Subtest: refugee and host-community workflows require a verified scoped institutional partner
+ok 17 - refugee and host-community workflows require a verified scoped institutional partner
+  ---
+  duration_ms: 0.230066
+  type: 'test'
+  ...
+# Subtest: budget reservations prevent aggregate pending/approved requests from exceeding a line
+ok 18 - budget reservations prevent aggregate pending/approved requests from exceeding a line
+  ---
+  duration_ms: 0.189445
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.080546
+
+> titech-community-capital@1.0.0 test:faith-giving-donations
+> node --test scripts/tests/faith-giving-donations-contract.test.mjs
+
+TAP version 13
+# Subtest: donations page offers scholastic, computer, furniture and construction support
+ok 1 - donations page offers scholastic, computer, furniture and construction support
+  ---
+  duration_ms: 0.629466
+  type: 'test'
+  ...
+# Subtest: public-reference pledge submission is authenticated, action-authorized and tenant-scoped
+ok 2 - public-reference pledge submission is authenticated, action-authorized and tenant-scoped
+  ---
+  duration_ms: 0.222014
+  type: 'test'
+  ...
+# Subtest: pledge model distinguishes cash from in-kind goods without inventing monetary value
+ok 3 - pledge model distinguishes cash from in-kind goods without inventing monetary value
+  ---
+  duration_ms: 0.145098
+  type: 'test'
+  ...
+# Subtest: donations UI explicitly states that pledges are not payments or accepted goods
+ok 4 - donations UI explicitly states that pledges are not payments or accepted goods
+  ---
+  duration_ms: 0.088643
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.245522
+
+> titech-community-capital@1.0.0 test:bankconnect
+> node --test backend/modules/bankconnect/tests/*.test.mjs scripts/tests/bankconnect-exception-queue-contract.test.mjs
+
+TAP version 13
+# Subtest: queue query always remains tenant-scoped and limits records to unresolved evidence states
+ok 1 - queue query always remains tenant-scoped and limits records to unresolved evidence states
+  ---
+  duration_ms: 0.971541
+  type: 'test'
+  ...
+# Subtest: queue status accepts only explicitly unresolved statuses
+ok 2 - queue status accepts only explicitly unresolved statuses
+  ---
+  duration_ms: 0.435485
+  type: 'test'
+  ...
+# Subtest: search text is treated as literal text and searches only evidence reference fields
+ok 3 - search text is treated as literal text and searches only evidence reference fields
+  ---
+  duration_ms: 0.264868
+  type: 'test'
+  ...
+# Subtest: search text length is bounded to avoid uncontrolled query expressions
+ok 4 - search text length is bounded to avoid uncontrolled query expressions
+  ---
+  duration_ms: 0.128604
+  type: 'test'
+  ...
+# Subtest: date filters use inclusive UTC calendar-day boundaries and validate calendar dates
+ok 5 - date filters use inclusive UTC calendar-day boundaries and validate calendar dates
+  ---
+  duration_ms: 0.596687
+  type: 'test'
+  ...
+# Subtest: a missing tenant identity fails closed
+ok 6 - a missing tenant identity fails closed
+  ---
+  duration_ms: 0.117226
+  type: 'test'
+  ...
+# Subtest: UGX amounts are represented as integer minor units using the currency convention
+ok 7 - UGX amounts are represented as integer minor units using the currency convention
+  ---
+  duration_ms: 18.392629
+  type: 'test'
+  ...
+# Subtest: CSV import uses only the account currency as an explicit fallback
+ok 8 - CSV import uses only the account currency as an explicit fallback
+  ---
+  duration_ms: 1.247526
+  type: 'test'
+  ...
+# Subtest: CSV parser rejects invalid calendar dates, malformed quoting and spreadsheet formula payloads
+ok 9 - CSV parser rejects invalid calendar dates, malformed quoting and spreadsheet formula payloads
+  ---
+  duration_ms: 1.384562
+  type: 'test'
+  ...
+# Subtest: CSV parser requires exactly one positive debit or credit amount
+ok 10 - CSV parser requires exactly one positive debit or credit amount
+  ---
+  duration_ms: 0.464559
+  type: 'test'
+  ...
+# Subtest: MT940 requires a declared statement currency and parses debit entries
+ok 11 - MT940 requires a declared statement currency and parses debit entries
+  ---
+  duration_ms: 0.737589
+  type: 'test'
+  ...
+# Subtest: ISO 20022 CAMT requires explicit Ccy and rejects DTD/entity declarations
+ok 12 - ISO 20022 CAMT requires explicit Ccy and rejects DTD/entity declarations
+  ---
+  duration_ms: 2.70758
+  type: 'test'
+  ...
+# Subtest: format detection rejects legacy XLS, unsupported signatures and oversized files
+ok 13 - format detection rejects legacy XLS, unsupported signatures and oversized files
+  ---
+  duration_ms: 0.394292
+  type: 'test'
+  ...
+# Subtest: evidence encryption requires a 32-byte key and authenticates ciphertext
+ok 14 - evidence encryption requires a 32-byte key and authenticates ciphertext
+  ---
+  duration_ms: 1.816751
+  type: 'test'
+  ...
+# Subtest: bank registry does not claim external bank API, sandbox, partnership or format approval
+ok 15 - bank registry does not claim external bank API, sandbox, partnership or format approval
+  ---
+  duration_ms: 0.400371
+  type: 'test'
+  ...
+# Subtest: BankConnect exception queue exposes evidence search, state, account and date filters
+ok 16 - BankConnect exception queue exposes evidence search, state, account and date filters
+  ---
+  duration_ms: 0.873604
+  type: 'test'
+  ...
+# Subtest: exception queue shows backend-derived summaries and paginates server results
+ok 17 - exception queue shows backend-derived summaries and paginates server results
+  ---
+  duration_ms: 0.157346
+  type: 'test'
+  ...
+# Subtest: review is read-only and clearly discloses disabled matching and posting
+ok 18 - review is read-only and clearly discloses disabled matching and posting
+  ---
+  duration_ms: 0.473161
+  type: 'test'
+  ...
+# Subtest: exception queue styling uses the shared TITech theme and responsive breakpoints
+ok 19 - exception queue styling uses the shared TITech theme and responsive breakpoints
+  ---
+  duration_ms: 0.119149
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 206.691563
+
+> titech-community-capital@1.0.0 test:group-presentation
+> node --test frontend/src/pages/groupDashboardPresentation.test.mjs
+
+TAP version 13
+# Subtest: member count uses an explicit canonical count when available
+ok 1 - member count uses an explicit canonical count when available
+  ---
+  duration_ms: 0.762095
+  type: 'test'
+  ...
+# Subtest: member count derives active and reinstated members from canonical memberRoles
+ok 2 - member count derives active and reinstated members from canonical memberRoles
+  ---
+  duration_ms: 0.326401
+  type: 'test'
+  ...
+# Subtest: unknown membership data remains unavailable rather than becoming a false zero
+ok 3 - unknown membership data remains unavailable rather than becoming a false zero
+  ---
+  duration_ms: 0.147121
+  type: 'test'
+  ...
+# Subtest: group type presentation uses the supplied type/category and never renders an object
+ok 4 - group type presentation uses the supplied type/category and never renders an object
+  ---
+  duration_ms: 0.531509
+  type: 'test'
+  ...
+# Subtest: next contribution is only displayed from a date-like supplied schedule field
+ok 5 - next contribution is only displayed from a date-like supplied schedule field
+  ---
+  duration_ms: 0.204006
+  type: 'test'
+  ...
+# Subtest: member count follows canonical membership states and accepted legacy invites
+ok 6 - member count follows canonical membership states and accepted legacy invites
+  ---
+  duration_ms: 0.137476
+  type: 'test'
+  ...
+# Subtest: an explicitly loaded empty canonical membership list is a real zero
+ok 7 - an explicitly loaded empty canonical membership list is a real zero
+  ---
+  duration_ms: 0.142203
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.383989
+
+> titech-community-capital@1.0.0 test:navigation-groups
+> node --test scripts/tests/navigation-registry-contract.test.mjs scripts/tests/navbar-discovery-contract.test.mjs scripts/tests/navigation-routes-contract.test.mjs scripts/tests/group-management-ui-contract.test.mjs scripts/tests/group-details-style-contract.test.mjs scripts/tests/group-list-style-contract.test.mjs backend/tests/unit/groups/group-membership-requests-contract.test.mjs scripts/tests/error-boundary-privacy-contract.test.mjs scripts/tests/group-creation-security-contract.test.mjs
+
+TAP version 13
+# Subtest: membership request listing is tenant scoped and administrator scoped
+ok 1 - membership request listing is tenant scoped and administrator scoped
+  ---
+  duration_ms: 5.369893
+  type: 'test'
+  ...
+# Subtest: creator-only group creation is supported and creator is recorded as administrator
+ok 2 - creator-only group creation is supported and creator is recorded as administrator
+  ---
+  duration_ms: 2.790675
+  type: 'test'
+  ...
+# Subtest: join requests enforce the group membership-record limit and map optimistic concurrency to a conflict
+ok 3 - join requests enforce the group membership-record limit and map optimistic concurrency to a conflict
+  ---
+  duration_ms: 2.426638
+  type: 'test'
+  ...
+# Subtest: approval and rejection persist group audit history in the same aggregate save
+ok 4 - approval and rejection persist group audit history in the same aggregate save
+  ---
+  duration_ms: 1.076197
+  type: 'test'
+  ...
+# Subtest: membership moderation validates the target ID and checks the permission for the requested action
+ok 5 - membership moderation validates the target ID and checks the permission for the requested action
+  ---
+  duration_ms: 2.165355
+  type: 'test'
+  ...
+# Subtest: persisted error context excludes URL query strings and fragments
+ok 6 - persisted error context excludes URL query strings and fragments
+  ---
+  duration_ms: 0.893804
+  type: 'test'
+  ...
+# Subtest: group API derives tenant membership from the authenticated persisted user and checks tenant state
+ok 7 - group API derives tenant membership from the authenticated persisted user and checks tenant state
+  ---
+  duration_ms: 5.681501
+  type: 'test'
+  ...
+# Subtest: group create request validates normalized invitees and persists one tenant-scoped aggregate idempotently
+ok 8 - group create request validates normalized invitees and persists one tenant-scoped aggregate idempotently
+  ---
+  duration_ms: 1.548418
+  type: 'test'
+  ...
+# Subtest: group invitation lifecycle binds acceptance to authenticated user and enforces expiry and revocation
+ok 9 - group invitation lifecycle binds acceptance to authenticated user and enforces expiry and revocation
+  ---
+  duration_ms: 2.433989
+  type: 'test'
+  ...
+# Subtest: tenant invitation redemption resolves tenant from a hashed invitation within a Mongo transaction
+ok 10 - tenant invitation redemption resolves tenant from a hashed invitation within a Mongo transaction
+  ---
+  duration_ms: 1.81624
+  type: 'test'
+  ...
+# Subtest: Faith Giving manager guards duplicate initial effect fetches without removing the server capability gate
+ok 11 - Faith Giving manager guards duplicate initial effect fetches without removing the server capability gate
+  ---
+  duration_ms: 1.944814
+  type: 'test'
+  ...
+# Subtest: Group Details page styles every page-specific component used by its JSX
+ok 12 - Group Details page styles every page-specific component used by its JSX
+  ---
+  duration_ms: 2.005024
+  type: 'test'
+  ...
+# Subtest: Group Details styling uses official semantic tokens and remains legible in both theme modes
+ok 13 - Group Details styling uses official semantic tokens and remains legible in both theme modes
+  ---
+  duration_ms: 0.416787
+  type: 'test'
+  ...
+# Subtest: Group Details exposes the true group status and uses the shared legal organization profile in its footer
+ok 14 - Group Details exposes the true group status and uses the shared legal organization profile in its footer
+  ---
+  duration_ms: 0.178047
+  type: 'test'
+  ...
+# Subtest: Group List defines distinct, spaced action groups for header and cards
+ok 15 - Group List defines distinct, spaced action groups for header and cards
+  ---
+  duration_ms: 0.88481
+  type: 'test'
+  ...
+# Subtest: Group List controls wrap and stack at mobile widths without collapsing their hit areas
+ok 16 - Group List controls wrap and stack at mobile widths without collapsing their hit areas
+  ---
+  duration_ms: 0.397427
+  type: 'test'
+  ...
+# Subtest: Group List uses official semantic theme tokens instead of local palette literals
+ok 17 - Group List uses official semantic theme tokens instead of local palette literals
+  ---
+  duration_ms: 0.21269
+  type: 'test'
+  ...
+# Subtest: Create Group confirms four stages and persists the group with invitations in one idempotent request
+ok 18 - Create Group confirms four stages and persists the group with invitations in one idempotent request
+  ---
+  duration_ms: 6.957188
+  type: 'test'
+  ...
+# Subtest: group creation email inputs keep a stable React key while the user types
+ok 19 - group creation email inputs keep a stable React key while the user types
+  ---
+  duration_ms: 2.538556
+  type: 'test'
+  ...
+# Subtest: group creation styling follows official semantic tokens and explicit theme selection
+ok 20 - group creation styling follows official semantic tokens and explicit theme selection
+  ---
+  duration_ms: 1.201256
+  type: 'test'
+  ...
+# Subtest: Group discovery join action passes a stable group ID and reconciles from the API
+ok 21 - Group discovery join action passes a stable group ID and reconciles from the API
+  ---
+  duration_ms: 1.613335
+  type: 'test'
+  ...
+# Subtest: Group Details only queries administrator membership requests after scoped role/ownership check
+ok 22 - Group Details only queries administrator membership requests after scoped role/ownership check
+  ---
+  duration_ms: 3.08654
+  type: 'test'
+  ...
+# Subtest: frontend legacy admin alias matches the authoritative backend role contract
+ok 23 - frontend legacy admin alias matches the authoritative backend role contract
+  ---
+  duration_ms: 0.31249
+  type: 'test'
+  ...
+# Subtest: group creation explains ambiguous network outcomes without encouraging blind duplicate retries
+ok 24 - group creation explains ambiguous network outcomes without encouraging blind duplicate retries
+  ---
+  duration_ms: 2.10901
+  type: 'test'
+  ...
+# Subtest: Products and Services are derived from the canonical registry and have real route destinations
+ok 25 - Products and Services are derived from the canonical registry and have real route destinations
+  ---
+  duration_ms: 1.31039
+  type: 'test'
+  ...
+# Subtest: desktop and mobile discovery controls expose expanded state and controlled panels
+ok 26 - desktop and mobile discovery controls expose expanded state and controlled panels
+  ---
+  duration_ms: 0.229154
+  type: 'test'
+  ...
+# Subtest: responsive navigation uses official TITech theme tokens and collapses before tablet layouts crowd
+ok 27 - responsive navigation uses official TITech theme tokens and collapses before tablet layouts crowd
+  ---
+  duration_ms: 0.196496
+  type: 'test'
+  ...
+# Subtest: public service navigation exposes Education, EduFinance, Agriculture, UbuntuFloat and Partner Support
+ok 28 - public service navigation exposes Education, EduFinance, Agriculture, UbuntuFloat and Partner Support
+  ---
+  duration_ms: 3.931971
+  type: 'test'
+  ...
+# Subtest: authenticated navigation includes all service discovery routes and group creation
+ok 29 - authenticated navigation includes all service discovery routes and group creation
+  ---
+  duration_ms: 0.567303
+  type: 'test'
+  ...
+# Subtest: public product discovery is derived from the canonical registry and includes partner-gated entry paths
+ok 30 - public product discovery is derived from the canonical registry and includes partner-gated entry paths
+  ---
+  duration_ms: 6.584078
+  type: 'test'
+  ...
+# Subtest: the actual mounted router registers every navigation destination
+ok 31 - the actual mounted router registers every navigation destination
+  ---
+  duration_ms: 2.184794
+  type: 'test'
+  ...
+# Subtest: billing routes remain protected by role-specific route guards
+ok 32 - billing routes remain protected by role-specific route guards
+  ---
+  duration_ms: 0.268023
+  type: 'test'
+  ...
+# Subtest: public landing and product information pages are public and wrapped in the public site layout
+ok 33 - public landing and product information pages are public and wrapped in the public site layout
+  ---
+  duration_ms: 0.349175
+  type: 'test'
+  ...
+# Subtest: route lazy-load failures reach the router-aware error boundary
+ok 34 - route lazy-load failures reach the router-aware error boundary
+  ---
+  duration_ms: 0.316917
+  type: 'test'
+  ...
+# Subtest: every lazy route import target exists in the frontend source tree
+ok 35 - every lazy route import target exists in the frontend source tree
+  ---
+  duration_ms: 5.34214
+  type: 'test'
+  ...
+# Subtest: TITechChat is discoverable by default only within authenticated navigation and can be explicitly hidden
+ok 36 - TITechChat is discoverable by default only within authenticated navigation and can be explicitly hidden
+  ---
+  duration_ms: 0.83116
+  type: 'test'
+  ...
+# Subtest: TITechChat lazy-loaded inbox and conversation detail resolve to explicit canonical JSX components
+ok 37 - TITechChat lazy-loaded inbox and conversation detail resolve to explicit canonical JSX components
+  ---
+  duration_ms: 15.021015
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 559.468441
+
+> titech-community-capital@1.0.0 test:ussd
+> node --test backend/modules/ussd/tests/*.test.mjs
+
+TAP version 13
+# Subtest: normalizes a canonical provider callback and discards caller tenant/member fields
+ok 1 - normalizes a canonical provider callback and discards caller tenant/member fields
+  ---
+  duration_ms: 1.756281
+  type: 'test'
+  ...
+# Subtest: requires E.164 MSISDN and does not guess a network from its prefix
+ok 2 - requires E.164 MSISDN and does not guess a network from its prefix
+  ---
+  duration_ms: 1.11718
+  type: 'test'
+  ...
+# Subtest: rejects incomplete, oversized and malformed provider callback fields
+ok 3 - rejects incomplete, oversized and malformed provider callback fields
+  ---
+  duration_ms: 0.213191
+  type: 'test'
+  ...
+# Subtest: serializes continuation and termination without silently truncating responses
+ok 4 - serializes continuation and termination without silently truncating responses
+  ---
+  duration_ms: 0.302365
+  type: 'test'
+  ...
+# Subtest: renders only institution-enabled main-menu features
+ok 5 - renders only institution-enabled main-menu features
+  ---
+  duration_ms: 0.565961
+  type: 'test'
+  ...
+# Subtest: does not activate unreviewed USSD translations
+ok 6 - does not activate unreviewed USSD translations
+  ---
+  duration_ms: 0.308944
+  type: 'test'
+  ...
+# Subtest: renders savings submenu only for enabled product capabilities
+ok 7 - renders savings submenu only for enabled product capabilities
+  ---
+  duration_ms: 0.149775
+  type: 'test'
+  ...
+# Subtest: provider registry requires verification, normalization and response serialization contracts
+ok 8 - provider registry requires verification, normalization and response serialization contracts
+  ---
+  duration_ms: 0.300982
+  type: 'test'
+  ...
+# Subtest: menu navigation distinguishes back, exit, disabled actions and enabled actions
+ok 9 - menu navigation distinguishes back, exit, disabled actions and enabled actions
+  ---
+  duration_ms: 0.515254
+  type: 'test'
+  ...
+# Subtest: session lifecycle rejects terminal-state resurrection and invalid transitions
+ok 10 - session lifecycle rejects terminal-state resurrection and invalid transitions
+  ---
+  duration_ms: 0.426291
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64.292583
+
+> titech-community-capital@1.0.0 test:government-programmes
+> node --test backend/modules/government-programmes/tests/*.test.mjs scripts/tests/government-programme-discovery-contract.test.mjs
+
+TAP version 13
+# Subtest: programme catalogue seeds all seven PDM pillars and the 18 supplied Emyooga categories
+ok 1 - programme catalogue seeds all seven PDM pillars and the 18 supplied Emyooga categories
+  ---
+  duration_ms: 0.977269
+  type: 'test'
+  ...
+# Subtest: programme code is normalized and limited to supported adapters
+ok 2 - programme code is normalized and limited to supported adapters
+  ---
+  duration_ms: 0.706191
+  type: 'test'
+  ...
+# Subtest: programme configuration validates official policy provenance and returns only accepted fields
+ok 3 - programme configuration validates official policy provenance and returns only accepted fields
+  ---
+  duration_ms: 2.577855
+  type: 'test'
+  ...
+# Subtest: financial amount validation only accepts positive safe integer minor units
+ok 4 - financial amount validation only accepts positive safe integer minor units
+  ---
+  duration_ms: 0.3196
+  type: 'test'
+  ...
+# Subtest: organisation types are programme-specific
+ok 5 - organisation types are programme-specific
+  ---
+  duration_ms: 0.321553
+  type: 'test'
+  ...
+# Subtest: beneficiary capture requires a purpose-bound consent record reference
+ok 6 - beneficiary capture requires a purpose-bound consent record reference
+  ---
+  duration_ms: 0.183686
+  type: 'test'
+  ...
+# Subtest: PDM PRF application requires valid applicant type and an organisation for enterprise groups
+ok 7 - PDM PRF application requires valid applicant type and an organisation for enterprise groups
+  ---
+  duration_ms: 0.376155
+  type: 'test'
+  ...
+# Subtest: Emyooga seed-capital applications require an association or SACCO reference
+ok 8 - Emyooga seed-capital applications require an association or SACCO reference
+  ---
+  duration_ms: 0.455675
+  type: 'test'
+  ...
+# Subtest: policy verification cannot be recorded without three independent source attestations
+ok 9 - policy verification cannot be recorded without three independent source attestations
+  ---
+  duration_ms: 0.563387
+  type: 'test'
+  ...
+# Subtest: application approval requires all attestations and cannot exceed the request
+ok 10 - application approval requires all attestations and cannot exceed the request
+  ---
+  duration_ms: 0.407913
+  type: 'test'
+  ...
+# Subtest: application rejection and funding requests require auditable reasons and references
+ok 11 - application rejection and funding requests require auditable reasons and references
+  ---
+  duration_ms: 0.348444
+  type: 'test'
+  ...
+# Subtest: programme application lifecycle accepts only declared forward transitions
+ok 12 - programme application lifecycle accepts only declared forward transitions
+  ---
+  duration_ms: 0.137306
+  type: 'test'
+  ...
+# Subtest: programme application lifecycle rejects skipped, reverse and terminal-state transitions
+ok 13 - programme application lifecycle rejects skipped, reverse and terminal-state transitions
+  ---
+  duration_ms: 0.162555
+  type: 'test'
+  ...
+# Subtest: PDM and Emyooga have persistent independently selectable programme destinations
+ok 14 - PDM and Emyooga have persistent independently selectable programme destinations
+  ---
+  duration_ms: 1.128857
+  type: 'test'
+  ...
+# Subtest: programme selection is represented in the URL and supports router history restoration
+ok 15 - programme selection is represented in the URL and supports router history restoration
+  ---
+  duration_ms: 0.167742
+  type: 'test'
+  ...
+# Subtest: an unconfigured programme remains selectable rather than being replaced by the first configured row
+ok 16 - an unconfigured programme remains selectable rather than being replaced by the first configured row
+  ---
+  duration_ms: 0.265669
+  type: 'test'
+  ...
+# Subtest: authorized users can discover programmes while operational APIs remain backend-gated
+ok 17 - authorized users can discover programmes while operational APIs remain backend-gated
+  ---
+  duration_ms: 0.216765
+  type: 'test'
+  ...
+# Subtest: read-only programme discovery remains available while operational mutations stay gated
+ok 18 - read-only programme discovery remains available while operational mutations stay gated
+  ---
+  duration_ms: 0.209865
+  type: 'test'
+  ...
+# Subtest: disabled operations view still renders read-only reference content and truthful caveats
+ok 19 - disabled operations view still renders read-only reference content and truthful caveats
+  ---
+  duration_ms: 0.128142
+  type: 'test'
+  ...
+# Subtest: the canonical dashboard directory exposes programmes only to its approved role set
+ok 20 - the canonical dashboard directory exposes programmes only to its approved role set
+  ---
+  duration_ms: 0.562526
+  type: 'test'
+  ...
+# Subtest: programme selector uses shared semantic colors and responsive layout
+ok 21 - programme selector uses shared semantic colors and responsive layout
+  ---
+  duration_ms: 0.197407
+  type: 'test'
+  ...
+# Subtest: programme record counts are not incorrectly exposed as non-functional ARIA tabs
+ok 22 - programme record counts are not incorrectly exposed as non-functional ARIA tabs
+  ---
+  duration_ms: 0.237738
+  type: 'test'
+  ...
+# Subtest: programme draft selector shares the workspace selection and the empty catalogue fallback is stable
+ok 23 - programme draft selector shares the workspace selection and the empty catalogue fallback is stable
+  ---
+  duration_ms: 0.339621
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 185.680002
+
+> titech-community-capital@1.0.0 test:organization
+> node --test scripts/organization-profile-gate.test.mjs scripts/financial-metric-display.test.mjs
+
+TAP version 13
+# Subtest: preserves a real numeric zero
+ok 1 - preserves a real numeric zero
+  ---
+  duration_ms: 0.597068
+  type: 'test'
+  ...
+# Subtest: represents missing and invalid values as unavailable
+ok 2 - represents missing and invalid values as unavailable
+  ---
+  duration_ms: 0.205189
+  type: 'test'
+  ...
+# Subtest: does not treat negative values as non-negative balances
+ok 3 - does not treat negative values as non-negative balances
+  ---
+  duration_ms: 0.096676
+  type: 'test'
+  ...
+# Subtest: organization profile integration gate passes
+ok 4 - organization profile integration gate passes
+  ---
+  duration_ms: 39.785728
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 145.410681
+
+> titech-community-capital@1.0.0 test:company-contacts
+> node --test scripts/official-company-contact-gate.test.mjs
+
+TAP version 13
+# Subtest: official organization contact and identity gate passes
+ok 1 - official organization contact and identity gate passes
+  ---
+  duration_ms: 131.692249
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188.074486
+
+> titech-community-capital@1.0.0 test:institutional-leads
+> node --test backend/tests/unit/institutional-leads/*.test.mjs
+
+TAP version 13
+# Subtest: valid demo request is normalized and purpose-limited
+ok 1 - valid demo request is normalized and purpose-limited
+  ---
+  duration_ms: 15.861885
+  type: 'test'
+  ...
+# Subtest: demo request rejects missing consent and required institutional context
+ok 2 - demo request rejects missing consent and required institutional context
+  ---
+  duration_ms: 0.713393
+  type: 'test'
+  ...
+# Subtest: invalid email, unknown enums and invalid date fail closed
+ok 3 - invalid email, unknown enums and invalid date fail closed
+  ---
+  duration_ms: 0.444218
+  type: 'test'
+  ...
+# Subtest: contact request requires category, subject, message and consent
+ok 4 - contact request requires category, subject, message and consent
+  ---
+  duration_ms: 0.331769
+  type: 'test'
+  ...
+# Subtest: oversized content and malformed request body are rejected
+ok 5 - oversized content and malformed request body are rejected
+  ---
+  duration_ms: 0.310888
+  type: 'test'
+  ...
+# Subtest: status transition input requires optimistic-concurrency precondition
+ok 6 - status transition input requires optimistic-concurrency precondition
+  ---
+  duration_ms: 0.191788
+  type: 'test'
+  ...
+# Subtest: allowlist constants are explicit and non-empty
+ok 7 - allowlist constants are explicit and non-empty
+  ---
+  duration_ms: 0.170316
+  type: 'test'
+  ...
+# Subtest: submission fingerprint remains stable across server-generated consent timestamps
+ok 8 - submission fingerprint remains stable across server-generated consent timestamps
+  ---
+  duration_ms: 0.771109
+  type: 'test'
+  ...
+# Subtest: submission keys are bounded and status transitions follow the declared workflow
+ok 9 - submission keys are bounded and status transitions follow the declared workflow
+  ---
+  duration_ms: 0.361283
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 87.084156
+
+> titech-community-capital@1.0.0 test:i18n:native
+> node --test scripts/i18n-core.test.mjs scripts/locale-preferences.test.mjs
+
+TAP version 13
+# Subtest: English remains the default and invalid stored locales fall back safely
+ok 1 - English remains the default and invalid stored locales fall back safely
+  ---
+  duration_ms: 0.907635
+  type: 'test'
+  ...
+# Subtest: locale normalization accepts regional variants without inventing unsupported languages
+ok 2 - locale normalization accepts regional variants without inventing unsupported languages
+  ---
+  duration_ms: 0.210446
+  type: 'test'
+  ...
+# Subtest: Arabic is RTL and the other initial locales are LTR
+ok 3 - Arabic is RTL and the other initial locales are LTR
+  ---
+  duration_ms: 0.222745
+  type: 'test'
+  ...
+# Subtest: translation returns locale content with parameter interpolation
+ok 4 - translation returns locale content with parameter interpolation
+  ---
+  duration_ms: 0.250927
+  type: 'test'
+  ...
+# Subtest: missing locale keys use English fallback without returning undefined
+ok 5 - missing locale keys use English fallback without returning undefined
+  ---
+  duration_ms: 0.221513
+  type: 'test'
+  ...
+# Subtest: completely unknown translation keys do not leak raw identifiers
+ok 6 - completely unknown translation keys do not leak raw identifiers
+  ---
+  duration_ms: 0.12621
+  type: 'test'
+  ...
+# Subtest: locale number and currency formatting are presentation-only
+ok 7 - locale number and currency formatting are presentation-only
+  ---
+  duration_ms: 16.473994
+  type: 'test'
+  ...
+# Subtest: invalid dates fail safely and valid dates format deterministically
+ok 8 - invalid dates fail safely and valid dates format deterministically
+  ---
+  duration_ms: 3.813563
+  type: 'test'
+  ...
+# Subtest: financial state keys explicitly distinguish request accepted from settled
+ok 9 - financial state keys explicitly distinguish request accepted from settled
+  ---
+  duration_ms: 0.44581
+  type: 'test'
+  ...
+# Subtest: every bundled namespace has matching non-empty keys and interpolation variables in all draft locales
+ok 10 - every bundled namespace has matching non-empty keys and interpolation variables in all draft locales
+  ---
+  duration_ms: 6.51937
+  type: 'test'
+  ...
+# Subtest: translation resolution reports English fallback instead of concealing missing target language content
+ok 11 - translation resolution reports English fallback instead of concealing missing target language content
+  ---
+  duration_ms: 0.224197
+  type: 'test'
+  ...
+# Subtest: Arabic interpolation isolates mixed-direction identifiers without reversing their content
+ok 12 - Arabic interpolation isolates mixed-direction identifiers without reversing their content
+  ---
+  duration_ms: 0.145909
+  type: 'test'
+  ...
+# Subtest: Arabic plural rules expose zero, one, two, few, many and other categories
+ok 13 - Arabic plural rules expose zero, one, two, few, many and other categories
+  ---
+  duration_ms: 0.808786
+  type: 'test'
+  ...
+# Subtest: backend preference contract supports exactly the four initial TITech locales
+ok 14 - backend preference contract supports exactly the four initial TITech locales
+  ---
+  duration_ms: 1.312233
+  type: 'test'
+  ...
+# Subtest: backend locale normalization accepts base and regional forms
+ok 15 - backend locale normalization accepts base and regional forms
+  ---
+  duration_ms: 0.212099
+  type: 'test'
+  ...
+# Subtest: unsupported and malformed values fail closed
+ok 16 - unsupported and malformed values fail closed
+  ---
+  duration_ms: 0.163906
+  type: 'test'
+  ...
+# Subtest: authenticated API contract binds preference reads and writes to authenticated middleware
+ok 17 - authenticated API contract binds preference reads and writes to authenticated middleware
+  ---
+  duration_ms: 0.569846
+  type: 'test'
+  ...
+# Subtest: preference persistence is limited to the locale field and records a server-side audit event
+ok 18 - preference persistence is limited to the locale field and records a server-side audit event
+  ---
+  duration_ms: 1.362539
+  type: 'test'
+  ...
+# Subtest: login profile includes saved account locale for immediate authenticated initialization
+ok 19 - login profile includes saved account locale for immediate authenticated initialization
+  ---
+  duration_ms: 0.25926
+  type: 'test'
+  ...
+# Subtest: development fallback preference lookup resolves users by ID from the email-keyed fallback map
+ok 20 - development fallback preference lookup resolves users by ID from the email-keyed fallback map
+  ---
+  duration_ms: 0.502676
+  type: 'test'
+  ...
+# Subtest: queued preference updates are checked against the currently authenticated account before dispatch
+ok 21 - queued preference updates are checked against the currently authenticated account before dispatch
+  ---
+  duration_ms: 0.177567
+  type: 'test'
+  ...
+# Subtest: guest storage failure has a distinct translated status instead of claiming server synchronization is pending
+ok 22 - guest storage failure has a distinct translated status instead of claiming server synchronization is pending
+  ---
+  duration_ms: 0.310607
+  type: 'test'
+  ...
+# Subtest: locale provider delegates account ownership checks to the dependency-free storage contract
+ok 23 - locale provider delegates account ownership checks to the dependency-free storage contract
+  ---
+  duration_ms: 0.413572
+  type: 'test'
+  ...
+# Subtest: authenticated preference failures preserve an in-memory retry state when local storage is unavailable
+ok 24 - authenticated preference failures preserve an in-memory retry state when local storage is unavailable
+  ---
+  duration_ms: 0.236596
+  type: 'test'
+  ...
+# Subtest: locale preference storage reads legacy plain locale and writes an atomic account-owned record
+ok 25 - locale preference storage reads legacy plain locale and writes an atomic account-owned record
+  ---
+  duration_ms: 0.323536
+  type: 'test'
+  ...
+# Subtest: locale preference storage rejects invalid locales and handles unavailable storage
+ok 26 - locale preference storage rejects invalid locales and handles unavailable storage
+  ---
+  duration_ms: 0.267762
+  type: 'test'
+  ...
+# Subtest: locale storage ownership prevents cross-account inheritance and cross-tab leakage
+ok 27 - locale storage ownership prevents cross-account inheritance and cross-tab leakage
+  ---
+  duration_ms: 0.137717
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 162.805971
+
+> titech-community-capital@1.0.0 test:document-malware-scan
+> node --test scripts/document-malware-scan.test.mjs
+
+TAP version 13
+# Subtest: a missing or unfilled scanner endpoint is treated as not configured
+ok 1 - a missing or unfilled scanner endpoint is treated as not configured
+  ---
+  duration_ms: 1.304331
+  type: 'test'
+  ...
+# Subtest: ClamAV INSTREAM framing supports multiple chunks and accepts only explicit clean verdicts
+ok 2 - ClamAV INSTREAM framing supports multiple chunks and accepts only explicit clean verdicts
+  ---
+  duration_ms: 15.930538
+  type: 'test'
+  ...
+# Subtest: a detected threat is rejected with a stable domain error
+ok 3 - a detected threat is rejected with a stable domain error
+  ---
+  duration_ms: 4.006012
+  type: 'test'
+  ...
+# Subtest: unexpected scanner output fails closed rather than being interpreted as clean
+ok 4 - unexpected scanner output fails closed rather than being interpreted as clean
+  ---
+  duration_ms: 3.090265
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.02685
+
+> titech-community-capital@1.0.0 test:ubuntu-float
+> node --test backend/tests/unit/ubuntu-float/*.test.mjs
+
+TAP version 13
+# Subtest: UbuntuFloat is mounted on the canonical authenticated, tenant-authorized router
+ok 1 - UbuntuFloat is mounted on the canonical authenticated, tenant-authorized router
+  ---
+  duration_ms: 5.591926
+  type: 'test'
+  ...
+# Subtest: UbuntuFloat capability reporting is available without enabling the operational core
+ok 2 - UbuntuFloat capability reporting is available without enabling the operational core
+  ---
+  duration_ms: 9.293871
+  type: 'test'
+  ...
+# Subtest: UbuntuFloat routes fail closed behind the Core capability flag and action RBAC
+ok 3 - UbuntuFloat routes fail closed behind the Core capability flag and action RBAC
+  ---
+  duration_ms: 13.105561
+  type: 'test'
+  ...
+# Subtest: UbuntuFloat private evidence upload is gated and scoped to the target agent
+ok 4 - UbuntuFloat private evidence upload is gated and scoped to the target agent
+  ---
+  duration_ms: 22.997491
+  type: 'test'
+  ...
+# Subtest: agent activation must resolve evidence from the tenant private-document store
+ok 5 - agent activation must resolve evidence from the tenant private-document store
+  ---
+  duration_ms: 1.102488
+  type: 'test'
+  ...
+# Subtest: manual observations have no money-movement or ledger posting path
+ok 6 - manual observations have no money-movement or ledger posting path
+  ---
+  duration_ms: 1.382658
+  type: 'test'
+  ...
+# Subtest: UbuntuFloat permissions are explicit and segregated between registration, review and observation
+ok 7 - UbuntuFloat permissions are explicit and segregated between registration, review and observation
+  ---
+  duration_ms: 1.036138
+  type: 'test'
+  ...
+# Subtest: agent roles and codes are normalized and bounded
+ok 8 - agent roles and codes are normalized and bounded
+  ---
+  duration_ms: 1.392353
+  type: 'test'
+  ...
+# Subtest: hierarchy rules allow only defined parent-child relationships
+ok 9 - hierarchy rules allow only defined parent-child relationships
+  ---
+  duration_ms: 1.157731
+  type: 'test'
+  ...
+# Subtest: agent lifecycle rejects illegal state jumps
+ok 10 - agent lifecycle rejects illegal state jumps
+  ---
+  duration_ms: 0.164167
+  type: 'test'
+  ...
+# Subtest: financial observations accept exact non-negative integers only
+ok 11 - financial observations accept exact non-negative integers only
+  ---
+  duration_ms: 0.312269
+  type: 'test'
+  ...
+# Subtest: provider-specific observations validate the provider catalogue
+ok 12 - provider-specific observations validate the provider catalogue
+  ---
+  duration_ms: 0.300502
+  type: 'test'
+  ...
+# Subtest: manual observations cannot self-assert provider verification
+ok 13 - manual observations cannot self-assert provider verification
+  ---
+  duration_ms: 0.223496
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 172.487314
+
+> titech-community-capital@1.0.0 test:inclusive-onboarding
+> node --test backend/tests/unit/inclusive-onboarding/*.test.mjs
+
+TAP version 13
+# Subtest: inclusive onboarding names refugee and host-community participants in every shipped locale
+ok 1 - inclusive onboarding names refugee and host-community participants in every shipped locale
+  ---
+  duration_ms: 3.463196
+  type: 'test'
+  ...
+# Subtest: participant scope copy keeps identity verification and service eligibility separate
+ok 2 - participant scope copy keeps identity verification and service eligibility separate
+  ---
+  duration_ms: 0.322625
+  type: 'test'
+  ...
+# Subtest: participant identity submission, review and appeal commit KYC state and audit in one transaction
+ok 3 - participant identity submission, review and appeal commit KYC state and audit in one transaction
+  ---
+  duration_ms: 1.084841
+  type: 'test'
+  ...
+# Subtest: identity evidence validation is tenant-, subject- and purpose-scoped inside the KYC transaction
+ok 4 - identity evidence validation is tenant-, subject- and purpose-scoped inside the KYC transaction
+  ---
+  duration_ms: 0.664469
+  type: 'test'
+  ...
+# Subtest: insurer-specific consent grant and withdrawal commit consent state and audit together
+ok 5 - insurer-specific consent grant and withdrawal commit consent state and audit together
+  ---
+  duration_ms: 0.327443
+  type: 'test'
+  ...
+# Subtest: the canonical consent service and repository propagate optional MongoDB sessions
+ok 6 - the canonical consent service and repository propagate optional MongoDB sessions
+  ---
+  duration_ms: 0.157456
+  type: 'test'
+  ...
+# Subtest: approved identity routes include refugee and asylum-seeker credentials without removing national ID
+ok 7 - approved identity routes include refugee and asylum-seeker credentials without removing national ID
+  ---
+  duration_ms: 0.796547
+  type: 'test'
+  ...
+# Subtest: unknown credential types fail closed
+ok 8 - unknown credential types fail closed
+  ---
+  duration_ms: 0.540713
+  type: 'test'
+  ...
+# Subtest: KYC transitions are explicit and cannot jump from rejected directly to verified
+ok 9 - KYC transitions are explicit and cannot jump from rejected directly to verified
+  ---
+  duration_ms: 1.23702
+  type: 'test'
+  ...
+# Subtest: identity verification and capability access are distinct
+ok 10 - identity verification and capability access are distinct
+  ---
+  duration_ms: 0.223886
+  type: 'test'
+  ...
+# Subtest: only an explicit permitted licence transition succeeds
+ok 11 - only an explicit permitted licence transition succeeds
+  ---
+  duration_ms: 0.800904
+  type: 'test'
+  ...
+# Subtest: expired, suspended or unverified licences block operational capability
+ok 12 - expired, suspended or unverified licences block operational capability
+  ---
+  duration_ms: 1.639325
+  type: 'test'
+  ...
+# Subtest: money uses positive safe integer minor units and a three-character currency
+ok 13 - money uses positive safe integer minor units and a three-character currency
+  ---
+  duration_ms: 0.554083
+  type: 'test'
+  ...
+# Subtest: live premium processing cannot activate without a canonical adapter, even if flags are true
+ok 14 - live premium processing cannot activate without a canonical adapter, even if flags are true
+  ---
+  duration_ms: 0.182665
+  type: 'test'
+  ...
+# Subtest: enrolment and claim decision lifecycles prevent invalid rewinds and repeated final decisions
+ok 15 - enrolment and claim decision lifecycles prevent invalid rewinds and repeated final decisions
+  ---
+  duration_ms: 0.189074
+  type: 'test'
+  ...
+# Subtest: insurer state changes use MongoDB transactions and bind audit writes to the same session
+ok 16 - insurer state changes use MongoDB transactions and bind audit writes to the same session
+  ---
+  duration_ms: 0.96492
+  type: 'test'
+  ...
+# Subtest: insurance persistence reads and writes carry the transaction session
+ok 17 - insurance persistence reads and writes carry the transaction session
+  ---
+  duration_ms: 0.375214
+  type: 'test'
+  ...
+# Subtest: cross-tenant consent is checked in the same session as insurer enrolment
+ok 18 - cross-tenant consent is checked in the same session as insurer enrolment
+  ---
+  duration_ms: 0.160632
+  type: 'test'
+  ...
+# Subtest: offline runtime modules use ESM instead of CommonJS exports inside the ESM backend
+ok 19 - offline runtime modules use ESM instead of CommonJS exports inside the ESM backend
+  ---
+  duration_ms: 10.245782
+  type: 'test'
+  ...
+# Subtest: offline frontend and backend resolve to one canonical versioned API contract
+ok 20 - offline frontend and backend resolve to one canonical versioned API contract
+  ---
+  duration_ms: 2.933479
+  type: 'test'
+  ...
+# Subtest: offline event routes have server-side enablement, action RBAC, device trust and readiness gates
+ok 21 - offline event routes have server-side enablement, action RBAC, device trust and readiness gates
+  ---
+  duration_ms: 1.598072
+  type: 'test'
+  ...
+# Subtest: browser/server offline event hash conformance excludes only outbox delivery metadata
+ok 22 - browser/server offline event hash conformance excludes only outbox delivery metadata
+  ---
+  duration_ms: 5.059085
+  type: 'test'
+  ...
+# Subtest: an unconfigured offline service reports NOT_READY and financial events fail closed
+ok 23 - an unconfigured offline service reports NOT_READY and financial events fail closed
+  ---
+  duration_ms: 1.167064
+  type: 'test'
+  ...
+# Subtest: official theme identity and palette remain canonical for TITECH CAPITAL - SMC LTD
+ok 24 - official theme identity and palette remain canonical for TITECH CAPITAL - SMC LTD
+  ---
+  duration_ms: 0.400432
+  type: 'test'
+  ...
+# Subtest: refugee partner mutations bind profile persistence and audit writes to one MongoDB transaction
+ok 25 - refugee partner mutations bind profile persistence and audit writes to one MongoDB transaction
+  ---
+  duration_ms: 0.809577
+  type: 'test'
+  ...
+# Subtest: refugee partner evidence is tenant-scoped and validated in the same transaction as registration
+ok 26 - refugee partner evidence is tenant-scoped and validated in the same transaction as registration
+  ---
+  duration_ms: 0.180572
+  type: 'test'
+  ...
+# Subtest: inclusive domain routes mount within the canonical authenticated versioned API
+ok 27 - inclusive domain routes mount within the canonical authenticated versioned API
+  ---
+  duration_ms: 4.873105
+  type: 'test'
+  ...
+# Subtest: new capability writes remain gated by server-side feature flags
+ok 28 - new capability writes remain gated by server-side feature flags
+  ---
+  duration_ms: 1.456139
+  type: 'test'
+  ...
+# Subtest: insurance enrolment verifies the canonical KYC record instead of trusting a caller-supplied state
+ok 29 - insurance enrolment verifies the canonical KYC record instead of trusting a caller-supplied state
+  ---
+  duration_ms: 1.72967
+  type: 'test'
+  ...
+# Subtest: private evidence download is not granted solely because the actor uploaded claim or licence documents
+ok 30 - private evidence download is not granted solely because the actor uploaded claim or licence documents
+  ---
+  duration_ms: 0.756227
+  type: 'test'
+  ...
+# Subtest: insurance data-sharing consent is versioned, explicit, withdrawable and reused by the canonical consent service
+ok 31 - insurance data-sharing consent is versioned, explicit, withdrawable and reused by the canonical consent service
+  ---
+  duration_ms: 1.421647
+  type: 'test'
+  ...
+# Subtest: private compliance evidence upload permits only the relevant NGO and insurance action permissions
+ok 32 - private compliance evidence upload permits only the relevant NGO and insurance action permissions
+  ---
+  duration_ms: 2.243293
+  type: 'test'
+  ...
+# Subtest: private evidence uploads fail closed before persistence unless malware screening returns clean
+ok 33 - private evidence uploads fail closed before persistence unless malware screening returns clean
+  ---
+  duration_ms: 3.233681
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 472.396515
+
+> titech-community-capital@1.0.0 test:education-campaigns
+> node --test backend/tests/unit/education/*.test.mjs
+
+TAP version 13
+# Subtest: education campaign capability remains disabled unless explicitly enabled
+ok 1 - education campaign capability remains disabled unless explicitly enabled
+  ---
+  duration_ms: 0.633192
+  type: 'test'
+  ...
+# Subtest: disabled campaign capability returns an explicit 503 and never enters the route handler
+ok 2 - disabled campaign capability returns an explicit 503 and never enters the route handler
+  ---
+  duration_ms: 0.215744
+  type: 'test'
+  ...
+# Subtest: enabled campaign capability delegates to the existing route chain
+ok 3 - enabled campaign capability delegates to the existing route chain
+  ---
+  duration_ms: 0.142624
+  type: 'test'
+  ...
+# Subtest: education workflow translation keys stay in parity across en, sw, fr and ar
+ok 4 - education workflow translation keys stay in parity across en, sw, fr and ar
+  ---
+  duration_ms: 7.721337
+  type: 'test'
+  ...
+# Subtest: accepts safe integer campaign target and budget in allowlisted currency
+ok 5 - accepts safe integer campaign target and budget in allowlisted currency
+  ---
+  duration_ms: 2.202511
+  type: 'test'
+  ...
+# Subtest: rejects floating-point, unsafe, non-positive or over-target budget values
+ok 6 - rejects floating-point, unsafe, non-positive or over-target budget values
+  ---
+  duration_ms: 0.776047
+  type: 'test'
+  ...
+# Subtest: rejects unapproved category, unsupported currency, malformed timeline and missing surplus policy
+ok 7 - rejects unapproved category, unsupported currency, malformed timeline and missing surplus policy
+  ---
+  duration_ms: 0.271798
+  type: 'test'
+  ...
+# Subtest: campaign lifecycle blocks invalid transitions and terminal closure
+ok 8 - campaign lifecycle blocks invalid transitions and terminal closure
+  ---
+  duration_ms: 0.334943
+  type: 'test'
+  ...
+# Subtest: institution must have verified status and an approved education scope
+ok 9 - institution must have verified status and an approved education scope
+  ---
+  duration_ms: 0.237167
+  type: 'test'
+  ...
+# Subtest: public campaign DTO is allowlisted and excludes tenant, actor, evidence and financial execution fields
+ok 10 - public campaign DTO is allowlisted and excludes tenant, actor, evidence and financial execution fields
+  ---
+  duration_ms: 0.19338
+  type: 'test'
+  ...
+# Subtest: education management APIs use canonical authenticated tenant boundary and feature gate
+ok 11 - education management APIs use canonical authenticated tenant boundary and feature gate
+  ---
+  duration_ms: 5.402813
+  type: 'test'
+  ...
+# Subtest: public route is read-only and public DTO/service do not expose donor or payment mutations
+ok 12 - public route is read-only and public DTO/service do not expose donor or payment mutations
+  ---
+  duration_ms: 2.499417
+  type: 'test'
+  ...
+# Subtest: campaign feature flag defaults off in environment examples and public wording has translated resources
+ok 13 - campaign feature flag defaults off in environment examples and public wording has translated resources
+  ---
+  duration_ms: 2.682783
+  type: 'test'
+  ...
+# Subtest: education campaign mutations use one MongoDB transaction for campaign writes and audit events
+ok 14 - education campaign mutations use one MongoDB transaction for campaign writes and audit events
+  ---
+  duration_ms: 1.1107
+  type: 'test'
+  ...
+# Subtest: education partner verification is read within the same transaction for submit and publish
+ok 15 - education partner verification is read within the same transaction for submit and publish
+  ---
+  duration_ms: 0.145519
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 287.134079
+
+> titech-community-capital@1.0.0 test:edufinance
+> node --test backend/tests/unit/edufinance/*.test.mjs
+
+TAP version 13
+# Subtest: valid parent application is normalized and capped at the declared invoice outstanding
+ok 1 - valid parent application is normalized and capped at the declared invoice outstanding
+  ---
+  duration_ms: 1.867707
+  type: 'test'
+  ...
+# Subtest: student beneficiary cannot be made the borrower
+ok 2 - student beneficiary cannot be made the borrower
+  ---
+  duration_ms: 0.748295
+  type: 'test'
+  ...
+# Subtest: unnecessary student identity fields are rejected
+ok 3 - unnecessary student identity fields are rejected
+  ---
+  duration_ms: 0.127291
+  type: 'test'
+  ...
+# Subtest: requested financing cannot exceed declared outstanding fees
+ok 4 - requested financing cannot exceed declared outstanding fees
+  ---
+  duration_ms: 0.15308
+  type: 'test'
+  ...
+# Subtest: declared payments cannot exceed invoice total
+ok 5 - declared payments cannot exceed invoice total
+  ---
+  duration_ms: 0.210146
+  type: 'test'
+  ...
+# Subtest: money values reject decimals, unsafe integers and negative amounts
+ok 6 - money values reject decimals, unsafe integers and negative amounts
+  ---
+  duration_ms: 0.238108
+  type: 'test'
+  ...
+# Subtest: only configured currency and recognized guardian relationships are accepted
+ok 7 - only configured currency and recognized guardian relationships are accepted
+  ---
+  duration_ms: 0.196816
+  type: 'test'
+  ...
+# Subtest: required guardian authority, consent, invoice and academic references are enforced
+ok 8 - required guardian authority, consent, invoice and academic references are enforced
+  ---
+  duration_ms: 0.257817
+  type: 'test'
+  ...
+# Subtest: initial server readiness does not imply verification, credit approval or financial execution
+ok 9 - initial server readiness does not imply verification, credit approval or financial execution
+  ---
+  duration_ms: 0.56498
+  type: 'test'
+  ...
+# Subtest: application transitions are explicit and terminal states cannot be reopened
+ok 10 - application transitions are explicit and terminal states cannot be reopened
+  ---
+  duration_ms: 0.443897
+  type: 'test'
+  ...
+# Subtest: EduFinance is mounted in the canonical authenticated tenant route registry
+ok 11 - EduFinance is mounted in the canonical authenticated tenant route registry
+  ---
+  duration_ms: 0.976517
+  type: 'test'
+  ...
+# Subtest: EduFinance application routes require server feature flag and specific self-service permissions
+ok 12 - EduFinance application routes require server feature flag and specific self-service permissions
+  ---
+  duration_ms: 0.35201
+  type: 'test'
+  ...
+# Subtest: EduFinance model is tenant- and applicant-scoped with private identifiers and unique idempotency controls
+ok 13 - EduFinance model is tenant- and applicant-scoped with private identifiers and unique idempotency controls
+  ---
+  duration_ms: 0.311178
+  type: 'test'
+  ...
+# Subtest: EduFinance applicant service does not create independent loan, payment or ledger records
+ok 14 - EduFinance applicant service does not create independent loan, payment or ledger records
+  ---
+  duration_ms: 0.381844
+  type: 'test'
+  ...
+# Subtest: EduFinance activation switches are fail-closed in the provided environment template
+ok 15 - EduFinance activation switches are fail-closed in the provided environment template
+  ---
+  duration_ms: 0.322175
+  type: 'test'
+  ...
+# Subtest: EduFinance application and submission audit are committed in one transaction
+ok 16 - EduFinance application and submission audit are committed in one transaction
+  ---
+  duration_ms: 1.134476
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 170.248609
+
+> titech-community-capital@1.0.0 test:performance-contract
+> node --test tests/performance/performance-contract.test.mjs
+
+TAP version 13
+# Subtest: capacity workload targets only existing versioned health, refugee-partner and insurance read routes
+ok 1 - capacity workload targets only existing versioned health, refugee-partner and insurance read routes
+  ---
+  duration_ms: 0.807303
+  type: 'test'
+  ...
+# Subtest: initial capacity workload has no business-mutating HTTP calls
+ok 2 - initial capacity workload has no business-mutating HTTP calls
+  ---
+  duration_ms: 0.258569
+  type: 'test'
+  ...
+# Subtest: load profiles are bounded by the explicit approved virtual-user ceiling
+ok 3 - load profiles are bounded by the explicit approved virtual-user ceiling
+  ---
+  duration_ms: 0.102084
+  type: 'test'
+  ...
+# Subtest: external and higher-load runs require staging, exact target approval and an approval ID
+ok 4 - external and higher-load runs require staging, exact target approval and an approval ID
+  ---
+  duration_ms: 0.110886
+  type: 'test'
+  ...
+# Subtest: performance pass criteria include tail latency, errors and HTTP checks
+ok 5 - performance pass criteria include tail latency, errors and HTTP checks
+  ---
+  duration_ms: 0.140831
+  type: 'test'
+  ...
+# Subtest: tenant header is documented and implemented only as a consistency assertion
+ok 6 - tenant header is documented and implemented only as a consistency assertion
+  ---
+  duration_ms: 0.089565
+  type: 'test'
+  ...
+# Subtest: capacity claims explicitly distinguish virtual users from unique sessions and global capacity
+ok 7 - capacity claims explicitly distinguish virtual users from unique sessions and global capacity
+  ---
+  duration_ms: 0.148374
+  type: 'test'
+  ...
+# Subtest: root package exposes the performance contract check and test
+ok 8 - root package exposes the performance contract check and test
+  ---
+  duration_ms: 0.112539
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.667689
+
+> titech-community-capital@1.0.0 test:retirement-support
+> node --test backend/tests/unit/retirement/*.test.mjs
+
+TAP version 13
+# Subtest: retirement API is mounted inside canonical authentication and tenant authorization
+ok 1 - retirement API is mounted inside canonical authentication and tenant authorization
+  ---
+  duration_ms: 6.037316
+  type: 'test'
+  ...
+# Subtest: write actions are capability-gated and role/action-permission controlled
+ok 2 - write actions are capability-gated and role/action-permission controlled
+  ---
+  duration_ms: 1.790411
+  type: 'test'
+  ...
+# Subtest: pension references are HMAC-fingerprinted and privacy-policy version/basis are server configured
+ok 3 - pension references are HMAC-fingerprinted and privacy-policy version/basis are server configured
+  ---
+  duration_ms: 1.801238
+  type: 'test'
+  ...
+# Subtest: private documents are purpose-scoped and retirement does not add a shadow ledger
+ok 4 - private documents are purpose-scoped and retirement does not add a shadow ledger
+  ---
+  duration_ms: 2.942644
+  type: 'test'
+  ...
+# Subtest: contribution remittance comparison and official scheme credit remain separate concepts
+ok 5 - contribution remittance comparison and official scheme credit remain separate concepts
+  ---
+  duration_ms: 1.829901
+  type: 'test'
+  ...
+# Subtest: frontend route is protected, localized, and uses canonical theme variables
+ok 6 - frontend route is protected, localized, and uses canonical theme variables
+  ---
+  duration_ms: 2.814391
+  type: 'test'
+  ...
+# Subtest: private duplicate-detection keys never appear in serialized case responses
+ok 7 - private duplicate-detection keys never appear in serialized case responses
+  ---
+  duration_ms: 1.675949
+  type: 'test'
+  ...
+# Subtest: retirement document reads require a retirement case permission, not contribution-only access
+ok 8 - retirement document reads require a retirement case permission, not contribution-only access
+  ---
+  duration_ms: 1.012883
+  type: 'test'
+  ...
+# Subtest: an expected contribution record is unique per case and period and duplicate writes return a controlled conflict
+ok 9 - an expected contribution record is unique per case and period and duplicate writes return a controlled conflict
+  ---
+  duration_ms: 1.32401
+  type: 'test'
+  ...
+# Subtest: government pension, NSSF and separate employer-sponsored schemes are explicit
+ok 10 - government pension, NSSF and separate employer-sponsored schemes are explicit
+  ---
+  duration_ms: 0.643528
+  type: 'test'
+  ...
+# Subtest: scheme verification cannot be a generic state transition
+ok 11 - scheme verification cannot be a generic state transition
+  ---
+  duration_ms: 1.58305
+  type: 'test'
+  ...
+# Subtest: identity verification requires canonical KYC evidence
+ok 12 - identity verification requires canonical KYC evidence
+  ---
+  duration_ms: 0.131388
+  type: 'test'
+  ...
+# Subtest: case transitions reject unknown or forbidden state changes
+ok 13 - case transitions reject unknown or forbidden state changes
+  ---
+  duration_ms: 0.1327
+  type: 'test'
+  ...
+# Subtest: financial amounts use safe integer minor units, not floating point
+ok 14 - financial amounts use safe integer minor units, not floating point
+  ---
+  duration_ms: 0.268293
+  type: 'test'
+  ...
+# Subtest: contribution comparison matches the two amounts but does not adjudicate scheme credit
+ok 15 - contribution comparison matches the two amounts but does not adjudicate scheme credit
+  ---
+  duration_ms: 0.440312
+  type: 'test'
+  ...
+# Subtest: provider outcome requires an attributable source and external reference
+ok 16 - provider outcome requires an attributable source and external reference
+  ---
+  duration_ms: 0.258118
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 126.527876
+
+> titech-community-capital@1.0.0 test:mindcare
+> node --test backend/tests/unit/mindcare/*.test.mjs scripts/tests/mindcare-discovery-contract.test.mjs
+
+TAP version 13
+# Subtest: all MindCare service capabilities default off and production approval is immutable false
+ok 1 - all MindCare service capabilities default off and production approval is immutable false
+  ---
+  duration_ms: 0.719351
+  type: 'test'
+  ...
+# Subtest: wellness requires platform enablement, its own switch and reviewed content
+ok 2 - wellness requires platform enablement, its own switch and reviewed content
+  ---
+  duration_ms: 0.135654
+  type: 'test'
+  ...
+# Subtest: clinical services require explicit approval and an authorized facility
+ok 3 - clinical services require explicit approval and an authorized facility
+  ---
+  duration_ms: 0.152329
+  type: 'test'
+  ...
+# Subtest: appointments, telehealth and provider directory are independently gated
+ok 4 - appointments, telehealth and provider directory are independently gated
+  ---
+  duration_ms: 0.131007
+  type: 'test'
+  ...
+# Subtest: crisis and minor-user pathways require separate operational and safeguarding approvals
+ok 5 - crisis and minor-user pathways require separate operational and safeguarding approvals
+  ---
+  duration_ms: 0.202685
+  type: 'test'
+  ...
+# Subtest: disabled capabilities fail closed with a stable service-unavailable code
+ok 6 - disabled capabilities fail closed with a stable service-unavailable code
+  ---
+  duration_ms: 0.456616
+  type: 'test'
+  ...
+# Subtest: MindCare is a public discovery route and appears in the product catalogue
+ok 7 - MindCare is a public discovery route and appears in the product catalogue
+  ---
+  duration_ms: 1.144561
+  type: 'test'
+  ...
+# Subtest: MindCare discovery discloses non-operational clinical, crisis and telehealth boundaries
+ok 8 - MindCare discovery discloses non-operational clinical, crisis and telehealth boundaries
+  ---
+  duration_ms: 0.332149
+  type: 'test'
+  ...
+# Subtest: MindCare uses the shared official brand and theme tokens rather than a parallel palette
+ok 9 - MindCare uses the shared official brand and theme tokens rather than a parallel palette
+  ---
+  duration_ms: 0.13989
+  type: 'test'
+  ...
+# Subtest: all MindCare service and external approval gates are documented as disabled by default
+ok 10 - all MindCare service and external approval gates are documented as disabled by default
+  ---
+  duration_ms: 0.336326
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134.783816
+
+> titech-community-capital@1.0.0 test:groups:policies
+> npm --prefix backend run test:groups:policy
+
+
+> titech-community-capital-backend@1.0.0 test:groups:policy
+> node --test tests/unit/groups/group-wallet-policy.test.mjs tests/unit/groups/group-invitation-policy.test.mjs tests/unit/groups/group-contribution-capability.test.mjs
+
+TAP version 13
+# Subtest: group contribution capability remains disabled without canonical account mapping
+ok 1 - group contribution capability remains disabled without canonical account mapping
+  ---
+  duration_ms: 0.837378
+  type: 'test'
+  ...
+# Subtest: present provider environment values do not imply connectivity, certification or settlement approval
+ok 2 - present provider environment values do not imply connectivity, certification or settlement approval
+  ---
+  duration_ms: 0.918511
+  type: 'test'
+  ...
+# Subtest: invitation email normalization trims whitespace and ignores case
+ok 3 - invitation email normalization trims whitespace and ignores case
+  ---
+  duration_ms: 0.621515
+  type: 'test'
+  ...
+# Subtest: pending invitation is idempotently recognized
+ok 4 - pending invitation is idempotently recognized
+  ---
+  duration_ms: 1.286735
+  type: 'test'
+  ...
+# Subtest: active membership is not duplicated
+ok 5 - active membership is not duplicated
+  ---
+  duration_ms: 0.123175
+  type: 'test'
+  ...
+# Subtest: membership requests are not overwritten by invitation batches
+ok 6 - membership requests are not overwritten by invitation batches
+  ---
+  duration_ms: 0.09319
+  type: 'test'
+  ...
+# Subtest: suspended, rejected and removed membership states fail closed
+ok 7 - suspended, rejected and removed membership states fail closed
+  ---
+  duration_ms: 0.12006
+  type: 'test'
+  ...
+# Subtest: expired and revoked invitations can be safely reissued through the canonical membership record
+ok 8 - expired and revoked invitations can be safely reissued through the canonical membership record
+  ---
+  duration_ms: 0.153461
+  type: 'test'
+  ...
+# Subtest: wallet tenant resolver prefers authenticated ObjectId over tenant slug
+ok 9 - wallet tenant resolver prefers authenticated ObjectId over tenant slug
+  ---
+  duration_ms: 0.994756
+  type: 'test'
+  ...
+# Subtest: wallet tenant resolver uses Tenant._id when middleware replaced req.tenantId with a slug
+ok 10 - wallet tenant resolver uses Tenant._id when middleware replaced req.tenantId with a slug
+  ---
+  duration_ms: 0.12661
+  type: 'test'
+  ...
+# Subtest: wallet tenant resolver rejects a tenant slug when no canonical ObjectId exists
+ok 11 - wallet tenant resolver rejects a tenant slug when no canonical ObjectId exists
+  ---
+  duration_ms: 0.365679
+  type: 'test'
+  ...
+# Subtest: wallet tenant resolver accepts authenticated user tenant ObjectId
+ok 12 - wallet tenant resolver accepts authenticated user tenant ObjectId
+  ---
+  duration_ms: 0.175304
+  type: 'test'
+  ...
+# Subtest: tenant administrator can view financial data only in the same tenant
+ok 13 - tenant administrator can view financial data only in the same tenant
+  ---
+  duration_ms: 0.220482
+  type: 'test'
+  ...
+# Subtest: active group treasurer and group administrator can view group financials
+ok 14 - active group treasurer and group administrator can view group financials
+  ---
+  duration_ms: 0.152429
+  type: 'test'
+  ...
+# Subtest: ordinary group membership does not grant access to wallet financials
+ok 15 - ordinary group membership does not grant access to wallet financials
+  ---
+  duration_ms: 0.088413
+  type: 'test'
+  ...
+# Subtest: cross-tenant and unscoped platform support actors do not receive wallet access
+ok 16 - cross-tenant and unscoped platform support actors do not receive wallet access
+  ---
+  duration_ms: 0.082404
+  type: 'test'
+  ...
+# Subtest: group-level administrators can manage their group without institution-wide admin roles
+ok 17 - group-level administrators can manage their group without institution-wide admin roles
+  ---
+  duration_ms: 0.324468
+  type: 'test'
+  ...
+# Subtest: explicit financial-view delegation requires the correct tenant scope
+ok 18 - explicit financial-view delegation requires the correct tenant scope
+  ---
+  duration_ms: 0.420092
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 173.384874
+
+> titech-community-capital@1.0.0 test:backend:ci
+> npm --prefix backend run test:ci
+
+
+> titech-community-capital-backend@1.0.0 test:ci
+> npm test -- --ci --runInBand --coverage --detectOpenHandles
+
+
+> titech-community-capital-backend@1.0.0 test
+> node --experimental-vm-modules --enable-source-maps --max-old-space-size=4096 ./node_modules/jest/bin/jest.js --ci --runInBand --coverage --detectOpenHandles
+
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module '/mnt/data/work/titech-community-capital-main/backend/node_modules/jest/bin/jest.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.16.0
