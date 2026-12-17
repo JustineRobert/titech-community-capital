@@ -1,0 +1,78 @@
+COMMAND: npm run test:safe-install-policy
+DATE: 2026-12-17
+
+> titech-community-capital@1.0.0 test:safe-install-policy
+> node --test scripts/tests/safe-install-policy.test.mjs scripts/tests/process-listener-inspection.test.mjs
+
+TAP version 13
+# Subtest: ss parser extracts protected IPv4 and IPv6 listeners with process identity
+ok 1 - ss parser extracts protected IPv4 and IPv6 listeners with process identity
+  ---
+  duration_ms: 1.817601
+  type: 'test'
+  ...
+# Subtest: ss parser fails closed when a protected listener has no visible PID
+ok 2 - ss parser fails closed when a protected listener has no visible PID
+  ---
+  duration_ms: 1.585129
+  type: 'test'
+  ...
+# Subtest: lsof parser extracts multiple protected listeners and IPv6 endpoints
+ok 3 - lsof parser extracts multiple protected listeners and IPv6 endpoints
+  ---
+  duration_ms: 0.416491
+  type: 'test'
+  ...
+# Subtest: lsof parser fails closed when a protected listener has no owning PID
+ok 4 - lsof parser fails closed when a protected listener has no owning PID
+  ---
+  duration_ms: 0.246353
+  type: 'test'
+  ...
+# Subtest: listener parsers ignore ports outside the protected set
+ok 5 - listener parsers ignore ports outside the protected set
+  ---
+  duration_ms: 0.298191
+  type: 'test'
+  ...
+# Subtest: ss-discovered protected ports must remain visible in the lsof fallback
+ok 6 - ss-discovered protected ports must remain visible in the lsof fallback
+  ---
+  duration_ms: 0.517833
+  type: 'test'
+  ...
+# Subtest: local installs retain the process guard by default
+ok 7 - local installs retain the process guard by default
+  ---
+  duration_ms: 0.923577
+  type: 'test'
+  ...
+# Subtest: hosted-build bypass requires the explicit flag and a hosted runner marker
+ok 8 - hosted-build bypass requires the explicit flag and a hosted runner marker
+  ---
+  duration_ms: 0.175346
+  type: 'test'
+  ...
+# Subtest: generic and self-hosted CI markers never disable local process inspection
+ok 9 - generic and self-hosted CI markers never disable local process inspection
+  ---
+  duration_ms: 0.15851
+  type: 'test'
+  ...
+# Subtest: non-explicit and malformed opt-in values never disable local process inspection
+ok 10 - non-explicit and malformed opt-in values never disable local process inspection
+  ---
+  duration_ms: 1.302
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152.958962
+
+EXIT_CODE: 0

@@ -10,6 +10,12 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { evaluateRuntime } from './titech-supported-runtime-gate.mjs';
 import { resolveInstallGuardMode } from './safe-install-policy.mjs';
+import {
+  assertFallbackCoversPorts,
+  listSsListenerPorts,
+  parseLsofListeners,
+  parseSsListeners,
+} from './process-listener-inspection.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORTS = Object.freeze({ all: [3000, 5000, 9090], backend: [5000, 9090], frontend: [3000] });
@@ -29,21 +35,47 @@ function windowsListeners(ports) {
   return Array.isArray(parsed) ? parsed : [parsed];
 }
 
+function withProcessCommandLines(listeners) {
+  return listeners.map((listener) => {
+    const details = run('ps', ['-p', String(listener.PID), '-o', 'args=']);
+    if (details.error || details.status !== 0 || !String(details.stdout || '').trim()) {
+      throw new Error(`Unable to inspect the command line for PID ${listener.PID}.`);
+    }
+    return { ...listener, CommandLine: details.stdout.trim() };
+  });
+}
+
 function posixListeners(ports) {
-  const result = run('ss', ['-ltnp']);
-  if (result.status !== 0) throw new Error('Unable to inspect listening processes with ss -ltnp.');
-  const listeners = [];
-  for (const line of result.stdout.split(/\r?\n/)) {
-    const match = line.match(/(?:\*|\[[^\]]+\]|[\d.]+|[\w:]+):(\d+)\s+.*pid=(\d+)/);
-    if (!match) continue;
-    const port = Number(match[1]);
-    if (!ports.includes(port)) continue;
-    const pid = Number(match[2]);
-    const details = run('ps', ['-p', String(pid), '-o', 'args=']);
-    let commandLine = (details.stdout || '').trim();
-    listeners.push({ Port: port, PID: pid, CommandLine: commandLine });
+  const ssResult = run('ss', ['-ltnp']);
+  let ssProtectedPorts = [];
+  let ssFailure = '';
+
+  if (!ssResult.error && ssResult.status === 0) {
+    ssProtectedPorts = listSsListenerPorts(ssResult.stdout, ports);
+    try {
+      return withProcessCommandLines(parseSsListeners(ssResult.stdout, ports));
+    } catch (error) {
+      // Fall through to lsof. Every protected port already observed by ss must
+      // also be visible to lsof before this fallback can be trusted.
+      ssFailure = error.message;
+    }
+  } else {
+    ssFailure = ssResult.error?.message || String(ssResult.stderr || 'ss -ltnp failed.').trim();
   }
-  return listeners;
+
+  const lsofResult = run('lsof', ['-nP', '-iTCP', '-sTCP:LISTEN', '-Fpcn']);
+  if (!lsofResult.error && lsofResult.status === 0) {
+    try {
+      const lsofListeners = parseLsofListeners(lsofResult.stdout, ports);
+      assertFallbackCoversPorts(ssProtectedPorts, lsofListeners);
+      return withProcessCommandLines(lsofListeners);
+    } catch (error) {
+      throw new Error(`ss inspection failed (${ssFailure}); lsof inspection failed (${error.message}).`);
+    }
+  }
+
+  const lsofFailure = lsofResult.error?.message || String(lsofResult.stderr || 'lsof listener inspection failed.').trim();
+  throw new Error(`Unable to inspect POSIX listener ownership; ss: ${ssFailure}; lsof: ${lsofFailure}.`);
 }
 
 function inspectListeners(ports) {
@@ -52,10 +84,13 @@ function inspectListeners(ports) {
 
 function classifyListener(listener) {
   const commandLine = String(listener.CommandLine || '').toLowerCase().replaceAll('\\', '/');
+  const processName = String(listener.Name || '').toLowerCase();
   const root = ROOT.toLowerCase().replaceAll('\\', '/');
   if (commandLine.includes(root) || commandLine.includes('titech-community-capital')) return 'TITECH';
   if (/(?:^|\s)(?:nodemon|vite)(?:\s|$)/.test(commandLine) && /(backend|frontend|server\.js)/.test(commandLine)) return 'TITECH';
-  if (/(?:^|\s)(?:node|node\.exe)(?:\s|$)/.test(commandLine) && /(server\.js|vite|nodemon)/.test(commandLine)) return 'UNKNOWN_NODE';
+  const isNode = /^(?:node|node\.exe)$/.test(processName) || /(?:^|\s)(?:node|node\.exe)(?:\s|$)/.test(commandLine);
+  if (isNode && /(server\.js|vite|nodemon)/.test(commandLine)) return 'TITECH';
+  if (isNode) return 'UNKNOWN_NODE';
   return 'UNRELATED';
 }
 

@@ -41,7 +41,7 @@ const __filename = fileURLToPath(import.meta.url);
  * ✓ Provides idempotent shutdown
  * ✓ Preserves original infrastructure errors and causes
  * ✓ Uses TITech terminology consistently
- * ✓ Compatible with Node.js 20+ / CommonJS
+ * ✓ Compatible with Node.js 24.15.0+ / ESM
  *
  * Architecture
  * =============================================================================

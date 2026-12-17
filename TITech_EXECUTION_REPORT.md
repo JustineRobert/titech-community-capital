@@ -1,3 +1,13 @@
+# 17 December 2026 — full-platform installer-safety and source-verification increment
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+This archive-local increment adds a tested POSIX `ss`/`lsof` fallback to the existing non-destructive safe installer, with fail-closed PID/command-line inspection and 6 new regression tests. The existing safe-install policy/parser tests pass 10/10. The SaaS billing migration preflight now enforces Node.js 24.15.0+, and stale runtime annotations were aligned. The official theme audit remains 25/25 (96 non-brand CSS files, 17 dashboard contracts); organization profile 14/14; contacts 9/9; USSD contract 10/10; Render deploy contract 32/32; financial static, RBAC and implementation gates pass; focused USSD/offline suites 27/27; syntax gate 2,714 files PASS.
+
+The host remains Node 22.16.0/npm 10.9.2, no dependency tree or Docker is available, and no Git metadata is present in the uploaded ZIP. Full builds/CI, MongoDB/Redis, browser E2E, financial golden path, live GitHub/Vercel/Render source identity and external approvals remain unverified. No push or deployment is claimed. **Release remains PARTIALLY COMPLETED — BLOCKED; `productionApproved=false`.** Full evidence and changed-file discovery: `docs/evidence/2026-12-17-full-platform-enterprise-e2e/`.
+
+---
+
 # 15 December 2026 — TITechChat wiring, theme consistency and inclusive-onboarding assurance increment
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.

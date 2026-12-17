@@ -1,0 +1,92 @@
+COMMAND: node --test scripts/tests/core-dashboard-brand-contract.test.mjs scripts/official-company-contact-gate.test.mjs scripts/organization-profile-gate.test.mjs scripts/zero-byte-regression-gate.test.mjs
+DATE: 2026-12-17
+TAP version 13
+# Subtest: official organization contact and identity gate passes
+ok 1 - official organization contact and identity gate passes
+  ---
+  duration_ms: 163.541097
+  type: 'test'
+  ...
+# Subtest: organization profile integration gate passes
+ok 2 - organization profile integration gate passes
+  ---
+  duration_ms: 35.386843
+  type: 'test'
+  ...
+# Subtest: core dashboard headers render the canonical organization, product and tagline
+ok 3 - core dashboard headers render the canonical organization, product and tagline
+  ---
+  duration_ms: 2.337808
+  type: 'test'
+  ...
+# Subtest: core dashboard brand eyebrows wrap safely on narrow screens
+ok 4 - core dashboard brand eyebrows wrap safely on narrow screens
+  ---
+  duration_ms: 0.661251
+  type: 'test'
+  ...
+# Subtest: the onboarding dashboard uses the centralized responsive light/dark dashboard theme
+ok 5 - the onboarding dashboard uses the centralized responsive light/dark dashboard theme
+  ---
+  duration_ms: 0.60097
+  type: 'test'
+  ...
+# Subtest: brand identity remains centralized in the official platform contract
+ok 6 - brand identity remains centralized in the official platform contract
+  ---
+  duration_ms: 0.337481
+  type: 'test'
+  ...
+# Subtest: inclusive participant and insurer workspace follows the official light/dark theme
+ok 7 - inclusive participant and insurer workspace follows the official light/dark theme
+  ---
+  duration_ms: 0.235366
+  type: 'test'
+  ...
+# Subtest: all frontend dark-mode CSS follows the explicit TITech theme preference
+ok 8 - all frontend dark-mode CSS follows the explicit TITech theme preference
+  ---
+  duration_ms: 12.664466
+  type: 'test'
+  ...
+# Subtest: TITechChat composer semantic color roles resolve through official theme tokens
+ok 9 - TITechChat composer semantic color roles resolve through official theme tokens
+  ---
+  duration_ms: 0.548199
+  type: 'test'
+  ...
+# Subtest: zero-byte gate accepts only exact documented baseline exceptions
+ok 10 - zero-byte gate accepts only exact documented baseline exceptions
+  ---
+  duration_ms: 3.189447
+  type: 'test'
+  ...
+# Subtest: zero-byte gate rejects newly introduced empty authored files
+ok 11 - zero-byte gate rejects newly introduced empty authored files
+  ---
+  duration_ms: 1.214679
+  type: 'test'
+  ...
+# Subtest: zero-byte gate rejects an exception whose file changed or disappeared
+ok 12 - zero-byte gate rejects an exception whose file changed or disappeared
+  ---
+  duration_ms: 2.512683
+  type: 'test'
+  ...
+# Subtest: zero-byte gate rejects path traversal and incomplete exception metadata
+ok 13 - zero-byte gate rejects path traversal and incomplete exception metadata
+  ---
+  duration_ms: 0.723494
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 427.260711
+
+EXIT_CODE: 0

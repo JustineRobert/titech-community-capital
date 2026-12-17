@@ -1,3 +1,17 @@
+# 17 December 2026 — full-platform source-snapshot remediation and changed-file discovery
+
+**Identity:** TITech Community Capital · TITECH CAPITAL - SMC LTD. · Community Finance. Stronger Together.
+
+This update adds a tested portability improvement to the existing safe installer and aligns a sensitive SaaS billing migration preflight with the supported runtime contract. `scripts/safe-install.mjs` now falls back from POSIX `ss -ltnp` to `lsof` listener inspection without weakening the guard. If it cannot prove the PID or process command line for a protected port, it refuses installation. `scripts/process-listener-inspection.mjs` contains the pure parsers; `scripts/tests/process-listener-inspection.test.mjs` adds six regression tests; the package `test:safe-install-policy` command now includes them. The existing policy/parser suite passes 10/10.
+
+The migration preflight in `backend/scripts/commercial/runSaasBillingMigration.js` now requires Node.js 24.15.0 or newer. Stale Node 20+ comments were aligned in the active bootstrap and bootstrap-test files. README, this inventory, platform truth and the dated evidence directory were updated. See `docs/evidence/2026-12-17-full-platform-enterprise-e2e/CHANGED_FILES.md` for the ordered file-by-file list.
+
+The current official theme remains unchanged because its audit passes 25/25 checks: all 96 non-brand CSS files use canonical tokens and all 17 dashboard theme contracts are covered. Organization/contact profile, financial static, USSD, Render deployment-contract, RBAC, legal-branding, focused offline and syntax gates also pass as recorded in the evidence package.
+
+This remains an archive-local increment. The source ZIP has no `.git` metadata; Node/npm are below the required runtime, dependencies and Docker are unavailable, and live GitHub/Vercel/Render identity, complete builds, MongoDB/Redis, browser E2E, full financial golden path, provider UAT and external authorizations remain unverified. No commit, push or deployment is claimed. `productionApproved=false` remains mandatory.
+
+---
+
 # 17 December 2026 — USSD/offline privacy-hardening increment
 
 A targeted offline payload privacy guard is now applied to the existing browser outbox and independently to the backend offline-sync event validator. `shared/offline/sensitivePayloadPolicy.js` rejects known high-risk field names and reports only a safe field path; it is a defense-in-depth schema rule, not encryption, free-text inspection or a substitute for device trust and server authorization. Regression coverage is included in the existing offline outbox and inclusive-onboarding offline contract test files. Focused USSD/offline tests: 27/27 PASS. See `docs/evidence/2026-12-17-ussd-offline-e2e/` for source identity, command results, capabilities, blockers and rollback notes. The source ZIP has no Git metadata; supported runtime, full build, MongoDB/Redis, browser E2E, provider UAT and deployed SHA remain unverified. Existing USSD/offline feature flags remain disabled and `productionApproved=false`.

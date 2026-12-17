@@ -26,7 +26,7 @@
  *   - Verify phase lifecycle transitions.
  *
  * Canonical Runtime:
- *   Node.js 20+
+ *   Node.js 24.15.0+
  *
  * Test Framework:
  *   Jest

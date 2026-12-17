@@ -1,7 +1,7 @@
 {
   "name": "titech-community-capital",
   "version": "1.0.0",
-  "description": "TITech Community Capital \u2014 Community Financial Infrastructure Layer for Africa: trusted community financial records, provider-neutral payment orchestration, ledger and reconciliation controls, consented data, risk intelligence and permissioned capital connectivity.",
+  "description": "TITech Community Capital — Community Financial Infrastructure Layer for Africa: trusted community financial records, provider-neutral payment orchestration, ledger and reconciliation controls, consented data, risk intelligence and permissioned capital connectivity.",
   "private": true,
   "keywords": [
     "TITech",
@@ -221,7 +221,7 @@
     "audit:zero-byte-remediation": "node scripts/zero-byte-remediation-inventory.mjs",
     "check:zero-byte": "node scripts/zero-byte-regression-gate.mjs",
     "test:zero-byte": "node --test scripts/zero-byte-regression-gate.test.mjs",
-    "test:safe-install-policy": "node --test scripts/tests/safe-install-policy.test.mjs",
+    "test:safe-install-policy": "node --test scripts/tests/safe-install-policy.test.mjs scripts/tests/process-listener-inspection.test.mjs",
     "test:deployment-contract": "node --test scripts/tests/deployment-contract.test.mjs",
     "check:render-deploy-contract": "node scripts/render-deploy-contract-gate.mjs",
     "test:render-deploy-contract": "node --test scripts/tests/render-deploy-contract-gate.test.mjs",

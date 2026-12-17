@@ -1,3 +1,19 @@
+# 17 December 2026 — full-platform installer-safety and source verification increment
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+**Input artifact:** `titech-community-capital-main.zip` · **SHA-256:** `c02c979550d24720211a37fd54c02b74033c3ad0bca30b80f6ce4c248a29bc1b` · **ZIP comment:** `1aa9f06cb4ddfbe1ea33cfb32b2f3567b2265c53` (archive metadata only, not a verified Git commit).
+
+**Applied:** the canonical safe installer now uses `ss` first and `lsof` as a POSIX fallback, verifies the owner PID and process command line, and fails closed if ownership cannot be established. Six new parser regression tests are part of `test:safe-install-policy`; the combined safe-install policy/parser tests pass 10/10. The SaaS billing migration preflight now enforces Node.js 24.15.0+, matching the repository runtime contract. Stale active bootstrap/test runtime comments were aligned. No parallel app, router, authentication, tenant, payment, ledger, reconciliation or theme authority was added.
+
+**Source-gate evidence:** theme 25/25 PASS (96 non-brand frontend CSS files, 17 dashboard contracts, 35 explicit dark-mode stylesheets); organization profile 14/14; company contacts 9/9 across 381 frontend source/config files; financial static PASS across 12 canonical files; USSD contract 10/10; Render deployment contract 32/32; RBAC PASS; implementation gate PASS; legal-branding 13/13; dashboard/company/organization/zero-byte tests 13/13; USSD/offline focused tests 27/27; repository syntax gate 2,714 JavaScript/TypeScript-family files PASS. These are source/static/native test results, not live-service or complete financial E2E proof.
+
+**Runtime and deployment limits:** observed Node `v22.16.0` / npm `10.9.2`, below Node `>=24.15.0` / npm `>=11.0.0`; no `node_modules` tree or Docker executable was available. Clean install, complete backend Jest/frontend Vitest CI, production builds, MongoDB replica-set, Redis, browser E2E, two-tenant financial golden path and provider UAT were not run. The ZIP has no `.git` directory. The remote Git lookup and direct live-service network requests failed due unavailable DNS/network; GitHub/Vercel/Render SHAs and live health/readiness are unknown. No push or deployment is claimed.
+
+**Release decision:** PARTIALLY COMPLETED — BLOCKED. Keep `productionApproved=false`. External provider, institutional, insurer, refugee/host-community partner, legal/regulatory and pilot approvals remain separate evidence requirements. Detailed evidence and file change discovery: `docs/evidence/2026-12-17-full-platform-enterprise-e2e/`.
+
+---
+
 # 17 December 2026 — USSD/offline privacy-hardening and source-truth increment
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD. · **Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.

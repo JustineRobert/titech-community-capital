@@ -1,0 +1,10 @@
+COMMAND: node scripts/enterprise-gate.mjs --syntax
+DATE: 2026-12-17
+Syntax gate: PASS (2714 executable JS/TS-family files parsed).
+
+Warnings:
+- Local runtime is Node 22.16.0; repository gate targets Node 24.15.x.
+
+Enterprise gate: PASS
+
+EXIT_CODE: 0

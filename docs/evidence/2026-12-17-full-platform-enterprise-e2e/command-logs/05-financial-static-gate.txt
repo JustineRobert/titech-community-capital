@@ -1,0 +1,5 @@
+COMMAND: node scripts/financial-static-gate.mjs
+DATE: 2026-12-17
+Financial static gate: PASS (12 canonical files checked).
+
+EXIT_CODE: 0

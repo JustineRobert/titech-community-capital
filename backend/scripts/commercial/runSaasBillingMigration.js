@@ -507,17 +507,18 @@ function resolveExplicitSourceCollections() {
 }
 
 function assertProductionPreflight(options) {
-  const nodeMajor = Number.parseInt(
-    process.versions.node.split('.')[0],
-    10
-  );
+  const [nodeMajor, nodeMinor, nodePatch] = process.versions.node
+    .split('.')
+    .map((part) => Number.parseInt(part, 10));
+  const supportedNode =
+    Number.isInteger(nodeMajor) &&
+    Number.isInteger(nodeMinor) &&
+    Number.isInteger(nodePatch) &&
+    (nodeMajor > 24 || (nodeMajor === 24 && nodeMinor >= 15));
 
-  if (
-    !Number.isInteger(nodeMajor) ||
-    nodeMajor < 20
-  ) {
+  if (!supportedNode) {
     throw new Error(
-      `[TITech][SaaS Migration] Node.js 20+ is required. Detected ${process.versions.node}.`
+      `[TITech][SaaS Migration] Node.js 24.15.0 or newer is required. Detected ${process.versions.node}.`
     );
   }
 

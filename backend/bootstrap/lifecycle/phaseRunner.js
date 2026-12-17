@@ -97,7 +97,7 @@
  *       possible.
  *
  * Runtime:
- *   Node.js 20+
+ *   Node.js 24.15.0+
  *
  * Module:
  *   Native ESM

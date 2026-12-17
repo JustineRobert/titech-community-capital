@@ -1,3 +1,17 @@
+# 17 December 2026 — full-platform source-snapshot verification
+
+**TITech Community Capital** · **TITECH CAPITAL - SMC LTD.** · **Community Finance. Stronger Together.**
+
+This archive-local increment hardens the non-destructive dependency-install process: POSIX port inspection now has an `ss`/`lsof` fallback, and remains fail-closed when a protected listener's owner or command line cannot be identified. New regression tests are wired into the existing safe-install CI test command. The SaaS billing migration preflight now enforces the repository's Node.js 24.15.0+ baseline. Existing canonical authentication, tenancy/RBAC, Redis, payments, ledger, reconciliation and theme authorities were preserved.
+
+Current source gates pass: official theme 25/25 (96 non-brand frontend CSS files and 17 dashboard contracts), organization profile 14/14, company contacts 9/9, financial static (12 canonical files), USSD contract 10/10, Render deployment contract 32/32, legal branding 13/13, and focused native suites 10/10, 13/13 and 27/27. The repository syntax gate parsed 2,714 JS/TS-family files.
+
+**This is not a production-readiness claim.** The execution host is Node 22.16.0/npm 10.9.2, below the repository requirement Node >=24.15.0/npm >=11. The clean install, full Jest/Vitest/CI, backend/frontend production builds, Docker Compose, MongoDB/Redis integration, authenticated browser E2E, two-tenant financial golden path and live deployment-SHA verification were not run. The source ZIP has no `.git` metadata; GitHub remote lookup and direct live-service requests were blocked by network/DNS. No GitHub push or Vercel/Render deployment is claimed. Keep `productionApproved=false`.
+
+Detailed source/deployment identity, blockers, test evidence and changed-file discovery: [`docs/evidence/2026-12-17-full-platform-enterprise-e2e/`](docs/evidence/2026-12-17-full-platform-enterprise-e2e/).
+
+---
+
 # 15 December 2026 — TITechChat, theme and platform assurance refresh
 
 **TITech Community Capital** · **TITECH CAPITAL - SMC LTD.** · **Community Finance. Stronger Together.**
