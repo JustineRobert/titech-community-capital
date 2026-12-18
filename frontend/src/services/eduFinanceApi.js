@@ -21,3 +21,13 @@ export async function submitEduFinanceApplication(payload, idempotencyKey) {
   });
   return unwrap(response);
 }
+
+export async function createEduFinanceApplicationConsent({ schoolTenantId, accepted, language, noticeVersion }) {
+  const response = await api.post(`${EDUFINANCE_BASE}/applications/consent`, {
+    schoolTenantId,
+    accepted,
+    language,
+    noticeVersion,
+  });
+  return unwrap(response);
+}

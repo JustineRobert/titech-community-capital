@@ -15,8 +15,14 @@ const CAPABILITY_CARDS = [
   {
     key: 'advanceApplications',
     title: 'UbuntuFloat Advance',
-    description: 'Partner-governed advance application intake; no credit decision or disbursement.',
+    description: 'Agent advance applications remain disabled until the legacy application model is reconciled with the active agent-profile authority.',
     icon: CircleDollarSign,
+  },
+  {
+    key: 'providerIdentityMapping',
+    title: 'Provider identity mapping',
+    description: 'Distinct provider agent references must be verified and linked independently for each network.',
+    icon: BadgeCheck,
   },
   {
     key: 'swapLiveTransfers',
@@ -85,6 +91,7 @@ export default function UbuntuFloatPage() {
           <p className="ubuntu-float-eyebrow">TITech Community Capital · New product capability</p>
           <h1 id="ubuntu-float-title">UbuntuFloat</h1>
           <p className="ubuntu-float-subtitle">{capabilities?.tagline || "Community-informed liquidity infrastructure for Africa's agent networks."}</p>
+          <p className="ubuntu-float-official-tagline">{capabilities?.officialTagline || 'Community Finance. Stronger Together.'}</p>
           <p className="ubuntu-float-identity">{capabilities?.umbrella || 'TITech Community Capital — Powered by the UbuntuFloat Protocol'}</p>
         </div>
         <button className="ubuntu-float-refresh" type="button" onClick={() => void loadCapabilities()} disabled={loading}>

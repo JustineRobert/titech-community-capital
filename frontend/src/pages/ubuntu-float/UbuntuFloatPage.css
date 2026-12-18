@@ -106,3 +106,4 @@
   .ubuntu-float-provider-row { grid-template-columns: 1fr; }
   .ubuntu-float-provider-row > strong { text-align: start; }
 }
+.ubuntu-float-official-tagline { margin: .25rem 0 0; color: var(--titech-brand-electric-blue); font-weight: 800; }

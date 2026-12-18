@@ -119,3 +119,182 @@
   .titech-edufinance-actions { align-items: stretch; flex-direction: column; }
   .titech-edufinance-button { width: 100%; box-sizing: border-box; }
 }
+
+.titech-edufinance-intake-state,
+.titech-edufinance-applications {
+  margin-top: 1.25rem;
+}
+
+.titech-edufinance-intake-state > p,
+.titech-edufinance-field-help {
+  color: var(--titech-color-text-muted);
+  line-height: 1.6;
+}
+
+.titech-edufinance-form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.15rem;
+}
+
+.titech-edufinance-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.titech-edufinance-field {
+  display: grid;
+  align-content: start;
+  gap: .4rem;
+  min-width: 0;
+}
+
+.titech-edufinance-field label,
+.titech-edufinance-consent legend {
+  color: var(--titech-color-text);
+  font-weight: 750;
+}
+
+.titech-edufinance-field input,
+.titech-edufinance-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--titech-color-border-strong);
+  border-radius: var(--titech-ui-radius-control, .75rem);
+  color: var(--titech-color-text);
+  background: var(--titech-color-surface);
+  font: inherit;
+}
+
+.titech-edufinance-field input:focus-visible,
+.titech-edufinance-field select:focus-visible,
+.titech-edufinance-checkbox input:focus-visible {
+  outline: 3px solid var(--titech-focus-color);
+  outline-offset: 2px;
+}
+
+.titech-edufinance-field small {
+  color: var(--titech-color-text-muted);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.titech-edufinance-consent {
+  display: grid;
+  gap: .85rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: var(--titech-ui-radius-card, 1rem);
+  background: var(--titech-color-surface-muted);
+}
+
+.titech-edufinance-consent p {
+  margin: 0;
+  color: var(--titech-color-text-muted);
+  line-height: 1.65;
+}
+
+.titech-edufinance-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  color: var(--titech-color-text);
+  line-height: 1.55;
+}
+
+.titech-edufinance-checkbox input {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: .18rem;
+  accent-color: var(--titech-brand-electric-blue);
+}
+
+.titech-edufinance-consent-status {
+  color: var(--titech-color-text);
+  font-weight: 700;
+}
+
+.titech-edufinance-form-actions,
+.titech-edufinance-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem;
+}
+
+.titech-edufinance-form-actions p {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: var(--titech-color-text-muted);
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
+.titech-edufinance-button:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.titech-edufinance-message {
+  padding: .8rem 1rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: var(--titech-ui-radius-control, .75rem);
+  background: var(--titech-color-surface-muted);
+  line-height: 1.55;
+}
+
+.titech-edufinance-message--error {
+  border-inline-start: 4px solid var(--titech-brand-gold);
+}
+
+.titech-edufinance-section-heading h2 {
+  margin: 0;
+}
+
+.titech-edufinance-application-list {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.titech-edufinance-application-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--titech-color-border);
+}
+
+.titech-edufinance-application-row p {
+  margin: .3rem 0;
+  color: var(--titech-color-text-muted);
+}
+
+.titech-edufinance-application-row small {
+  color: var(--titech-color-text-muted);
+}
+
+.titech-edufinance-status {
+  padding: .35rem .65rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 999px;
+  color: var(--titech-color-text);
+  background: var(--titech-color-surface-muted);
+  font-size: .78rem;
+  font-weight: 750;
+}
+
+@media (max-width: 680px) {
+  .titech-edufinance-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .titech-edufinance-form-actions { align-items: stretch; flex-direction: column; }
+  .titech-edufinance-form-actions .titech-edufinance-button { width: 100%; }
+  .titech-edufinance-section-heading { align-items: stretch; flex-direction: column; }
+}

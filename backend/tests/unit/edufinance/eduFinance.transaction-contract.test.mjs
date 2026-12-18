@@ -13,3 +13,15 @@ test('EduFinance application and submission audit are committed in one transacti
   assert.match(service, /'EDUFINANCE\.APPLICATION_SUBMITTED',[\s\S]*?\},\s*session\)/);
   assert.match(service, /finally\s*\{\s*await session\.endSession\(\);\s*\}/);
 });
+
+
+test('school-specific consent is written and verified through the canonical consent service in Mongo transactions', () => {
+  assert.match(service, /import \{ assertActiveConsent, grantConsent \} from '\.\.\/consent\/services\/consentService\.js'/);
+  assert.match(service, /export async function createEduFinanceApplicationConsent/);
+  assert.match(service, /await grantConsent\([\s\S]*?session[\s\S]*?\);/);
+  assert.match(service, /'EDUFINANCE\.APPLICATION_CONSENT_GRANTED'/);
+  assert.match(service, /await assertActiveConsent\([\s\S]*?session,[\s\S]*?\);/);
+  assert.match(service, /consent\.subjectType !== 'MEMBER'/);
+  assert.match(service, /String\(consent\.subjectId\) !== ctx\.actorId/);
+  assert.match(service, /EDUFINANCE_GUARDIAN_CONSENT_SUBJECT_MISMATCH/);
+});

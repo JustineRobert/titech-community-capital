@@ -1,4 +1,4 @@
-import { listMyEduFinanceApplications, submitEduFinanceApplication } from './eduFinance.service.js';
+import { createEduFinanceApplicationConsent, listMyEduFinanceApplications, submitEduFinanceApplication } from './eduFinance.service.js';
 
 function context(req) {
   return {
@@ -20,6 +20,15 @@ function fail(res, req, error) {
     requestId: req.requestId || null,
     correlationId: req.correlationId || req.requestId || null,
   });
+}
+
+export async function createApplicationConsent(req, res) {
+  try {
+    const data = await createEduFinanceApplicationConsent(req.body || {}, context(req));
+    return res.status(201).json({ success: true, data, requestId: req.requestId || null, correlationId: req.correlationId || req.requestId || null });
+  } catch (error) {
+    return fail(res, req, error);
+  }
 }
 
 export async function submitApplication(req, res) {

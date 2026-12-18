@@ -1,8 +1,15 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import mongoose from 'mongoose';
 import EduFinanceApplication from './models/EduFinanceApplication.js';
 import { createAuditLog } from '../audit/audit.service.js';
-import { initialEduFinanceReadiness, validateEduFinanceApplication } from './eduFinance.policy.js';
+import { assertActiveConsent, grantConsent } from '../consent/services/consentService.js';
+import {
+  EDUFINANCE_CONSENT_DATA_CATEGORY,
+  EDUFINANCE_CONSENT_NOTICE_VERSION,
+  EDUFINANCE_CONSENT_PURPOSE,
+  initialEduFinanceReadiness,
+  validateEduFinanceApplication,
+} from './eduFinance.policy.js';
 
 function eduFinanceError(message, code, statusCode = 400) {
   return Object.assign(new Error(message), { code, statusCode });
@@ -76,6 +83,63 @@ async function writeAudit(context, action, data, session) {
   });
 }
 
+export async function createEduFinanceApplicationConsent(payload = {}, inputContext = {}) {
+  assertIntakeEnabled();
+  const ctx = contextOf(inputContext);
+  const schoolTenantId = required(payload.schoolTenantId, 'schoolTenantId', 100).toLowerCase();
+  if (payload.accepted !== true) {
+    throw eduFinanceError('Explicit acceptance of the school-specific EduFinance notice is required.', 'EDUFINANCE_CONSENT_ACCEPTANCE_REQUIRED', 422);
+  }
+  if (payload.noticeVersion !== EDUFINANCE_CONSENT_NOTICE_VERSION) {
+    throw eduFinanceError('The EduFinance consent notice version is no longer current. Reload the page and review the current notice.', 'EDUFINANCE_CONSENT_NOTICE_VERSION_MISMATCH', 409);
+  }
+  const language = String(payload.language || 'en').trim().toLowerCase();
+  if (!['en', 'sw', 'fr', 'ar'].includes(language)) {
+    throw eduFinanceError('The selected consent language is not supported.', 'EDUFINANCE_CONSENT_LANGUAGE_INVALID', 400);
+  }
+
+  const session = await mongoose.startSession();
+  let consent;
+  try {
+    await session.withTransaction(async () => {
+      consent = await grantConsent({
+        subjectType: 'MEMBER',
+        subjectId: ctx.actorId,
+        dataCategories: [EDUFINANCE_CONSENT_DATA_CATEGORY],
+        purpose: EDUFINANCE_CONSENT_PURPOSE,
+        recipient: schoolTenantId,
+        legalBasis: 'CONSENT',
+        sourceChannel: 'EDUFINANCE_PORTAL',
+        evidenceRef: `EDUFINANCE_WEB_ACCEPTANCE:${randomUUID()}`,
+        metadata: {
+          noticeVersion: EDUFINANCE_CONSENT_NOTICE_VERSION,
+          language,
+          interface: 'EDUFINANCE',
+          disclosureBoundary: 'SCHOOL_INVOICE_VERIFICATION_ONLY_NO_LENDER_DISCLOSURE',
+        },
+      }, { tenantId: ctx.tenantId, actorId: ctx.actorId, session });
+
+      await writeAudit(ctx, 'EDUFINANCE.APPLICATION_CONSENT_GRANTED', {
+        consentId: String(consent._id),
+        schoolTenantId,
+        purpose: EDUFINANCE_CONSENT_PURPOSE,
+        noticeVersion: EDUFINANCE_CONSENT_NOTICE_VERSION,
+        language,
+      }, session);
+    });
+  } finally {
+    await session.endSession();
+  }
+
+  return Object.freeze({
+    consentReference: String(consent._id),
+    purpose: consent.purpose,
+    recipient: consent.recipient,
+    status: consent.status,
+    noticeVersion: consent.metadata?.noticeVersion || EDUFINANCE_CONSENT_NOTICE_VERSION,
+  });
+}
+
 export async function submitEduFinanceApplication(payload = {}, inputContext = {}) {
   assertIntakeEnabled();
   const ctx = contextOf(inputContext);
@@ -109,9 +173,25 @@ export async function submitEduFinanceApplication(payload = {}, inputContext = {
 
   const readiness = initialEduFinanceReadiness();
   let application;
+  if (!mongoose.Types.ObjectId.isValid(normalized.guardianConsentReference)) {
+    throw eduFinanceError('A valid TITech consent record reference is required.', 'EDUFINANCE_GUARDIAN_CONSENT_REFERENCE_INVALID', 422);
+  }
+
   const session = await mongoose.startSession();
   try {
     await session.withTransaction(async () => {
+      const consent = await assertActiveConsent({
+        consentId: normalized.guardianConsentReference,
+        tenantId: ctx.tenantId,
+        purpose: EDUFINANCE_CONSENT_PURPOSE,
+        recipient: normalized.schoolTenantId,
+        requiredCategories: [EDUFINANCE_CONSENT_DATA_CATEGORY],
+        session,
+      });
+      if (consent.subjectType !== 'MEMBER' || String(consent.subjectId) !== ctx.actorId) {
+        throw eduFinanceError('The consent record must belong to the authenticated parent/guardian applicant.', 'EDUFINANCE_GUARDIAN_CONSENT_SUBJECT_MISMATCH', 403);
+      }
+
       [application] = await EduFinanceApplication.create([{
         ...normalized,
         tenantId: ctx.tenantId,

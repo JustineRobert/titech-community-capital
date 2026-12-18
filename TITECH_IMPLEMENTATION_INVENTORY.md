@@ -1,3 +1,28 @@
+# 18 December 2026 — EduFinance intake consent, UbuntuFloat fail-closed correction and enterprise source verification
+
+**Product:** TITech Community Capital  
+**Registered entity:** TITECH CAPITAL - SMC LTD.  
+**ERN:** 80049233029029 (owner-supplied; not independently registry-verified here)  
+**Official tagline:** Community Finance. Stronger Together.  
+**Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**Official contacts:** titechcapital@gmail.com · +256782397907 · WhatsApp +256772123546 · P.O. Box 601200  
+**Repository:** https://github.com/JustineRobert/titech-community-capital  
+**Frontend:** https://titech-community-capital.vercel.app/  
+**Backend:** https://titech-community-capital.onrender.com  
+
+
+**Input archive:** `titech-community-capital-main.zip` · SHA-256 `3b1a5c5393e4f05e763e8e35ef31227025c7f3e3dafdca13748a542202b77ddc` · ZIP comment `bc6b03969792cdcdf6a4332c957ccf9b4d9cd3c6` (archive metadata only; not a Git commit). Archive contains no `.git` directory.
+
+**Applied:** EduFinance parent/guardian intake screen and API service now use the canonical purpose-specific consent service, bind school-specific consent to the authenticated applicant, verify consent in the application transaction, preserve idempotency and list only the applicant's applications. The data-sharing notice is limited to school-specific application and invoice-reference verification; no lender or credit bureau disclosure is implied. UbuntuFloat capability discovery now correctly disables the unmounted advance application workflow due to legacy/active agent-model mismatch and shows provider identity mapping unavailable. Added regression contracts, en/sw/fr/ar keys and semantic-token CSS. Existing nine-colour theme, logo, auth, tenant, payment, ledger and RBAC authorities are retained.
+
+**Focused evidence:** UbuntuFloat combined module and native contract suite 25/25 pass (the 13-case npm command is a subset, not additional unique cases); EduFinance backend 17/17; EduFinance frontend 9/9; inclusive onboarding 34/34; Payroll Node-native subset 14/14; i18n native 27/27; official theme audit 25 checks; organization profile, contacts, financial static, RBAC, enterprise contract and hosting gates pass; repository syntax gate parses 2,714 JS/TS-family files. See `docs/evidence/2026-12-18-enterprise-agent-payroll-edufinance/`.
+
+**Limitations:** actual runtime is Node 22.16.0/npm 10.9.2 instead of required Node 24.15.0/npm 11+. Backend build is blocked by missing `pino`; frontend build by missing `vite`; Jest/Vitest unavailable. i18n validation separately reports six pre-existing TITechChat common-key gaps; all 659 keys are present per locale and new non-English translations are `PENDING_HUMAN_REVIEW`. Mongo replica-set, Redis, browser E2E, provider sandbox/UAT, bank/lender/insurer partner evidence, and live financial paths are not verified. The GitHub main public page exposed only short commit id `bc6b039`; exact full SHA and correspondence with uploaded ZIP are unknown. Vercel SHA, Render SHA and backend health/readiness remain unverified.
+
+**Release:** `NOT READY — SOURCE REMEDIATION PARTIAL`; production approval gate is blocked on protected human evidence. Keep `productionApproved=false`. No GitHub push, Vercel/Render deployment or live-money operation is claimed.
+
+---
+
 # 17 December 2026 — full-platform source-snapshot remediation and changed-file discovery
 
 **Identity:** TITech Community Capital · TITECH CAPITAL - SMC LTD. · Community Finance. Stronger Together.

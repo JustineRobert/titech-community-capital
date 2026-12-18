@@ -58,7 +58,10 @@ test('live money-moving capabilities remain hard-disabled even when application 
     TITECH_UBUNTFLOAT_SWAP_LIVE_ENABLED: 'true',
   });
   assert.equal(capabilities.capabilities.coreAgentManagement.enabled, true);
-  assert.equal(capabilities.capabilities.advanceApplications.enabled, true);
+  assert.equal(capabilities.capabilities.advanceApplications.enabled, false);
+  assert.match(capabilities.capabilities.advanceApplications.reason, /not mounted in the active UbuntuFloat routes/i);
+  assert.equal(capabilities.capabilities.providerIdentityMapping.enabled, false);
+  assert.equal(capabilities.officialTagline, 'Community Finance. Stronger Together.');
   assert.equal(capabilities.capabilities.liveDisbursement.enabled, false);
   assert.equal(capabilities.capabilities.swapLiveTransfers.enabled, false);
   assert.equal(capabilities.capabilities.communitySavingsRecovery.enabled, false);

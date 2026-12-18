@@ -18,6 +18,7 @@ test('EduFinance is mounted in the canonical authenticated tenant route registry
 test('EduFinance application routes require server feature flag and specific self-service permissions', () => {
   const routes = fs.readFileSync(path.join(backendRoot, 'modules/edufinance/eduFinance.routes.js'), 'utf8');
   assert.match(routes, /requireCapabilityFlag\('TITECH_EDUFINANCE_APPLICATIONS_ENABLED'\)/);
+  assert.match(routes, /post\('\/applications\/consent',[\s\S]{0,160}requirePermission\('edufinance:application:create:own'\)/);
   assert.match(routes, /requirePermission\('edufinance:application:create:own'\)/);
   assert.match(routes, /requirePermission\('edufinance:application:read:own'\)/);
   assert.equal(hasPermission({ role: 'MEMBER' }, 'edufinance:application:create:own'), true);
@@ -48,6 +49,7 @@ test('EduFinance applicant service does not create independent loan, payment or 
 
 test('EduFinance activation switches are fail-closed in the provided environment template', () => {
   const env = fs.readFileSync(path.join(backendRoot, '.env.example'), 'utf8');
+  const productionEnv = fs.readFileSync(path.join(backendRoot, '.env.production.example'), 'utf8');
   for (const name of [
     'TITECH_EDUFINANCE_APPLICATIONS_ENABLED',
     'TITECH_EDUFINANCE_LIVE_DISBURSEMENT_ENABLED',
@@ -56,5 +58,8 @@ test('EduFinance activation switches are fail-closed in the provided environment
     'TITECH_EDUFINANCE_LENDER_APPROVED',
     'TITECH_EDUFINANCE_REGULATORY_APPROVED',
     'TITECH_EDUFINANCE_PRODUCTION_APPROVED',
-  ]) assert.match(env, new RegExp(`^${name}=false$`, 'm'));
+  ]) {
+    assert.match(env, new RegExp(`^${name}=false$`, 'm'));
+    assert.match(productionEnv, new RegExp(`^${name}=false$`, 'm'));
+  }
 });
