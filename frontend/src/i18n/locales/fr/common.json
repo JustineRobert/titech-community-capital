@@ -49,5 +49,18 @@
   "language.deviceOnly": "La préférence linguistique est enregistrée sur cet appareil.",
   "language.syncPending": "La langue est active ici ; la synchronisation du compte est en attente.",
   "language.retry": "Réessayer la synchronisation",
-  "language.deviceUnavailable": "Le stockage du navigateur est indisponible ; ce choix peut être perdu à la fermeture de la page."
+  "language.deviceUnavailable": "Le stockage du navigateur est indisponible ; ce choix peut être perdu à la fermeture de la page.",
+  "chat.status.accessDeniedHeading": "L’accès à la messagerie n’est pas disponible",
+  "chat.status.disabledHeading": "TITechChat est momentanément indisponible",
+  "chat.status.accessDeniedBody": "Votre compte n’est pas autorisé à accéder à cet espace de conversation.",
+  "chat.status.disabledBody": "Ce service est temporairement désactivé pendant la vérification de ses contrôles opérationnels.",
+  "chat.status.note": "Vos messages et votre accès aux conversations restent protégés par les autorisations de votre compte et les limites de votre établissement.",
+  "chat.status.retry": "Vérifier à nouveau la disponibilité",
+  "chat.dashboard.category": "Communication communautaire",
+  "chat.dashboard.eyebrow": "TITechChat",
+  "chat.dashboard.description": "Conversations sécurisées et limitées à l’établissement pour les utilisateurs autorisés.",
+  "chat.dashboard.status": "La disponibilité dépend de votre établissement et de vos autorisations.",
+  "chat.dashboard.cta": "Ouvrir TITechChat",
+  "chat.dashboard.accessLabel": "Ouvrir les conversations sécurisées",
+  "chat.status.serverGated": "Cet espace est soumis aux contrôles de disponibilité et d’accès côté serveur."
 }

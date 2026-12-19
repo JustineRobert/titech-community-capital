@@ -1,0 +1,49 @@
+change_type,path,description
+Modified,README.md,"Dated source-overlay, test and release status."
+Modified,TITECH_IMPLEMENTATION_INVENTORY.md,New dated inventory overlay and changed-file pointer.
+Modified,TITECH_PLATFORM_TRUTH.md,New dated platform truth entry; prior records retained.
+New,TITech_Implementation_Change_Report_2026-12-19.md,Owner-facing implementation and readiness report.
+New,backend/middleware/requestLocale.js,"Canonical API request locale context; no auth, tenancy or financial authority."
+Modified,backend/routes/index.js,Single middleware mount in canonical /api registry.
+New,backend/tests/unit/platform/requestLocale.test.mjs,"Seven request locale, middleware and wiring tests."
+Modified,backend/utils/localePreferences.js,Weighted Accept-Language parsing and allowlisted request locale precedence.
+New,docs/evidence/2026-12-19-platform-i18n-payroll-increment/CHANGE_DISCOVERY.md,Step-by-step folder/file discovery.
+New,docs/evidence/2026-12-19-platform-i18n-payroll-increment/EXECUTION_REPORT.md,Executive implementation truth.
+New,docs/evidence/2026-12-19-platform-i18n-payroll-increment/FILE_CHANGE_MANIFEST.csv,Machine-readable change inventory.
+New,docs/evidence/2026-12-19-platform-i18n-payroll-increment/OPEN_BLOCKERS.md,Remaining internal and external dependencies.
+New,docs/evidence/2026-12-19-platform-i18n-payroll-increment/SOURCE_AND_DEPLOYMENT_IDENTITY.md,GitHub/ZIP/Vercel/Render source and deployment identity.
+New,docs/evidence/2026-12-19-platform-i18n-payroll-increment/TEST_RESULTS.md,Test commands and outcomes.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/contacts-gate.json,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/edufinance-backend.tap.txt,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/edufinance-frontend.tap.txt,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/financial-static-gate.json,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/i18n-and-request-locale.tap.txt,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/i18n-production-gate.json,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/i18n-validation.json,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/inclusive-onboarding.tap.txt,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/organization-profile-gate.json,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/payroll.tap.txt,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/production-approval-gate.txt,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/rbac-security-gate.json,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/supported-runtime-gate.txt,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/syntax-gate.txt,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/theme-audit.json,Raw current-run test/gate output; see TEST_RESULTS.md.
+Generated log,docs/evidence/2026-12-19-platform-i18n-payroll-increment/logs/zero-byte-regression-gate.txt,Raw current-run test/gate output; see TEST_RESULTS.md.
+Modified,frontend/src/i18n/locales/ar/common.json,Add missing TITechChat keys.
+New,frontend/src/i18n/locales/ar/payroll.json,Arabic payroll interface resource namespace; RTL human acceptance pending.
+Modified,frontend/src/i18n/locales/en/common.json,Add missing TITechChat keys.
+New,frontend/src/i18n/locales/en/payroll.json,English payroll interface resource namespace.
+Modified,frontend/src/i18n/locales/fr/common.json,Add missing TITechChat keys.
+New,frontend/src/i18n/locales/fr/payroll.json,French payroll interface resource namespace; human review pending.
+Modified,frontend/src/i18n/locales/sw/common.json,Add missing TITechChat keys.
+New,frontend/src/i18n/locales/sw/payroll.json,Kiswahili payroll interface resource namespace; human review pending.
+Modified,frontend/src/i18n/resources.js,Register payroll namespace in canonical four-locale resource map.
+Modified,frontend/src/pages/Payroll.jsx,"Use canonical useI18n, locale count formatting and translated UI status/labels."
+Modified,frontend/src/services/api.js,Send active UI locale headers through both Axios request clients.
+Generated,reports/i18n-coverage-2026-12-18.json,Current i18n structural validation output.
+Generated report,reports/i18n-human-review/2026-11-21-1146Z/qualified-human-review-gate.json,Current-run generated gate report.
+Generated,reports/official-company-contact-gate.json,Current contacts source gate output.
+Generated,reports/official-theme-audit.json,Current theme audit output.
+Generated,reports/rbac-security-gate.json,Current RBAC source gate output.
+Modified,scripts/i18n-core.test.mjs,Include payroll namespace parity and Payroll page key reference contract.
+New,docs/evidence/2026-12-19-platform-i18n-payroll-increment/SHA256SUMS.txt,Per-file checksum manifest for all other source/report/evidence changes; self-excluded from its own hashes.

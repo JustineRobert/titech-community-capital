@@ -49,5 +49,18 @@
   "language.deviceOnly": "Upendeleo wa lugha umehifadhiwa kwenye kifaa hiki.",
   "language.syncPending": "Lugha inatumika hapa; usawazishaji wa akaunti unasubiri.",
   "language.retry": "Jaribu kusawazisha tena",
-  "language.deviceUnavailable": "Hifadhi ya kivinjari haipatikani; chaguo hili linaweza kupotea ukurasa ukifungwa."
+  "language.deviceUnavailable": "Hifadhi ya kivinjari haipatikani; chaguo hili linaweza kupotea ukurasa ukifungwa.",
+  "chat.status.accessDeniedHeading": "Huna ruhusa ya kutumia gumzo",
+  "chat.status.disabledHeading": "TITechChat haipatikani kwa sasa",
+  "chat.status.accessDeniedBody": "Akaunti yako haina ruhusa ya kufikia eneo hili la mazungumzo.",
+  "chat.status.disabledBody": "Huduma hii imezimwa kwa muda wakati vidhibiti vyake vya uendeshaji vinathibitishwa.",
+  "chat.status.note": "Ujumbe wako na ufikiaji wa mazungumzo hulindwa na ruhusa za akaunti yako na mipaka ya taasisi yako.",
+  "chat.status.retry": "Angalia upatikanaji tena",
+  "chat.dashboard.category": "Mawasiliano ya jamii",
+  "chat.dashboard.eyebrow": "TITechChat",
+  "chat.dashboard.description": "Mazungumzo salama ya taasisi kwa watumiaji walioidhinishwa.",
+  "chat.dashboard.status": "Upatikanaji hutegemea taasisi na ruhusa zako.",
+  "chat.dashboard.cta": "Fungua TITechChat",
+  "chat.dashboard.accessLabel": "Fungua mazungumzo salama",
+  "chat.status.serverGated": "Eneo hili hudhibitiwa na ukaguzi wa upatikanaji na ruhusa unaofanywa na seva."
 }

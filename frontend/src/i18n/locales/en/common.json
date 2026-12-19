@@ -49,5 +49,18 @@
   "language.deviceOnly": "Language preference saved on this device.",
   "language.syncPending": "Language is active here; account synchronization is pending.",
   "language.retry": "Retry sync",
-  "language.deviceUnavailable": "Browser storage is unavailable; this selection may be lost when the page closes."
+  "language.deviceUnavailable": "Browser storage is unavailable; this selection may be lost when the page closes.",
+  "chat.status.accessDeniedHeading": "Chat access is not available",
+  "chat.status.disabledHeading": "TITechChat is currently unavailable",
+  "chat.status.accessDeniedBody": "Your account does not have permission to access this conversation workspace.",
+  "chat.status.disabledBody": "This service is temporarily disabled while its operational controls are being verified.",
+  "chat.status.note": "Your messages and conversation access remain protected by your account permissions and institution boundaries.",
+  "chat.status.retry": "Check availability again",
+  "chat.dashboard.category": "Community communication",
+  "chat.dashboard.eyebrow": "TITechChat",
+  "chat.dashboard.description": "Secure, institution-scoped conversations for authorized users.",
+  "chat.dashboard.status": "Availability depends on the institution and your permissions.",
+  "chat.dashboard.cta": "Open TITechChat",
+  "chat.dashboard.accessLabel": "Open secure conversations",
+  "chat.status.serverGated": "This workspace is controlled by server-side availability and access checks."
 }

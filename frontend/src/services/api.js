@@ -687,6 +687,14 @@ function requestKey(config) {
 // Header Utilities
 // ============================================================================
 
+function getActiveDisplayLocale() {
+  const value = typeof document !== 'undefined'
+    ? document.documentElement?.lang
+    : null;
+  const normalized = String(value || 'en').trim().replaceAll('_', '-').toLowerCase().split('-')[0];
+  return ['en', 'sw', 'fr', 'ar'].includes(normalized) ? normalized : 'en';
+}
+
 function ensureHeader(
   config,
   name,
@@ -1283,6 +1291,11 @@ api.interceptors.request.use(
       config.headers = {};
     }
 
+    // Propagate the active, allowlisted display locale. This header is never
+    // used for identity, tenant selection, permissions or financial decisions.
+    ensureHeader(config, 'Accept-Language', getActiveDisplayLocale());
+    ensureHeader(config, 'x-titech-locale', getActiveDisplayLocale());
+
     // ------------------------------------------------------------------------
     // Access Token
     // ------------------------------------------------------------------------
@@ -1425,6 +1438,9 @@ authApi.interceptors.request.use((config) => {
     config.headers = {};
   }
 
+  // Auth endpoints (including login) receive the same locale context.
+  ensureHeader(config, 'Accept-Language', getActiveDisplayLocale());
+  ensureHeader(config, 'x-titech-locale', getActiveDisplayLocale());
   ensureHeader(config, 'x-request-id', uuidv4());
   ensureHeader(config, 'x-correlation-id', uuidv4());
   ensureHeader(config, 'x-device-id', getDeviceId());

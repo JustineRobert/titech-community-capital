@@ -82,7 +82,7 @@ test('financial state keys explicitly distinguish request accepted from settled'
 
 
 test('every bundled namespace has matching non-empty keys and interpolation variables in all draft locales', () => {
-  assert.deepEqual(namespaces, ['auth', 'common', 'education', 'financial', 'inclusive', 'meetings']);
+  assert.deepEqual(namespaces, ['auth', 'common', 'education', 'financial', 'inclusive', 'meetings', 'payroll']);
   for (const namespace of namespaces) {
     const source = resources.en[namespace];
     for (const locale of ['sw', 'fr', 'ar']) {
@@ -118,4 +118,20 @@ test('Arabic interpolation isolates mixed-direction identifiers without reversin
 test('Arabic plural rules expose zero, one, two, few, many and other categories', () => {
   const categories = [0, 1, 2, 3, 11, 100].map((count) => selectPluralCategory(count, 'ar'));
   assert.deepEqual(categories, ['zero', 'one', 'two', 'few', 'many', 'other']);
+});
+
+test('Payroll workspace uses the canonical locale provider and all referenced payroll labels exist', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'frontend/src/pages/Payroll.jsx'), 'utf8');
+  assert.match(source, /useI18n/);
+  assert.match(source, /t\(`payroll\.\$\{key\}`/);
+  const referenced = [...source.matchAll(/p\('([^']+)'/g)].map((match) => match[1]);
+  const payroll = resources.en.payroll;
+  for (const key of new Set(referenced)) {
+    assert.equal(typeof payroll[key], 'string', `payroll.${key} must exist in English`);
+    assert.ok(payroll[key].trim(), `payroll.${key} must not be empty`);
+    for (const locale of ['sw', 'fr', 'ar']) {
+      assert.equal(typeof resources[locale].payroll[key], 'string', `${locale}/payroll.${key} must exist`);
+      assert.ok(resources[locale].payroll[key].trim(), `${locale}/payroll.${key} must not be empty`);
+    }
+  }
 });

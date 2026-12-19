@@ -45,6 +45,7 @@ import loanReadRoutes from './loan-read.routes.js';
 import savingsReadRoutes from './savings-read.routes.js';
 import bankConnectRoutes from '../modules/bankconnect/bankConnect.routes.js';
 import billingReadRoutes from '../commercial/api/billingRead.routes.js';
+import requestLocaleMiddleware from '../middleware/requestLocale.js';
 
 /**
  * =============================================================================
@@ -1859,6 +1860,10 @@ function registerRoutes(
 
         throw error;
     }
+
+    // Presentation-only locale negotiation is mounted once for the canonical
+    // API tree. Authentication, tenant resolution and RBAC remain route-owned.
+    app.use('/api', requestLocaleMiddleware);
 
     /*
      * Authentication routes remain on their existing public API paths.

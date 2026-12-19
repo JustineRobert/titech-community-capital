@@ -49,5 +49,18 @@
   "language.deviceOnly": "تم حفظ تفضيل اللغة على هذا الجهاز.",
   "language.syncPending": "اللغة مفعّلة هنا؛ ومزامنة الحساب قيد الانتظار.",
   "language.retry": "إعادة محاولة المزامنة",
-  "language.deviceUnavailable": "تخزين المتصفح غير متاح؛ وقد يُفقد هذا الاختيار عند إغلاق الصفحة."
+  "language.deviceUnavailable": "تخزين المتصفح غير متاح؛ وقد يُفقد هذا الاختيار عند إغلاق الصفحة.",
+  "chat.status.accessDeniedHeading": "الوصول إلى المحادثة غير متاح",
+  "chat.status.disabledHeading": "خدمة TITechChat غير متاحة حاليًا",
+  "chat.status.accessDeniedBody": "لا يملك حسابك صلاحية الوصول إلى مساحة المحادثات هذه.",
+  "chat.status.disabledBody": "تم تعطيل هذه الخدمة مؤقتًا إلى حين التحقق من ضوابط تشغيلها.",
+  "chat.status.note": "تظل رسائلك وإمكانية الوصول إلى المحادثات محمية بصلاحيات حسابك وحدود مؤسستك.",
+  "chat.status.retry": "إعادة التحقق من التوفر",
+  "chat.dashboard.category": "التواصل المجتمعي",
+  "chat.dashboard.eyebrow": "TITechChat",
+  "chat.dashboard.description": "محادثات آمنة ضمن المؤسسة للمستخدمين المخولين.",
+  "chat.dashboard.status": "يعتمد التوفر على مؤسستك والصلاحيات الممنوحة لحسابك.",
+  "chat.dashboard.cta": "فتح TITechChat",
+  "chat.dashboard.accessLabel": "فتح المحادثات الآمنة",
+  "chat.status.serverGated": "تخضع مساحة العمل هذه لضوابط التوفر والوصول التي يفرضها الخادم."
 }

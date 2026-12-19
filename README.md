@@ -1,3 +1,19 @@
+# 19 December 2026 — multilingual API propagation, Payroll localization and full-platform source revalidation
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**Owner-supplied organization records:** ERN 80049233029029 · titechcapital@gmail.com · +256782397907 · WhatsApp +256772123546 · P.O. Box 601200.
+
+This archive-local increment extends the existing single locale authority: supported `Accept-Language` parsing and request-scoped locale resolution now run through one middleware mounted in the canonical `/api` registry; the standard API and authentication clients both send the active allowlisted UI locale. Existing locale preference persistence and authenticated account preference remain canonical. Payroll now has a registered `payroll` namespace in English, Kiswahili, French and Arabic, and its existing workspace uses `useI18n` for visible labels, actions, statuses and display counts. Missing TITechChat common resource keys are supplied in all four locales. No second router, auth, tenant, payment, ledger, reconciliation or localization authority was introduced.
+
+Current checks: 111 distinct Node-native tests PASS across locale/request context (37), Payroll (14), EduFinance backend (17), EduFinance frontend contracts (9) and inclusive onboarding/insurer contracts (34). i18n structure 37 checks PASS with 748/748 keys per locale. Official theme audit 25 checks PASS (96 CSS files; 17 dashboard contracts); organization profile 14/14; company contacts 9/9; financial static gate PASS (12 canonical files); RBAC PASS; syntax gate parses 2,716 JS/TS-family files.
+
+**Release is still PARTIALLY COMPLETED — BLOCKED.** Node 22.16.0/npm 10.9.2 are below Node >=24.15.0/npm >=11. Backend build fails on missing `pino`; frontend build fails because `vite` is absent. i18n production gate remains `BLOCKED_HUMAN_REVIEW` (qualified reviewer profiles, translation approvals, Arabic RTL visual acceptance and cross-locale browser E2E are missing). MongoDB/Redis, browser E2E, live provider UAT, complete EduFinance school/lender/disbursement/repayment money path, complete payroll employer/beneficiary/fee/settlement lifecycle and production deployments are not verified. Uploaded ZIP has no `.git`; base commit permalink is `15c875f3398daa40d2b6b69f2be26699b1719cac`, but latest `main` tip and Vercel/Render deployed SHAs are not independently established. No push, PR, deployment or live-money operation is claimed. `productionApproved=false`.
+
+Detailed evidence and file-by-file discovery: `docs/evidence/2026-12-19-platform-i18n-payroll-increment/`.
+
+---
+
 # 17 December 2026 — full-platform source-snapshot verification
 
 **TITech Community Capital** · **TITECH CAPITAL - SMC LTD.** · **Community Finance. Stronger Together.**
