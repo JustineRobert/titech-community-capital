@@ -5,6 +5,7 @@ import { AlertCircle, CheckCircle2, FileUp, RefreshCw, Send, ShieldCheck, Trash2
 import { toast } from 'react-toastify';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n/I18nProvider.jsx';
+import { PAYROLL_WORKFLOW_PROVIDERS, PAYROLL_WORKFLOW_STAGES } from '../features/payroll/payrollWorkflow';
 import {
   createWebhookSubscription,
   deleteWebhookSubscription,
@@ -209,6 +210,52 @@ export default function Payroll() {
         </div>
         <ShieldCheck aria-hidden="true" size={34} />
       </header>
+
+      <section
+        className="titech-payroll__workflow titech-brand-card"
+        aria-labelledby="payroll-workflow-title"
+        data-display-only="true"
+      >
+        <div className="titech-payroll__workflow-heading">
+          <div>
+            <p className="titech-payroll__eyebrow">{p('workflow.eyebrow')}</p>
+            <h2 id="payroll-workflow-title">{p('workflow.title')}</h2>
+            <p>{p('workflow.description')}</p>
+          </div>
+          <ShieldCheck aria-hidden="true" size={28} />
+        </div>
+        <ol className="titech-payroll__workflow-list" aria-label={p('workflow.title')}>
+          {PAYROLL_WORKFLOW_STAGES.map((stage, index) => (
+            <li
+              className={`titech-payroll__workflow-step${stage.terminal ? ' titech-payroll__workflow-step--terminal' : ''}`}
+              data-workflow-stage={stage.id}
+              key={stage.id}
+            >
+              <span className="titech-payroll__workflow-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div className="titech-payroll__workflow-content">
+                <h3>{p(stage.titleKey)}</h3>
+                <p>{p(stage.detailKey)}</p>
+                {stage.id === 'payment-channels' && (
+                  <div className="titech-payroll__provider-grid" aria-label={p('workflow.providersLabel')}>
+                    {PAYROLL_WORKFLOW_PROVIDERS.map((provider) => (
+                      <article className="titech-payroll__provider" key={provider.id}>
+                        <h4>{p(provider.titleKey)}</h4>
+                        <p>{p(provider.detailKey)}</p>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {index < PAYROLL_WORKFLOW_STAGES.length - 1 && (
+                <span className="titech-payroll__workflow-connector" aria-hidden="true">↓</span>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p className="titech-payroll__workflow-note" role="note">{p('workflow.note')}</p>
+      </section>
 
       <section className="titech-payroll__metrics" aria-label={p('summaryLabel')}>
         <div className="titech-payroll__metric"><span>{p('rows')}</span><strong>{reportStatus === 'loaded' ? formatNumber(summary.rows) : reportStatus === 'loading' ? '—' : p('unavailable')}</strong></div>

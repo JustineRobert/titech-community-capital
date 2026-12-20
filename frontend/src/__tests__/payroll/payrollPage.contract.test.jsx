@@ -35,6 +35,8 @@ describe('Payroll page RBAC contract', () => {
     expect(screen.queryByRole('button', { name: /Process batch/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /Upload payroll/i })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Simulator audit trail/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Employer-to-employee payroll flow/i })).toBeInTheDocument();
+    expect(screen.getByText(/Illustrative target workflow only/i)).toBeInTheDocument();
   });
 
   it('allows tenant administrators to view reports and audit history without payroll mutation controls', async () => {

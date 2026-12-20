@@ -200,3 +200,161 @@
   border-radius: 0.6rem;
   color: var(--titech-official-navy);
 }
+
+/* Employer-to-employee payroll flow: semantic tokens keep both official themes. */
+.titech-payroll__workflow {
+  display: grid;
+  gap: 1rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 1rem;
+  padding: 1.1rem;
+  background: var(--titech-color-surface);
+  color: var(--titech-color-text);
+}
+
+.titech-payroll__workflow-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.titech-payroll__workflow-heading h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+}
+
+.titech-payroll__workflow-heading p:not(.titech-payroll__eyebrow) {
+  margin: 0.4rem 0 0;
+  color: var(--titech-color-text-muted);
+}
+
+.titech-payroll__workflow-heading > svg {
+  flex: 0 0 auto;
+  color: var(--titech-official-electric-blue);
+}
+
+.titech-payroll__workflow-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: payroll-workflow;
+}
+
+.titech-payroll__workflow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 0.8rem;
+  background: var(--titech-color-surface-muted);
+}
+
+.titech-payroll__workflow-index {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  color: var(--titech-official-white);
+  background: var(--titech-official-deep-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.titech-payroll__workflow-content {
+  min-width: 0;
+}
+
+.titech-payroll__workflow-content h3 {
+  margin: 0;
+  color: var(--titech-color-text);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.titech-payroll__workflow-content > p {
+  margin: 0.3rem 0 0;
+  color: var(--titech-color-text-muted);
+  line-height: 1.55;
+}
+
+.titech-payroll__workflow-connector {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: -0.55rem 0 -0.65rem;
+  color: var(--titech-color-text-subtle);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.titech-payroll__provider-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+.titech-payroll__provider {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--titech-color-border-strong);
+  border-radius: 0.65rem;
+  background: var(--titech-color-surface);
+}
+
+.titech-payroll__provider h4 {
+  margin: 0;
+  color: var(--titech-color-text);
+  font-size: 0.9rem;
+}
+
+.titech-payroll__provider p {
+  margin: 0.35rem 0 0;
+  color: var(--titech-color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.titech-payroll__workflow-step--terminal {
+  border-color: var(--titech-state-success);
+  background: var(--titech-success-surface);
+}
+
+.titech-payroll__workflow-step--terminal .titech-payroll__workflow-index {
+  background: var(--titech-state-success);
+}
+
+.titech-payroll__workflow-note {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-inline-start: 3px solid var(--titech-official-gold);
+  border-radius: 0.4rem;
+  background: var(--titech-color-surface-muted);
+  color: var(--titech-color-text-muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .titech-payroll__provider-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titech-payroll__workflow,
+  .titech-payroll__workflow * {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

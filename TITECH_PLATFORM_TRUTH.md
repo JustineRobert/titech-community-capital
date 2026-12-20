@@ -1,3 +1,17 @@
+# 19 December 2026 — payroll workflow UI and enterprise source revalidation
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**Owner-supplied record:** ERN 80049233029029 · titechcapital@gmail.com · +256782397907 · WhatsApp +256772123546 · P.O. Box 601200.
+
+The existing Payroll workspace now includes a responsive, accessible, theme-token-based employer-to-employee workflow guide based on the supplied reference image. It is explicitly display-only; provider names are not live integrations and “employees paid” is not asserted without verified provider outcomes and ledger reconciliation. Added 25 new payroll-workflow translation labels per locale (`en`, `sw`, `fr`, `ar`), a five-test Node-native contract suite and registration in the root `test:ci` chain. No separate payroll, provider, payment, ledger, tenant, authentication or theme authority was added.
+
+Selected native suites: **175 PASS / 0 FAIL**. Structural i18n: 773 keys per locale; official theme audit: 17 dashboard contracts and 96 CSS files; organization/contact, financial static, RBAC, implementation, zero-byte and syntax gates pass. Supported runtime, full backend/frontend builds, qualified multilingual approvals, production approval, remote Git identity and deployed Vercel/Render SHAs remain blocked or unverified. Input ZIP SHA-256: `02fe8bee9026a2d47889b3fee88ddf45b18e46d7a35bdb13db34b087317dbda2`; no `.git` folder. No push, PR, deployment or live-money operation is claimed. **`productionApproved=false`.**
+
+Detailed results and exact file discovery: [`docs/evidence/2026-12-19-enterprise-payroll-workflow/`](docs/evidence/2026-12-19-enterprise-payroll-workflow/).
+
+---
+
 # 19 December 2026 — multilingual API propagation, Payroll localization and full-platform source revalidation
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
