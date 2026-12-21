@@ -7,7 +7,7 @@ test('CSV cells quote delimiters and escape embedded quotes', () => {
 });
 
 test('CSV text cells neutralize spreadsheet formula prefixes', () => {
-  for (const value of ['=1+1', '+CMD()', '-2+3', '@SUM(A1:A2)', '  =1+1']) {
+  for (const value of ['=1+1', '+CMD()', '-2+3', '@SUM(A1:A2)', '  =1+1', '\t=1+1', '\r\n@SUM(A1:A2)']) {
     assert.equal(escapeCsvCell(value).startsWith('"\''), true);
   }
 });

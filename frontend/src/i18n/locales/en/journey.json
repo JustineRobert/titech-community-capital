@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Target operating sequence",
+  "title": "The intended TITech operating journey",
+  "description": "Institutions move through governed onboarding, member readiness and verified financial operations before an institutional pilot is accepted.",
+  "disclaimer": "This is the target workflow, not a live completion indicator. A stage is complete only when its authenticated, tenant-scoped workflow and required evidence have been independently verified.",
+  "criticalGate": "Critical financial proof gate · evidence required",
+  "stage1Title": "Institution onboarding",
+  "stage1Detail": "Application → KYB → approval → tenant provisioning",
+  "stage2Title": "Community group formation",
+  "stage2Detail": "Create and govern a SACCO, VSLA, Chama, ROSCA or cooperative.",
+  "stage3Title": "New-member onboarding",
+  "stage3Detail": "Invitation → registration → verification → consent → approval",
+  "stage4Title": "Financial readiness",
+  "stage4Detail": "Group policy → financial-account mapping → authorization",
+  "stage5Title": "Verified financial operations",
+  "stage5Detail": "Contribution → payment → settlement → ledger → reconciliation",
+  "stage6Title": "Institutional pilot and ongoing operations",
+  "stage6Detail": "Monitoring → reporting → support → audit → acceptance"
+}

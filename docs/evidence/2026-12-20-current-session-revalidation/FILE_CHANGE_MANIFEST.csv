@@ -1,0 +1,32 @@
+status,category,path,original_sha256,current_sha256
+ADDED,"Backend security, export and test code",backend/tests/unit/security/fraudLogEncryption.test.mjs,,fa22567f90fe173a79520a64da6b07eef23790b88cbe33638d0ef36418410fc4
+ADDED,"Backend security, export and test code",backend/utils/encryption.js,,519ceab84de89d12b1e867120d634f860933a4e5cd9430abc932fe5d65997b8d
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/CURRENT_SESSION_REVALIDATION.md,,0f351683a3df6eb533a0480871eb063af6f13f17e3e5ded05843475f998f6f8d
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/FILE_CHANGE_MANIFEST.csv,,self-referential: excluded
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/FILE_DISCOVERY.md,,f450bc097ea0fdb3e6b2510f3b7b2c0477962f0609310bd64757497d2f1d8b13
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/OPEN_BLOCKERS.md,,b44bcae2700a042ff2aead076892adca69dfe1ad8b4faffd38cf0ece9289ebd6
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/README.md,,bb295cb37ceaf07b7acbbf9da4b0c725bbe4053863d260c96d8dadb5f8bf06a0
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/SOURCE_BASELINE.md,,e2e1b719769aed25b2b65bff9bffdf98b718f3807206ed1053f88dc866c493de
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/STEP_BY_STEP_FILE_DISCOVERY.md,,d940baf61a187ebdd777f97e5594848cd7c6a39f69188507c889d5c73746c2f8
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/TEST_RESULTS.md,,5282875a789d8833a80bd60c99adcf5d56332a1d55f4446b352bb3df9f405c74
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/focused-checks.log,,3aa1f5639c8f8a4a2ebd80342b60ca22f3761a343f3d211ed4dfb6ba90baf667
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/node-test-csv-export.log,,31255047378ad928a6ceb8dea65eb1862dc4a58c93e0ab0fc69d17756666f366
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/npm-run-build.log,,8ffe52ebf5e77b8fb83d5283d8cb0b1e4a253aa1bd3236e71b7a92dd0ef60adb
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/npm-run-check-runtime.log,,eb5bc8aac2d7806555e3900161c01c79967efb3548312d07930e2685a80b6893
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/npm-run-enterprise-remediation-gate-after-fix.log,,364af33a4c123c63e8e72d4556c3812b059ff86144d14d6ead359a6e655111cd
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/npm-run-test-ci-after-fixes.log,,4506ad6c3881788d4e63de3e4256d7f90d7e25289e6e9be8ff261c68c462f84d
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/npm-run-test-csv-export.log,,d8b1086553226b888a46eaf0a885675b1b7141ab18bbe55ac696b9c2e52653c8
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/npm-run-test-fraudlog-encryption.log,,8534a592a3d91db06d56742ebb3445e78d3781d1ff287cd265228076a35c23aa
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/npm-run-test-logging-diagnostics.log,,6feb79c8f9dc4f714dd693a15b3abdeaa50a752265ef180ff0aa69a24db54148
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/npm-run-titech-critical-gates-after-fixes.log,,40f3218bf63bf28a68d0bd9fb4e3cd2b4e38ae7da26a3d8680fa3977f0713ac4
+ADDED,Session evidence and raw logs,docs/evidence/2026-12-20-current-session-revalidation/logs/npm-run-validate-syntax-after-fixes.log,,e26758e46c70c7d9662a31f3caa08af4b8f15b769d6e660f09ab06302b4b463e
+MODIFIED,"Backend security, export and test code",backend/.env.production.example,c58c039b1caa8b8b45f832771f05bd0038864861c375843461869872fd73ea87,949dfa7032ccba152692dc477a8908a03027f385dc3cee1686cce87705492819
+MODIFIED,"Backend security, export and test code",backend/tests/unit/utils/csvExport.test.mjs,39d3a1d29aed991a57e3561b60ed0d6e62c907faa5efe815ebf591dfd1f7e26b,27118fd4120e81d4b32f92386929193efb0cabcc8581652ff84f38c9401184a3
+MODIFIED,"Backend security, export and test code",backend/utils/csvExport.js,97477f5ed3a8fe11da07a17d0c91f59576005f0db1e57227420d317a80ffc5ec,918ef3866e63830a382c332bb962a8b6e0c1bc5fd55df8e37337ab6cf474e0b8
+MODIFIED,Canonical platform status documentation,TITECH_IMPLEMENTATION_INVENTORY.md,932d62fd3941c32a1f09fa91d146ca27dc070074e27fe59b2c507b2c64ed6e3f,5b6b4dd8da35080e3ffd01ee487ce749f46163d9f8d2ce7675583cdbefee9e50
+MODIFIED,Canonical platform status documentation,TITECH_PLATFORM_TRUTH.md,4ca975c3a72fb3acfaa53b278b2f7cbdf3c7e45efb88f26e3a0b2f6ef0eb91d6,77a9b876220541578944818c42952b7dec8e8284a6b1ff34782155ac0bee5362
+MODIFIED,Generated audit evidence,reports/i18n-coverage-2026-12-20.json,c74245163ba1f477010a61b2cfc9d420dd07e412e5cce1540339223c03cc7229,58f9f42f8447a0bd27a7f8146cd05358c06a16f049d9c19770054a1ba5897f05
+MODIFIED,Generated audit evidence,reports/official-company-contact-gate.json,ab0543390ad82160e2f3167272b98b5565730ec903228a60bdd8e32b03323924,c5004df7a99f7efc23bcdaea9cf4c0a592bac912104ee9152bbda669e96f796f
+MODIFIED,Generated audit evidence,reports/official-theme-audit.json,deb0c1a4ef1a615478527691844c6c8597e6c92df8f8127df37b4a044d3486f9,82893bde15c740b19cf7f45e757320b792f69e54a33bb2bc086b5efe8d7e48d9
+MODIFIED,Generated audit evidence,reports/rbac-security-gate.json,34fb2c45ed26183fd0d8ae854798a0970fddea0ed8bf1775bf7b5edd955cbc11,5df50c539b8c834c398402e7256434be2a7b7dcb14bd70f6e1925602d1536b95
+MODIFIED,Root test/CI command registry,package.json,4a115b970b5fbd7cdb1abdf7a637873c6adeec8fe87f7d213b79ef98ef983c04,eb22b3b29f5814e26a3d6c901a2eb2e97de5bd4b70cc2231336a05ad13254759

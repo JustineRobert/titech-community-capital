@@ -6,9 +6,16 @@
  */
 export function escapeCsvCell(value, { formulaSafe = true } = {}) {
   const raw = value === null || value === undefined ? '' : String(value);
-  const normalized = formulaSafe && /^[\u0000-\u0020]*[=+\-@]/.test(raw)
-    ? `'${raw}`
-    : raw;
+  let firstMeaningfulCharacter = 0;
+  while (firstMeaningfulCharacter < raw.length && raw.charCodeAt(firstMeaningfulCharacter) <= 0x20) {
+    firstMeaningfulCharacter += 1;
+  }
+  const formulaPrefix = raw[firstMeaningfulCharacter];
+  const startsWithFormula = formulaPrefix === '='
+    || formulaPrefix === '+'
+    || formulaPrefix === '-'
+    || formulaPrefix === '@';
+  const normalized = formulaSafe && startsWithFormula ? `'${raw}` : raw;
   return `"${normalized.replaceAll('"', '""')}"`;
 }
 

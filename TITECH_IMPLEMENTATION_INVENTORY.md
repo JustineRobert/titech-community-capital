@@ -1,3 +1,16 @@
+# 20 December 2026 — current-session source revalidation and security remediation
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The current owner-supplied ZIP (`7fae6fc6a56da6b08b549bb80402a4bd2448b953fc492af774102b604a573540`, no `.git`) was compared byte-for-byte before editing. This archive-local increment fills the missing FraudLog encryption module using AES-256-GCM with an HKDF-derived purpose-specific key and fail-closed secret validation; adds seven dedicated tests and a production environment-template placeholder; replaces a control-character regex in the CSV formula-injection guard with explicit leading-character scanning; extends CSV tests for tabs and CR/LF prefixes; and registers encryption/logging/CSV-export regression tests in root `test:ci`. The existing six-stage Platform Home journey, official nine-colour palette, semantic light/dark theme system and existing canonical auth, tenant, RBAC, payment, ledger and reconciliation architectures are retained.
+
+**Evidence:** `npm run test:ci` reached 566 Node-native tests (566 PASS / 0 FAIL / 0 skipped) before the missing backend Jest executable stopped the chain. Additional CSV unit tests are 4/4. The focused journey/home/payroll/MindCare/UbuntuFloat/i18n/organization/contact suites and new FraudLog/logging tests are all green. Syntax validation parsed 2,722 JS/TS-family files. The strict enterprise remediation gate retains one warning for CommonJS export seams under the ESM package boundary. Node/npm, Pino, Jest and Vite availability prevent the full build/test chain. DB/Redis, browser E2E, live provider/settlement, ledger replay, current Git remote identity, deployment SHAs and external regulatory/partner/pilot approvals remain unverified. `productionApproved=false`.
+
+**Step-by-step discovery, exact delta and raw test logs:** `docs/evidence/2026-12-20-current-session-revalidation/`.
+
+---
+
 # 19 December 2026 — payroll workflow UI and enterprise source revalidation
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  

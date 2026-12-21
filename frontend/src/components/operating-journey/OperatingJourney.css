@@ -1,0 +1,178 @@
+.titech-operating-journey {
+  width: 100%;
+  margin: 24px 0 26px;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--titech-color-border);
+  border-radius: var(--titech-radius-xl);
+  color: var(--titech-color-text);
+  background: var(--titech-color-surface);
+  box-shadow: var(--titech-shadow-sm);
+}
+
+.titech-operating-journey__header {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.titech-operating-journey__eyebrow {
+  margin: 0 0 7px;
+  color: var(--titech-brand-electric-blue);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.titech-operating-journey__header h2 {
+  margin: 0;
+  color: var(--titech-color-text);
+  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+  letter-spacing: -0.035em;
+}
+
+.titech-operating-journey__header > p:last-child {
+  margin: 8px 0 0;
+  color: var(--titech-color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.titech-operating-journey__steps {
+  display: grid;
+  width: min(100%, 720px);
+  gap: 19px;
+  margin: 21px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.titech-operating-journey__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 17px;
+  border: 1px solid var(--titech-color-border);
+  border-radius: 13px;
+  color: var(--titech-color-text);
+  background: var(--titech-color-surface-muted);
+  text-align: start;
+}
+
+.titech-operating-journey__step:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: 22px;
+  top: calc(100% + 1px);
+  z-index: 1;
+  color: var(--titech-color-text-subtle);
+  content: '↓';
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.titech-operating-journey__number {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--titech-color-border-strong);
+  border-radius: 50%;
+  color: var(--titech-brand-deep-blue);
+  background: var(--titech-color-surface);
+  font-size: 0.72rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.titech-operating-journey__copy {
+  min-width: 0;
+}
+
+.titech-operating-journey__copy h3 {
+  margin: 0;
+  color: var(--titech-color-text);
+  font-size: 0.93rem;
+  font-weight: 800;
+}
+
+.titech-operating-journey__copy p {
+  margin: 4px 0 0;
+  color: var(--titech-color-text-muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.titech-operating-journey__step.is-proof-gate {
+  border-color: var(--titech-state-success);
+  background: var(--titech-success-surface);
+}
+
+.titech-operating-journey__step.is-proof-gate .titech-operating-journey__number {
+  border-color: var(--titech-state-success);
+  color: var(--titech-state-success);
+}
+
+.titech-operating-journey__proof-label {
+  display: inline-flex;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--titech-success-surface);
+  border-radius: 999px;
+  color: var(--titech-state-success);
+  background: var(--titech-color-surface);
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.titech-operating-journey__disclaimer {
+  width: min(100%, 720px);
+  margin: 17px auto 0;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--titech-brand-electric-blue);
+  color: var(--titech-color-text-muted);
+  background: var(--titech-color-surface-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 600px) {
+  .titech-operating-journey {
+    margin-block: 18px 22px;
+    padding: 16px 12px;
+  }
+
+  .titech-operating-journey__steps {
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  .titech-operating-journey__step {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 9px;
+    padding: 12px 11px;
+  }
+
+  .titech-operating-journey__number {
+    width: 25px;
+    height: 25px;
+  }
+
+  .titech-operating-journey__step:not(:last-child)::after {
+    inset-inline-start: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titech-operating-journey,
+  .titech-operating-journey * {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+  }
+}

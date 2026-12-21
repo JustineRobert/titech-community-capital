@@ -31,6 +31,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import TITECH_BRAND from '../../branding/brand';
 import { getNavigationItems } from '../../navigation/navigationRegistry';
+import OperatingJourney from '../../components/operating-journey/OperatingJourney.jsx';
 import './PlatformHomePage.css';
 
 const SERVICE_ICONS = Object.freeze({
@@ -221,6 +222,8 @@ export default function PlatformHomePage() {
               <img src={TITECH_BRAND.assets.icon192} alt="" width="88" height="88" />
             </div>
           </div>
+
+          <OperatingJourney />
 
           <div className="platform-home__catalog-heading">
             <div>

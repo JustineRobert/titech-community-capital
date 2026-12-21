@@ -66,3 +66,12 @@ test('inclusive onboarding discovery remains partner-governed and does not claim
   assert.match(backendEnvironment, /TITECH_REFUGEE_ONBOARDING_ENABLED=false/);
   assert.match(backendEnvironment, /TITECH_INSURANCE_ONBOARDING_ENABLED=false/);
 });
+
+
+test('Platform Home includes the institutional operating journey as informational guidance', async () => {
+  const operatingJourney = await readFile(new URL('../../frontend/src/components/operating-journey/OperatingJourney.jsx', import.meta.url), 'utf8');
+  assert.match(pageSource, /<OperatingJourney\s*\/>/);
+  assert.match(operatingJourney, /The target operating sequence|read-only explanation/i);
+  assert.match(operatingJourney, /journey\.disclaimer/);
+  assert.match(operatingJourney, /dir=\{direction\}/);
+});

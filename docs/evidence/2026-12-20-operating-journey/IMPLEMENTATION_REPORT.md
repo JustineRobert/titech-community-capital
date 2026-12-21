@@ -1,0 +1,131 @@
+# TITech Community Capital — 20 December 2026 operating-journey increment
+
+**Product:** TITech Community Capital  
+**Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together.  
+**Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**Owner-supplied ERN:** 80049233029029  
+**Official contacts in the existing canonical organization profile:** titechcapital@gmail.com · +256782397907 · WhatsApp +256772123546 · P.O. Box 601200, Clock Tower, Uganda  
+**Repository source provided:** `titech-community-capital-main.zip`  
+**Input ZIP SHA-256:** `d9d07f41176bfbb65f10a8c92f7549e4a19f47f7035adf895106bdf1e72e6e0c`  
+**Working source root:** `titech-community-capital-main/`  
+
+## Outcome
+
+Added the requested six-stage institutional operating journey to the existing authenticated Platform Home page. It follows the supplied reference sequence:
+
+1. Institution onboarding — application, KYB, approval and tenant provisioning.
+2. Community group formation — SACCO, VSLA, Chama, ROSCA and cooperative.
+3. New-member onboarding — invitation, registration, verification, consent and approval.
+4. Financial readiness — group policy, financial-account mapping and authorization.
+5. Verified financial operations — contribution, payment, settlement, ledger and reconciliation.
+6. Institutional pilot and ongoing operations — monitoring, reporting, support, audit and acceptance.
+
+Stage 5 is visually distinguished as the critical financial proof gate. The entire component is explicitly informational/read-only. It has no local completion flags, financial writes, payment calls, provider assertions or client-side authorization. Its copy explicitly says the diagram is a target workflow, not a live completion indicator.
+
+The journey is registered in the existing localization authority for English, Kiswahili, French and Arabic; uses the existing semantic TITech theme tokens; follows the application's `dir` setting for RTL; and has responsive and reduced-motion CSS. The existing Platform Home route and navigation authority are retained.
+
+## Existing identity and theme preserved
+
+The source already carried the desired identity and organization profile; these canonical identity files were preserved rather than duplicated or overwritten:
+
+- `branding/TITECH_ORGANIZATION_PROFILE.json`
+- `branding/TITECH_OFFICIAL_THEME.json`
+- `branding/BRAND_MANIFEST.json`
+- `frontend/src/branding/brand.js`
+- `frontend/src/branding/theme.js`
+- `frontend/src/branding/official-theme.css`
+- `frontend/src/branding/officialContacts.js`
+
+The official palette remains: `#0030A0`, `#0058D8`, `#0066E8`, `#00B8F8`, `#008000`, `#A8F000`, `#F8D800`, `#082B67`, `#FFFFFF`. Existing audit evidence reports 97 non-brand frontend CSS files consuming centralized semantic tokens, 17 dashboard theme contracts, and 35 stylesheets with explicit dark-theme selectors. This is theme-contract evidence, not a claim that every dashboard's full visual UX has undergone browser-based production acceptance.
+
+The organization profile already contains the requested company name, ERN, contacts and postal correspondence address. Its own status records the incorporation evidence and ERN as provided but not independently verified; P.O. Box is correspondence metadata, not a registered-office claim. No legal status or licence is inferred.
+
+## Exact implementation changes
+
+### Added
+
+- `frontend/src/components/operating-journey/OperatingJourney.jsx` — accessible, read-only six-stage presentation.
+- `frontend/src/components/operating-journey/OperatingJourney.css` — responsive styles using the shared semantic theme and shadow token, with RTL-friendly logical properties and reduced-motion support.
+- `frontend/src/i18n/locales/en/journey.json` — English source strings.
+- `frontend/src/i18n/locales/sw/journey.json` — Kiswahili draft translations.
+- `frontend/src/i18n/locales/fr/journey.json` — French draft translations.
+- `frontend/src/i18n/locales/ar/journey.json` — Arabic draft translations.
+- `scripts/operating-journey-contract.test.mjs` — five source-contract tests covering registration, stage order, read-only behavior, four-locale key presence and theme/responsive styling.
+
+### Modified
+
+- `frontend/src/pages/platform/PlatformHomePage.jsx` — mounts the journey on existing Platform Home; no second route created.
+- `frontend/src/i18n/resources.js` — registers the new namespace in the current four-locale resource bundles.
+- `scripts/i18n-core.test.mjs` — adds `journey` to the canonical locale namespace contract.
+- `scripts/tests/platform-home-route-contract.test.mjs` — asserts the Platform Home journey integration and inherited direction contract.
+- `package.json` — registers `test:operating-journey` and includes it in the root `test:ci` chain.
+- `TITECH_PLATFORM_TRUTH.md` — adds this dated evidence update without changing the standing `productionApproved=false` release status.
+
+Validation/audit outputs generated by the executed checks are stored in `reports/i18n-coverage-2026-12-20.json`, `reports/official-company-contact-gate.json`, `reports/official-theme-audit.json`, `reports/rbac-security-gate.json`, and `reports/titech-brand-gate.json`.
+
+## Verification performed in this workspace
+
+The root `npm run test:ci` chain executed 554 tests across 41 Node TAP blocks (554 PASS / 0 FAIL), then stopped at the backend Jest stage because `backend/node_modules/jest/bin/jest.js` is missing. The root command therefore did not complete; frontend CI did not run.
+
+| Check | Result |
+|---|---:|
+| `npm run test:operating-journey` | 5/5 PASS |
+| `npm run test:platform-home` | 13/13 PASS |
+| `npm run test:payroll-workflow` | 5/5 PASS |
+| `npm run test:mindcare` | 10/10 PASS |
+| `npm run test:ubuntu-float` | 13/13 PASS |
+| `npm run test:i18n:native` | 28/28 PASS |
+| `npm run test:organization` | 4/4 PASS |
+| `npm run test:company-contacts` | 1/1 PASS |
+| `npm run check:financial` | PASS (12 canonical files checked) |
+| `npm run rbac:gate` | PASS |
+| `npm run audit:theme` | PASS (97 non-brand CSS files; 17 dashboard roots; 35 explicit dark-theme stylesheets) |
+| `npm run audit:organization` | PASS |
+| `npm run audit:contacts` | PASS (391 frontend source/config files scanned) |
+| `npm run i18n:check` | 41 checks PASS; `productionEligible=false`; 790/790 entries per locale, non-English pending human review |
+| `npm run validate:syntax` | PASS (2,720 executable JS/TS-family files parsed) |
+
+These results are source-contract/static/unit checks, not authenticated browser E2E or transaction evidence. The build was attempted and failed at backend bootstrap import because package `pino` is absent from the supplied environment's dependency tree. The root runtime gate also correctly failed because the available runtime is Node 22.16.0/npm 10.9.2 while the repository requires Node >=24.15.0/npm >=11. No `node_modules` tree, MongoDB, Redis, browser runtime, provider sandbox or credentials were supplied. Frontend Vite production build is consequently not proven; prior repository evidence also records the missing Vite executable in this archive environment.
+
+## Source-of-truth limitation
+
+The uploaded ZIP has no `.git` directory. A remote `git ls-remote` lookup could not resolve `github.com` in this environment. Therefore this deliverable is an updated version of the supplied source archive, not a verified clone of the latest GitHub `main`. No current branch, remote HEAD, commit SHA, deployed Vercel SHA or deployed Render SHA can be asserted. No commit, push, pull request or deployment was performed.
+
+## Unchanged enterprise architecture and boundaries
+
+No parallel authentication, tenant, RBAC, payments, provider, ledger, reconciliation, theme or localization authority was created. The existing React/Vite and Express ESM/Mongoose architecture, JWT and HttpOnly refresh-cookie model, Redis `titech:` namespace, canonical audit/payment/ledger/reconciliation systems and application-selected light/dark themes were not replaced. No token persistence or real-money action was added.
+
+## Current platform status — not production approved
+
+The operating-journey presentation is integrated and source-tested; the six business stages are not thereby certified as complete. Existing source/evidence continues to record outstanding P0/P1 matters, including:
+
+- Institutional KYB review, authorized approval and canonical tenant provisioning are not proven end-to-end. The older SACCO route is CommonJS/unmounted and legacy onboarding pages are not active routes; they were not blindly activated.
+- Complete new-member identity/KYC/consent/approval/activation and cross-tenant browser E2E remain open.
+- Group financial-account mappings and the complete contribution → provider outcome → settlement → ledger → statements → reconciliation journey remain not proven. Provider acceptance must not be treated as settlement; ambiguous outcomes stay unknown.
+- Payroll employer KYB, employee/beneficiary onboarding, approved tariff and immutable fee quote, employer funding, provider UAT, employee-level settlement and reconciliation remain incomplete or externally dependent.
+- UbuntuFloat provider identity mapping and verified float/advance financial lifecycle remain unavailable; manual float observations are not settlement evidence.
+- MindCare remains a discovery/policy foundation, not an active clinical case-management service. Qualified provider/facility verification, consent and privacy, safeguarding and staffed crisis response remain separate requirements.
+- Refugee/host-community programmes require verified partner mandates, safeguarding and data-protection evidence. Insurer workflows require independently authorized insurers, product/distribution authority and applicable approvals.
+- Kiswahili/French/Arabic strings, including this new journey copy, have structural coverage but still require qualified human language/domain review. Arabic RTL visual/browser acceptance remains open.
+- MongoDB replica-set transactions, Redis production behavior, authenticated multi-user Playwright, recovery/DR, external security assessment, provider UAT and deployed production smoke checks were not executed.
+
+**Release decision: PARTIAL SOURCE INCREMENT — FULL PLATFORM REMAINS BLOCKED. `productionApproved=false`.** Do not enable real money or represent partner/regulatory approval without separate evidence.
+
+## Reproduction
+
+From the repository root (using the declared Node/npm runtime and installed lockfile dependencies):
+
+```bash
+npm run test:operating-journey
+npm run test:platform-home
+npm run test:i18n:native
+npm run audit:theme
+npm run audit:organization
+npm run audit:contacts
+npm run check:financial
+npm run rbac:gate
+npm run validate:syntax
+```
+
+The new journey source test is part of `npm run test:ci`.

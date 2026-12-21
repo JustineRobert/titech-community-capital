@@ -82,7 +82,7 @@ test('financial state keys explicitly distinguish request accepted from settled'
 
 
 test('every bundled namespace has matching non-empty keys and interpolation variables in all draft locales', () => {
-  assert.deepEqual(namespaces, ['auth', 'common', 'education', 'financial', 'inclusive', 'meetings', 'payroll']);
+  assert.deepEqual(namespaces, ['auth', 'common', 'education', 'financial', 'inclusive', 'journey', 'meetings', 'payroll']);
   for (const namespace of namespaces) {
     const source = resources.en[namespace];
     for (const locale of ['sw', 'fr', 'ar']) {

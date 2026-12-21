@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Séquence opérationnelle cible",
+  "title": "Le parcours opérationnel prévu de TITech",
+  "description": "Les institutions suivent un parcours d’intégration contrôlé, de préparation des membres et d’opérations financières vérifiées avant l’acceptation d’un pilote institutionnel.",
+  "disclaimer": "Il s’agit du processus cible, et non d’un indicateur d’achèvement en direct. Une étape n’est terminée que lorsque son processus authentifié, limité à l’institution et ses preuves requises ont été vérifiés indépendamment.",
+  "criticalGate": "Contrôle essentiel de preuve financière · preuves requises",
+  "stage1Title": "Intégration de l’institution",
+  "stage1Detail": "Demande → KYB → approbation → provisionnement du tenant",
+  "stage2Title": "Création du groupe communautaire",
+  "stage2Detail": "Créer et gouverner une SACCO, une VSLA, une Chama, une ROSCA ou une coopérative.",
+  "stage3Title": "Intégration d’un nouveau membre",
+  "stage3Detail": "Invitation → inscription → vérification → consentement → approbation",
+  "stage4Title": "Préparation financière",
+  "stage4Detail": "Politique du groupe → affectation du compte financier → autorisation",
+  "stage5Title": "Opérations financières vérifiées",
+  "stage5Detail": "Contribution → paiement → règlement → grand livre → rapprochement",
+  "stage6Title": "Pilote institutionnel et opérations continues",
+  "stage6Detail": "Suivi → rapports → assistance → audit → acceptation"
+}

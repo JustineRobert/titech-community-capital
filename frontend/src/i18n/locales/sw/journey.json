@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Mfuatano wa uendeshaji unaolengwa",
+  "title": "Safari iliyokusudiwa ya uendeshaji ya TITech",
+  "description": "Taasisi hupitia usajili unaosimamiwa, maandalizi ya wanachama na shughuli za kifedha zilizothibitishwa kabla ya majaribio ya taasisi kukubaliwa.",
+  "disclaimer": "Huu ni mchakato unaolengwa, si kiashiria cha hali ya moja kwa moja. Hatua hukamilika tu baada ya mchakato wake ulioidhinishwa, uliofungamanishwa na taasisi na ushahidi unaohitajika kuthibitishwa kwa kujitegemea.",
+  "criticalGate": "Kizuizi muhimu cha uthibitisho wa fedha · ushahidi unahitajika",
+  "stage1Title": "Usajili wa taasisi",
+  "stage1Detail": "Maombi → uhakiki wa KYB → idhini → uanzishaji wa tenant",
+  "stage2Title": "Uundaji wa vikundi vya jamii",
+  "stage2Detail": "Unda na simamia SACCO, VSLA, Chama, ROSCA au ushirika.",
+  "stage3Title": "Usajili wa mwanachama mpya",
+  "stage3Detail": "Mwaliko → usajili → uthibitishaji → ridhaa → idhini",
+  "stage4Title": "Utayari wa kifedha",
+  "stage4Detail": "Sera ya kikundi → ulinganishaji wa akaunti za fedha → idhini ya matumizi",
+  "stage5Title": "Shughuli za kifedha zilizothibitishwa",
+  "stage5Detail": "Mchango → malipo → ukamilishaji wa malipo → leja → upatanisho",
+  "stage6Title": "Majaribio ya taasisi na shughuli endelevu",
+  "stage6Detail": "Ufuatiliaji → taarifa → usaidizi → ukaguzi → kukubaliwa"
+}

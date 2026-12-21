@@ -1,3 +1,41 @@
+# 20 December 2026 — current-session source revalidation, FraudLog encryption and CSV safety remediation
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**Owner-supplied records:** ERN 80049233029029 · titechcapital@gmail.com · +256782397907 · WhatsApp +256772123546 · P.O. Box 601200.
+
+**Source provenance:** input archive SHA-256 `7fae6fc6a56da6b08b549bb80402a4bd2448b953fc492af774102b604a573540`; no `.git` metadata. This is an archive-local update only. No commit, push, PR, merge, deployment or live-money/provider operation is claimed.
+
+**Applied in this session:** added `backend/utils/encryption.js` for FraudLog snapshot encryption using AES-256-GCM and an HKDF-derived purpose key; added seven encryption regression tests; documented a required Secret Manager key placeholder in `backend/.env.production.example`; repaired the CSV spreadsheet-formula guard without a control-regex literal and expanded its regression tests; added FraudLog, logging diagnostics and CSV-export regression commands to the root CI chain. No real secret is included. Auth, refresh-cookie, RBAC, tenant, payment, ledger, reconciliation and branding authorities were not replaced.
+
+**Executed evidence:** 566 Node-native TAP assertions passed (0 failed/0 skipped) within `npm run test:ci` before that command stopped at missing backend Jest. Additional CSV tests pass 4/4. Focused contracts: journey 5/5, Platform Home 13/13, Payroll 5/5, MindCare 10/10, UbuntuFloat 13/13, i18n native 28/28, organization 4/4, contacts 1/1, FraudLog encryption 7/7, logging diagnostics 5/5. Syntax gate parsed 2,722 JS/TS-family files. Theme audit 25/25, 17 dashboard contracts and 97 non-brand CSS files; RBAC/static financial checks pass. These are source/unit evidence, not browser or production proof.
+
+**Current limitations:** Node 22.16.0/npm 10.9.2 are below required Node >=24.15.0/npm >=11; full dependency installation was not performed; backend build is blocked by missing `pino`; frontend Vite and backend Jest are absent. Enterprise remediation gate: 5 PASS / 0 FAIL / 1 WARN (legacy CommonJS exports in `.js` under the ESM package boundary). Runtime installation, DB/Redis readiness, full ledger replay, provider failure/reconciliation, tenant permissions, security recovery, regulatory/partner evidence and controlled pilot remain open. The brand inventory also flags 1,496 non-official colour literals requiring classification. Kiswahili, French and Arabic translations remain pending human review. Full file discovery and logs: `docs/evidence/2026-12-20-current-session-revalidation/`.
+
+**Release decision:** PARTIALLY REMEDIATED — BLOCKED. Keep **`productionApproved=false`**.
+
+---
+
+# 20 December 2026 — institutional operating-journey integration and source validation
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**Owner-supplied ERN/contact record:** 80049233029029 · titechcapital@gmail.com · +256782397907 · WhatsApp +256772123546 · P.O. Box 601200.
+
+**Applied:** added a responsive, accessible, read-only six-stage intended operating journey to the existing Platform Home: institution onboarding → community group formation → new-member onboarding → financial readiness → verified financial operations → institutional pilot/ongoing operations. Stage 5 is identified as the critical financial proof gate. The component uses the existing i18n provider for en/sw/fr/ar, current direction for RTL and the official semantic light/dark theme tokens. It is explicitly a target workflow, not a live completion indicator, and it creates no alternate route, completion state, payment or financial authority.
+
+**Changed paths:** added `frontend/src/components/operating-journey/{OperatingJourney.jsx,OperatingJourney.css}`; added `frontend/src/i18n/locales/{en,sw,fr,ar}/journey.json`; added `scripts/operating-journey-contract.test.mjs`; modified `frontend/src/pages/platform/PlatformHomePage.jsx`, `frontend/src/i18n/resources.js`, `scripts/i18n-core.test.mjs`, `scripts/tests/platform-home-route-contract.test.mjs`, `package.json`, and this truth register. Generated `reports/i18n-coverage-2026-12-20.json`. See `docs/evidence/2026-12-20-operating-journey/FILE_DISCOVERY.md` and `FILE_CHANGE_MANIFEST.csv`.
+
+**Executed checks:** root `npm run test:ci` ran 554 TAP tests across 41 blocks (554 PASS / 0 FAIL) but stopped at the backend Jest stage because `backend/node_modules/jest/bin/jest.js` is missing; this is not a full CI pass. Focused suites: operating journey 5/5; Platform Home 13/13; Payroll workflow 5/5; MindCare discovery/safety 10/10; UbuntuFloat 13/13; i18n native 28/28; organization 4/4; company contacts 1/1; financial static gate PASS (12 canonical files); RBAC PASS; theme audit PASS (97 non-brand CSS files, 17 dashboard theme contracts, 35 explicit dark-theme stylesheets); organization and contact audits PASS (391 frontend source/config files scanned); i18n structural gate 41 checks PASS with `productionEligible=false` (790/790 keys in all four locales, non-English pending qualified human review); syntax gate parses 2,720 JS/TS-family files.
+
+**Limitations:** supplied archive SHA-256 is `d9d07f41176bfbb65f10a8c92f7549e4a19f47f7035adf895106bdf1e72e6e0c` and has no `.git`. Remote `main` lookup failed DNS, so remote HEAD, ancestry and deployed Vercel/Render SHAs remain unknown. Environment Node 22.16.0/npm 10.9.2 violates declared Node >=24.15.0/npm >=11; no `node_modules` was supplied; backend build stops at missing `pino`. MongoDB/Redis integration, authenticated browser E2E, actual provider UAT/settlement, ledger and reconciliation golden path, deployment smoke, multilingual human review, Arabic RTL visual acceptance, partner/insurer/legal/regulatory approvals and pilot acceptance remain unverified or open. Full institutional due diligence/tenant provisioning, complete member activation, payroll provider settlement, UbuntuFloat verified provider/float lifecycle and MindCare clinical/rehabilitation service remain separate incomplete or external gates.
+
+**Release:** PARTIAL SOURCE INCREMENT — FULL PLATFORM NOT READY. Preserve `productionApproved=false`. No commit/push/deployment or live-money/provider activation is claimed.
+
+Evidence: `docs/evidence/2026-12-20-operating-journey/`.
+
+---
+
 # 19 December 2026 — payroll workflow UI and enterprise source revalidation
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
