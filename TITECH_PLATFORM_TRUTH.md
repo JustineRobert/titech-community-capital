@@ -1,3 +1,21 @@
+# 23 December 2026 — current source, theme and E2E revalidation
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**Owner-supplied company record:** ERN 80049233029029 · titechcapital@gmail.com · +256782397907 · WhatsApp +256772123546 · P.O. Box 601200.
+
+**Uploaded archive SHA-256:** `c5c6b63ac551b34c31cb547568d0edf533cd85f2d6d721ea6c6a04a9e59b1283`. **Source revision marker:** `93ebe649efa17fc12aae32fcf81585568f7a3639`; GitHub verifies commit `93ebe649efa17fc12aae32fcf81585568f7a3639` and parent `d65fb64` at https://github.com/JustineRobert/titech-community-capital/commit/93ebe649efa17fc12aae32fcf81585568f7a3639. The ZIP extraction has no `.git`; local branch/working-tree information is unavailable. Shell `git ls-remote` could not resolve GitHub, so the current `refs/heads/main` pointer is not independently refreshed. Vercel and Render deployed SHAs remain unknown.
+
+**Fresh checks:** theme audit PASS (97 CSS files, zero hard-coded official palette occurrences, 17 theme contracts); company/contact PASS (9 checks); organization profile PASS (14); financial static PASS (12 canonical files); RBAC PASS; USSD contract PASS; Render deployment contract PASS; i18n structure PASS (41 checks, 790 keys per locale). Focused native batch 60/60 PASS. Root `npm run test:ci` passed 575 TAP tests across 45 summaries then failed loading missing backend Jest.
+
+**Runtime/build blockers:** Node 22.16.0/npm 10.9.2 are below Node >=24.15.0/npm >=11; no node_modules installed. Backend build exits 1 because `pino` is declared/locked but not installed. Frontend build exits 127 because `vite` is declared/locked but not installed. No clean install was attempted under unsupported runtime. MongoDB/Redis, Playwright dashboard E2E, Chat distributed messaging, provider UAT, provider-settled ledger/reconciliation, and live deployments remain unverified.
+
+**Brand/theme:** the supplied nine-colour palette, official circular logo, semantic tokens and explicit light/dark mode remain authoritative. The active tagline is **Community Finance. Stronger Together.** No runtime palette rewrite was needed: the current 97-CSS/17-contract static audit passes. Browser visual/accessibility acceptance remains open.
+
+**Release:** **PARTIALLY COMPLETED — TECHNICAL BLOCKERS OPEN / NOT READY.** `productionApproved=false` remains unchanged. Fresh evidence: `docs/evidence/2026-12-23-platform-e2e-refresh/`.
+
+---
+
 # 22 December 2026 — full source revalidation and enterprise progress report
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  

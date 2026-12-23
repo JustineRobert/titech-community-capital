@@ -1,3 +1,17 @@
+# 23 December 2026 — TITech Community Capital source and E2E verification refresh
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**ERN:** 80049233029029 *(owner-supplied record; not independently registry-authenticated in this run)*.
+
+The uploaded ZIP SHA-256 is `c5c6b63ac551b34c31cb547568d0edf533cd85f2d6d721ea6c6a04a9e59b1283`. Its embedded revision marker `93ebe649efa17fc12aae32fcf81585568f7a3639` matches a public GitHub commit (`https://github.com/JustineRobert/titech-community-capital/commit/93ebe649efa17fc12aae32fcf81585568f7a3639`, parent `d65fb64`). The archive extraction has no `.git`; current `refs/heads/main` and Vercel/Render deployed SHAs are not independently re-read in this execution. Node/npm available here (22.16.0/10.9.2) are below the pinned contract (24.15.0/11+). The fresh root CI run passed 575 Node/TAP assertions before stopping at missing backend Jest; backend/frontend builds remain blocked by missing installed `pino`/`vite`. Selected focused source tests and static gates pass. Database/browser/provider E2E is not proven.
+
+The canonical official nine-colour theme audit passes across 97 non-brand CSS files and 17 theme contracts. Product identity and contacts are checked; active tagline remains **Community Finance. Stronger Together.** Release remains **PARTIALLY COMPLETED — TECHNICAL BLOCKERS OPEN / NOT READY**; `productionApproved=false`.
+
+Current evidence and file-by-file discovery: [`docs/evidence/2026-12-23-platform-e2e-refresh/`](docs/evidence/2026-12-23-platform-e2e-refresh/) and [`TITech_Implementation_Change_Report_2026-12-23.md`](TITech_Implementation_Change_Report_2026-12-23.md).
+
+---
+
 # 22 December 2026 — TITech Community Capital source and verification status
 
 **Registered organization:** TITECH CAPITAL - SMC LTD.  

@@ -1,3 +1,16 @@
+# 23 December 2026 — current implementation inventory and verification update
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The uploaded source archive SHA-256 is `c5c6b63ac551b34c31cb547568d0edf533cd85f2d6d721ea6c6a04a9e59b1283` and its ZIP revision marker `93ebe649efa17fc12aae32fcf81585568f7a3639` resolves to the public GitHub commit https://github.com/JustineRobert/titech-community-capital/commit/93ebe649efa17fc12aae32fcf81585568f7a3639 (parent `d65fb64`). The extracted archive has no `.git`; live `main` pointer and deployed SHAs remain unverified.
+
+The existing repository includes centralized official nine-colour theme tokens, light/dark support, a single locale authority, canonical routes/navigation, institution/group foundations, USSD/offline contracts, MindCare policy/discovery and UbuntuFloat agent foundations. On 23 December, the theme audit passed across 97 non-brand CSS files and 17 contracts; identity/contact, organization, financial-static, RBAC, USSD, Render contract and 41-check i18n structure passed. The focused native batch passed 60/60. Root CI accumulated 575 TAP passes before failing at missing backend Jest; backend/frontend builds fail because installed `pino`/`vite` are absent in this runtime.
+
+This increment refreshed source/test evidence and file discovery only. It did not add executable runtime features. Database-backed institution provisioning, five distinct group lifecycles, provider-settled financial golden path, MongoDB/Redis offline sync, USSD provider UAT, MindCare clinical services, UbuntuFloat live agent/credit operations, Chat multi-user delivery and browser-verified dashboard journeys remain open or disabled as detailed in `docs/evidence/2026-12-23-platform-e2e-refresh/`. Current release: **PARTIALLY COMPLETED — TECHNICAL BLOCKERS OPEN / NOT READY**; keep `productionApproved=false`.
+
+---
+
 # 22 December 2026 — implementation inventory and current evidence refresh
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
