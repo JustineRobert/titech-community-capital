@@ -1,3 +1,21 @@
+# 22 December 2026 — full source revalidation and enterprise progress report
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.  
+**Owner-supplied company record:** ERN 80049233029029 · titechcapital@gmail.com · +256782397907 · WhatsApp +256772123546 · P.O. Box 601200.
+
+**Current uploaded archive SHA-256:** `ddddd298880013b8e1188f6770f6dee862c445af1bedced63317739471bd0aef`. The ZIP has no `.git` metadata and no commit marker. The current remote GitHub `main` SHA, local HEAD/branch and ancestry are NOT VERIFIED by this execution. Earlier archived evidence records a different ZIP SHA and an asserted `d65fb64e...` source base; those historical assertions are not proof that this current ZIP corresponds to the current remote tip. No commit, push, PR, merge, deployment or live-money operation occurred in this run.
+
+**Source and test progress:** selected Node-native focused suites pass (202 TAP tests across 17 focused commands; 44/44 locale/operating-journey suite), USSD, zero-byte regression, implementation, organization/contact, RBAC, financial static, theme and static Render contract checks pass. Root `npm run test:ci` reached 575 passed TAP tests across 45 summaries and stopped at missing backend Jest. i18n structural coverage passes at 790/790 keys for `en`, `sw`, `fr`, `ar`, while production translations remain blocked on human/legal/domain review (2,370 target entries pending), Arabic RTL acceptance and browser E2E.
+
+**Current blockers:** runtime is Node 22.16.0/npm 10.9.2, below the Node >=24.15.0/npm >=11 requirement; no clean install was run; `pino`, `vite` and Jest are declared/locked or expected but not installed in this archive; backend/frontend builds fail due absent installed modules. MongoDB/Redis, authenticated browser E2E, cross-tenant adversarial tests, Chat Redis adapter/two-user E2E, full KYB/KYC and five group lifecycles, provider-settled financial golden path, provider UAT, production deployments and external regulatory/partner/pilot authorizations remain unverified. The enterprise remediation and runtime-import audits still report legacy files, zero-byte source debt and 207 unresolved local-import warnings.
+
+**Theme and identity:** official nine-colour palette, circular TITech mark, semantic light/dark theme and 17 dashboard/theme contracts are retained and the static theme audit passes. The active tagline is **Community Finance. Stronger Together.**; “BUILD LESS. PROVE MORE.” is not the active tagline.
+
+**Release:** PARTIALLY COMPLETED — TECHNICAL BLOCKERS OPEN / NOT READY. `productionApproved=false` is unchanged. Detailed current evidence: `docs/evidence/2026-12-22-platform-enterprise-progress/`, `docs/evidence/institutional-onboarding-i18n-e2e/`, `artifacts/platform-truth/`, `artifacts/build/` and `artifacts/release/`.
+
+---
+
 # 20 December 2026 — current-session source revalidation, FraudLog encryption and CSV safety remediation
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  

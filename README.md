@@ -1,3 +1,15 @@
+# 22 December 2026 — TITech Community Capital source and verification status
+
+**Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together.  
+**Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+This archive-local repository snapshot has been revalidated. Current ZIP SHA-256: `ddddd298880013b8e1188f6770f6dee862c445af1bedced63317739471bd0aef`. The ZIP has no `.git`; current GitHub `main` and Vercel/Render deployed SHAs are not verified. Node/npm in the execution environment (22.16.0/10.9.2) are below the pinned contract (24.15.0/11+); clean install, production builds, backend Jest and frontend Vitest are blocked by missing installed dependencies. Selected Node-native tests and static gates pass, but database/browser/provider/production E2E has not been proven. `productionApproved=false`.
+
+The complete current source map, capability matrix, test evidence, theme/dashboard inventory, deployment state and exact documentation changes are in [`docs/evidence/2026-12-22-platform-enterprise-progress/`](docs/evidence/2026-12-22-platform-enterprise-progress/). See `TITECH_PLATFORM_TRUTH.md` for the current release boundary.
+
+---
+
 # 19 December 2026 — payroll workflow UI and enterprise source revalidation
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  

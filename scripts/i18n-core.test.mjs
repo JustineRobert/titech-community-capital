@@ -9,6 +9,7 @@ import {
   formatNumber,
   getLocaleDirection,
   normalizeLocale,
+  resolveBrowserLocale,
   resolveLocale,
   resolveTranslation,
   selectPluralCategory,
@@ -39,6 +40,26 @@ test('locale normalization accepts regional variants without inventing unsupport
   assert.equal(normalizeLocale('ar-SA'), 'ar');
   assert.equal(normalizeLocale('SW_KE'), 'sw');
   assert.equal(normalizeLocale('lg'), null);
+});
+
+test('first-visit browser language selects the first supported browser preference only', () => {
+  assert.equal(resolveBrowserLocale(['de-DE', 'sw-UG', 'fr-FR']), 'sw');
+  assert.equal(resolveBrowserLocale(['ar-EG', 'en-GB']), 'ar');
+  assert.equal(resolveBrowserLocale(['de-DE', 'pt-BR']), null);
+  assert.equal(resolveBrowserLocale('fr-CA'), 'fr');
+  assert.equal(resolveBrowserLocale(['lg', 'xog', 'nyn']), null, 'future catalogue entries are not enabled locales');
+});
+
+test('I18nProvider applies browser fallback only when no account or saved preference exists', () => {
+  const provider = fs.readFileSync(path.join(ROOT, 'frontend/src/i18n/I18nProvider.jsx'), 'utf8');
+  assert.match(provider, /resolveBrowserLocale\(browserLanguages \?\? readBrowserLanguages\(\)\)/);
+  assert.match(provider, /if \(authenticated && userId && accountLocale\) return accountLocale/);
+  assert.match(provider, /if \(!stored\) return accountLocale \|\| browserLocale \|\| 'en'/);
+  assert.match(provider, /accountLocale \|\| browserLocale \|\| 'en'/);
+  assert.match(provider, /const browserLocale = !canMigrateStoredPreference \? resolveBrowserLocale\(readBrowserLanguages\(\)\) : null/);
+  assert.match(provider, /const initialPreference = canMigrateStoredPreference/);
+  assert.match(provider, /storedPreference\.locale/);
+  assert.match(provider, /browserLocale \|\| 'en'/);
 });
 
 test('Arabic is RTL and the other initial locales are LTR', () => {

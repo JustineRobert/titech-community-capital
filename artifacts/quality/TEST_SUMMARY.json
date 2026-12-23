@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-22T12:14:00+03:00",
+  "sourceArchiveSha256": "ddddd298880013b8e1188f6770f6dee862c445af1bedced63317739471bd0aef",
+  "rootTestCi": {
+    "command": "npm run test:ci",
+    "exitCode": 1,
+    "tapSummaries": 45,
+    "passed": 575,
+    "failed": 0,
+    "skipped": 0,
+    "stoppedAt": "backend Jest executable missing"
+  },
+  "focusedBatch": {
+    "commands": 17,
+    "passed": 202,
+    "failed": 0,
+    "exitCodeAllCommands": 0,
+    "note": "Focused assertions overlap other test chains and must not be added to root test:ci count."
+  },
+  "supplementary": {
+    "localeOperatingJourneyPlatformHome": "44/44 PASS",
+    "saccoVslaOnboardingContract": "6/6 PASS",
+    "ussdProviderMenuContract": "10/10 PASS",
+    "offlineOutboxOwner": "10/10 PASS"
+  },
+  "notRun": [
+    "backend Jest suite",
+    "frontend Vitest suite",
+    "Playwright authenticated browser E2E",
+    "MongoDB replica-set integration",
+    "Redis multi-instance integration",
+    "provider sandbox/UAT",
+    "production deployment smoke"
+  ],
+  "productionApproved": false
+}

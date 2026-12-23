@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-22T12:14:00+03:00",
+  "product": "TITech Community Capital",
+  "registeredEntity": "TITECH CAPITAL - SMC LTD.",
+  "officialTagline": "Community Finance. Stronger Together.",
+  "operatingPrinciple": "FINANCIAL CORRECTNESS BEFORE CONVENIENCE.",
+  "officialContacts": {
+    "email": "titechcapital@gmail.com",
+    "telephone": "+256782397907",
+    "whatsapp": "+256772123546",
+    "postal": "P.O. Box 601200",
+    "provenance": "user-supplied; not independently authenticated by this execution"
+  },
+  "inputArchive": {
+    "name": "titech-community-capital-main.zip",
+    "sha256": "ddddd298880013b8e1188f6770f6dee862c445af1bedced63317739471bd0aef",
+    "gitMetadataPresent": false,
+    "zipCommitMarker": null
+  },
+  "remote": {
+    "repository": "https://github.com/JustineRobert/titech-community-capital",
+    "branch": "main",
+    "observedCommitSha": null,
+    "verification": "NOT_VERIFIED; live remote lookup unavailable in execution environment"
+  },
+  "localArchive": {
+    "localGitHead": null,
+    "branch": null,
+    "workingTreeStatus": "NOT_AVAILABLE_ARCHIVE_HAS_NO_GIT",
+    "extractedRegularFiles": 4872,
+    "zeroByteFiles": 201,
+    "commitCreated": false,
+    "pushPerformed": false,
+    "deploymentPerformed": false
+  },
+  "runtime": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "requiredNode": ">=24.15.0",
+    "requiredNpm": ">=11.0.0",
+    "status": "BLOCKED"
+  },
+  "dependencies": {
+    "rootNodeModules": false,
+    "backendNodeModules": false,
+    "frontendNodeModules": false,
+    "pinoDeclared": true,
+    "pinoInstalled": false,
+    "viteDeclared": true,
+    "viteInstalled": false,
+    "jestInstalled": false,
+    "cleanInstallExecuted": false
+  },
+  "deployments": {
+    "vercelSha": null,
+    "renderSha": null,
+    "status": "NOT_VERIFIED",
+    "frontendHtml": "JavaScript-required HTML shell; no browser app verification",
+    "backendHealth": "NOT_VERIFIED",
+    "backendReady": "NOT_VERIFIED"
+  },
+  "release": {
+    "productionApproved": false,
+    "decision": "PARTIALLY COMPLETED — TECHNICAL BLOCKERS OPEN / NOT READY"
+  }
+}

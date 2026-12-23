@@ -1,0 +1,189 @@
+{
+  "generatedAt": "2026-12-22T12:14:00+03:00",
+  "inputArchiveSha256": "ddddd298880013b8e1188f6770f6dee862c445af1bedced63317739471bd0aef",
+  "sourceCommitSha": null,
+  "productionApproved": false,
+  "decision": "PARTIALLY COMPLETED — TECHNICAL BLOCKERS OPEN / NOT READY",
+  "gates": [
+    {
+      "id": 1,
+      "name": "G01 Repository truth",
+      "status": "BLOCKED",
+      "evidence": "Archive SHA is known, but current remote main SHA and Git ancestry are not verifiable."
+    },
+    {
+      "id": 2,
+      "name": "G02 Deployment synchronization",
+      "status": "BLOCKED",
+      "evidence": "Vercel and Render deployment SHAs and live host state unknown."
+    },
+    {
+      "id": 3,
+      "name": "G03 Runtime",
+      "status": "BLOCKED",
+      "evidence": "Node 22.16.0/npm 10.9.2 below Node 24.15.0/npm 11+ contract."
+    },
+    {
+      "id": 4,
+      "name": "G04 Clean installation",
+      "status": "BLOCKED",
+      "evidence": "Not run under unsupported runtime; no node_modules directories."
+    },
+    {
+      "id": 5,
+      "name": "G05 Backend production build",
+      "status": "FAIL",
+      "evidence": "Backend build cannot resolve installed pino; pino is declared, dependency absent."
+    },
+    {
+      "id": 6,
+      "name": "G06 Frontend production build",
+      "status": "FAIL",
+      "evidence": "Vite executable missing; Vite is declared, dependency absent."
+    },
+    {
+      "id": 7,
+      "name": "G07 MongoDB/Redis bootstrap",
+      "status": "NOT_TESTED",
+      "evidence": "No replica-set or Redis integration startup test executed."
+    },
+    {
+      "id": 8,
+      "name": "G08 Health/readiness",
+      "status": "NOT_TESTED",
+      "evidence": "Live Render health and readiness not successfully verified."
+    },
+    {
+      "id": 9,
+      "name": "G09 Authentication E2E",
+      "status": "NOT_TESTED",
+      "evidence": "No authenticated browser/API E2E executed."
+    },
+    {
+      "id": 10,
+      "name": "G10 Tenant isolation",
+      "status": "BLOCKED",
+      "evidence": "RBAC static gate passes; database/browser adversarial tenant proof not run."
+    },
+    {
+      "id": 11,
+      "name": "G11 Institution KYB",
+      "status": "NOT_TESTED",
+      "evidence": "Full authorized KYB evidence/review/provisioning journey not proven."
+    },
+    {
+      "id": 12,
+      "name": "G12 Member KYC/consent",
+      "status": "NOT_TESTED",
+      "evidence": "New-recipient KYC and consent journey not DB/browser-proven."
+    },
+    {
+      "id": 13,
+      "name": "G13 Distinct group lifecycles",
+      "status": "BLOCKED",
+      "evidence": "Shared group type/policy tests pass; five independent lifecycle E2E unverified."
+    },
+    {
+      "id": 14,
+      "name": "G14 Financial account mapping",
+      "status": "BLOCKED",
+      "evidence": "Static missing-account guard exists; live mapping DB E2E not run."
+    },
+    {
+      "id": 15,
+      "name": "G15 Contribution golden path",
+      "status": "BLOCKED",
+      "evidence": "No provider settlement to canonical financial transaction and reconciliation E2E."
+    },
+    {
+      "id": 16,
+      "name": "G16 Ledger integrity",
+      "status": "BLOCKED",
+      "evidence": "Static financial gate passes; no DB-backed balanced journal/replay test executed here."
+    },
+    {
+      "id": 17,
+      "name": "G17 Provider reliability",
+      "status": "BLOCKED",
+      "evidence": "No sandbox credentials/callback UAT/status inquiries/settlement statements."
+    },
+    {
+      "id": 18,
+      "name": "G18 TITechChat distributed E2E",
+      "status": "BLOCKED",
+      "evidence": "Redis Socket.IO adapter and two-user Playwright missing."
+    },
+    {
+      "id": 19,
+      "name": "G19 Security adversarial testing",
+      "status": "BLOCKED",
+      "evidence": "Static RBAC/financial guards pass; live cross-tenant/privilege adversarial E2E not run."
+    },
+    {
+      "id": 20,
+      "name": "G20 Deployment",
+      "status": "BLOCKED",
+      "evidence": "No exact deployed SHAs or post-deploy smoke tests."
+    },
+    {
+      "id": 21,
+      "name": "G21 Observability/operations",
+      "status": "BLOCKED",
+      "evidence": "Production logs, metrics, alerts, backup/restore and rollback not independently tested."
+    },
+    {
+      "id": 22,
+      "name": "G22 Institution/pilot acceptance",
+      "status": "NOT_TESTED",
+      "evidence": "No authorized institution pilot acceptance/closure evidence."
+    },
+    {
+      "id": 23,
+      "name": "I18N structural parity",
+      "status": "PASS",
+      "evidence": "41 structural checks; 790 keys per enabled locale; 44/44 focused tests."
+    },
+    {
+      "id": 24,
+      "name": "I18N production approval",
+      "status": "BLOCKED",
+      "evidence": "2,370 target entries lack human approval; RTL and browser E2E missing."
+    },
+    {
+      "id": 25,
+      "name": "Official theme/static contract",
+      "status": "PASS",
+      "evidence": "9 palette colors, 97 CSS files, 17 theme contracts."
+    },
+    {
+      "id": 26,
+      "name": "USSD static contract",
+      "status": "PASS",
+      "evidence": "Provider-neutral callback and fail-closed contract gate; 10 source contract tests."
+    },
+    {
+      "id": 27,
+      "name": "Offline outbox owner contract",
+      "status": "PASS",
+      "evidence": "10 outbox-owner source tests; does not prove server DB sync."
+    },
+    {
+      "id": 28,
+      "name": "MindCare policy contract",
+      "status": "PASS",
+      "evidence": "10 unit/discovery tests; no clinical service activation."
+    },
+    {
+      "id": 29,
+      "name": "UbuntuFloat source contract",
+      "status": "PASS",
+      "evidence": "13 tests; money/credit capabilities remain hard-disabled."
+    },
+    {
+      "id": 30,
+      "name": "Official profile/contact source",
+      "status": "PASS",
+      "evidence": "Organization/contact source gates pass; owner-supplied identity not independently registry-authenticated."
+    }
+  ]
+}

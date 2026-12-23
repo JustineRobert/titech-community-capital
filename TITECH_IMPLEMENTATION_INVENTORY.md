@@ -1,3 +1,16 @@
+# 22 December 2026 — implementation inventory and current evidence refresh
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+**Current source artifact:** `titech-community-capital-main.zip`; SHA-256 `ddddd298880013b8e1188f6770f6dee862c445af1bedced63317739471bd0aef`. No `.git` or commit marker is present. Current remote `main` tip and deployment SHAs are NOT VERIFIED; do not use earlier archive-provenance assertions as current proof.
+
+The source already contains canonical modules and tests for i18n, official themes, inclusive institution onboarding, group policy, USSD callback boundary, offline outbox/sync, MindCare policy and UbuntuFloat agent foundations. This update has refreshed evidence and route/folder discovery; it has **not** added runtime application features. Selected source/static tests pass, but full runtime installation/build, DB/browser/provider/financial E2E and external approvals remain blocked or unverified.
+
+See `docs/evidence/2026-12-22-platform-enterprise-progress/` for the step-by-step source map, progress matrix, test record, dashboard/theme inventory, security/financial boundaries, deployment status and exact changed-file register. Current release: **PARTIALLY COMPLETED — TECHNICAL BLOCKERS OPEN / NOT READY**; keep `productionApproved=false`.
+
+---
+
 # 20 December 2026 — current-session source revalidation and security remediation
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  

@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-22T12:14:00+03:00",
+  "sourceArchiveSha256": "ddddd298880013b8e1188f6770f6dee862c445af1bedced63317739471bd0aef",
+  "status": "PARTIAL_SOURCE_CONTRACTS_ONLY",
+  "executedDatabaseE2E": false,
+  "executedBrowserE2E": false,
+  "tests": {
+    "inclusiveOnboarding": {
+      "status": "PASS",
+      "passed": 34
+    },
+    "saccoVslaGroupContracts": {
+      "status": "PASS",
+      "passed": 6
+    }
+  },
+  "unverified": [
+    "registry/KYB verification",
+    "authorized reviewer decision",
+    "maker-checker",
+    "atomic tenant provisioning",
+    "new-recipient member KYC",
+    "consent version and activation",
+    "five distinct group lifecycle workflows",
+    "cross-tenant adversarial DB/browser tests"
+  ],
+  "productionApproved": false
+}

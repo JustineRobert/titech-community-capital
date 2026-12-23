@@ -34,5 +34,263 @@
   ],
   "sourceLocale": "en",
   "releaseStatus": "internal_beta_not_production_approved",
-  "reviewPolicy": "Financial, security, consent, contractual, and compliance wording requires qualified human review before production use."
+  "reviewPolicy": "Financial, security, consent, contractual, and compliance wording requires qualified human review before production use.",
+  "rolloutCatalogue": {
+    "registryAuthority": "IANA Language Subtag Registry",
+    "registryFileDate": "2026-11-30",
+    "status": "catalogue_only_not_selectable",
+    "defaultFallbackLanguage": "en",
+    "policy": "A catalogue entry does not enable a locale. Selectability requires bundled resources, validated key and placeholder parity, verified locale metadata, qualified language review and production-gate approval.",
+    "languages": [
+      {
+        "code": "lg",
+        "languageTag": "lg",
+        "nativeName": "Luganda",
+        "englishName": "Luganda (Ganda)",
+        "registryDescription": "Ganda; Luganda",
+        "aliases": [
+          "Ganda"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "xog",
+        "languageTag": "xog",
+        "nativeName": "Lusoga",
+        "englishName": "Lusoga (Soga)",
+        "registryDescription": "Soga",
+        "aliases": [
+          "Soga"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "nyn",
+        "languageTag": "nyn",
+        "nativeName": "Runyankole / Runyankore-Rukiga",
+        "englishName": "Runyankole / Runyankore-Rukiga (Nyankole)",
+        "registryDescription": "Nyankole",
+        "aliases": [
+          "Runyankore-Rukiga",
+          "Rukiga"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "ach",
+        "languageTag": "ach",
+        "nativeName": "Acholi",
+        "englishName": "Acholi (Acoli)",
+        "registryDescription": "Acoli",
+        "aliases": [
+          "Acoli"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "teo",
+        "languageTag": "teo",
+        "nativeName": "Ateso",
+        "englishName": "Ateso (Teso)",
+        "registryDescription": "Teso",
+        "aliases": [
+          "Teso"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "lgg",
+        "languageTag": "lgg",
+        "nativeName": "Lugbara",
+        "englishName": "Lugbara",
+        "registryDescription": "Lugbara",
+        "aliases": [],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "koo",
+        "languageTag": "koo",
+        "nativeName": "Lhukonzo",
+        "englishName": "Lhukonzo (Konzo)",
+        "registryDescription": "Konzo",
+        "aliases": [
+          "Konzo"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "nyo",
+        "languageTag": "nyo",
+        "nativeName": "Runyoro",
+        "englishName": "Runyoro (Nyoro)",
+        "registryDescription": "Nyoro",
+        "aliases": [
+          "Runyoro-Rutooro"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "ttj",
+        "languageTag": "ttj",
+        "nativeName": "Rutooro",
+        "englishName": "Rutooro (Tooro)",
+        "registryDescription": "Tooro",
+        "aliases": [
+          "Runyoro-Rutooro"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "kdj",
+        "languageTag": "kdj",
+        "nativeName": "Ngakaramojong",
+        "englishName": "Ngakaramojong (Karamojong)",
+        "registryDescription": "Karamojong",
+        "aliases": [
+          "Karamojong"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "laj",
+        "languageTag": "laj",
+        "nativeName": "Lango",
+        "englishName": "Lango (Uganda)",
+        "registryDescription": "Lango (Uganda)",
+        "aliases": [],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "alz",
+        "languageTag": "alz",
+        "nativeName": "Alur",
+        "englishName": "Alur",
+        "registryDescription": "Alur",
+        "aliases": [],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      },
+      {
+        "code": "myx",
+        "languageTag": "myx",
+        "nativeName": "Lumasaba",
+        "englishName": "Lumasaba (Masaaba)",
+        "registryDescription": "Masaaba",
+        "aliases": [
+          "Masaaba"
+        ],
+        "direction": "ltr",
+        "resourcesAvailable": false,
+        "translationCoveragePercent": 0,
+        "translationOrigin": "not_started",
+        "verificationStatus": "not_reviewed",
+        "nameVerificationStatus": "pending_native_speaker_review",
+        "fallbackLanguage": "en",
+        "selectable": false
+      }
+    ],
+    "entryDefaults": {
+      "resourcesAvailable": false,
+      "translationCoveragePercent": 0,
+      "translationOrigin": "not_started",
+      "verificationStatus": "not_reviewed",
+      "nameVerificationStatus": "pending_native_speaker_review",
+      "fallbackLanguage": "en",
+      "selectable": false
+    },
+    "languageGroups": [
+      {
+        "id": "runyoro-rutooro",
+        "displayName": "Runyoro-Rutooro",
+        "languageTags": [
+          "nyo",
+          "ttj"
+        ],
+        "note": "The requested umbrella label is represented by the separately registered Nyoro and Tooro tags; do not collapse them into a fabricated language subtag."
+      }
+    ]
+  }
 }

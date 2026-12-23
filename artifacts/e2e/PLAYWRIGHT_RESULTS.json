@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED",
+  "executed": false,
+  "environment": "No supported runtime install, Playwright/browser fixture run, live MongoDB/Redis test services or authenticated account fixtures in this execution.",
+  "results": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "notRun": true
+  },
+  "blockers": [
+    "Node/npm runtime mismatch",
+    "Jest/Vitest/Playwright dependencies not installed",
+    "MongoDB replica-set and Redis test infrastructure not exercised",
+    "Authenticated two-tenant browser fixtures unavailable",
+    "Provider sandbox credentials and UAT unavailable"
+  ],
+  "note": "Source/unit tests are reported separately; none is represented as browser E2E."
+}

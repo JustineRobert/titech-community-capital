@@ -16,6 +16,7 @@ import {
   formatNumber as formatNumberCore,
   getLocaleDirection,
   normalizeLocale,
+  resolveBrowserLocale,
   resolveLocale,
   resolveTranslation as resolveTranslationCore,
 } from './i18nCore.mjs';
@@ -47,6 +48,16 @@ function readStoredPreference() {
 
 function readStoredLocale() {
   return readStoredPreference()?.locale || null;
+}
+
+function readBrowserLanguages() {
+  try {
+    if (typeof navigator === 'undefined') return [];
+    const languages = Array.isArray(navigator.languages) ? navigator.languages : [];
+    return [...languages, navigator.language].filter((value) => typeof value === 'string' && value.trim());
+  } catch {
+    return [];
+  }
 }
 
 function persistLocale(locale, ownerId = null) {
@@ -97,16 +108,17 @@ function clearPendingLocale(expectedLocale, expectedUserId = null) {
   }
 }
 
-export function getInitialLocale({ authenticated = false, userId = null, accountLocale = null } = {}) {
-  if (typeof window === 'undefined') return accountLocale || 'en';
+export function getInitialLocale({ authenticated = false, userId = null, accountLocale = null, browserLanguages } = {}) {
+  const browserLocale = resolveBrowserLocale(browserLanguages ?? readBrowserLanguages());
+  if (typeof window === 'undefined') return accountLocale || browserLocale || 'en';
   if (authenticated && userId && accountLocale) return accountLocale;
 
   const stored = readStoredPreference();
-  if (!stored) return accountLocale || 'en';
+  if (!stored) return accountLocale || browserLocale || 'en';
 
   return canUseLocalePreference(stored, { authenticated, userId })
     ? resolveLocale({ savedPreference: stored.locale })
-    : (accountLocale || 'en');
+    : (accountLocale || browserLocale || 'en');
 }
 
 export function applyDocumentLocale(locale) {
@@ -282,15 +294,19 @@ export function I18nProvider({ children }) {
 
     const storedPreference = readStoredPreference();
     const canMigrateStoredPreference = canMigrateLocalePreference(storedPreference, userId);
-    const initialPreference = canMigrateStoredPreference ? storedPreference.locale : 'en';
+    const browserLocale = !canMigrateStoredPreference ? resolveBrowserLocale(readBrowserLanguages()) : null;
+    const initialPreference = canMigrateStoredPreference
+      ? storedPreference.locale
+      : (browserLocale || 'en');
     localeRef.current = initialPreference;
     setLocaleState(initialPreference);
-    if (canMigrateStoredPreference) {
+    if (canMigrateStoredPreference || browserLocale) {
+      // A device preference or first-visit browser locale may be adopted by
+      // this account only when there is no saved server preference. A stored
+      // preference owned by another account is deliberately not migrated.
       persistLocale(initialPreference, userId);
       void queuePreferenceSync(initialPreference, userId).catch(() => undefined);
     } else {
-      // Do not copy another authenticated account's device preference into
-      // this account. The server has no saved preference, so use English.
       setSyncStatus('idle');
     }
   }, [accountLocale, authReady, authenticated, queuePreferenceSync, userId]);

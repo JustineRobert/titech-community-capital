@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-22T12:14:00+03:00",
+  "sourceArchiveSha256": "ddddd298880013b8e1188f6770f6dee862c445af1bedced63317739471bd0aef",
+  "status": "BLOCKED",
+  "executed": false,
+  "steps": [
+    {
+      "step": "authorized member contribution intent",
+      "status": "NOT_TESTED"
+    },
+    {
+      "step": "tenant/group/account mapping",
+      "status": "PARTIAL_SOURCE_GUARD_ONLY"
+    },
+    {
+      "step": "payment instruction/provider attempt",
+      "status": "NOT_TESTED"
+    },
+    {
+      "step": "authenticated callback/status inquiry",
+      "status": "NOT_TESTED"
+    },
+    {
+      "step": "independently verified settlement evidence",
+      "status": "NOT_TESTED"
+    },
+    {
+      "step": "canonical financial transaction",
+      "status": "NOT_TESTED"
+    },
+    {
+      "step": "balanced immutable double-entry journal",
+      "status": "NOT_TESTED"
+    },
+    {
+      "step": "truthful receipt",
+      "status": "NOT_TESTED"
+    },
+    {
+      "step": "provider/internal reconciliation",
+      "status": "NOT_TESTED"
+    },
+    {
+      "step": "complete audit trace",
+      "status": "NOT_TESTED"
+    }
+  ],
+  "staticEvidence": {
+    "financialStaticGate": "PASS",
+    "canonicalFilesChecked": 12,
+    "missingGroupAccountGuard": "SOURCE_TESTED"
+  },
+  "externalDependencies": [
+    "authorized MTN sandbox credentials and merchant configuration",
+    "provider callback/status inquiry and settlement statement UAT",
+    "MongoDB replica set and Redis integration",
+    "authorized institutional pilot"
+  ],
+  "productionApproved": false
+}

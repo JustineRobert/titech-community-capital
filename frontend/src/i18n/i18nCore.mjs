@@ -10,12 +10,24 @@ export function normalizeLocale(value) {
   return SUPPORTED_LOCALES.includes(base) ? base : null;
 }
 
-/** Explicit selection wins; browser language is intentionally not auto-selected. */
+/** Resolve stored/explicit preferences before a tenant default or English fallback. */
 export function resolveLocale({ savedPreference, explicitPreference, tenantDefault } = {}) {
   return normalizeLocale(savedPreference)
     || normalizeLocale(explicitPreference)
     || normalizeLocale(tenantDefault)
     || 'en';
+}
+
+/** Resolve the first browser-preferred locale that TITech actually ships. */
+export function resolveBrowserLocale(browserLanguages = []) {
+  const candidates = Array.isArray(browserLanguages)
+    ? browserLanguages
+    : (typeof browserLanguages === 'string' ? [browserLanguages] : []);
+  for (const candidate of candidates) {
+    const locale = normalizeLocale(candidate);
+    if (locale) return locale;
+  }
+  return null;
 }
 
 export function getLocaleDirection(locale) {
