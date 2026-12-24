@@ -1,3 +1,11 @@
+# 24 December 2026 — dashboard inventory verification note
+
+The source inventory is preserved, but its route/component/theme entries must not be interpreted as completed operational dashboards. The current official theme audit passes across 97 non-brand CSS files and all 17 dashboard/theme contracts. These contracts verify token-based styling hooks; they are not 17 authenticated dashboard browser journeys. Authenticated role-by-role Playwright E2E remains NOT RUN in this execution. Current source-backed capability status and explicit outstanding proof are in `docs/evidence/2026-12-24-owner-directed-remediation/DASHBOARD_AND_CAPABILITY_STATUS.md`.
+
+The `SaccoRegistration.jsx` and `OnboardingDashboard.jsx` source components remain unmounted pending end-to-end proof of canonical KYB, approval, tenant provisioning, RBAC, member consent and financial-account mapping. Do not mount them solely to make registration routes visible.
+
+---
+
 # TITech Community Capital dashboard and workspace inventory — 22 December 2026
 
 **Status:** Source-level inventory started; complete role-aware runtime inventory NOT VERIFIED.  

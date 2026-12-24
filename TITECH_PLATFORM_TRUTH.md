@@ -1,3 +1,20 @@
+# 24 December 2026 — owner-directed source, theme and E2E revalidation
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+Uploaded archive SHA-256: `7d0dd916ef3f6f7eea2347119ec54206564b412aada72d807ebc7113703a06b1`; ZIP revision marker: `7ce44eb15c670effd6b48fb0a0d06552a48f5f51`, mapped to public GitHub commit [7ce44eb](https://github.com/JustineRobert/titech-community-capital/commit/7ce44eb15c670effd6b48fb0a0d06552a48f5f51), parent `93ebe64`. No `.git` is included. Current remote `main` and deployed Vercel/Render SHAs remain NOT VERIFIED.
+
+**Archive diff:** 4,892 original files compared byte-for-byte; 6 original paths modified, 0 missing and 84 new evidence/report paths added.
+
+**Applied:** fixed line-2 shebangs in `backend/scripts/healthcheck.js` and `backend/scripts/verify-deployment.js`. Syntax gate now passes (2,723 JS/TS-family files). The official theme (9 colours, 97 CSS files, 17 theme contracts), organization profile (14 checks), company contacts (9 checks), financial static gate (12 canonical files), RBAC, Render contract and zero-byte regression gate pass. Node-native sequence: 596 PASS / 0 FAIL / 0 skipped across 47 suites.
+
+**Not proven:** supported Node/npm runtime install; complete Jest/Vitest; backend/frontend production builds; MongoDB/Redis integration; authenticated dashboard browser E2E; adversarial cross-tenant tests; provider-backed payment settlement; balanced journal and statement reconciliation against external evidence; Chat distributed delivery; provider UAT; production deployment SHAs; backup/restore; and external institutional, legal, regulatory or partner approvals. i18n production remains blocked on 2,370 translation approvals, English source approval, Arabic RTL visual evidence and browser E2E. The 207 legacy/non-critical local-import warnings remain for triage; the canonical financial import surface passes.
+
+**Release:** PARTIALLY REMEDIATED — NOT READY. Maintain `productionApproved=false`. Exact evidence and command logs: `docs/evidence/2026-12-24-owner-directed-remediation/`.
+
+---
+
 # 23 December 2026 — current source, theme and E2E revalidation
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  

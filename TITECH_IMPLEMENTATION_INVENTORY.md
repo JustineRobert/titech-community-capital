@@ -1,3 +1,14 @@
+# 24 December 2026 — current implementation and verification update
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+This archive-local update compares all 4,892 original archive files: 6 existing paths modified, 0 missing and 84 new evidence/report paths. It corrects the first-line shebang placement in `backend/scripts/healthcheck.js` and `backend/scripts/verify-deployment.js`. The syntax gate now passes for 2,723 JS/TS-family files. Theme audit: 97 CSS files, zero hard-coded official palette occurrences, 17 dashboard contracts. Organization/contact audits: 14/14 and 9/9. Financial static gate and RBAC gate pass. The Node-native CI sequence covered 596 tests across 47 suites with 0 failures and 0 skips; backend Jest and frontend Vitest remain blocked by absent installed test runners. Node 22.16.0/npm 10.9.2 remain below the supported Node 24.15.0/npm 11+ contract.
+
+The current ZIP hash and public commit marker, limitations, dashboard evidence, financial golden path and exact changed files are recorded in `docs/evidence/2026-12-24-owner-directed-remediation/`. Current remote `main` tip and live Vercel/Render SHAs remain unverified. The supplied financial workflow has not been executed against MongoDB/Redis and a provider; all dashboard browser E2E and external provider UAT remain NOT RUN or BLOCKED. **Release remains NOT READY; `productionApproved=false`.**
+
+---
+
 # 23 December 2026 — current implementation inventory and verification update
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  

@@ -1,0 +1,101 @@
+Comparison: original uploaded ZIP entries versus the updated extracted tree. File names are compared by exact Unicode relative path; content is compared byte-for-byte.
+Original archive regular files: 4892
+Modified original paths: 6
+Missing original paths: 0
+New paths (including this diff file): 84
+
+MODIFIED
+MODIFIED	README.md
+MODIFIED	TITECH_IMPLEMENTATION_INVENTORY.md
+MODIFIED	TITECH_PLATFORM_TRUTH.md
+MODIFIED	backend/scripts/healthcheck.js
+MODIFIED	backend/scripts/verify-deployment.js
+MODIFIED	docs/platform/DASHBOARD_INVENTORY.md
+
+MISSING
+
+ADDED
+ADDED	TITech_Implementation_Change_Report_2026-12-24.md
+ADDED	docs/evidence/2026-12-24-master-gate-summary.md
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/BLOCKERS_AND_RELEASE_DECISION.md
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/BRANDING_AND_THEME.md
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/CHANGED_FILES.md
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/DASHBOARD_AND_CAPABILITY_STATUS.md
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/EXACT_ARCHIVE_DIFF.txt
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/FINANCIAL_GOLDEN_PATH.md
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/README.md
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/SHA256SUMS.txt
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/SOURCE_AND_DEPLOYMENT_PROVENANCE.md
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/TEST_RESULTS.md
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/backend-build.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/backend-jest-blocked.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/billing-read-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/chat-readiness-tests.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/commercial-core-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/contacts-audit.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/critical-gates.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/enterprise-contracts.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/enterprise-master-gate.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/faith-giving-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/final-checks/contacts.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/final-checks/financial.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/final-checks/hosting.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/final-checks/organization.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/final-checks/rbac.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/final-checks/syntax.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/final-checks/theme.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/final-checks/zero-byte.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/financial-static-gate.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/frontend-build.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/frontend-vitest-blocked.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/government-programmes-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/hosting-gate.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/i18n-human-review-tests.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/i18n-production-gate.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/i18n-production.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/i18n-structural.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/implementation-gate.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/native-test-ci-continuation.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/native-test-ci-partial-timeout.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/organization-audit.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/performance-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-admin-dashboard-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-bankconnect.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-bootstrap-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-company-contacts.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-critical-gates.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-dashboard-brand.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-deployment-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-government-programmes.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-groups-policies.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-inclusive-onboarding.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-mindcare.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-navigation-groups.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-navigation-menu-placement.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-operating-journey.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-organization.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-pilot-readiness.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-platform-home.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-render-deploy-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-ubuntu-float.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/post-fix-regressions/after-fix-test-ussd.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/rbac-gate.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/render-deploy-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/runtime-gate.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/runtime-import-audit.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/syntax-after-fix.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/syntax-before-fix.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/theme-audit.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/ussd-contract.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/command-logs/zero-byte-gate.log
+ADDED	docs/evidence/2026-12-24-owner-directed-remediation/financial-golden-path-reference.webp
+ADDED	reports/evidence/golden-money-path-proof.json
+ADDED	reports/i18n-coverage-2026-12-24.json
+ADDED	reports/i18n-human-review/2026-11-21-1146Z/qualified-human-review-gate.json
+ADDED	reports/official-company-contact-gate.json
+ADDED	reports/official-theme-audit.json
+ADDED	reports/rbac-security-gate.json
+ADDED	reports/runtime-import-audit.json
+ADDED	reports/titech-enterprise-master-gate.json
+ADDED	reports/titech-hosting-gate.json
+ADDED	reports/titech-implementation-gate-2026-10-02.json

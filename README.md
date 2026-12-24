@@ -1,3 +1,18 @@
+# 24 December 2026 — owner-directed source remediation and E2E revalidation
+
+**Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
+**Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
+
+The 24 December uploaded ZIP SHA-256 is `7d0dd916ef3f6f7eea2347119ec54206564b412aada72d807ebc7113703a06b1`. Its ZIP comment contains `7ce44eb15c670effd6b48fb0a0d06552a48f5f51`, which resolves to the public GitHub commit [7ce44eb](https://github.com/JustineRobert/titech-community-capital/commit/7ce44eb15c670effd6b48fb0a0d06552a48f5f51), parent `93ebe64`. The ZIP has no `.git`; current remote `main` tip and Vercel/Render deployment SHAs remain NOT VERIFIED.
+
+Applied two syntax fixes: moved the shebang to line 1 in `backend/scripts/healthcheck.js` and `backend/scripts/verify-deployment.js`. The repository syntax gate now passes, parsing 2,723 JS/TS-family files. The 9-colour official theme remains in place: 97 CSS files scanned, zero hard-coded official palette literals, 17 theme contracts passing. Organization and contact audits pass (14 and 9 checks). The financial static and RBAC source gates pass. A dependency-free financial reference harness also passes its timeout/reversal/idempotency/ledger/reconciliation assertions, while explicitly recording zero real provider calls and zero real funds moved. The available Node-native test sequence records 596 PASS / 0 FAIL / 0 skipped across 47 suites.
+
+The execution environment remains below the required Node 24.15.0/npm 11+ contract. Backend Jest and frontend Vitest are absent; backend/frontend builds are blocked by missing installed `pino`/`vite`. Database-backed financial golden-path E2E, authenticated dashboard Playwright E2E, provider settlement/UAT, live deployment SHA verification, and partner/regulatory approval remain unverified. **`productionApproved=false`; release is NOT READY.**
+
+A byte-for-byte comparison against all 4,892 uploaded archive files found 6 modified original paths, 0 missing paths and 84 new evidence/report paths. Current file-by-file change discovery and logs: [`docs/evidence/2026-12-24-owner-directed-remediation/`](docs/evidence/2026-12-24-owner-directed-remediation/) and [`TITech_Implementation_Change_Report_2026-12-24.md`](TITech_Implementation_Change_Report_2026-12-24.md).
+
+---
+
 # 23 December 2026 — TITech Community Capital source and E2E verification refresh
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
