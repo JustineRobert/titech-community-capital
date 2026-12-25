@@ -10,16 +10,16 @@
 
 This delivery revalidates the supplied repository archive, records the actual results from source-level gates, preserves the supplied dashboard/financial-flow references and refreshes the repository's current truth records. It does **not** claim the full platform is enterprise-production-complete.
 
-The requested identity, nine-colour official palette, explicit light/dark semantic theme, official contact records and LinkedIn footer link were already present in the supplied source and passed their current source gates. They were not duplicated or rewritten. Existing dashboard-theme contracts are preserved.
+The requested identity, nine-colour official palette, explicit light/dark semantic theme and official contact records were already present in the supplied source. The LinkedIn destination was also present, but displayed as an icon-only control; this delivery adds the visible **LinkedIn Group** text label while preserving its existing secure external-link attributes. Existing dashboard-theme contracts are preserved.
 
 **Release decision: PARTIALLY REMEDIATED — NOT READY FOR PRODUCTION.** Keep `productionApproved=false`.
 
 ## Exact source input
 
 - Supplied archive: `titech-community-capital-main.zip`
-- Input SHA-256: `9bb017b9193e676117213a88e6aa103df0a2a4e195972ecbe4292e1e1e8e8f6d`
-- ZIP comment marker: `96e1e95254d5f046f99e540697f2f89f1cdcb4cb` *(archive metadata only; not accepted as a Git commit without independent verification)*
-- Archive contents: 4,905 regular files and 771 directory entries.
+- Input SHA-256: `cd896c7c02778e71136ff11fa48eac14cf4b49f3ab69efee8f9e041a24852862`
+- ZIP comment marker: `30ca7e7ec95f1c1a3025734ccf5df87694e6a3a5` *(archive metadata only; not accepted as a Git commit without independent verification)*
+- Archive contents: 4,921 regular files and 774 directory entries.
 - `.git` metadata: absent.
 - `node_modules`: absent.
 - Baseline zero-byte files: 201; the zero-byte regression gate found no unreviewed new empty files.
@@ -28,7 +28,7 @@ The requested identity, nine-colour official palette, explicit light/dark semant
 
 - Official nine-colour theme: 25/25 checks PASS; 97 non-brand CSS files scanned; zero hard-coded official palette occurrences; 17 dashboard theme contracts present; 35 stylesheets contain explicit dark-theme selectors.
 - Organization profile: 14/14 checks PASS.
-- Official company contacts and LinkedIn footer link: 9/9 checks PASS.
+- Official company contacts, secure LinkedIn URL and visible LinkedIn footer label: 9/9 checks PASS; focused Node test: 1/1 PASS.
 - JavaScript/TypeScript-family syntax gate: 2,723 files parsed, PASS.
 - Financial static gate: 12 canonical financial files checked, PASS.
 - RBAC source gate: PASS.
@@ -62,6 +62,7 @@ The requested identity, nine-colour official palette, explicit light/dark semant
 - [Blockers and release decision](BLOCKERS_AND_RELEASE_DECISION.md)
 - [Supplied visual references](INPUT_REFERENCE_ASSETS.md)
 - [Exact archive diff](EXACT_ARCHIVE_DIFF.txt)
+- [Download package notes](../../../DOWNLOAD_PACKAGE_NOTES_2026-12-25.md)
 - [Command logs](command-logs/)
 
 No Git commit, push, pull request, merge, Vercel deployment, Render deployment, production financial activation, clinical activation or insurer activation was performed by this archive-local delivery.

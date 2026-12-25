@@ -958,7 +958,7 @@ function Footer({
                 <span className="footer-social__label">Social media</span>
                 <a
                   href={TITECH_BRAND.organization.socialMedia.linkedinGroup}
-                  className="social-link"
+                  className="social-link social-link--text"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open the ${companyName} LinkedIn group`}
@@ -966,7 +966,7 @@ function Footer({
                   data-testid="titech-footer-linkedin"
                 >
                   <Linkedin size={20} aria-hidden="true" focusable="false" />
-                  <span className="sr-only">LinkedIn group</span>
+                  <span>LinkedIn Group</span>
                 </a>
               </nav>
             ) : null}

@@ -40,8 +40,11 @@ add(
     && read('frontend/src/components/Footer.jsx').includes('titech-footer-linkedin')
     && read('frontend/src/components/Footer.jsx').includes('target=\"_blank\"')
     && read('frontend/src/components/Footer.jsx').includes('rel=\"noopener noreferrer\"')
-    && read('frontend/src/components/Footer.jsx').includes('aria-label={`Open the ${companyName} LinkedIn group`}'),
-  'The owner-supplied LinkedIn group is recorded in the organization profile and exposed through the shared application footer.',
+    && read('frontend/src/components/Footer.jsx').includes('aria-label={`Open the ${companyName} LinkedIn group`}')
+    && read('frontend/src/components/Footer.jsx').includes('className=\"social-link social-link--text\"')
+    && read('frontend/src/components/Footer.jsx').includes('<span>LinkedIn Group</span>')
+    && read('frontend/src/components/Footer.css').includes('.social-link--text'),
+  'The owner-supplied LinkedIn group is recorded in the organization profile and exposed as a visible, styled text link in the shared application footer.',
 );
 
 add(

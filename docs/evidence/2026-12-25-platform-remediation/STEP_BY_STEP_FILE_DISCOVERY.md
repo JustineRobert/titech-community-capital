@@ -11,8 +11,8 @@ This map distinguishes files that were already implemented in the supplied archi
 | `branding/BRAND_MANIFEST.json` | Brand manifest and theme source contract. |
 | `frontend/src/branding/brand.js` | Frontend brand, tagline, colors, organization contact source and LinkedIn group link. |
 | `frontend/src/branding/officialContacts.js` | Shared runtime/legal contact record. |
-| `frontend/src/components/Footer.jsx` | Shared application footer: official tagline, phone, WhatsApp, email, ERN with verification caveat, postal address, and LinkedIn external link. |
-| `frontend/src/components/Footer.css` | Footer styling through centralized semantic theme tokens. |
+| `frontend/src/components/Footer.jsx` | Shared application footer: official tagline, phone, WhatsApp, email, ERN with verification caveat, postal address, and a visible LinkedIn Group external link. |
+| `frontend/src/components/Footer.css` | Footer styling through centralized semantic theme tokens, including the visible text-link treatment for LinkedIn. |
 | `scripts/organization-profile-gate.mjs` | Organization identity and footer contract audit. |
 | `scripts/official-company-contact-gate.mjs` | Contact, LinkedIn footer, legacy contact and obsolete-tagline gate. |
 
@@ -88,13 +88,13 @@ Focused source/policy tests pass 13/13. Agent registration/profile/position/capa
 
 The repository pins Node `24.15.0` and npm `11+`. The runner used Node `22.16.0` and npm `10.9.2`; builds could not be completed because `pino` and `vite` were not installed.
 
-## 8. Files updated in this delivery
+## 8. Files updated in the source package
 
-- `README.md` — new 25 December status summary and report links.
-- `TITECH_PLATFORM_TRUTH.md` — current source, gate and release truth summary.
-- `docs/platform/DASHBOARD_INVENTORY.md` — 25 December theme/route/E2E status note.
-- `artifacts/platform-truth/REPOSITORY_TRUTH.json` — updated machine-readable source/runtime/test/deployment truth.
-- `TITech_Implementation_Change_Report_2026-12-25.md` — new root report.
-- `docs/evidence/2026-12-25-platform-remediation/` — new logs, references, inventories, blockers and exact diff evidence.
+The supplied archive already contained the 25 December platform truth and evidence refresh. This packaging increment adds the following tracked-source edits:
 
-No authentication, tenant, RBAC, payment, ledger, reconciliation, provider adapter, clinical workflow or dashboard business-logic file was changed in this audit increment. Existing branding/footer/theme work already satisfies the specific source contracts and was left as the single canonical implementation.
+- `frontend/src/components/Footer.jsx` — displays the LinkedIn destination as a visible **LinkedIn Group** link instead of an icon-only action.
+- `frontend/src/components/Footer.css` — adds a semantic, responsive text-link treatment using the existing footer token system.
+- `scripts/official-company-contact-gate.mjs` — asserts that the LinkedIn footer link has visible text and the expected styling hook.
+- `reports/official-company-contact-gate.json` — regenerated after the nine-check contact gate passed.
+
+No authentication, tenant, RBAC, payment, ledger, reconciliation, provider adapter, clinical workflow or dashboard business-logic code was changed in this packaging increment. The existing canonical dashboard theme system was preserved; this package does not claim that all dashboards are functionally complete or have passed browser E2E.

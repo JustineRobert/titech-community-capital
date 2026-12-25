@@ -20,9 +20,9 @@ The archive already contained the requested product identity, organization profi
 
 ## 2. Exact source snapshot and provenance
 
-- Input ZIP SHA-256: `9bb017b9193e676117213a88e6aa103df0a2a4e195972ecbe4292e1e1e8e8f6d`.
-- ZIP comment marker: `96e1e95254d5f046f99e540697f2f89f1cdcb4cb`; recorded only as archive metadata, not verified as a Git commit.
-- ZIP contains 4,905 regular files and 771 directory entries.
+- Input ZIP SHA-256: `cd896c7c02778e71136ff11fa48eac14cf4b49f3ab69efee8f9e041a24852862`.
+- ZIP comment marker: `30ca7e7ec95f1c1a3025734ccf5df87694e6a3a5`; recorded only as archive metadata, not verified as a Git commit.
+- ZIP contains 4,921 regular files and 774 directory entries.
 - No `.git` directory or installed `node_modules` tree exists in the supplied archive.
 - Baseline zero-byte files: 201; regression gate passed without new/unreviewed zero-byte files.
 - Local runtime: Node `22.16.0`, npm `10.9.2`; declared contract: Node `>=24.15.0`, npm `>=11.0.0`, `engine-strict=true`.
@@ -46,9 +46,9 @@ The following requested values were already implemented in the supplied source a
 | Postal correspondence | P.O. Box 601200 (not represented as a physical/registered office) |
 | LinkedIn | https://www.linkedin.com/groups/40605720/ |
 
-The shared footer already displays the company identity/tagline, contact actions and numbers, ERN with an independent-verification caveat, postal correspondence information and the LinkedIn group link. The link opens a new tab with `noopener noreferrer`. The active frontend source contains no obsolete `BUILD LESS. PROVE MORE.` tagline.
+The shared footer displays the company identity/tagline, contact actions and numbers, ERN with an independent-verification caveat, postal correspondence information and the LinkedIn group link. This increment makes the link visibly identifiable as **LinkedIn Group**, while retaining the canonical URL, accessible name, new-tab behavior and `noopener noreferrer`. The active frontend source contains no obsolete `BUILD LESS. PROVE MORE.` tagline.
 
-Audit outcomes: organization profile **14/14 PASS**; official contact/LinkedIn/footer gate **9/9 PASS**.
+Audit outcomes: organization profile **14/14 PASS**; official contact/LinkedIn/footer gate **9/9 PASS**; focused contact gate test **1/1 PASS**.
 
 ## 4. Official color palette and dashboard styling
 
@@ -131,13 +131,19 @@ No commit, push, PR, merge, Vercel deployment, Render deployment, production fla
 - `docs/platform/DASHBOARD_INVENTORY.md` — clarified theme contracts versus operational dashboards and browser E2E.
 - `artifacts/platform-truth/REPOSITORY_TRUTH.json` — refreshed machine-readable provenance, test, runtime, deployment and release state.
 - `reports/official-theme-audit.json` — current theme audit output.
-- `reports/official-company-contact-gate.json` — current contact/LinkedIn/tagline gate output.
+- `frontend/src/components/Footer.jsx` — visible LinkedIn Group footer label.
+- `frontend/src/components/Footer.css` — responsive visible-link styling using existing footer tokens.
+- `scripts/official-company-contact-gate.mjs` — regression assertion for the visible footer label.
+- `reports/official-company-contact-gate.json` — regenerated contact/LinkedIn/tagline gate output.
+- `reports/official-theme-audit.json` — regenerated official theme gate output.
+- `docs/evidence/2026-12-25-platform-remediation/command-logs/` — refreshed focused theme, contact, organization and dashboard-brand test logs.
+- `DOWNLOAD_PACKAGE_NOTES_2026-12-25.md` — package contents, verification scope and extraction caveats.
 - `reports/rbac-security-gate.json` — current RBAC gate output.
 - `reports/evidence/golden-money-path-proof.json` — simulator/reference proof output.
 - `TITech_Implementation_Change_Report_2026-12-25.md` — this report.
 - `docs/evidence/2026-12-25-platform-remediation/` — provenance, test logs, discovery map, dashboard status, blockers, remote verification and screenshots.
 
-No existing authentication, tenant, RBAC, payment, ledger, reconciliation, provider, clinical, insurance or dashboard application business-logic files were changed in this increment. The exact byte-level comparison is recorded in `docs/evidence/2026-12-25-platform-remediation/EXACT_ARCHIVE_DIFF.txt`.
+No authentication, tenant, RBAC, payment, ledger, reconciliation, provider, clinical, insurance or dashboard business-logic files were changed in this increment. The footer source, footer CSS and contact-gate script were changed as described above. The exact byte-level comparison against the uploaded ZIP is recorded in `docs/evidence/2026-12-25-platform-remediation/EXACT_ARCHIVE_DIFF.txt`.
 
 ## 10. Final release decision
 
