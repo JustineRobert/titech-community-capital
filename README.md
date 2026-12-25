@@ -1,15 +1,15 @@
-# 24 December 2026 — owner-directed source remediation and E2E revalidation
+# 25 December 2026 — archive-local platform revalidation and evidence refresh
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  
 **Official tagline:** Community Finance. Stronger Together. · **Operating principle:** FINANCIAL CORRECTNESS BEFORE CONVENIENCE.
 
-The 24 December uploaded ZIP SHA-256 is `7d0dd916ef3f6f7eea2347119ec54206564b412aada72d807ebc7113703a06b1`. Its ZIP comment contains `7ce44eb15c670effd6b48fb0a0d06552a48f5f51`, which resolves to the public GitHub commit [7ce44eb](https://github.com/JustineRobert/titech-community-capital/commit/7ce44eb15c670effd6b48fb0a0d06552a48f5f51), parent `93ebe64`. The ZIP has no `.git`; current remote `main` tip and Vercel/Render deployment SHAs remain NOT VERIFIED.
+The actual input ZIP SHA-256 for this execution is `9bb017b9193e676117213a88e6aa103df0a2a4e195972ecbe4292e1e1e8e8f6d`. Its ZIP comment marker `96e1e95254d5f046f99e540697f2f89f1cdcb4cb` is archive metadata only and is not independently verified as a Git commit. The ZIP has no `.git`; current remote `main` tip and Vercel/Render deployed SHAs remain unverified.
 
-Applied two syntax fixes: moved the shebang to line 1 in `backend/scripts/healthcheck.js` and `backend/scripts/verify-deployment.js`. The repository syntax gate now passes, parsing 2,723 JS/TS-family files. The 9-colour official theme remains in place: 97 CSS files scanned, zero hard-coded official palette literals, 17 theme contracts passing. Organization and contact audits pass (14 and 9 checks). The financial static and RBAC source gates pass. A dependency-free financial reference harness also passes its timeout/reversal/idempotency/ledger/reconciliation assertions, while explicitly recording zero real provider calls and zero real funds moved. The available Node-native test sequence records 596 PASS / 0 FAIL / 0 skipped across 47 suites.
+The supplied source already contains the requested company identity, official contact data, LinkedIn group in the shared footer, nine-colour theme and explicit light/dark dashboard tokens. Fresh checks: official theme 25/25 (97 CSS files, 0 hard-coded palette literals, 17 dashboard contracts); organization 14/14; contacts/LinkedIn 9/9; syntax 2,723 files; MindCare 10/10; UbuntuFloat 13/13; financial static and RBAC gates PASS. These are source/static results, not full browser E2E.
 
-The execution environment remains below the required Node 24.15.0/npm 11+ contract. Backend Jest and frontend Vitest are absent; backend/frontend builds are blocked by missing installed `pino`/`vite`. Database-backed financial golden-path E2E, authenticated dashboard Playwright E2E, provider settlement/UAT, live deployment SHA verification, and partner/regulatory approval remain unverified. **`productionApproved=false`; release is NOT READY.**
+The runtime is Node 22.16.0/npm 10.9.2, below the required Node 24.15.0/npm 11+. Root `test:ci` passed 575 Node-native TAP tests across 45 blocks before stopping at missing backend Jest; backend/frontend builds are blocked by absent `pino`/`vite`. Provider, database, authenticated dashboard browser E2E, regulatory/partner and deployed-SHA verification remain incomplete or unverified. **`productionApproved=false`; release is NOT READY.**
 
-A byte-for-byte comparison against all 4,892 uploaded archive files found 6 modified original paths, 0 missing paths and 84 new evidence/report paths. Current file-by-file change discovery and logs: [`docs/evidence/2026-12-24-owner-directed-remediation/`](docs/evidence/2026-12-24-owner-directed-remediation/) and [`TITech_Implementation_Change_Report_2026-12-24.md`](TITech_Implementation_Change_Report_2026-12-24.md).
+Current report and step-by-step evidence: [`TITech_Implementation_Change_Report_2026-12-25.md`](TITech_Implementation_Change_Report_2026-12-25.md) and [`docs/evidence/2026-12-25-platform-remediation/`](docs/evidence/2026-12-25-platform-remediation/).
 
 ---
 

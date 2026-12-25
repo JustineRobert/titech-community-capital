@@ -1,3 +1,9 @@
+# 25 December 2026 — current archive evidence
+
+The current owner-supplied archive has been revalidated. See [`TITech_Implementation_Change_Report_2026-12-25.md`](TITech_Implementation_Change_Report_2026-12-25.md) and `docs/evidence/2026-12-25-platform-remediation/` for the input SHA-256, source/route discovery, dashboard theme contracts, exact test outcomes, external dependencies and production blockers. The requested identity, contact records, LinkedIn footer and official theme already exist and pass source-level gates; this delivery does not claim complete authenticated or provider-backed E2E. Preserve `productionApproved=false`.
+
+---
+
 # 24 December 2026 — current implementation and verification update
 
 **Product:** TITech Community Capital · **Registered organization:** TITECH CAPITAL - SMC LTD.  

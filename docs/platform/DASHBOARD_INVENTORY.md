@@ -1,3 +1,13 @@
+# 25 December 2026 — supplied screenshot references and theme contract revalidation
+
+The five user-supplied dashboard/flow images are retained under `docs/evidence/2026-12-25-platform-remediation/references/`. They are layout/acceptance references only; sample metrics, currencies, user names and other product branding are not TITech operational data.
+
+The current official theme audit passes 25/25 checks: 97 non-brand frontend CSS files scanned, zero hard-coded official palette occurrences, all 17 dashboard theme contracts present, and explicit dark-mode selectors in 35 stylesheets. The source already wires the official `Community Finance. Stronger Together.` tagline and supplied LinkedIn group through the shared footer.
+
+Theme contract coverage is not operational dashboard completion. Authenticated role-by-role browser E2E, real API/database data, responsive visual acceptance and all authorized actions remain **NOT RUN / NOT VERIFIED** in this execution. See `docs/evidence/2026-12-25-platform-remediation/DASHBOARD_AND_CAPABILITY_STATUS.md` and `TEST_RESULTS.md`.
+
+---
+
 # 24 December 2026 — dashboard inventory verification note
 
 The source inventory is preserved, but its route/component/theme entries must not be interpreted as completed operational dashboards. The current official theme audit passes across 97 non-brand CSS files and all 17 dashboard/theme contracts. These contracts verify token-based styling hooks; they are not 17 authenticated dashboard browser journeys. Authenticated role-by-role Playwright E2E remains NOT RUN in this execution. Current source-backed capability status and explicit outstanding proof are in `docs/evidence/2026-12-24-owner-directed-remediation/DASHBOARD_AND_CAPABILITY_STATUS.md`.
